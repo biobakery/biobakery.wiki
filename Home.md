@@ -29,23 +29,23 @@ to sequence-based data (metagenomes and metatranscriptomes), with some
 methods applying to other types of culture-independent molecular data.
 Please click individual links for detailed tutorials:
 
-[![HUMAnN2](https://github.com/biobakery/biobakery/blob/master/images/1707204205-Humann2.png){height="100"}](https://github.com/biobakery/biobakery/wiki/humann2)
+[![HUMAnN2](https://github.com/biobakery/biobakery/blob/master/images/1707204205-Humann2.png)](https://github.com/biobakery/biobakery/wiki/humann2)
 
-[![MetaPhlAn](https://github.com/biobakery/biobakery/blob/master/images/2972117985-MetaPhlAn.png){height="100"}](https://github.com/biobakery/biobakery/wiki/metaphlan2)
+[![MetaPhlAn](https://github.com/biobakery/biobakery/blob/master/images/2972117985-MetaPhlAn.png)](https://github.com/biobakery/biobakery/wiki/metaphlan2)
 
-[![PhyloPhlAn](https://github.com/biobakery/biobakery/blob/master/images/1465035284-PhyloPhlAn.png){height="100"}](https://github.com/biobakery/biobakery/wiki/phylophlan)
+[![PhyloPhlAn](https://github.com/biobakery/biobakery/blob/master/images/1465035284-PhyloPhlAn.png)](https://github.com/biobakery/biobakery/wiki/phylophlan)
 
-[![PICRUSt](https://github.com/biobakery/biobakery/blob/master/images/3324647301-PICRUST.png){height="100"}](http://picrust.github.io/picrust/)
+[![PICRUSt](https://github.com/biobakery/biobakery/blob/master/images/3324647301-PICRUST.png)](http://picrust.github.io/picrust/)
 
-[![ShortBRED](https://github.com/biobakery/biobakery/blob/master/images/1688137420-ShortBRED.png){height="100"}](https://github.com/biobakery/biobakery/wiki/shortbred)
+[![ShortBRED](https://github.com/biobakery/biobakery/blob/master/images/1688137420-ShortBRED.png)](https://github.com/biobakery/biobakery/wiki/shortbred)
 
-[![PPANINI](https://github.com/biobakery/biobakery/blob/master/images/4233159523-PPANINI.png){height="100"}](https://github.com/biobakery/biobakery/wiki/ppanini)
+[![PPANINI](https://github.com/biobakery/biobakery/blob/master/images/4233159523-PPANINI.png)](https://github.com/biobakery/biobakery/wiki/ppanini)
 
-[![StrainPhlAn](https://github.com/biobakery/biobakery/blob/master/images/878015430-StrainPhlAn.png){height="100"}](https://github.com/biobakery/biobakery/wiki/strainphlan)
+[![StrainPhlAn](https://github.com/biobakery/biobakery/blob/master/images/878015430-StrainPhlAn.png)](https://github.com/biobakery/biobakery/wiki/strainphlan)
 
-[![MelonnPan](https://github.com/biobakery/biobakery/blob/master/images/1978093036-MelonnPan.png){height="100"}](https://github.com/biobakery/biobakery/wiki/melonnpan)
+[![MelonnPan](https://github.com/biobakery/biobakery/blob/master/images/1978093036-MelonnPan.png)](https://github.com/biobakery/biobakery/wiki/melonnpan)
 
-[![WAAFLE.png](https://github.com/biobakery/biobakery/blob/master/images/1599300410-WAAFLE_Edited.png){height="100"}](https://bitbucket.org/biobakery/waafle/src/default/demo/docs/demo.md)
+[![WAAFLE.png](https://github.com/biobakery/biobakery/blob/master/images/1599300410-WAAFLE_Edited.png)](https://bitbucket.org/biobakery/waafle/src/default/demo/docs/demo.md)
 
 ## **Downstream analysis and statistics**
 
@@ -56,33 +56,33 @@ of sample metadata (phenotype, environment, health status, etc.) with
 microbial taxonomic or functional composition. Please click on the links
 below for detailed tutorials:
 
-[![HAllA](https://github.com/biobakery/biobakery/blob/master/images/2517623131-HAllA.png){height="100"}](https://github.com/biobakery/biobakery/wiki/halla)
+[![HAllA](https://github.com/biobakery/biobakery/blob/master/images/2517623131-HAllA.png)](https://github.com/biobakery/biobakery/wiki/halla)
 
-[![ARepA](https://github.com/biobakery/biobakery/blob/master/images/4142907121-ARepA.png){height="100"}](http://huttenhower.sph.harvard.edu/arepa/tutorial)
+[![ARepA](https://github.com/biobakery/biobakery/blob/master/images/4142907121-ARepA.png)](http://huttenhower.sph.harvard.edu/arepa/tutorial)
 
-[![CCREPE](https://github.com/biobakery/biobakery/blob/master/images/3539496555-CCREPE.png){height="100"}](https://github.com/biobakery/biobakery/wiki/ccrepe)
+[![CCREPE](https://github.com/biobakery/biobakery/blob/master/images/3539496555-CCREPE.png)](https://github.com/biobakery/biobakery/wiki/ccrepe)
 
-[![LEfSe](https://github.com/biobakery/biobakery/blob/master/images/2196154061-LEfSe.png){height="100"}](https://github.com/biobakery/biobakery/wiki/lefse)
+[![LEfSe](https://github.com/biobakery/biobakery/blob/master/images/2196154061-LEfSe.png)](https://github.com/biobakery/biobakery/wiki/lefse)
 
-[![MaAsLin](https://github.com/biobakery/biobakery/blob/master/images/2350879162-MaAsLin.png){height="100"}](https://github.com/biobakery/biobakery/wiki/maaslin)
+[![MaAsLin](https://github.com/biobakery/biobakery/blob/master/images/2350879162-MaAsLin.png)](https://github.com/biobakery/biobakery/wiki/maaslin)
 
-[![MMUPHin](https://github.com/biobakery/biobakery/blob/master/images/2357044001-MMUPHin_alt.png){height="100"}](https://bioconductor.org/packages/release/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
+[![MMUPHin](https://github.com/biobakery/biobakery/blob/master/images/2357044001-MMUPHin_alt.png)](https://bioconductor.org/packages/release/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
 
-[![microPITA](https://github.com/biobakery/biobakery/blob/master/images/255233476-MicroPITA.png){height="100"}](https://github.com/biobakery/biobakery/wiki/micropita)
+[![microPITA](https://github.com/biobakery/biobakery/blob/master/images/255233476-MicroPITA.png)](https://github.com/biobakery/biobakery/wiki/micropita)
 
-[![SparseDOSSA](https://github.com/biobakery/biobakery/blob/master/images/3488299857-SparseDOSSA.png){height="100"}](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
+[![SparseDOSSA](https://github.com/biobakery/biobakery/blob/master/images/3488299857-SparseDOSSA.png)](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
 
-[![BAN](https://github.com/biobakery/biobakery/blob/master/images/1871766089-BAnOCC.png){height="100"}](https://github.com/biobakery/biobakery/wiki/banocc)
+[![BAN](https://github.com/biobakery/biobakery/blob/master/images/1871766089-BAnOCC.png)](https://github.com/biobakery/biobakery/wiki/banocc)
 
 ## **Infrastructure and utilities**
 
-[![GraPhlAn](https://github.com/biobakery/biobakery/blob/master/images/3212034723-GraPhlAn.png){height="100"}](https://github.com/biobakery/biobakery/wiki/graphlan)
+[![GraPhlAn](https://github.com/biobakery/biobakery/blob/master/images/3212034723-GraPhlAn.png)](https://github.com/biobakery/biobakery/wiki/graphlan)
 
-[![KneadData](https://github.com/biobakery/biobakery/blob/master/images/3968267398-KneadData.png){height="100"}](https://github.com/biobakery/biobakery/wiki/kneaddata)
+[![KneadData](https://github.com/biobakery/biobakery/blob/master/images/3968267398-KneadData.png)](https://github.com/biobakery/biobakery/wiki/kneaddata)
 
-[![AnADAMA](https://github.com/biobakery/biobakery/blob/master/images/1668386270-AnADAMA.png){height="100"}](https://github.com/biobakery/biobakery/wiki/anadama2)
+[![AnADAMA](https://github.com/biobakery/biobakery/blob/master/images/1668386270-AnADAMA.png)](https://github.com/biobakery/biobakery/wiki/anadama2)
 
-[![workflows](https://github.com/biobakery/biobakery/blob/master/images/3531676205-workflows.png){height="100"}](https://github.com/biobakery/biobakery/wiki/biobakery_workflows)
+[![workflows](https://github.com/biobakery/biobakery/blob/master/images/3531676205-workflows.png)](https://github.com/biobakery/biobakery/wiki/biobakery_workflows)
 
 ------------------------------------------------------------------------
 
