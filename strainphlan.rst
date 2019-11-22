@@ -22,7 +22,7 @@ The following figure shows the workflow of StrainPhlAn.
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png
    :alt: StrainPhlAn.png
-   :target: ttps://bitbucket.org/repo/49y6o9/images/2560115261-StrainPhlAn.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png
    :height: 300
    :scale: 100
 

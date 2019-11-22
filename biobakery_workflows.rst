@@ -496,7 +496,7 @@ The run time will vary depending on the number of input files and the workflow o
 
 The UPARSE method follows the `UPARSE pipeline <https://www.drive5.com/usearch/manual/uparse_pipeline.html>`_ plus functional profiling with PICRUSt and phylogenetic tree generation with FastTree.  
 
-.. image:: https://bitbucket.org/repo/5pd5AR/images/2804767032-16s_workflow_with_fasttree.jpg 
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2804767032-16s_workflow_with_fasttree.jpg 
 
 All output files will be located in the output folder specified with ``--output <folder>`` when running the workflow. If you used the same command as included above, the output folder will be named ``output_data``.
 
@@ -619,7 +619,7 @@ predict metagenomes and categorize by function modules.
 
 The DADA2 method follows the `DADA2 pipeline <https://benjjneb.github.io/dada2/tutorial.html>`_ plus phylogenetic tree generation with FastTree.
 
-.. image:: https://bitbucket.org/repo/5pd5AR/images/4005903235-DADA2Workflow_75percent.jpg
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4005903235-DADA2Workflow_75percent.jpg
 
 All output files will be located in the output folder specified with ``--output <folder>`` when running the workflow. If you used the same command as included above, the output folder will be named ``output_data``.
 
