@@ -19,19 +19,21 @@ automatically to further ensure reproducibility.
 
 Table of Contents
 
-  * [**How to write a workflow**](#--how-to-write-a-workflow--)
-    + [**Collect tasks**](#--collect-tasks--)
-    + [**Write a workflow**](#--write-a-workflow--)
-    + [**Run a workflow**](#--run-a-workflow--)
-    + [**Make your workflow generic**](#--make-your-workflow-generic--)
-    + [**Run a generic workflow**](#--run-a-generic-workflow--)
-    + [**Allow each task to use multiple cores**](#--allow-each-task-to-use-multiple-cores--)
-    + [**Run a workflow using multiple cores**](#--run-a-workflow-using-multiple-cores--)
-    + [**Allow each task to use the grid**](#--allow-each-task-to-use-the-grid--)
-    + [**Run a workflow on the grid**](#--run-a-workflow-on-the-grid--)
-    + [**Add an auto-generated document**](#--add-an-auto-generated-document--)
-    + [**Run a workflow to auto-generate a document**](#--run-a-workflow-to-auto-generate-a-document--)
-  * [**Workflow examples**](#--workflow-examples--)
+  * [**Prerequisites**](#prerequisites)
+  * [**Installation**](#installation)
+  * [**How to write a workflow**](#how-to-write-a-workflow)
+    + [**Collect tasks**](#collect-tasks)
+    + [**Write a workflow**](#write-a-workflow)
+    + [**Run a workflow**](#run-a-workflow)
+    + [**Make your workflow generic**](#make-your-workflow-generic)
+    + [**Run a generic workflow**](#run-a-generic-workflow)
+    + [**Allow each task to use multiple cores**](#allow-each-task-to-use-multiple-cores)
+    + [**Run a workflow using multiple cores**](#run-a-workflow-using-multiple-cores)
+    + [**Allow each task to use the grid**](#allow-each-task-to-use-the-grid)
+    + [**Run a workflow on the grid**](#run-a-workflow-on-the-grid)
+    + [**Add an auto-generated document**](#add-an-auto-generated-document)
+    + [**Run a workflow to auto-generate a document**](#run-a-workflow-to-auto-generate-a-document)
+  * [**Workflow examples**](#workflow-examples)
 
 ------------------------------------------------------------------------
 
