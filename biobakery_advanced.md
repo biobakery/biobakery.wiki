@@ -8,12 +8,27 @@ environment.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of Contents
+
+- [**1. Install bioBakery (Manually)**](#--1-install-biobakery--manually---)
+- [**1. Install bioBakery (Manually)**](#--1-install-biobakery--manually----1)
+- [**2. Build bioBakery (Local Install)**](#--2-build-biobakery--local-install---)
+  * [**2.1. Build bioBakery with a GUI**](#--21-build-biobakery-with-a-gui--)
+  * [**2.2. Build bioBakery without a GUI**](#--22-build-biobakery-without-a-gui--)
+  * [**2.3. Running and Stopping bioBakery**](#--23-running-and-stopping-biobakery--)
+- [**3. Shared folders**](#--3-shared-folders--)
+  * [**3.1. Adding shared folders**](#--31-adding-shared-folders--)
+  * [**3.2. Deleting shared folders**](#--32-deleting-shared-folders--)
+- [**4. bioBakery Memory Allocation**](#--4-biobakery-memory-allocation--)
+- [**5. Build bioBakery (Google Cloud)**](#--5-build-biobakery--google-cloud---)
+- [**6. Installing individual bioBakery tools**](#--6-installing-individual-biobakery-tools--)
+  * [**6.1 Install with Conda**](#--61-install-with-conda--)
+  * [**6.2 Install with Docker**](#--62-install-with-docker--)
+- [**7. Test bioBakery**](#--7-test-biobakery--)
 
 ------------------------------------------------------------------------
 
-**1. Install bioBakery (Manually)**
------------------------------------
+## **1. Install bioBakery (Manually)**
 
 If you would like to install bioBakery in a location other than the
 default install folder, follow these steps to install bioBakery
@@ -41,14 +56,13 @@ the future, it should take much less time (\~30 seconds).
 
 ------------------------------------------------------------------------
 
-**2. Build bioBakery (Local Install)**
---------------------------------------
+## **2. Build bioBakery (Local Install)**
 
 Before you begin building bioBakery locally, please install
 [VirtualBox](http://www.virtualbox.org/) and
 [Vagrant](http://www.vagrantup.com/downloads.html).
 
-**2.1. Build bioBakery with a GUI** ..................................
+### **2.1. Build bioBakery with a GUI** 
 
 -   Clone the biobakery repository
 
@@ -74,8 +88,7 @@ displaying bioBakery as shown below:
 
     `$ vagrant halt`
 
-**2.2. Build bioBakery without a GUI**
-.....................................
+### **2.2. Build bioBakery without a GUI**
 
 To install bioBakery without a GUI (Graphic User Interface), please
 follow the instructions below.
@@ -92,8 +105,7 @@ follow the instructions below.
 
     `$ vagrant up --provider virtualbox`
 
-**2.3. Running and Stopping bioBakery**
-......................................
+### **2.3. Running and Stopping bioBakery**
 
 Once bioBakery is installed, you may choose to run it on your computer
 at your convenience.
@@ -111,8 +123,7 @@ at your convenience.
 
 ------------------------------------------------------------------------
 
-**3. Shared folders**
----------------------
+## **3. Shared folders**
 
 By default, the bioBakery `/vagrant` folder becomes the shared folder
 between the bioBakery VM (guest OS) and your local machine (host OS).
@@ -147,7 +158,7 @@ below:
 
 -   Press OK.
 
-**3.1. Adding shared folders** .............................
+### **3.1. Adding shared folders** 
 
 You may choose to share more folders with bioBakery for easy access of
 the existing files (alternatively, you may just choose to copy the files
@@ -201,7 +212,7 @@ every time you launch bioBakery. The added folder can be found under
 Folders&gt;&gt;Computer&gt;&gt;vagrant or
 Folders&gt;&gt;Computer&gt;&gt;media.
 
-**3.2. Deleting shared folders** ...............................
+### **3.2. Deleting shared folders** 
 
 \* Open `VirtualBox`
 
@@ -230,8 +241,7 @@ Folders&gt;&gt;Computer&gt;&gt;media.
 
 ------------------------------------------------------------------------
 
-**4. bioBakery Memory Allocation**
-----------------------------------
+## **4. bioBakery Memory Allocation**
 
 bioBakery is initially allocated 8 GB of RAM. If you would like to
 increase or decrease this amount, follow these instructions. Please
@@ -272,8 +282,7 @@ allocation.
 
 ------------------------------------------------------------------------
 
-**5. Build bioBakery (Google Cloud)**
--------------------------------------
+## **5. Build bioBakery (Google Cloud)**
 
 1.  Create a [Google Cloud Account](https://cloud.google.com) (or login
     to an existing account)
@@ -326,8 +335,7 @@ browser](https://cloud.google.com/compute/docs/instances/transfer-files#filebrow
 
 ------------------------------------------------------------------------
 
-**6. Installing individual bioBakery tools**
------------------------------------------
+## **6. Installing individual bioBakery tools**
 
 Tools can be installed with Conda or Docker. If you have issues
 installing with Conda and you have root permissions or a container
@@ -411,8 +419,7 @@ repositories](https://hub.docker.com/u/biobakery/).
 
 ------------------------------------------------------------------------
 
-**7. Test bioBakery**
----------------------
+## **7. Test bioBakery**
 
 Now that bioBakery and its dependencies are installed, you can
 optionally test the full bioBakery tool suite to verify it is
