@@ -38,11 +38,11 @@ Before you install bioBakery, please install the following software:
 
 -   [VirtualBox](http://www.virtualbox.org/)
 
-[![VirtualBox](https://www.virtualbox.org/graphics/vbox_logo2_gradient.png){height="160"}](http://www.virtualbox.org/)
+[![VirtualBox](https://www.virtualbox.org/graphics/vbox_logo2_gradient.png)](http://www.virtualbox.org/)
 
 -   [Vagrant](http://www.vagrantup.com/downloads.html)
 
-[![Vagrant](https://github.com/biobakery/biobakery/blob/master/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png){height="160"}](http://www.vagrantup.com/downloads.html)
+[![Vagrant](https://github.com/biobakery/biobakery/blob/master/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png)](http://www.vagrantup.com/downloads.html)
 
 The current bioBakery was built with Vagrant 1.8.1 and VirtualBox
 5.0.16\_RPMFusionr105871. It is compatible with VirualBox versions &lt;=
@@ -162,7 +162,7 @@ visualization analysis.
 2.  Open a terminal, by clicking on the `Terminal` icon on the left
     pane.
 
-[![terminal icon.png](https://github.com/biobakery/biobakery/blob/master/images/2877195928-terminal%20icon.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/2877195928-terminal%20icon.png)
+[![terminal icon.png](https://github.com/biobakery/biobakery/blob/master/images/2877195928-terminal%20icon.png)](https://github.com/biobakery/biobakery/blob/master/images/2877195928-terminal%20icon.png)
 
 3.  Run the GraPhlAn demo (all GraPhlAn commands run will be printed to
     the screen)
