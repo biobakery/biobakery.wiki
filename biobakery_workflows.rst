@@ -289,7 +289,7 @@ The ``kneaddata/merged`` folder contains a single merged data file containing re
 **2.3.2 Taxonomic profiling data**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_ is used for taxonomic profiling. For more information on MetaPhlAn2, see the `MetaPhlAn2 user manual <http://bitbucket.org/biobakery/metaphlan2>`_ or the `MetaPhlAn2 tutorial <http://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_.
+`MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_ is used for taxonomic profiling. For more information on MetaPhlAn2, see the `MetaPhlAn2 user manual <http://bitbucket.org/biobakery/metaphlan2>`_ or the `MetaPhlAn2 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_.
 
 The ``metaphlan2/main`` folder contains all of the main outputs from running MetaPhlAn2 on all samples. The files named ``sample_name_taxonomic_profile.tsv`` contain the taxonomic profile for each sample while the files named ``sample_name_bowtie2.sam`` contain the alignments of the reads for a specific sample to the MetaPhlAn2 marker database. The taxonomic profiles are used for the functional profiling steps while the marker alignments are used for the strain profiling steps. For more information on the core output files, see the `MetaPhlAn2 user manual <http://bitbucket.org/biobakery/metaphlan2>`_. 
 
@@ -308,7 +308,7 @@ The ``metaphlan2/merged`` folder contains a file of the merged taxonomic profile
 **2.3.3 Functional profiling data**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`HUMAnN2 <http://huttenhower.sph.harvard.edu/humann2>`_ is used for functional profiling. For more information on HUMAnN2, see the `HUMANn2 user manual <http://bitbucket.org/biobakery/humann2>`_ or the `HUMAnN2 tutorial <http://bitbucket.org/biobakery/biobakery/wiki/humann2>`_.
+`HUMAnN2 <http://huttenhower.sph.harvard.edu/humann2>`_ is used for functional profiling. For more information on HUMAnN2, see the `HUMANn2 user manual <http://bitbucket.org/biobakery/humann2>`_ or the `HUMAnN2 tutorial <https://github.com/biobakery/biobakery/wiki/humann2>`_.
 
 The ``humann2/main`` folder contains all of the output files from running the core HUMAnN2 software. Each input file will generate a file of gene family and pathway abundances, pathway coverage, a log, and a folder of intermediate output files. For details on each of the main HUMAnN2 output files, see the `HUMAnN2 user manual section on output files <http://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-output-files>`_.
 
@@ -344,7 +344,7 @@ The ``humann2/counts`` folder contains feature counts of gene families, ecs, and
 **2.3.4 Strain profiling data**
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`StrainPhlAn <http://segatalab.cibio.unitn.it/tools/strainphlan/>`_ is used for strain profiling. For more information on StrainPhlAn, see the `StrainPhlAn user manual <https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics>`_ or the `StrainPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/strainphlan>`_.
+`StrainPhlAn <http://segatalab.cibio.unitn.it/tools/strainphlan/>`_ is used for strain profiling. For more information on StrainPhlAn, see the `StrainPhlAn user manual <https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics>`_ or the `StrainPhlAn tutorial <https://github.com/biobakery/biobakery/wiki/strainphlan>`_.
 
 The ``strainphlan`` folder contains all of the core outputs from running the StrainPhlAn software. For more information on the core output files, see the `StrainPhlAn user manual <https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics>`_. By default, at most ten species identified in the set of samples are profiled. The ``RAxML`` files contain the trees generated for each species. If the markers are not present in sufficient quantities for these ten species, there might not be any trees included in this folder.
 
@@ -385,7 +385,7 @@ Each bioBakery data processing workflow has a corresponding visualization workfl
 **2.4.1 Input files**
 ~~~~~~~~~~~~~~~~~~~~~
 
-The input files to the visualization workflow are the output files from the data processing workflow. If you have finished running the workflow on the full set of subsampled files, you have all of the input files required to run the visualization workflow. If to save time you only ran with a few input files or you were not able to run the strain profiling tasks, you can download the output files from the `data processing workflow output files section <http://bitbucket.org/biobakery/biobakery/wiki/biobakery_workflows#rst-header-output-files>`_.
+The input files to the visualization workflow are the output files from the data processing workflow. If you have finished running the workflow on the full set of subsampled files, you have all of the input files required to run the visualization workflow. If to save time you only ran with a few input files or you were not able to run the strain profiling tasks, you can download the output files from the `data processing workflow output files section <https://github.com/biobakery/biobakery/wiki/biobakery_workflows#rst-header-output-files>`_.
 
 
 **2.4.2 Run the workflow**

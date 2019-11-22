@@ -117,7 +117,7 @@ The resulting heatmap is shown below:
 **3.2 Using GraPhlAn**
 ...........................
 
-You may use GraPhlAn (`Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_ (see `Section 3.2.2 <#rst-header-using-the-graphlan-galaxy-module>`_ for instructions) or `bitbucket repository <http://bitbucket.org/nsegata/graphlan>`_ (see `Section 3.2.1 <#rst-header-using-the-graphlan-bitbucket-repository>`_) for instructions). For information on dependencies and installation for the GraPhlAn bitbucket repository please refer to the `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
+You may use GraPhlAn (`Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_ (see `Section 3.2.2 <#rst-header-using-the-graphlan-galaxy-module>`_ for instructions) or `bitbucket repository <http://bitbucket.org/nsegata/graphlan>`_ (see `Section 3.2.1 <#rst-header-using-the-graphlan-bitbucket-repository>`_) for instructions). For information on dependencies and installation for the GraPhlAn bitbucket repository please refer to the `GraPhlAn tutorial <https://github.com/biobakery/biobakery/wiki/graphlan>`_.
 
 GraPhlAn requires two inputs: (i) a tree structure to represent and (ii) graphical annotation options for the tree. MetaPhlAn includes the functionality to generate these files. Follow the instructions below to generate the GraPhlAn input files.
 

@@ -100,7 +100,7 @@ Run the following commands to generate a cladogram using GraPhlAn:
    :alt: plot_graphlan.png
    :target: https://github.com/biobakery/biobakery/blob/master/images/3931251307-plot_graphlan.png
 
-For instructions on installing and using the `GraPhlAn package <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
+For instructions on installing and using the `GraPhlAn package <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `GraPhlAn tutorial <https://github.com/biobakery/biobakery/wiki/graphlan>`_.
 
 -----
 
@@ -115,7 +115,7 @@ For instructions on installing and using the `GraPhlAn package <http://bitbucket
 * * Open the file in Microsoft Excel or a text editor.
 * * Remove the first column.
 
-For instructions on how to use `MaAsLin <http://bitbucket.org/biobakery/maaslin>`_ or the `MaAsLin Galaxy module <http://huttenhower.sph.harvard.edu/maaslin>`_, please refer to the `MaAsLin tutorial <http://bitbucket.org/biobakery/biobakery/wiki/maaslin>`_
+For instructions on how to use `MaAsLin <http://bitbucket.org/biobakery/maaslin>`_ or the `MaAsLin Galaxy module <http://huttenhower.sph.harvard.edu/maaslin>`_, please refer to the `MaAsLin tutorial <https://github.com/biobakery/biobakery/wiki/maaslin>`_
 
 **3.2 Using LEfSe**
 ..................
@@ -159,7 +159,7 @@ For instructions on how to use `MaAsLin <http://bitbucket.org/biobakery/maaslin>
    :alt: plot_lefse.png
    :target: https://github.com/biobakery/biobakery/blob/master/images/2922582437-plot_lefse.png
 
-For further instructions on how to use `LEfSe bitbucket repository <http://bitbucket.org/nsegata/lefse>`_ or the `LEfSe Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `LEfSe tutorial <http://bitbucket.org/biobakery/biobakery/wiki/lefse>`_.
+For further instructions on how to use `LEfSe bitbucket repository <http://bitbucket.org/nsegata/lefse>`_ or the `LEfSe Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `LEfSe tutorial <https://github.com/biobakery/biobakery/wiki/lefse>`_.
 
 -------
 

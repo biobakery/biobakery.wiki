@@ -11,14 +11,14 @@ The tools can be divided under three categories:
 These tools can determine the composition in terms of (i) microbial species and their associated abundances (MetaPhlAn) or (ii) genes and associated pathways (HUMAnN) in the dataset. Please click on the links below for detailed tutorials:
 
 .. image:: https://bitbucket.org/afrahshafquat/hututorials/raw/8070be7a5a7dd7b6db9fd607030a728e66042617/thumbnails/humann.png
-   :target: http://bitbucket.org/biobakery/biobakery/wiki/humann
+   :target: https://github.com/biobakery/biobakery/wiki/humann
    :align: center
    :alt: HUMAnN
    :scale: 100
    :height: 100
 
 .. image:: https://bitbucket.org/afrahshafquat/hututorials/raw/8070be7a5a7dd7b6db9fd607030a728e66042617/thumbnails/metaphlan.png
-   :target: http://bitbucket.org/biobakery/biobakery/wiki/metaphlan
+   :target: https://github.com/biobakery/biobakery/wiki/metaphlan
    :align: center
    :alt: MetaPhlAn
    :scale: 100
@@ -32,7 +32,7 @@ These tools can determine the composition in terms of (i) microbial species and 
    :height: 100
 
 .. image:: https://bitbucket.org/afrahshafquat/hututorials/raw/8070be7a5a7dd7b6db9fd607030a728e66042617/thumbnails/picrust.png
-   :target: http://bitbucket.org/biobakery/biobakery/wiki/picrust
+   :target: https://github.com/biobakery/biobakery/wiki/picrust
    :align: center
    :alt: PICRUSt
    :scale: 100

@@ -81,7 +81,7 @@ The resulting image is shown below:
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1255569268-Screenshot%20from%202017-09-01%2018-48-39.png
 
-For more information on additional features and further manipualtions provided by GraPhlAn, please refer to the `GraPhlAn documentation <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
+For more information on additional features and further manipualtions provided by GraPhlAn, please refer to the `GraPhlAn documentation <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn tutorial <https://github.com/biobakery/biobakery/wiki/graphlan>`_.
 
 ----
 
