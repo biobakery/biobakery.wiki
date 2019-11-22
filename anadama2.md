@@ -17,11 +17,25 @@ automatically to further ensure reproducibility.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of Contents
+
+  * [**How to write a workflow**](#--how-to-write-a-workflow--)
+    + [**Collect tasks**](#--collect-tasks--)
+    + [**Write a workflow**](#--write-a-workflow--)
+    + [**Run a workflow**](#--run-a-workflow--)
+    + [**Make your workflow generic**](#--make-your-workflow-generic--)
+    + [**Run a generic workflow**](#--run-a-generic-workflow--)
+    + [**Allow each task to use multiple cores**](#--allow-each-task-to-use-multiple-cores--)
+    + [**Run a workflow using multiple cores**](#--run-a-workflow-using-multiple-cores--)
+    + [**Allow each task to use the grid**](#--allow-each-task-to-use-the-grid--)
+    + [**Run a workflow on the grid**](#--run-a-workflow-on-the-grid--)
+    + [**Add an auto-generated document**](#--add-an-auto-generated-document--)
+    + [**Run a workflow to auto-generate a document**](#--run-a-workflow-to-auto-generate-a-document--)
+  * [**Workflow examples**](#--workflow-examples--)
 
 ------------------------------------------------------------------------
 
-**Prerequisites** ---------------
+## **Prerequisites**
 
 -   [Python](http://www.python.org) (version &gt;= 2.7)
 -   [Pweave](http://mpastell.com/pweave) (only required for auto-doc
@@ -37,7 +51,7 @@ automatically to further ensure reproducibility.
 
 ------------------------------------------------------------------------
 
-**Installation** ---------------
+## **Installation**
 
 Install AnADAMA2 and dependencies with the following command:
 
@@ -57,8 +71,7 @@ for information on how to install.
 
 ------------------------------------------------------------------------
 
-**How to write a workflow**
----------------------------
+## **How to write a workflow**
 
 ### **Collect tasks**
 
@@ -385,8 +398,7 @@ An example document running with two small demo samples is shown below.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/3210538991-Screenshot%20from%202017-08-17%2012-56-24.png)
 
-**Workflow examples**
----------------------
+## **Workflow examples**
 
 For examples of workflows written with AnADAMA2, see the [bioBakery
 Workflows software](http://bitbucket.org/biobakery/biobakery_workflows).
