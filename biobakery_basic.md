@@ -8,21 +8,21 @@ The information that follows describes how to install and run bioBakery
 
 Table of Contents
 
-- [**1. Installation**](#--1-installation--)
-  * [**1.1. Prerequisites**](#--11-prerequisites--)
-  * [**1.2. Install bioBakery**](#--12-install-biobakery--)
-  * [**1.3. Install bioBakery dependencies**](#--13-install-biobakery-dependencies--)
-- [**2. Tool Suite**](#--2-tool-suite--)
-- [**3. Shared folders**](#--3-shared-folders--)
-- [**4. Demo analysis**](#--4-demo-analysis--)
-- [**5. Upgrade bioBakery**](#--5-upgrade-biobakery--)
-- [**6. Uninstall bioBakery**](#--6-uninstall-biobakery--)
-- [**7. bioBakery in Google Cloud**](#--7-biobakery-in-google-cloud--)
-  * [**7.1 SSH access**](#--71-ssh-access--)
-  * [**7.2 Desktop access**](#--72-desktop-access--)
-- [**8. bioBakery in Amazon EC2**](#--8-biobakery-in-amazon-ec2--)
-  * [**8.1 SSH access**](#--81-ssh-access--)
-  * [**8.2 Desktop access**](#--82-desktop-access--)
+- [**1. Installation**](#1-installation)
+  * [**1.1. Prerequisites**](#11-prerequisites)
+  * [**1.2. Install bioBakery**](#12-install-biobakery)
+  * [**1.3. Install bioBakery dependencies**](#13-install-biobakery-dependencies)
+- [**2. Tool Suite**](#2-tool-suite)
+- [**3. Shared folders**](#3-shared-folders)
+- [**4. Demo analysis**](#4-demo-analysis)
+- [**5. Upgrade bioBakery**](#5-upgrade-biobakery)
+- [**6. Uninstall bioBakery**](#6-uninstall-biobakery)
+- [**7. bioBakery in Google Cloud**](#7-biobakery-in-google-cloud)
+  * [**7.1 SSH access**](#71-ssh-access)
+  * [**7.2 Desktop access**](#72-desktop-access)
+- [**8. bioBakery in Amazon EC2**](#8-biobakery-in-amazon-ec2)
+  * [**8.1 SSH access**](#81-ssh-access)
+  * [**8.2 Desktop access**](#82-desktop-access)
 
 ------------------------------------------------------------------------
 
