@@ -27,9 +27,7 @@
 **Installation**
 ---------------
 
-Install AnADAMA2 and dependencies with the following command:
-
-.. sourcecode:: python
+Install AnADAMA2 and dependencies with the following command::
 
     $ pip install anadama2
 
@@ -45,9 +43,7 @@ This tutorial also requires MetaPhlAn2 to be installed. For information on how t
 **Collect tasks**
 .................
 
-The first step before writing a workflow is to collect the set of tasks the workflow will run. In this tutorial we will use a set of three commands that are run directly on the command line. These commands run MetaPhlAn2 on a set of two fastq input files.
-
-.. sourcecode:: python
+The first step before writing a workflow is to collect the set of tasks the workflow will run. In this tutorial we will use a set of three commands that are run directly on the command line. These commands run MetaPhlAn2 on a set of two fastq input files.::
 
     $ metaphlan2.py sample1.fastq --input_type fastq --no_map > sample1_profile.txt
     $ metaphlan2.py sample2.fastq --input_type fastq --no_map > sample2_profile.txt
@@ -57,9 +53,7 @@ The first step before writing a workflow is to collect the set of tasks the work
 **Write a workflow**
 ..........................
 
-Next write your initial AnADAMA2 workflow. Open a file named ``myworkflow.py`` in any text editor and add the following lines of python code (lines starting with "#" are comments in python code).
-
-.. sourcecode:: python
+Next write your initial AnADAMA2 workflow. Open a file named ``myworkflow.py`` in any text editor and add the following lines of python code (lines starting with "#" are comments in python code).::
 
     # import anadama2 and create a workflow instance, removing the options input/output
     from anadama2 import Workflow
@@ -87,19 +81,13 @@ Download the following demo files to your current working directory prior to run
 **Run a workflow**
 ........................
 
-Now you can run the workflow by running the python file you just created. Running the same command a second time, after all tasks have completed in the first run, will cause the workflow to skip running the tasks because the files have already been created and are up-to-date. If you want to run again without skipping any tasks add the option ``--skip-nothing``.
-
-.. sourcecode:: python
+Now you can run the workflow by running the python file you just created. Running the same command a second time, after all tasks have completed in the first run, will cause the workflow to skip running the tasks because the files have already been created and are up-to-date. If you want to run again without skipping any tasks add the option ``--skip-nothing``.::
 
     # all tasks are run
     $ python myworkflow.py
 
-.. sourcecode:: python
-
     # all tasks are skipped (because they were just run and everything is up-to-date)
     $ python myworkflow.py
-
-.. sourcecode:: python
 
     # all tasks are run (because of the flag applied)
     $ python myworkflow.py --skip-nothing
@@ -107,9 +95,7 @@ Now you can run the workflow by running the python file you just created. Runnin
 **Make your workflow generic**
 ..............................
 
-Once you have a workflow running, you might want to make it more generic so the input file names do not have to match those in the workflow. You can modify the workflow to search an input folder for the file names with a specific extension and then run all of these files through the tasks in your workflow. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines. 
-
-.. sourcecode:: python
+Once you have a workflow running, you might want to make it more generic so the input file names do not have to match those in the workflow. You can modify the workflow to search an input folder for the file names with a specific extension and then run all of these files through the tasks in your workflow. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines.::
 
     # import anadama2 and create a workflow instance
     from anadama2 import Workflow
@@ -141,9 +127,7 @@ Notice how the workflow changed from the original workflow to identify what new 
 **Run a generic workflow**
 ..........................
 
-Now try running your workflow again, using the new input and output command line options. First you might want to create a new folder and move the fastq files into the folder. Alternatively, you can just provide the folder the input files are currently located in as the input folder.
-
-.. sourcecode:: python
+Now try running your workflow again, using the new input and output command line options. First you might want to create a new folder and move the fastq files into the folder. Alternatively, you can just provide the folder the input files are currently located in as the input folder.::
 
     $ python myworkflow.py --input fastq_folder --output output_folder
 
@@ -153,9 +137,7 @@ After running, check out the output folder to see the profile files it now conta
 **Allow each task to use multiple cores**
 ...........................................
 
-MetaPhlAn2 has an option to speed up the run by using multiple threads. If we make a small change to the workflow, we can have the user specify how many threads each MetaPhlAn2 task should use. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines.
-
-.. sourcecode:: python
+MetaPhlAn2 has an option to speed up the run by using multiple threads. If we make a small change to the workflow, we can have the user specify how many threads each MetaPhlAn2 task should use. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines.::
 
     # import anadama2 and create a workflow instance
     from anadama2 import Workflow
@@ -187,25 +169,19 @@ The workflow has changed by adding a new add_argument which defaults the threads
 **Run a workflow using multiple cores**
 .......................................
 
-Run the workflow again, this time allowing each MetaPhlAn2 task to have three cores (one for each thread). Add the option to skip nothing since you have already run the workflow once and the output folder will be full of up-to-date output files but you would like to run all tasks again. This command will run one task at a time. 
-
-.. sourcecode:: python
+Run the workflow again, this time allowing each MetaPhlAn2 task to have three cores (one for each thread). Add the option to skip nothing since you have already run the workflow once and the output folder will be full of up-to-date output files but you would like to run all tasks again. This command will run one task at a time.:: 
 
     $ python myworkflow.py --input fastq_folder --output output_folder --threads 3 --skip-nothing
 
 
-Next run again, this time adding a new option which will run two tasks at once on your local machine with each task using three cores.
-
-.. sourcecode:: python
+Next run again, this time adding a new option which will run two tasks at once on your local machine with each task using three cores.::
 
     $ python myworkflow.py --input fastq_folder --output output_folder --threads 3 --local-jobs 2 --skip-nothing
 
 **Allow each task to use the grid**
 ...................................
 
-Now you can make a small final adjustment to your workflow so that the MetaPhlAn2 tasks will be run on your grid computing environment instead of your local machine. This is convenient if you have hundreds of fastq files that you need to process through this workflow. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines. 
-
-.. sourcecode:: python
+Now you can make a small final adjustment to your workflow so that the MetaPhlAn2 tasks will be run on your grid computing environment instead of your local machine. This is convenient if you have hundreds of fastq files that you need to process through this workflow. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines.:: 
 
     # import anadama2 and create a workflow instance
     from anadama2 import Workflow
@@ -240,18 +216,14 @@ These modifications change the ``add_task_group`` function to ``add_task_group_g
 **Run a workflow on the grid**
 ..............................
 
-Running this workflow with the default options will run all tasks on your local machine. If you add the grid jobs option, it will launch the number of jobs at a time that you specify. For example, if you request 10 grid jobs, then at most 10 grid jobs will be in the queue at one time. By default the grid system used is that detected on your local machine. If you need to specify the grid, use the option ``--grid {slurm|sge}``. If you need to specify the partition, use the option ``--grid-partition {general}``. To run the workflow with 10 grid jobs each with 8 cores, run the following command.
-
-.. sourcecode:: python
+Running this workflow with the default options will run all tasks on your local machine. If you add the grid jobs option, it will launch the number of jobs at a time that you specify. For example, if you request 10 grid jobs, then at most 10 grid jobs will be in the queue at one time. By default the grid system used is that detected on your local machine. If you need to specify the grid, use the option ``--grid {slurm|sge}``. If you need to specify the partition, use the option ``--grid-partition {general}``. To run the workflow with 10 grid jobs each with 8 cores, run the following command.::
 
     $ python myworkflow.py --input fastq_folder --output output_folder --threads 8 --grid-jobs 10 --skip-nothing
 
 **Add an auto-generated document**
 ..................................
 
-Next, you can add an auto-generated pdf document that shows a plot and a heatmap of the data in the merged taxonomic profile. This report can even have a custom project name. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines. 
-
-.. sourcecode:: python
+Next, you can add an auto-generated pdf document that shows a plot and a heatmap of the data in the merged taxonomic profile. This report can even have a custom project name. Open the file named ``myworkflow.py`` in any text editor and change the python code to include the following lines.::
 
     # import anadama2 and create a workflow instance
     from anadama2 import Workflow
@@ -291,9 +263,7 @@ Next, you can add an auto-generated pdf document that shows a plot and a heatmap
     workflow.go()
 
 
-These modifications add one more command line argument which is the project name. This name will be included in the report. They also add an add_document task to the workflow to generate the document. The document is generated from a python file which includes comments in markdown format. To create the template file, open a file named ``taxonomy_template.py``, in any text editor and add the following lines of code. Save this file in the same folder as the workflow file.
-
-.. sourcecode:: python
+These modifications add one more command line argument which is the project name. This name will be included in the report. They also add an add_document task to the workflow to generate the document. The document is generated from a python file which includes comments in markdown format. To create the template file, open a file named ``taxonomy_template.py``, in any text editor and add the following lines of code. Save this file in the same folder as the workflow file.::
 
     #' % <% from anadama2 import PweaveDocument; document=PweaveDocument(); print("Taxonomy Report") %>
     #' % Project: <% vars = document.get_vars(); print(vars["project"]) %>
@@ -321,9 +291,7 @@ The template file is a python script with markdown formatting in the comments. I
 **Run a workflow to auto-generate a document**
 ..............................................
 
-Running this workflow with the default options will just generate the new pdf document since all of the other tasks have already been run. The new pdf document will have a project name of "Demo project" as this is the default project name if a project name is not provided on the command line. To run the workflow to generate the new document, run the following command.
-
-.. sourcecode:: python
+Running this workflow with the default options will just generate the new pdf document since all of the other tasks have already been run. The new pdf document will have a project name of "Demo project" as this is the default project name if a project name is not provided on the command line. To run the workflow to generate the new document, run the following command.::
 
     $ python myworkflow.py --input fastq_folder --output output_folder
 
