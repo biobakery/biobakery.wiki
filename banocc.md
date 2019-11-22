@@ -12,19 +12,22 @@ to join the group or to post any questions directly by emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of Contents
+
+- [**Overview**](#--overview--)
+- [**1. Setup**](#--1-setup--)
+  * [**1.1 Requirements**](#--11-requirements--)
+  * [**1.2 Installation**](#--12-installation--)
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
+## **Overview**
 
 [![BAnOCC.png](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png)
 
 ------------------------------------------------------------------------
 
-**1. Setup**
-------------
+## **1. Setup**
 
 ### **1.1 Requirements**
 
