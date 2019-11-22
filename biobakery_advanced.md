@@ -175,11 +175,9 @@ bioBakery please follow the instructions below:
 [![image](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)
 
 \* Click on the name of the bioBakery virtual image: vagrant\_\*, and
-click on `Settings` on the top pane. .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png>
-:target:
-<https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png>
-:height: 700 :scale: 50
+click on `Settings` on the top pane. 
+
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
 
 -   Click on the Shared folders icon
 
