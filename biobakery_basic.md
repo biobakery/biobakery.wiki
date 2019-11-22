@@ -6,12 +6,27 @@ The information that follows describes how to install and run bioBakery
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of Contents
+
+- [**1. Installation**](#--1-installation--)
+  * [**1.1. Prerequisites**](#--11-prerequisites--)
+  * [**1.2. Install bioBakery**](#--12-install-biobakery--)
+  * [**1.3. Install bioBakery dependencies**](#--13-install-biobakery-dependencies--)
+- [**2. Tool Suite**](#--2-tool-suite--)
+- [**3. Shared folders**](#--3-shared-folders--)
+- [**4. Demo analysis**](#--4-demo-analysis--)
+- [**5. Upgrade bioBakery**](#--5-upgrade-biobakery--)
+- [**6. Uninstall bioBakery**](#--6-uninstall-biobakery--)
+- [**7. bioBakery in Google Cloud**](#--7-biobakery-in-google-cloud--)
+  * [**7.1 SSH access**](#--71-ssh-access--)
+  * [**7.2 Desktop access**](#--72-desktop-access--)
+- [**8. bioBakery in Amazon EC2**](#--8-biobakery-in-amazon-ec2--)
+  * [**8.1 SSH access**](#--81-ssh-access--)
+  * [**8.2 Desktop access**](#--82-desktop-access--)
 
 ------------------------------------------------------------------------
 
-**1. Installation**
--------------------
+## **1. Installation**
 
 bioBakery can be installed on Linux, Mac, and Windows operating systems.
 We recommend installing on a machine with at least 12 GB of RAM and 16
@@ -21,17 +36,13 @@ GB of available disk space.
 
 Before you install bioBakery, please install the following software:
 
--   
+-   [VirtualBox](http://www.virtualbox.org/)
 
-    [VirtualBox](http://www.virtualbox.org/)
+[![VirtualBox](https://www.virtualbox.org/graphics/vbox_logo2_gradient.png){height="160"}](http://www.virtualbox.org/)
 
-    :   [![VirtualBox](https://www.virtualbox.org/graphics/vbox_logo2_gradient.png){height="160"}](http://www.virtualbox.org/)
+-   [Vagrant](http://www.vagrantup.com/downloads.html)
 
--   
-
-    [Vagrant](http://www.vagrantup.com/downloads.html)
-
-    :   [![Vagrant](https://github.com/biobakery/biobakery/blob/master/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png){height="160"}](http://www.vagrantup.com/downloads.html)
+[![Vagrant](https://github.com/biobakery/biobakery/blob/master/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png){height="160"}](http://www.vagrantup.com/downloads.html)
 
 The current bioBakery was built with Vagrant 1.8.1 and VirtualBox
 5.0.16\_RPMFusionr105871. It is compatible with VirualBox versions &lt;=
@@ -74,8 +85,7 @@ Therefore, they must be installed manually.
 
 ------------------------------------------------------------------------
 
-**2. Tool Suite**
------------------
+## **2. Tool Suite**
 
 bioBakery currently includes the following tools in three categories.
 
@@ -125,8 +135,7 @@ and their version numbers.
 
 ------------------------------------------------------------------------
 
-**3. Shared folders**
----------------------
+## **3. Shared folders**
 
 By default, the bioBakery `/vagrant` folder becomes the shared folder
 between the bioBakery VM (guest OS) and your local machine (host OS).
@@ -141,8 +150,7 @@ folders](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-head
 
 ------------------------------------------------------------------------
 
-**4. Demo analysis**
---------------------
+## **4. Demo analysis**
 
 Once you have installed bioBakery the tool suite is ready for use on
 your datasets. Please refer to the following demo for an example of how
@@ -169,8 +177,7 @@ their documentation or the associated tutorials.
 
 ------------------------------------------------------------------------
 
-**5. Upgrade bioBakery**
-------------------------
+## **5. Upgrade bioBakery**
 
 We continue to improve the bioBakery experience for our users, which
 involves adding new tools and updating existing tools. If you wish to
@@ -189,8 +196,7 @@ tools](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header
 
 ------------------------------------------------------------------------
 
-**6. Uninstall bioBakery**
---------------------------
+## **6. Uninstall bioBakery**
 
 bioBakery can be uninstalled by removing the bioBakery Vagrant and
 Virtualbox files. Before uninstalling, please move any data in the
@@ -211,8 +217,7 @@ folders](https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-
 
 ------------------------------------------------------------------------
 
-**7. bioBakery in Google Cloud**
---------------------------------
+## **7. bioBakery in Google Cloud**
 
 A public bioBakery Google Cloud image is available. To get started
 running bioBakery in Google Cloud, create a [Google Cloud
@@ -296,8 +301,7 @@ browser](https://cloud.google.com/compute/docs/instances/transfer-files#filebrow
 
 ------------------------------------------------------------------------
 
-**8. bioBakery in Amazon EC2**
-------------------------------
+## **8. bioBakery in Amazon EC2**
 
 A public bioBakery Amazon Machine Image (AMI) is available. To get
 started running bioBakery in Amazon EC2, create a [Amazon Web Services
