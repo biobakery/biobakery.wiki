@@ -82,7 +82,7 @@ and network connectivity.
 Once the process is complete, a window will automatically launch
 displaying bioBakery as shown below:
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png)](https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png)
 
 -   Stop the biobakery VM
 
@@ -140,21 +140,21 @@ below:
     from the folder name that it is installed in. So in our case, the
     name will be vagrant\_)*.
 
-[![vbox home.png](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)
+[![vbox home.png](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)
 
 -   Click on the name of the bioBakery virtual image: vagrant\_\*, and
     click on `Settings` on the top pane.
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
 
 -   Click on the Shared folders icon
 
-[![shared folder local.png](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)
+[![shared folder local.png](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)
 
 -   The list will show the folder shared from your local computer (red),
     and the folder that it is on the bioBakery (blue).
 
-[![folder listed now.png](https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png)
+[![folder listed now.png](https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png)](https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png)
 
 -   Press OK.
 
@@ -172,7 +172,7 @@ bioBakery please follow the instructions below:
     name that it is installed in. So in our case, the name will be
     vagrant\_)\*.
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png)
 
 \* Click on the name of the bioBakery virtual image: vagrant\_\*, and
 click on `Settings` on the top pane. .. image::
@@ -183,29 +183,29 @@ click on `Settings` on the top pane. .. image::
 
 -   Click on the Shared folders icon
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)](https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png)
 
 -   Click on the Add folder icon on the right pane (folder icon with the
     `+` sign).
 
-[![add folder highlighted.png](https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png)
+[![add folder highlighted.png](https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png)](https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png)
 
 -   Select the folder you would like to share with bioBakery, by
     clicking on the icon at the end of the field and selecting the
     folder as shown below:
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png)](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png)
 
 -   Select the appropriate folder
 -   \* Make sure the `Auto-mount` checkbox is checked.
 -   -   Press `OK`
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png)](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png)
 
 -   Once added, the folder will show up in the list of shared folders
     for bioBakery:
 
-[![folder listed now (1).png](https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png)
+[![folder listed now (1).png](https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png)](https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png)
 
 Now you should have access to all the files in the folder you added
 every time you launch bioBakery. The added folder can be found under
@@ -221,21 +221,21 @@ Folders&gt;&gt;Computer&gt;&gt;media.
     name that it is installed in. So in our case, the name will be
     vagrant\_...)*.
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
 
 -   Click on the name of the bioBakery virtual image: vagrant\_…, and
     click on `Settings` on the top pane.
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)](https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png)
 
 -   Click on the Shared folders icon
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png)](https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png)
 
 -   Select the folder you would like to delete from being shared with
     bioBakery, and click on the `Remove folder` icon on the right pane.
 
-[![remove folder.png](https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png){height="700"}](https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png)
+[![remove folder.png](https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png)](https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png)
 
 -   Press OK.
 
