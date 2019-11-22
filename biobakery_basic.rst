@@ -29,7 +29,7 @@ Before you install bioBakery, please install the following software:
 
 
 * `Vagrant <http://www.vagrantup.com/downloads.html>`_ 
-   .. image:: https://bitbucket.org/repo/49y6o9/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png
+   .. image:: https://github.com/biobakery/biobakery/blob/master/images/images/673140350-Screenshot%20from%202017-09-01%2012-26-07.png
       :target: http://www.vagrantup.com/downloads.html
       :height: 160
       :alt: Vagrant
@@ -129,9 +129,9 @@ Once you have installed bioBakery the tool suite is ready for use on your datase
 
 2. Open a terminal, by clicking on the ``Terminal`` icon on the left pane.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2877195928-terminal%20icon.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2877195928-terminal%20icon.png
    :alt: terminal icon.png
-   :target: https://bitbucket.org/repo/49y6o9/images/2877195928-terminal%20icon.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2877195928-terminal%20icon.png
    :height: 700
    :scale: 50
 

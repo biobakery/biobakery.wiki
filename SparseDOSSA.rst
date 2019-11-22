@@ -17,11 +17,11 @@ We provide support for SparseDOSSA users. Please join our `Google group <https:/
 
 The following figure shows the workflow for SparseDOSSA.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/119511738-SparseDOSSA.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/119511738-SparseDOSSA.png
    :alt: SparseDOSSA.png
    :height: 1000
    :scale: 50
-   :target: https://bitbucket.org/repo/49y6o9/images/119511738-SparseDOSSA.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/119511738-SparseDOSSA.png
 
 ----
 
@@ -90,7 +90,7 @@ For each simulation using default model parameters, SparseDOSSA will produce thr
 
 This file records the synthetic microbiome data for null community (no spike-in and outliers), outlier-added community without spike-in and final spiked data. We put samples in columns and features in rows. The first chunk of the file is metadata, with row names **Metdata_***. The second chunk is for null community, with row names **Feature_Lognormal_***. The third chunk is for outlier-introduced community, with row names **Feature_Outlier_***. The last chunk is for spiked data, with row names **Feature_spike**. This file records relative abundance data. 
 
-    .. image:: https://bitbucket.org/repo/49y6o9/images/3838561178-Sparse.png
+    .. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3838561178-Sparse.png
        :alt: Sparse.png
 
 
@@ -99,7 +99,7 @@ This file records the synthetic microbiome data for null community (no spike-in 
 This file has the same organization as *SyntheticMicrobiome.pcl* but records raw counts data.
 
 
- .. image:: https://bitbucket.org/repo/49y6o9/images/3608657860-simulation-results-counts.png
+ .. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3608657860-simulation-results-counts.png
    :alt: simulation-results-counts.png
 
 
@@ -107,5 +107,5 @@ This file has the same organization as *SyntheticMicrobiome.pcl* but records raw
 
 This file records diagnostic information and values of model paramters as well as the spike-in assignment. The most part of this file is used only for debugging. Users can focus on lines after **Minimum Spiked-in Samples**. Those lines record which metadata are correlated with which feature. The format is all metadata that are correlated with a specific features are listed under the name of the feature.
 
- .. image:: https://bitbucket.org/repo/49y6o9/images/195178034-simulation-results-parameter.png
+ .. image:: https://github.com/biobakery/biobakery/blob/master/images/images/195178034-simulation-results-parameter.png
     :alt: simulation-results-parameter.png

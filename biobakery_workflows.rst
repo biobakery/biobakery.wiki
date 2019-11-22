@@ -14,7 +14,7 @@
 **Overview**
 ------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/314165127-biobakery_workflow_overview.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/314165127-biobakery_workflow_overview.png
 
 ----
 
@@ -99,7 +99,7 @@ To install the full 16s databases::
 
 Raw metagenome shotgun sequencing reads can be processed through the workflow with a single command. The workflow will run quality control, taxonomic profiling, functional profiling, strain profiling, and optionally assembly for the full set of samples. 
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3637597813-wms_workflow.jpg
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3637597813-wms_workflow.jpg
 
 The raw files can be single or paired-end and can be formatted as FASTA or FASTQ. They can also be compressed with ``gzip``. By default ``fastq.gz`` files are expected. If paired-end, the default pair identifier is ".R1". To change the default for these parameters use the options "``--pair-identifier <R1>``" and "``--input-extension <fasta>``".
 
@@ -415,32 +415,32 @@ The report is over 20 pages for this demo set. The report sections include 1) qu
 
 The first page of the report includes the project name and date. It also includes a table of contents with links to all of the sections of the report.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2933735162-Screenshot%20from%202017-07-18%2019-34-36.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2933735162-Screenshot%20from%202017-07-18%2019-34-36.png
 
 
 **Section 1**
 
 The first section includes read counts for the quality control workflow tasks. A table of read counts for each sample for each filtering step is included along with a barplot of this data. Links to the data files appear below each table in the report.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/543288979-Screenshot%20from%202017-07-18%2019-39-22.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/543288979-Screenshot%20from%202017-07-18%2019-39-22.png
 
 **Section 2**
 
 The second section includes taxonomic profiling data. A table of species counts along with an ordination, heatmap and barplot of species abundances are included.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1738102173-Screenshot%20from%202017-07-18%2019-40-30.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1738102173-Screenshot%20from%202017-07-18%2019-40-30.png
 
 **Section 3**
 
 The third section includes functional profiling information. Heatmaps and tables of pathway abundances are included along with scatter plots of features and alignment rates.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1632855863-Screenshot%20from%202017-07-18%2019-42-02.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1632855863-Screenshot%20from%202017-07-18%2019-42-02.png
 
 **Section 4**
 
 The final section includes information from the workflow. A list of software versions along with all commands run are included in this section.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/894080452-Screenshot%20from%202017-07-18%2019-36-49.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/894080452-Screenshot%20from%202017-07-18%2019-36-49.png
 
 ---------------------------
 **3. 16S profiling**
@@ -758,20 +758,20 @@ The report is over 20 pages for this demo set. The report sections include 1) qu
 
 The first page of the report includes the project name and date. It also includes a table of contents with links to all of the sections of the report.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3393847774-Screenshot%20from%202018-08-17%2018-03-39.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3393847774-Screenshot%20from%202018-08-17%2018-03-39.png
 
 
 **Initial sections**
 
 The first couple sections includes read counts for the quality control workflow tasks. 
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2051122858-Screenshot%20from%202018-08-17%2018-03-55.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2051122858-Screenshot%20from%202018-08-17%2018-03-55.png
 
 **Core sections**
 
 The core sections include taxonomic profiling data. A table of species counts along with an ordination, heatmap and barplot of species abundances are included.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1677616308-Screenshot%20from%202018-08-17%2018-04-06.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1677616308-Screenshot%20from%202018-08-17%2018-04-06.png
 
 **Final section**
 

@@ -18,9 +18,9 @@ We provide support for PhyloPhlAn users. Please join our `Google group <http://g
 **Overview**
 ------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3692045317-PhyloPhlAn.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3692045317-PhyloPhlAn.png
    :alt: PhyloPhlAn.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3692045317-PhyloPhlAn.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3692045317-PhyloPhlAn.png
    :height: 300
    :scale: 100
 
@@ -61,7 +61,7 @@ You may use `tree visualization softwares <http://en.wikipedia.org/wiki/List_of_
 * Go to the Huttenhower Galaxy Server: `http://huttenhower.sph.harvard.edu/galaxy/ <http://huttenhower.sph.harvard.edu/galaxy/>`_
 * Click on the ``Get Data -> Upload File`` link on the left pane and upload the PhyloXML file (for this tutorial `example_corynebacteria.tree.reroot.xml <https://bytebucket.org/nsegata/phylophlan/wiki/example_corynebacteria.tree.reroot.xml>`_). You can do this by clicking on the ``Browse`` button, selecting the PhyloXML file, and then pressing the ``Start`` button. Select format ``circl``.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
 
 * Click on the ``GraPhlAn -> Annotate tree`` link on the left pane.
    
@@ -71,15 +71,15 @@ You may use `tree visualization softwares <http://en.wikipedia.org/wiki/List_of_
   * Specify the ``Annotation Label`` in the text field (Example: ``*`` or ``*:*``)
   * From the ``Annotation Label Clade Selector`` drop-down menu, select the level of taxonomy that you want annotated. (Example: ``Clade and its leaf nodes``)
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/534266384-Screenshot%20from%202017-09-01%2018-43-05.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/534266384-Screenshot%20from%202017-09-01%2018-43-05.png
 
 * Click on the ``GraPhlAn -> Plot tree`` link from the left pane, select the annotated data as source, and press ``Execute``.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2933091345-Screenshot%20from%202017-09-01%2018-46-55.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2933091345-Screenshot%20from%202017-09-01%2018-46-55.png
 
 The resulting image is shown below:
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1255569268-Screenshot%20from%202017-09-01%2018-48-39.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1255569268-Screenshot%20from%202017-09-01%2018-48-39.png
 
 For more information on additional features and further manipualtions provided by GraPhlAn, please refer to the `GraPhlAn documentation <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
 
@@ -102,7 +102,7 @@ For the purpose of this tutorial we will use `example_insertion <http://bitbucke
 * Once completed, please find the output under the ``output`` directory. Here you will find a folder with the same name as the folder you placed as input in the above command (in our case ``output/example_insertion``).
 * The folder will contain the resulting Newick tree file (`example_insertion.tree.int.nwk <https://bytebucket.org/nsegata/phylophlan/wiki/example_insertion.tree.int.nwk>`_) containing the tree in the PhyloPhlAn directory with the new genomes added. The file can be inspected using `tree visualization softwares <http://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software>`_. We provide a GraPhlAn visual of the resulting tree below:
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1452281618-Screenshot%20from%202017-09-01%2018-49-10.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1452281618-Screenshot%20from%202017-09-01%2018-49-10.png
 
 
 For further details and additional options, please refer to the `PhyloPhlAn documentation <http://bitbucket.org/nsegata/phylophlan>`_

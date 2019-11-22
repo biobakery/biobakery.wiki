@@ -24,9 +24,9 @@ Gholamali Rahnavard, Eric A. Franzosa, Lauren J. McIver, Emma Schwager, Jason Ll
 **Overview**
 ---------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2176366947-HAllA.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2176366947-HAllA.png
    :alt: HAllA.png
-   :target: https://bitbucket.org/repo/49y6o9/images/2176366947-HAllA.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2176366947-HAllA.png
    :height: 300
    :scale: 100
 
@@ -245,7 +245,7 @@ Note the addition of the "-q" flag: this flag defines the target FDR, here 0.05,
 
 Please open the file ``hallagram_strongest_7.png``, which should look like this: 
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/4030947919-hallagram_strongest_7.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4030947919-hallagram_strongest_7.png
    :alt: hallagram_strongest_7.png
 
 ----
@@ -265,7 +265,7 @@ Let's try some of the other ``hallagram`` options using the pouchitis dataset (g
 * ``--axlabels`` option add X-axis label and Y-axis label.
 * ``--strongest 30`` option to used 50strongest associations order by similarity score(``--order-by`` can be used to use pvalue or qvalue for order instead of similarity score. 
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3489359566-hallagram_30.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3489359566-hallagram_30.png
    :alt: hallagram_30.png
 
 ----

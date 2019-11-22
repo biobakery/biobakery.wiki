@@ -16,9 +16,9 @@ We provide support for HUMAnN users. Please join our `Google group <https://grou
 **Overview**
 -------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3097442220-humann_overview.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3097442220-humann_overview.png
    :height: 300
-   :target: https://bitbucket.org/repo/49y6o9/images/3097442220-humann_overview.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3097442220-humann_overview.png
 
 ----
 
@@ -77,28 +77,28 @@ Run the following commands to generate a cladogram using GraPhlAn:
  
 * Click the link Load input tree in the panel on the left, and select the output file from HUMAnN by clicking on the Choose file button. Press the Execute button to upload the file.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/686783234-load_graphlan.png
-   :target: https://bitbucket.org/repo/49y6o9/images/686783234-load_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/686783234-load_graphlan.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/686783234-load_graphlan.png
 
 * After the data has been uploaded, click on the Annotate tree link to add all the graphical features. Then, select the input file from the Input File drop-down menu. Specify the data fields according to the desired output, and press the Execute button when done. For example, the fields specified for a figure with leaf node names would be as follows:
 * * Select the clades of interest from the list Select clade(s).
 * * Enter * for the field Annotation Label.
 * * Specify Clade leaf nodes from the drop-down menu Annotation Label Clade Selector.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3002624063-annotate_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3002624063-annotate_graphlan.png
    :alt: annotate_graphlan.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3002624063-annotate_graphlan.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3002624063-annotate_graphlan.png
 
 * Click on the Add rings to the tree link, and select the annotated data from the above step (instead of your raw input in Step 1) from the Input Tree drop-down menu. Upload the 04b-*-graphlan_rings.txt file (can be found under /humann/output/) through the Get Data link (located in the LOAD DATA MODULE in the panel on the left). Select the 04b-*-graphlan_rings.txt file from the Ring input File drop-down menu, and press Execute.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3206422826-rings_graphlan.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3206422826-rings_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3206422826-rings_graphlan.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3206422826-rings_graphlan.png
 
 * To plot the final tree, click on the Plot tree link in the panel on the left, and select the output from the step above. Press Execute. To visualize the results, click on the Eye symbol next to the output file generated in the panel on the right.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3931251307-plot_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3931251307-plot_graphlan.png
    :alt: plot_graphlan.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3931251307-plot_graphlan.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3931251307-plot_graphlan.png
 
 For instructions on installing and using the `GraPhlAn package <http://bitbucket.org/nsegata/graphlan>`_ or `GraPhlAn Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
 
@@ -130,34 +130,34 @@ For instructions on how to use `MaAsLin <http://bitbucket.org/biobakery/maaslin>
 
 * Load data with LEfSe by clicking on the Choose file button. Select the modified output file, and click on the Execute button.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1832653881-load_lefse.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1832653881-load_lefse.png
    :alt: load_lefse.png
-   :target: https://bitbucket.org/repo/49y6o9/images/1832653881-load_lefse.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1832653881-load_lefse.png
 
 * Once the data has been uploaded (the file will appear on the right-hand-side panel), proceed with formatting the data for LEfSe by clicking the link Format Data for LEfSe in the panel on the left, and selecting the data from the drop-down menu.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3993626238-format_lefse.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3993626238-format_lefse.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3993626238-format_lefse.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3993626238-format_lefse.png
 
 * Follow the instructions to select the correct fields in the drop-down menus, and then click on the Execute button.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2412217057-execute_lefse.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2412217057-execute_lefse.png
    :alt: execute_lefse.png
-   :target: https://bitbucket.org/repo/49y6o9/images/2412217057-execute_lefse.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2412217057-execute_lefse.png
 
 * Once the data is formatted, click on the LDA Effect Size link in the panel on the left. Select the formatted data from the Select Data drop-down menu and press Execute.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1538644473-lda_lefse.png
-   :target: https://bitbucket.org/repo/49y6o9/images/1538644473-lda_lefse.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1538644473-lda_lefse.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1538644473-lda_lefse.png
 
 * The output generated from the step above can be used as input for the following.
 * * Plot the LEfSe results using the Plot LEfSe Results link in the panel on the left.
 * * Plot a Cladogram using the Plot Cladogram link in the panel on the left.
 * * Plot Differential Features using the Plot Differential Features link in the panel on the left.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2922582437-plot_lefse.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2922582437-plot_lefse.png
    :alt: plot_lefse.png
-   :target: https://bitbucket.org/repo/49y6o9/images/2922582437-plot_lefse.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2922582437-plot_lefse.png
 
 For further instructions on how to use `LEfSe bitbucket repository <http://bitbucket.org/nsegata/lefse>`_ or the `LEfSe Galaxy module <http://huttenhower.sph.harvard.edu/galaxy>`_, please refer to the `LEfSe tutorial <http://bitbucket.org/biobakery/biobakery/wiki/lefse>`_.
 

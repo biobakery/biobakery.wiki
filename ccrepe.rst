@@ -19,9 +19,9 @@ We provide support for CCREPE users. Please join our `Google group <http://group
 **Overview**
 ------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1597576325-CCREPE.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1597576325-CCREPE.png
    :alt: CCREPE.png
-   :target: https://bitbucket.org/repo/49y6o9/images/1597576325-CCREPE.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1597576325-CCREPE.png
    :height: 300
    :scale: 100
 

@@ -21,7 +21,7 @@
 
 The following figure shows the workflow of StrainPhlAn.
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/2560115261-StrainPhlAn.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2560115261-StrainPhlAn.png
    :alt: StrainPhlAn.png
    :target: ttps://bitbucket.org/repo/49y6o9/images/2560115261-StrainPhlAn.png
    :height: 300
@@ -191,7 +191,7 @@ In your browser, go to the `ETE Toolkit Phylogenetic tree viewer <http://etetool
 The tree generated will appear as follows:
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/2669832806-ETE-tree.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2669832806-ETE-tree.png
    :alt: ETE-tree.png
 
 **Visualization with GraPhlAn**
@@ -219,7 +219,7 @@ Next provide the tree with metadata to create a dendrogram. ::
 The resulting image is shown below:
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png
    :alt: RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png
 
 **Visualization with ggtree**
@@ -245,11 +245,11 @@ Run the following script, to generate two dendrograms, providing the output tree
 The dendrogram created will look like the following images: 
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/61221656-tree1.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/61221656-tree1.png
 Here we are decorating the dendrogram with Country metadata. 
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/2429369618-tree2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2429369618-tree2.png
 
 The second dendrogram is also decorated with a slice of the multiple sequence alignment of unique gene marker sequences, where colors in the alignment reveal SNPs.
 
@@ -289,7 +289,7 @@ Now run the following command to generate an ordination plot from the distance m
 The plot created will look like that below: 
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/3943173283-strainphlan2_concatenated.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3943173283-strainphlan2_concatenated.png
 ----
 
 * **What do you observe about the relative similarity of strains in this visualizations?**

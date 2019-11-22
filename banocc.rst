@@ -17,9 +17,9 @@ Support is available from `the BAnOCC Google Group <https://groups.google.com/fo
 ------------
 **Overview**
 ------------
-.. image:: https://bitbucket.org/repo/49y6o9/images/3266724635-BAnOCC.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3266724635-BAnOCC.png
    :alt: BAnOCC.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3266724635-BAnOCC.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3266724635-BAnOCC.png
    :height: 300
    :scale: 100
 ----

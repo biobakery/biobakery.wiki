@@ -22,9 +22,9 @@ If you have already installed HUMAnN2 and would like to upgrade your installed v
 **Overview**
 ------------
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3513439921-HUMAnN2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3513439921-HUMAnN2.png
    :alt: HUMAnN2.png
-   :target: https://bitbucket.org/repo/49y6o9/images/3513439921-HUMAnN2.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3513439921-HUMAnN2.png
    :height: 300
    :scale: 100
 
@@ -686,7 +686,7 @@ HUMAnN2 includes a utility ``humann2_barplot`` to assist with visualizing strati
     $ humann2_barplot --input hmp_pathabund.pcl --focal-feature METSYN-PWY --focal-metadatum STSite --last-metadatum STSite --output plot1.png
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/2394490026-plot1.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2394490026-plot1.png
    :alt: plot1.png
    :height: 400px
    
@@ -695,7 +695,7 @@ Not terribly informative... Let's try adding a "sort" on the summed stratified a
     $ humann2_barplot --sort sum --input hmp_pathabund.pcl --focal-feature METSYN-PWY --focal-metadatum STSite --last-metadatum STSite --output plot2.png
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/3800938642-plot2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3800938642-plot2.png
    :alt: plot2.png
    :height: 400px
    
@@ -704,7 +704,7 @@ A pattern has started to emerge: we can clearly see that the oral body sites are
     $ humann2_barplot --sort sum metadata --input hmp_pathabund.pcl --focal-feature METSYN-PWY --focal-metadatum STSite --last-metadatum STSite --output plot3.png
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/2772616365-plot3.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2772616365-plot3.png
    :alt: plot3.png
    :height: 400px
    
@@ -723,7 +723,7 @@ Let's examine one additional pathway, COA-PWY: coenzyme A biosynthesis, which is
     $ humann2_barplot --sort sum --input hmp_pathabund.pcl --focal-feature COA-PWY --focal-metadatum STSite --last-metadatum STSite --output plot4.png
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/1505385172-plot4.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1505385172-plot4.png
    :alt: plot4.png
    :height: 400px
    
@@ -732,7 +732,7 @@ Now sorting by total abundance is less informative. Let's try some additional op
     $ humann2_barplot --sort similarity --top-strata 12 --scaling normalize --input hmp_pathabund.pcl --focal-feature COA-PWY --focal-metadatum STSite --last-metadatum STSite --output plot5.png
 
 |
-.. image:: https://bitbucket.org/repo/49y6o9/images/362719213-plot5.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/362719213-plot5.png
    :alt: plot5.png
    :height: 400px
    

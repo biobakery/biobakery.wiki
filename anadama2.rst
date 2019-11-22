@@ -331,9 +331,9 @@ An example document running with two small demo samples is shown below.
 
 
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/1042131381-Screenshot%20from%202017-08-17%2012-53-11.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1042131381-Screenshot%20from%202017-08-17%2012-53-11.png
 
-.. image:: https://bitbucket.org/repo/49y6o9/images/3210538991-Screenshot%20from%202017-08-17%2012-56-24.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3210538991-Screenshot%20from%202017-08-17%2012-56-24.png
 
 
 **Workflow examples**
