@@ -23,7 +23,7 @@ Table of Contents
 
 ## **Overview**
 
-[![BAnOCC.png](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png)
+[![BAnOCC.png](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png)](https://github.com/biobakery/biobakery/blob/master/images/3266724635-BAnOCC.png)
 
 ------------------------------------------------------------------------
 
