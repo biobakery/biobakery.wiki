@@ -5,7 +5,7 @@
 `StrainPhlAn <https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics>`_ is a tool for strain-level resolution of species across large sample sets, based on single nucleotide polymorphisms (SNPs) within conserved and unique species marker genes. The first step in the StrainPhlAn workflow is to run `MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_.
 
 * For additional information, see the `StrainPhlAn User Manual <https://bitbucket.org/biobakery/metaphlan2/overview#markdown-header-metagenomic-strain-level-population-genomics>`_.
-* For information on MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_.
+* For information on MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_.
 * Please direct questions to the `StrainPhlAn and MetaPhlAn2 Google Group <http://groups.google.com/forum/#!forum/metaphlan-users>`_ and subscribe to receive news.
 
 
@@ -61,7 +61,7 @@ You can install StrainPhlAn and other bioBakery tools automatically with `Conda 
 
     $ conda install -c bioconda strainphlan
 
-This will also install all `StrainPhlAn dependencies <https://bitbucket.org/biobakery/biobakery/wiki/strainphlan#rst-header-requirements>`_.
+This will also install all `StrainPhlAn dependencies <https://github.com/biobakery/biobakery/wiki/strainphlan#rst-header-requirements>`_.
 
 **From Source**
 ...............
@@ -90,7 +90,7 @@ Alternatively, instead of adding the scripts to your PATH, you can provide the f
 
     $ $MDIR/metaphlan2.py --help
 
-**Step 3:** Install the `StrainPhlAn dependencies <https://bitbucket.org/biobakery/biobakery/wiki/strainphlan#rst-header-requirements>`_.
+**Step 3:** Install the `StrainPhlAn dependencies <https://github.com/biobakery/biobakery/wiki/strainphlan#rst-header-requirements>`_.
 
 Install `bowtie2 <http://bowtie-bio.sourceforge.net/bowtie2>`_ in a folder in your PATH or specify the path to the bowtie2 executable with each run of StrainPhlAn using the option ``--bowtie2_exe <bowtie2>``.
 
@@ -103,12 +103,12 @@ Follow these steps to learn how to process a set of 6 samples with StrainPhlAn. 
 
 StrainPhlAn can take as input ``.fasta``, ``.fastq``, ``.fasta.gz``, and ``.fastq.gz`` files. Download the set of 6 demo fastq.gz files to get started on the tutorial.
 
-* `13530241_SF05.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/13530241_SF05.fasta.gz>`_ 
-* `13530241_SF06.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/13530241_SF06.fasta.gz>`_ 
-* `19272639_SF05.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/19272639_SF05.fasta.gz>`_ 
-* `19272639_SF06.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/19272639_SF06.fasta.gz>`_ 
-* `40476924_SF05.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/40476924_SF05.fasta.gz>`_ 
-* `40476924_SF05.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/40476924_SF06.fasta.gz>`_ 
+* `13530241_SF05.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/13530241_SF05.fasta.gz>`_ 
+* `13530241_SF06.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/13530241_SF06.fasta.gz>`_ 
+* `19272639_SF05.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/19272639_SF05.fasta.gz>`_ 
+* `19272639_SF06.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/19272639_SF06.fasta.gz>`_ 
+* `40476924_SF05.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/40476924_SF05.fasta.gz>`_ 
+* `40476924_SF05.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/40476924_SF06.fasta.gz>`_ 
 
 Click on each individual file to download.  These files will download to your ``Downloads`` folder.  Once you have downloaded all six input files, make a new folder in your working directory and move the downloaded files there by typing the following commands at the terminal prompt.
 
@@ -156,12 +156,12 @@ Alternatively, if you're familiar with ``bash`` shell syntax, you can loop over 
 
 The sam output files generated from the commands above, can be downloaded from the following links:
 
-* `13530241_SF05.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/13530241_SF05.sam.bz2>`_ 
-* `13530241_SF06.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/13530241_SF06.sam.bz2>`_ 
-* `19272639_SF05.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/19272639_SF05.sam.bz2>`_ 
-* `19272639_SF06.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/19272639_SF06.sam.bz2>`_ 
-* `40476924_SF05.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/40476924_SF05.sam.bz2>`_ 
-* `40476924_SF06.sam.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/40476924_SF06.sam.bz2>`_ 
+* `13530241_SF05.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/13530241_SF05.sam.bz2>`_ 
+* `13530241_SF06.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/13530241_SF06.sam.bz2>`_ 
+* `19272639_SF05.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/19272639_SF05.sam.bz2>`_ 
+* `19272639_SF06.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/19272639_SF06.sam.bz2>`_ 
+* `40476924_SF05.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/40476924_SF05.sam.bz2>`_ 
+* `40476924_SF06.sam.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/40476924_SF06.sam.bz2>`_ 
 
 ----
 
@@ -191,12 +191,12 @@ If you would like to run with multiple cores, add the option ``--nproc``.
 
 The marker output files generated from the commands above, can be **downloaded if you're in a hurry** from the following links:
 
-* `13530241_SF05.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/13530241_SF05.markers>`_ 
-* `13530241_SF06.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/13530241_SF06.markers>`_ 
-* `19272639_SF05.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/19272639_SF05.markers>`_ 
-* `19272639_SF06.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/19272639_SF06.markers>`_ 
-* `40476924_SF05.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/40476924_SF05.markers>`_ 
-* `40476924_SF06.markers <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/40476924_SF06.markers>`_ 
+* `13530241_SF05.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/13530241_SF05.markers>`_ 
+* `13530241_SF06.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/13530241_SF06.markers>`_ 
+* `19272639_SF05.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/19272639_SF05.markers>`_ 
+* `19272639_SF06.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/19272639_SF06.markers>`_ 
+* `40476924_SF05.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/40476924_SF05.markers>`_ 
+* `40476924_SF06.markers <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/40476924_SF06.markers>`_ 
 
 ----
 
@@ -218,7 +218,7 @@ A reference genome for each species is only required if you would like to includ
 
 The marker reference file can be downloaded from the following link:
 
-* `s__Eubacterium_siraeum.markers.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/s__Eubacterium_siraeum.markers.fasta>`_ 
+* `s__Eubacterium_siraeum.markers.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/s__Eubacterium_siraeum.markers.fasta>`_ 
 
 ----
 
@@ -230,7 +230,7 @@ The marker reference file can be downloaded from the following link:
 
 Run StrainPhlAn to generate alignments and then trees, providing the sample marker files and the clade reference marker file generated in prior steps. Also provide a genome sequence for *E. siraeum* from the NCBI RefSeq database, for comparative purposes, which can be downloaded from the following link:
 
-* `GCF_000154325.fna.bz2 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/input/GCF_000154325.fna.bz2>`_: ::
+* `GCF_000154325.fna.bz2 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/input/GCF_000154325.fna.bz2>`_: ::
 
     $ strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.markers.fasta --ifn_ref_genomes GCF_000154325.fna.bz2 --output_dir . --clades s__Eubacterium_siraeum --marker_in_clade 0.2
 
@@ -238,11 +238,11 @@ The command above reduces the ``marker_in_clade`` option default because the inp
 
 The tree generated from the command above, can be downloaded from the following link:
 
-* `RAxML_bestTree.s__Eubacterium_siraeum.tree <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/RAxML_bestTree.s__Eubacterium_siraeum.tree>`_ 
+* `RAxML_bestTree.s__Eubacterium_siraeum.tree <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/RAxML_bestTree.s__Eubacterium_siraeum.tree>`_ 
 
 The alignment file generated from the command above, can be downloaded from the following link:
 
-* `s__Eubacterium_siraeum.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/s__Eubacterium_siraeum.fasta>`_
+* `s__Eubacterium_siraeum.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/s__Eubacterium_siraeum.fasta>`_
 
 ----
 
@@ -285,7 +285,7 @@ Alternatively, you can manually install GraPhlAn from source by `downloading Gra
 
 **Step 2:** Visualize the results
 
-First add the metadata to your tree. Download the `metadata.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/metadata.txt>`_ file for the steps that follow. ::
+First add the metadata to your tree. Download the `metadata.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/metadata.txt>`_ file for the steps that follow. ::
 
     $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_siraeum.tree --ifn_metadata metadata.txt
 
@@ -313,7 +313,7 @@ Alternatively, you can manually install `Breadcrumbs <https://bitbucket.org/biob
 
 **Step 2:** Generate dendrograms
 
-Run the following command, to generate two dendrograms, providing the output files from StrainPhlAn along with a metadata file. Download the `metadata.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/metadata.txt>`_ file for the steps that follow. ::
+Run the following command, to generate two dendrograms, providing the output files from StrainPhlAn along with a metadata file. Download the `metadata.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/metadata.txt>`_ file for the steps that follow. ::
 
     $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_siraeum.tree metadata.txt s__Eubacterium_siraeum.fasta strainphlan_tree_1.png strainphlan_tree_2.png
 
@@ -353,7 +353,7 @@ If you open the distmat output file in a text editor, you should see something l
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/2475940934-snapshot_esiraeum_distmat.png
    :alt: snapshot_esiraeum_distmat.png
 
-You can download the distance matrix file from this link: `s__eubacterium_siraeum.distmat <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/s__eubacterium_siraeum.distmat>`_
+You can download the distance matrix file from this link: `s__eubacterium_siraeum.distmat <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/s__eubacterium_siraeum.distmat>`_
 
 The values in the distance matrix represent the nucleotide substitution rate, i.e. the number of substitutions per 100 nucleotides of sequence between a given pair of samples.
 

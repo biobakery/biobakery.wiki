@@ -197,7 +197,7 @@ The resulting image is going to be the same as shown above.
 **Notes**
 ---------------------------------------
 
-For further analysis, please refer to the tutorials for `LEfSe <https://bitbucket.org/biobakery/biobakery/wiki/lefse>`_ and `MaAsLin <https://bitbucket.org/biobakery/biobakery/wiki/maaslin>`_.
+For further analysis, please refer to the tutorials for `LEfSe <https://github.com/biobakery/biobakery/wiki/lefse>`_ and `MaAsLin <https://github.com/biobakery/biobakery/wiki/maaslin>`_.
 
 For more information on MetaPhlAn, please refer to the following wiki pages:
 

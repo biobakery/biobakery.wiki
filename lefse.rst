@@ -31,10 +31,10 @@ The following figure shows LEfSe's workflow.
 **1. LEfSe (Galaxy)**
 -----------------------
 
-For the purpose of this tutorial we will be using a sample input file (`hmp_small_aerobiosis.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt>`_).
+For the purpose of this tutorial we will be using a sample input file (`hmp_small_aerobiosis.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt>`_).
 
 * Go to the Huttenhower Galaxy Server: `http://huttenhower.sph.harvard.edu/galaxy/ <http://huttenhower.sph.harvard.edu/galaxy/>`_
-* Click on the ``Get Data -> Upload File`` link on the left pane and upload the demo file (`hmp_small_aerobiosis.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt>`_). You can do this by clicking on the ``Browse`` button, selecting the demo file, and then pressing the ``Start`` button. Select the format ``tabular``.
+* Click on the ``Get Data -> Upload File`` link on the left pane and upload the demo file (`hmp_small_aerobiosis.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt>`_). You can do this by clicking on the ``Browse`` button, selecting the demo file, and then pressing the ``Start`` button. Select the format ``tabular``.
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
 

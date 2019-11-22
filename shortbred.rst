@@ -28,7 +28,7 @@ The following figure shows the workflow of ShortBRED.
 **1. Install**
 ---------------
 
-ShortBRED can be installed with Conda or run from a Docker image. Please note, if you are using bioBakery (Vagrant VM or cloud) you do not need to install ShortBRED because the tool and its dependencies are already installed. However, you will need to install the dependency USEARCH which requires a license. Follow the commands in the instructions to install `bioBakery dependencies that require licences <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
+ShortBRED can be installed with Conda or run from a Docker image. Please note, if you are using bioBakery (Vagrant VM or cloud) you do not need to install ShortBRED because the tool and its dependencies are already installed. However, you will need to install the dependency USEARCH which requires a license. Follow the commands in the instructions to install `bioBakery dependencies that require licences <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
 
 Install with Conda: ``$ conda install -c biobakery shortbred``
 * Before installing with conda update your channels so biobakery is at the top of the list.

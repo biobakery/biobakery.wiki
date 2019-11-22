@@ -35,7 +35,7 @@ Install AnADAMA2 and dependencies with the following command:
 
 Add the option ``--user`` to the install command if you do not have root permissions.
 
-This tutorial also requires MetaPhlAn2 to be installed. For information on how to install MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_. The auto-doc section of this tutorial requires bioBakery workflows to be installed as it uses some of the utility functions from this software package. See the `bioBakery Workflows User Manual <https://bitbucket.org/biobakery/biobakery_workflows/wiki/Home>`_ for information on how to install.
+This tutorial also requires MetaPhlAn2 to be installed. For information on how to install MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_. The auto-doc section of this tutorial requires bioBakery workflows to be installed as it uses some of the utility functions from this software package. See the `bioBakery Workflows User Manual <https://bitbucket.org/biobakery/biobakery_workflows/wiki/Home>`_ for information on how to install.
 
 -------
 

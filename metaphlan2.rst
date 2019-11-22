@@ -3,7 +3,7 @@
 
 `MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_ is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
-* For information on the first generation of MetaPhlAn, see the `MetaPhlAn1 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan>`_.
+* For information on the first generation of MetaPhlAn, see the `MetaPhlAn1 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan>`_.
 * Please direct questions to the `MetaPhlAn2 Google Group <http://groups.google.com/forum/#!forum/metaphlan-users>`_ ( `metaphlan-users@googlegroups.com <mailto:metaphlan-users@googlegroups.com>`_ ) and subscribe to receive MetaPhlAn2 news.
 * For additional information, see the `MetaPhlAn2 User Manual <http://bitbucket.org/biobakery/metaphlan2>`_.
 
@@ -88,7 +88,7 @@ Alternatively, instead of adding the scripts to your PATH, you can provide the f
 
     $ $MDIR/metaphlan2.py --help
 
-**Step 3:** Install the `MetaPhlAn2 dependencies <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2#rst-header-requirements>`_.
+**Step 3:** Install the `MetaPhlAn2 dependencies <https://github.com/biobakery/biobakery/wiki/metaphlan2#rst-header-requirements>`_.
 
 Install `bowtie2 <http://bowtie-bio.sourceforge.net/bowtie2>`_ in a folder in your PATH or specify the path to the bowtie2 executable with each run of MetaPhlAn2 using the option ``--bowtie2_exe <bowtie2>``.
 
@@ -119,12 +119,12 @@ To see all the input formats type ``metaphlan2.py -h | less``. Use the arrow key
 
 For the purpose of this tutorial, we will use the following set of six input files that have been subsampled for rapid analysis:
 
-* `SRS014476-Supragingival_plaque.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz>`_
-* `SRS014494-Posterior_fornix.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014494-Posterior_fornix.fasta.gz>`_
-* `SRS014459-Stool.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014459-Stool.fasta.gz>`_
-* `SRS014464-Anterior_nares.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014464-Anterior_nares.fasta.gz>`_
-* `SRS014470-Tongue_dorsum.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014470-Tongue_dorsum.fasta.gz>`_
-* `SRS014472-Buccal_mucosa.fasta.gz <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014472-Buccal_mucosa.fasta.gz>`_
+* `SRS014476-Supragingival_plaque.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz>`_
+* `SRS014494-Posterior_fornix.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014494-Posterior_fornix.fasta.gz>`_
+* `SRS014459-Stool.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014459-Stool.fasta.gz>`_
+* `SRS014464-Anterior_nares.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014464-Anterior_nares.fasta.gz>`_
+* `SRS014470-Tongue_dorsum.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014470-Tongue_dorsum.fasta.gz>`_
+* `SRS014472-Buccal_mucosa.fasta.gz <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014472-Buccal_mucosa.fasta.gz>`_
 
 The original files, and many others, can be downloaded from the `HMP DACC <http://hmpdacc.org/HMASM/>`_.
 
@@ -132,9 +132,9 @@ If you're running this tutorial locally, click on the links to download each fil
 
 If you're running this tutorial on a server or cloud instance, you can use the ``curl`` or ``wget`` programs to download each file. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal type::
 
-    $ curl -O https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz
-    $ curl -O https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014494-Posterior_fornix.fasta.gz
-    $ curl -O https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/input/SRS014459-Stool.fasta.gz
+    $ curl -O https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz
+    $ curl -O https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014494-Posterior_fornix.fasta.gz
+    $ curl -O https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014459-Stool.fasta.gz
     ...
 
 Once you have downloaded all six input files, if you did not already place them in your tutorial working directory, make a new folder there and move the downloaded files to it using the following commands at the terminal prompt.
@@ -173,7 +173,7 @@ Here is the basic example to profile a single metagenome from raw reads. ::
 
 Running MetaPhlAn2, following the example in the prior section, will create two output files.
 
-**File 1:** `SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt>`_
+**File 1:** `SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt>`_
 
 This file contains the intermediate mapping results to unique sequence markers. 
 
@@ -185,7 +185,7 @@ Alignments are listed one per line in tab-separated columns of read and referenc
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1333151900-Run1_Metaphlan.png
    :alt: Run1_Metaphlan.png
 
-**File 2:** `SRS014476-Supragingival_plaque_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque_profile.txt>`_
+**File 2:** `SRS014476-Supragingival_plaque_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque_profile.txt>`_
 
 This file contains the final computed organism abundances.
 
@@ -241,27 +241,27 @@ Either way, you will now have a complete set of six profile output files and six
 
 Profile output files:
 
-* `SRS014459-Stool_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014459-Stool_profile.txt>`_
-* `SRS014464-Anterior_nares_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014464-Anterior_nares_profile.txt>`_
-* `SRS014470-Tongue_dorsum_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014470-Tongue_dorsum_profile.txt>`_
-* `SRS014472-Buccal_mucosa_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014472-Buccal_mucosa_profile.txt>`_
-* `SRS014476-Supragingival_plaque_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque_profile.txt>`_
-* `SRS014494-Posterior_fornix_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014494-Posterior_fornix_profile.txt>`_
+* `SRS014459-Stool_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014459-Stool_profile.txt>`_
+* `SRS014464-Anterior_nares_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014464-Anterior_nares_profile.txt>`_
+* `SRS014470-Tongue_dorsum_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014470-Tongue_dorsum_profile.txt>`_
+* `SRS014472-Buccal_mucosa_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014472-Buccal_mucosa_profile.txt>`_
+* `SRS014476-Supragingival_plaque_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque_profile.txt>`_
+* `SRS014494-Posterior_fornix_profile.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014494-Posterior_fornix_profile.txt>`_
 
 Intermediate mapping output files:
 
-* `SRS014459-Stool.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014459-Stool.fasta.gz.bowtie2out.txt>`_
-* `SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt>`_
-* `SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt>`_
-* `SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt>`_
-* `SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt>`_
-* `SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt>`_
+* `SRS014459-Stool.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014459-Stool.fasta.gz.bowtie2out.txt>`_
+* `SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt>`_
+* `SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt>`_
+* `SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt>`_
+* `SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt>`_
+* `SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt>`_
 
 Finally, the MetaPhlAn2 distribution includes a utility script that will create a single tab-delimited table from these files: ::
 
     $ merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
 
-* `merged_abundance_table.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_
+* `merged_abundance_table.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_
 
 The resulting table can be opened in Excel, any gene expression analysis program, ``less`` (example below), or visualized graphically as per subsequent tutorial sections. ::
 
@@ -298,7 +298,7 @@ Alternatively, you can manually install hclust2 from source by `downloading hclu
 
 **Step 1:** Generate the species only abundance table
 
-Run the following command to create a species only abundance table, providing the abundance table ( `merged_abundance_table.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_ ) created in prior tutorial steps: ::
+Run the following command to create a species only abundance table, providing the abundance table ( `merged_abundance_table.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_ ) created in prior tutorial steps: ::
 
     $ grep -E "(s__)|(^ID)" merged_abundance_table.txt | grep -v "t__" | sed 's/^.*s__//g' > merged_abundance_table_species.txt
 
@@ -353,7 +353,7 @@ Notice that due to the very large differences between body site communities in t
 **Create a cladogram with GraPhlAn**
 ....................................
 
-You can also visualize microbial abundances on a tree of life (also referred to as a phylogeny or cladogram) that captures their taxonomic (or phylogenetic) relatedness.  Here, we'll use a tool called `GraPhlAn <http://huttenhower.sph.harvard.edu/graphlan>`_ that can render trees and annotate them with microbial names or data such as abundances.  The instructions here assume that you will run GraPhlAn from the command line, but if you'd like to use an online `Galaxy <https://galaxyproject.org>`_ module instead, see the section on `GraPhlAn in Galaxy <https://bitbucket.org/biobakery/biobakery/wiki/graphlan#rst-header-graphlan-galaxy-module>`_. For more information on this tool, refer to the `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
+You can also visualize microbial abundances on a tree of life (also referred to as a phylogeny or cladogram) that captures their taxonomic (or phylogenetic) relatedness.  Here, we'll use a tool called `GraPhlAn <http://huttenhower.sph.harvard.edu/graphlan>`_ that can render trees and annotate them with microbial names or data such as abundances.  The instructions here assume that you will run GraPhlAn from the command line, but if you'd like to use an online `Galaxy <https://galaxyproject.org>`_ module instead, see the section on `GraPhlAn in Galaxy <https://github.com/biobakery/biobakery/wiki/graphlan#rst-header-graphlan-galaxy-module>`_. For more information on this tool, refer to the `GraPhlAn tutorial <http://bitbucket.org/biobakery/biobakery/wiki/graphlan>`_.
 
 **If you're using this tutorial from the** `bioBakery VM <https://bitbucket.org/biobakery/biobakery>`_ **(locally or on the cloud), GraPhlAn is already installed!** Otherwise, you can install GraPhlAn and other bioBakery tools automatically with `Conda <https://docs.conda.io/en/latest/>`_. ::
 
@@ -369,7 +369,7 @@ Alternatively, you can manually install GraPhlAn from source by `downloading Gra
 
 GraPhlAn requires two inputs: (i) a tree structure to represent and (ii) graphical annotation options for the tree.
 
-Run the following command to generate the two input files for GraPhlAn (the tree and annotation files) providing the abundance table (`merged_abundance_table.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_) created in prior tutorial steps: ::
+Run the following command to generate the two input files for GraPhlAn (the tree and annotation files) providing the abundance table (`merged_abundance_table.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt>`_) created in prior tutorial steps: ::
 
     $ export2graphlan.py --skip_rows 1,2 -i merged_abundance_table.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
 
@@ -384,7 +384,7 @@ The command above has options to skip rows 1 and 2, select the top 100 most abun
 
 **Step 2:** Create a cladogram
 
-Run the following commands to generate the cladogram providing the tree ( `merged_abundance.tree.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance.tree.txt>`_ ) and annotation ( `merged_abundance.annot.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance.annot.txt>`_ ) files from the prior step ::
+Run the following commands to generate the cladogram providing the tree ( `merged_abundance.tree.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.tree.txt>`_ ) and annotation ( `merged_abundance.annot.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.annot.txt>`_ ) files from the prior step ::
 
     $ graphlan_annotate.py --annot merged_abundance.annot.txt merged_abundance.tree.txt merged_abundance.xml
     $ graphlan.py --dpi 300 merged_abundance.xml merged_abundance.png --external_legends
@@ -400,19 +400,19 @@ The first few lines of the xml file are: ::
             <name>k__Viruses</name>
             <branch_length>1.0</branch_length>
 
-The generated cladogram (`merged_abundance.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance.png>`_) is:
+The generated cladogram (`merged_abundance.png <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.png>`_) is:
 
 |
-.. image:: https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance.png
+.. image:: https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.png
    :height: 600
    :width: 600
 
-The annotation (`merged_abundance_annot.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance_annot.png>`_ ) should be:
+The annotation (`merged_abundance_annot.png <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance_annot.png>`_ ) should be:
 
 |
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/522880068-Screenshot%20from%202016-07-11%2017-10-49.png
 
-And the legend (`merged_abundance_legend.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance_legend.png>`_ ) is:
+And the legend (`merged_abundance_legend.png <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance_legend.png>`_ ) is:
 
 |
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3082487950-Screenshot%20from%202016-07-11%2017-11-31.png
@@ -434,16 +434,16 @@ As above, if you generated these images on your local computer, open them by sim
 
 PanPhlAn uses MetaPhlAn markers to identify the dominant strain within each (sufficiently abundant) species across one or more metagenomes.  You will thus use a different sample set for this tutorial than in prior sections, since we provide multiple samples that all share the same abundant species (unlike the differing species across body sites above). 
 
-The files you will start this section with were generated by running MetaPhlAn2. They are intermediate mapping results output files (named "bowtie2out.txt"). If you would like to learn how to generate these files from the input fasta files, see the first step in the `StrainPhlAn Tutorial <https://bitbucket.org/biobakery/biobakery/wiki/strainphlan>`_. 
+The files you will start this section with were generated by running MetaPhlAn2. They are intermediate mapping results output files (named "bowtie2out.txt"). If you would like to learn how to generate these files from the input fasta files, see the first step in the `StrainPhlAn Tutorial <https://github.com/biobakery/biobakery/wiki/strainphlan>`_. 
 
 For this tutorial section, please download the following MetaPhlAn intermediate bowtie2 output files (click the link and then right-click on the preview page to select "Save as...", or copy the URL to download as above):
 
-* `13530241_SF05.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/13530241_SF05.fasta.gz.bowtie2out.txt>`_
-* `13530241_SF06.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/13530241_SF06.fasta.gz.bowtie2out.txt>`_
-* `19272639_SF05.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/19272639_SF05.fasta.gz.bowtie2out.txt>`_
-* `19272639_SF06.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/19272639_SF06.fasta.gz.bowtie2out.txt>`_
-* `40476924_SF05.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/40476924_SF05.fasta.gz.bowtie2out.txt>`_
-* `40476924_SF06.fasta.gz.bowtie2out.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/40476924_SF06.fasta.gz.bowtie2out.txt>`_
+* `13530241_SF05.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/13530241_SF05.fasta.gz.bowtie2out.txt>`_
+* `13530241_SF06.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/13530241_SF06.fasta.gz.bowtie2out.txt>`_
+* `19272639_SF05.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/19272639_SF05.fasta.gz.bowtie2out.txt>`_
+* `19272639_SF06.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/19272639_SF06.fasta.gz.bowtie2out.txt>`_
+* `40476924_SF05.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/40476924_SF05.fasta.gz.bowtie2out.txt>`_
+* `40476924_SF06.fasta.gz.bowtie2out.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/40476924_SF06.fasta.gz.bowtie2out.txt>`_
 
 ----
 
@@ -467,12 +467,12 @@ The commands above set options to indicate the input file is of type bowtie2 out
 
 The following output files will be created:
 
-* `13530241_SF05.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/13530241_SF05.siraeum.txt>`_
-* `13530241_SF06.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/13530241_SF06.siraeum.txt>`_
-* `19272639_SF05.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/19272639_SF05.siraeum.txt>`_
-* `19272639_SF06.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/19272639_SF06.siraeum.txt>`_
-* `40476924_SF05.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/40476924_SF05.siraeum.txt>`_
-* `40476924_SF06.siraeum.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/40476924_SF06.siraeum.txt>`_
+* `13530241_SF05.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/13530241_SF05.siraeum.txt>`_
+* `13530241_SF06.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/13530241_SF06.siraeum.txt>`_
+* `19272639_SF05.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/19272639_SF05.siraeum.txt>`_
+* `19272639_SF06.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/19272639_SF06.siraeum.txt>`_
+* `40476924_SF05.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/40476924_SF05.siraeum.txt>`_
+* `40476924_SF06.siraeum.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/40476924_SF06.siraeum.txt>`_
     
 **Step 2:**  Merge the marker abundance files
 
@@ -480,7 +480,7 @@ Merge the output files by running the following command: ::
 
     $ merge_metaphlan_tables.py *.siraeum.txt > siraeum_tracker.txt
  
-This will generate a merged marker abundance file ( `siraeum_tracker.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.txt>`_ ).
+This will generate a merged marker abundance file ( `siraeum_tracker.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.txt>`_ ).
 
 **Step 3:** Create a heatmap
 
@@ -490,12 +490,12 @@ Run the following command to create the heatmap: ::
     
 The command above sets options to skip row 1 in the input file (it skips reading the sample id header), the feature distance is computed with hamming, no feature labels will be included, the image resolution is 300, and the ratio between the width/height of cells is 0.01.
 
-For more information on hclust2, see the section on `how to create a heatmap with hclust2 <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2#rst-header-create-a-heatmap-with-hclust2>`_.
+For more information on hclust2, see the section on `how to create a heatmap with hclust2 <https://github.com/biobakery/biobakery/wiki/metaphlan2#rst-header-create-a-heatmap-with-hclust2>`_.
 
-The resulting figure ( `siraeum_tracker.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.png>`_ ) will show the *E. siraeum* markers present (yellow) and absent (black) in the clustered heatmap: 
+The resulting figure ( `siraeum_tracker.png <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.png>`_ ) will show the *E. siraeum* markers present (yellow) and absent (black) in the clustered heatmap: 
 
 |
-.. image:: https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.png
+.. image:: https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.png
    :height: 600
    :width: 400
 
@@ -506,4 +506,4 @@ The strain level marker heatmap is an example of PanPhlAn results. For additiona
 **Additional tools**
 ----------
 
-The `LEfSe <https://bitbucket.org/biobakery/biobakery/wiki/lefse>`_ and `MaAsLin <https://bitbucket.org/biobakery/biobakery/wiki/maaslin>`_ tutorials describe additional tools to analyze MetaPhlAn2 output.
+The `LEfSe <https://github.com/biobakery/biobakery/wiki/lefse>`_ and `MaAsLin <https://github.com/biobakery/biobakery/wiki/maaslin>`_ tutorials describe additional tools to analyze MetaPhlAn2 output.

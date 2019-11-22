@@ -21,12 +21,12 @@ Please note the first time you run bioBakery it will download and extract the bo
 Conda
 ~~~~~~~~~~~
 
-After installing `Conda <https://docs.conda.io/projects/conda/en/latest/user-guide/install/>`_, set up your channels so the biobakery repository is at the top of your list. Next run the command ``$ conda install $TOOL -c biobakery``, replacing ``$TOOL`` with the name of the tool. For a short tutorial on how to install and run a demo using a bioBakery Conda package, see the section on `bioBakery Conda packages <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_.
+After installing `Conda <https://docs.conda.io/projects/conda/en/latest/user-guide/install/>`_, set up your channels so the biobakery repository is at the top of your list. Next run the command ``$ conda install $TOOL -c biobakery``, replacing ``$TOOL`` with the name of the tool. For a short tutorial on how to install and run a demo using a bioBakery Conda package, see the section on `bioBakery Conda packages <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_.
 
 Docker
 ~~~~~~~~~~~
 
-After installing `Docker <https://docs.docker.com/install/>`_, run the command ``$ docker pull biobakery/$TOOL``, replacing ``$TOOL`` with the name of the tool. For a short tutorial on how to install and run a demo in a biobakery Docker container, see the section on `bioBakery Docker images <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_.
+After installing `Docker <https://docs.docker.com/install/>`_, run the command ``$ docker pull biobakery/$TOOL``, replacing ``$TOOL`` with the name of the tool. For a short tutorial on how to install and run a demo in a biobakery Docker container, see the section on `bioBakery Docker images <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_.
 
 ---------------------
 
@@ -37,12 +37,12 @@ After installing `Docker <https://docs.docker.com/install/>`_, run the command `
 Google Cloud
 ~~~~~~~~~~~~~~~~~
 
-The biobakery tool suite is available pre-installed on a Google Cloud image (Ubuntu 16.04 plus miniconda) from the bucket: ``biobakery_bucket/biobakery_image_v1.6.tar.gz``. For more information see the section on `bioBakery in Google Cloud <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud>`_.
+The biobakery tool suite is available pre-installed on a Google Cloud image (Ubuntu 16.04 plus miniconda) from the bucket: ``biobakery_bucket/biobakery_image_v1.6.tar.gz``. For more information see the section on `bioBakery in Google Cloud <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud>`_.
 
 Amazon Web Services
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-The biobakery tool suite is also available pre-installed on an AMI (Ubuntu 16.04 plus miniconda) from Amazon Market Place, search for "biobakery" from the  "Community AMIs" list. For more information see the section on `bioBakery in Amazon EC2 <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-amazon-ec2>`_ .
+The biobakery tool suite is also available pre-installed on an AMI (Ubuntu 16.04 plus miniconda) from Amazon Market Place, search for "biobakery" from the  "Community AMIs" list. For more information see the section on `bioBakery in Amazon EC2 <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-amazon-ec2>`_ .
 
 Please note, due to conflicting dependencies the bioBakery tools installed on the cloud images (GCE and AMI) and the Vagrantbox are each installed in their own conda environment. To obtain a list of all of the conda environments on each image run ``$ conda env list``.
 
@@ -60,22 +60,22 @@ We provide support for bioBakery users. Please join the `bioBakery users google 
 ---------------------
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1383146924-Basic.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic
+   :target: https://github.com/biobakery/biobakery/wiki/biobakery_basic
    :height: 400
    :scale: 62
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3656536415-workshop.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_workshop
+   :target: https://github.com/biobakery/biobakery/wiki/biobakery_workshop
    :height: 400
    :scale: 62
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/2084484892-Advance.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced
+   :target: https://github.com/biobakery/biobakery/wiki/biobakery_advanced
    :height: 400
    :scale: 62
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3249691509-Internal.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_internal
+   :target: https://github.com/biobakery/biobakery/wiki/biobakery_internal
    :height: 400
    :scale: 62
 

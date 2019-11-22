@@ -309,9 +309,9 @@ Now the next time you start up bioBakery, it will have the new memory allocation
       i. ``$ cd biobakery/google_cloud/``
       ii. ``$ bash -xe build_biobakery.sh``
 
-5. Follow the instructions to install `bioBakery dependencies that require licences <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_
+5. Follow the instructions to install `bioBakery dependencies that require licences <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_
 
-6. Optionally, follow the instructions to `test the bioBakery install <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-test-biobakery>`_
+6. Optionally, follow the instructions to `test the bioBakery install <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-test-biobakery>`_
 
 Please stop your bioBakery instance when it is not in use. As of June 2016, if an instance is not in use you will only be charged for the disk space and not the instance.
 
@@ -344,7 +344,7 @@ Tools can be installed with Conda or Docker. If you have issues installing with 
 4. Test the tool by running a demo (downloading the demo file to a local folder named demo). ::
   
    $ mkdir demo
-   $ wget --directory-prefix demo https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/demo.fastq
+   $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq
    $ humann2 --input demo/demo.fastq --output demo/output
 
 5. Exit the conda environment. ::
@@ -365,7 +365,7 @@ For example, lets run the HUMAnN2 demo in a docker container.
 1. Download the demo file to a local folder and name that folder "demo". ::
 
    $ mkdir demo
-   $ wget --directory-prefix demo https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/demo.fastq
+   $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq
 
 
 2. Download the image with HUMAnN2 installed and create a container from the image. This command will also mount the local folder "~/demo" to the location "/home/demo" in the container. Please note, depending on your docker install you might not need to include "sudo" in the docker commands. ::

@@ -109,7 +109,7 @@ MaAsLin2 accepts R data frames as input that include *metadata* annotating micro
 
 For this tutorial, we'll use a taxonomic profile that's been lightly edited from a simplified subset of the `HMP2 Inflammatory Bowel Disease Multi'omics Database (IBDMDB) <http://ibdmdb.org/results>`_ metagenomes:
 
-* `ibdmdb_taxa_week0_cleaned_edits.tsv <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/input/ibdmdb_taxa_week0_cleaned_edits.tsv>`_
+* `ibdmdb_taxa_week0_cleaned_edits.tsv <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/maaslin2/input/ibdmdb_taxa_week0_cleaned_edits.tsv>`_
 
 If you open up this file in a spreadsheet editor like Excel, you should see:
 
@@ -239,7 +239,7 @@ We'll walk through each of these four in detail.
 **2.4.1 Significant results**
 _____________________________
 
-MaAsLin2 saves the coefficient values (effect sizes), p-values, and FDR-corrected q-values, along with a small amount of diagnostic information, in the `significant_results.tsv<https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/significant_results.tsv>`_ file:
+MaAsLin2 saves the coefficient values (effect sizes), p-values, and FDR-corrected q-values, along with a small amount of diagnostic information, in the `significant_results.tsv<https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/maaslin2/output/significant_results.tsv>`_ file:
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3334543700-significant_results.png
    :alt: significant_results.png
@@ -256,12 +256,12 @@ The columns here are:
 * ``pval``: the nominal significance of this association.
 * ``qval``: the FDR-corrected significance of this association.
 
-This table reports only associations reaching the significance level specified in the ``max_significance`` parameter (default q<0.25). *All* model results are reported in this format in the `all_results.tsv <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/all_results.tsv>`_ file.
+This table reports only associations reaching the significance level specified in the ``max_significance`` parameter (default q<0.25). *All* model results are reported in this format in the `all_results.tsv <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/maaslin2/output/all_results.tsv>`_ file.
 
 **2.4.2 Heatmap overview**
 __________________________
 
-MaAsLin2 summarizes all significant associations in an overview `heatmap.pdf <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/heatmap.pdf>`_ that visualizes the effect sizes of coefficients by color and indicates those that reach the specified significance (FDR) threshold:
+MaAsLin2 summarizes all significant associations in an overview `heatmap.pdf <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/maaslin2/output/heatmap.pdf>`_ that visualizes the effect sizes of coefficients by color and indicates those that reach the specified significance (FDR) threshold:
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/29058215-heatmap.png
    :alt: heatmap.png
@@ -286,7 +286,7 @@ All plots are annotated with the significant coefficient (effect size) and FDR q
 **2.4.4 Log files**
 ___________________
 
-Finally, MaAsLin2 also saves a detailed `maaslin2.log <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/maaslin2.log>`_ file recording provenance, parameter values, commands executed, outputs, and results:::
+Finally, MaAsLin2 also saves a detailed `maaslin2.log <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/maaslin2/output/maaslin2.log>`_ file recording provenance, parameter values, commands executed, outputs, and results:::
 
 	2019-07-31 10:17:53 INFO::Writing function arguments to log file
 	2019-07-31 10:17:53 DEBUG::Function arguments

@@ -83,7 +83,7 @@ Composition Analysis
 6. `PICRUSt <http://picrust.github.io/>`_
 7. `PPANINI <http://huttenhower.sph.harvard.edu/ppanini>`_
 8. `ShortBRED <https://huttenhower.sph.harvard.edu/shortbred>`_
-9. `StrainPhlAn <https://bitbucket.org/biobakery/biobakery/wiki/strainphlan>`_
+9. `StrainPhlAn <https://github.com/biobakery/biobakery/wiki/strainphlan>`_
 
 Statistical Analysis
 
@@ -116,7 +116,7 @@ Run ``$ brew list --versions`` for a list of all installed Linuxbrew tools and t
 
 By default, the bioBakery ``/vagrant`` folder becomes the shared folder between the bioBakery VM (guest OS) and your local machine (host OS). The shared folder on your local machine will be located at ``$HOME/biobakery``. Any files that you place in this folder will automatically be accessible from the ``/vagrant`` folder in your bioBakery VM.
 
-For more information on shared folders, see the `advanced configuration section on shared folders <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-shared-folders>`_. 
+For more information on shared folders, see the `advanced configuration section on shared folders <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-shared-folders>`_. 
 
 -------
 
@@ -141,7 +141,7 @@ Once you have installed bioBakery the tool suite is ready for use on your datase
 
    b. This should create output files. For your reference the generated cladogram is shown below.
 
-.. image:: https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance.png
+.. image:: https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.png
 
 
 For more information about how to use the other tools, please refer to their documentation or the associated tutorials.
@@ -153,18 +153,18 @@ For more information about how to use the other tools, please refer to their doc
 
 We continue to improve the bioBakery experience for our users, which involves adding new tools and updating existing tools. If you wish to upgrade bioBakery to the latest version, please follow the instructions below.
 
-1. `Uninstall the current bioBakery <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-uninstall-biobakery>`_
+1. `Uninstall the current bioBakery <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-uninstall-biobakery>`_
 
-2. `Install the latest version of bioBakery <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-installation>`_
+2. `Install the latest version of bioBakery <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-installation>`_
 
-If you would like to manually upgrade individual tools, please refer to the section on `Installing individual bioBakery tools <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_ .
+If you would like to manually upgrade individual tools, please refer to the section on `Installing individual bioBakery tools <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools>`_ .
 
 ----------
 
 **6. Uninstall bioBakery**
 .............................
 
-bioBakery can be uninstalled by removing the bioBakery Vagrant and Virtualbox files. Before uninstalling, please move any data in the shared ``vagrant`` folder you would like to keep. For more information about shared folders, please refer to the `advanced configuration section on shared folders <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-shared-folders>`_.
+bioBakery can be uninstalled by removing the bioBakery Vagrant and Virtualbox files. Before uninstalling, please move any data in the shared ``vagrant`` folder you would like to keep. For more information about shared folders, please refer to the `advanced configuration section on shared folders <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-shared-folders>`_.
 
 1. Remove all bioBakery Vagrant files (the top level folder will contain the bioBakery Vagrantfile)
 
@@ -214,7 +214,7 @@ A public bioBakery Google Cloud image is available. To get started running bioBa
    a. A terminal window will appear containing a command prompt.
    b. If there are any issues connecting to your instance with SSH, please refer to the Google Cloud documentation about `SSH access <https://cloud.google.com/compute/docs/ssh-in-browser#connecting_to_a_virtual_machine_instance>`_ .
 
-2. In the SSH prompt, run the commands in the instructions to install `bioBakery dependencies that require licences <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
+2. In the SSH prompt, run the commands in the instructions to install `bioBakery dependencies that require licences <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
 
 **7.2 Desktop access**
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -268,9 +268,9 @@ Create a bioBakery Amazon EC2 instance (from region ``east1``) by selecting "Lau
 
 You can ssh directly to the instance using its IP address, the private key (you selected when starting the instance), and the username ``ubuntu``. Refer to the Amazon EC2 instructions on `How to connect to your instance with SSH <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html>`_.
 
-Depending on the bioBakery tools you will be running, you might need to install dependencies with licenses. In the SSH prompt, run the commands in the instructions to install `bioBakery dependencies that require licences <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
+Depending on the bioBakery tools you will be running, you might need to install dependencies with licenses. In the SSH prompt, run the commands in the instructions to install `bioBakery dependencies that require licences <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
 
 **8.2 Desktop access**
 ^^^^^^^^^^^^^^^^^^^^^^
 
-You can connect to your instance through a desktop by following the same instructions as those for connecting to a `Google Cloud instance through the desktop <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-desktop-access>`_. The only difference is for AWS you would update the firewall rules through the "Security Groups". For detailed information refer to the Amazon EC2 instructions on `Authorizing Inbound Traffic for Your Linux Instances  <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/authorizing-access-to-an-instance.html>`_.
+You can connect to your instance through a desktop by following the same instructions as those for connecting to a `Google Cloud instance through the desktop <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-desktop-access>`_. The only difference is for AWS you would update the firewall rules through the "Security Groups". For detailed information refer to the Amazon EC2 instructions on `Authorizing Inbound Traffic for Your Linux Instances  <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/authorizing-access-to-an-instance.html>`_.

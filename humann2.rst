@@ -2,7 +2,7 @@
 **HUMAnN2 Tutorial**
 ====================
 
-    **Legacy** `HUMAnN1 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/humann/>`_
+    **Legacy** `HUMAnN1 tutorial <https://github.com/biobakery/biobakery/wiki/humann/>`_
 
 `HUMAnN2 <http://huttenhower.sph.harvard.edu/humann2>`_ (the HMP Unified Metabolic Analysis Network) is a method for efficiently and accurately determining the presence, absence, and abundance of metabolic pathways in a microbial community from metagenomic or metatranscriptomic sequencing data.  It is appropriate for any type of microbial community shotgun sequence profiling (i.e. not just the human microbiome; the name is a historical product of its origin in a `Human Microbiome Project <http://hmpdacc.org>`_ working group).
 
@@ -109,9 +109,9 @@ Each HUMAnN2 run can process either a single community sample's raw reads, or (i
 
 This tutorial will use demo inputs distributed with the HUMAnN2 installation under the ``examples`` directory.  If you installed from ``pip`` or ``Conda`` and don't have this handy, you can obtain a copy by right-clicking these links and selecting "save link as":
 
-* `demo.fastq <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/demo.fastq>`_
-* `demo.sam <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/demo.sam>`_
-* `demo.m8 <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/demo.m8>`_
+* `demo.fastq <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq>`_
+* `demo.sam <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.sam>`_
+* `demo.m8 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.m8>`_
 
 **2.2 Running HUMAnN2: the basics** 
 ...................................
@@ -547,12 +547,12 @@ It is typical to execute HUMAnN2 on multiple individual samples, then merge the 
 
 We can demonstrate this by downloading a collection of six subsampled input files from the Human Microbiome Project. The original files, and many others, can be downloaded from the `HMP DACC <http://hmpdacc.org/HMASM/>`_. 
 
-* `763577454-SRS014459-Stool.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014459-Stool.fasta>`_
-* `763577454-SRS014464-Anterior_nares.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014464-Anterior_nares.fasta>`_
-* `763577454-SRS014470-Tongue_dorsum.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014470-Tongue_dorsum.fasta>`_
-* `763577454-SRS014472-Buccal_mucosa.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014472-Buccal_mucosa.fasta>`_
-* `763577454-SRS014476-Supragingival_plaque.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014476-Supragingival_plaque.fasta>`_
-* `763577454-SRS014494-Posterior_fornix.fasta <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/763577454-SRS014494-Posterior_fornix.fasta>`_
+* `763577454-SRS014459-Stool.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014459-Stool.fasta>`_
+* `763577454-SRS014464-Anterior_nares.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014464-Anterior_nares.fasta>`_
+* `763577454-SRS014470-Tongue_dorsum.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014470-Tongue_dorsum.fasta>`_
+* `763577454-SRS014472-Buccal_mucosa.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014472-Buccal_mucosa.fasta>`_
+* `763577454-SRS014476-Supragingival_plaque.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014476-Supragingival_plaque.fasta>`_
+* `763577454-SRS014494-Posterior_fornix.fasta <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014494-Posterior_fornix.fasta>`_
  
 Click on each individual subsampled file to download. Open a terminal and change directories into the folder where you have downloaded the files.
 
@@ -624,7 +624,7 @@ When associating metadata with HUMAnN2 features, it is often beneficial to assoc
 
 For this and the next section, we'll operate on a table of pathway abundances from ~400 samples from the Human Microbiome Project:
 
-* `hmp_pathabund.pcl <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl>`_
+* `hmp_pathabund.pcl <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl>`_
 
 Download this file to your working directory and examine it using ``less``: ::
 

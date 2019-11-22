@@ -53,7 +53,7 @@ You can install HAllA and other bioBakery tools automatically with `Conda <https
 
     $ conda install -c biobakery halla
 
-This will also install all `HAllA dependencies <https://bitbucket.org/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
+This will also install all `HAllA dependencies <https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
 
 **pip install**
 .............
@@ -62,7 +62,7 @@ You can install HAllA automatically with pip. ::
 
     $ pip install halla
 
-This will install the latest version of HAllA and `all its dependencies <https://bitbucket.org/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
+This will install the latest version of HAllA and `all its dependencies <https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
 
 **From Source**
 ...............
@@ -80,7 +80,7 @@ Alternatively, you can manually install HAllA from source and then manually inst
 
 Add the ``--user`` option if you do not have root install permissions.
 
-**Step 3:** Install the `HAllA dependencies <https://bitbucket.org/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
+**Step 3:** Install the `HAllA dependencies <https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements>`_.
 
 -------
 
@@ -92,8 +92,8 @@ Add the ``--user`` option if you do not have root install permissions.
 
 HAllA requires as input two tab-delimited text files representing two paired datasets describing the same set of samples. Download the set of two files to get started on the tutorial (click on the link then right-click on the "Save as..." option on the preview page to download the files), and in this tutorial, let's assume you save the file in Download directory (the default place usually). 
 
-* `X_16_100.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/halla/input/X_16_100.txt>`_ 
-* `Y_16_100.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/halla/input/Y_16_100.txt>`_ 
+* `X_16_100.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/X_16_100.txt>`_ 
+* `Y_16_100.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/Y_16_100.txt>`_ 
 
 These two files contain 16 normally-distributed features for 100 samples (all synthetic data). Cluster structure was spiked into each dataset, and some clusters were forced to be associated (for demonstration purposes).  
 
@@ -223,8 +223,8 @@ Here we will consider subsets of a published dataset `(Morgan et al., Genome Bio
 
 Download the paired, subsampled OTU-gene datasets:
 
-* `otu_299.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/halla/input/otu_299.txt>`_ 
-* `gene_200.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/halla/input/gene_200.txt>`_ 
+* `otu_299.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/otu_299.txt>`_ 
+* `gene_200.txt <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/gene_200.txt>`_ 
 
 Run HAllA on these datasets: ::
 

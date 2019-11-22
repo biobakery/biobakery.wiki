@@ -47,7 +47,7 @@ _____________________
 
 The Biobakery image is a basic, Ubuntu 12.04 desktop virtualbox image.
 It comes pre-installed with an ever-growing set of pre-installed
-`tools <https://bitbucket.org/biobakery/biobakery/wiki/Home>`_.
+`tools <https://github.com/biobakery/biobakery/wiki/Home>`_.
 
 
 

@@ -4,8 +4,8 @@
 
 `StrainPhlA2n <https://bitbucket.org/biobakery/metaphlan2/wiki/StrainPhlAn2>`_ is a tool for strain-level resolution of species across large sample sets, based on single nucleotide polymorphisms (SNPs) within conserved and unique species marker genes. The first step in the StrainPhlAn workflow is to run `MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_.
 
-* For information on the first generation of StrainPhlAn, see the `StrainPhlAn1 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/strainphlan>`_.
-* For information on MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_.
+* For information on the first generation of StrainPhlAn, see the `StrainPhlAn1 tutorial <https://github.com/biobakery/biobakery/wiki/strainphlan>`_.
+* For information on MetaPhlAn2, see the `MetaPhlAn2 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_.
 * Please direct questions to the `StrainPhlAn and MetaPhlAn2 Google Group <http://groups.google.com/forum/#!forum/metaphlan-users>`_ and subscribe to receive news.
 * For additional information, see the `StrainPhlAn2 User Manual <https://bitbucket.org/biobakery/metaphlan2/wiki/strainphlan2>`_.
 
@@ -51,7 +51,7 @@ The following figure shows the workflow of StrainPhlAn.
 **With MetaPhlAn2**
 .............
 
-StrainPhlan2 must be installed with MetaPhlan2. You can found the installation instructions `here <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_.
+StrainPhlan2 must be installed with MetaPhlan2. You can found the installation instructions `here <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_.
 
 
 -------

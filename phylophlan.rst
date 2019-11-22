@@ -28,7 +28,7 @@ We provide support for PhyloPhlAn users. Please join our `Google group <http://g
 
 **1. Install**
 ---------------
-PhyloPhlAn can be run from a Docker image. Please note, if you are using bioBakery (Vagrant VM) you do not need to install PhyloPhlAn because the tool and its dependencies are already installed (at ``$HOME/phylophlan/``). However, you will need to install the dependency ``USEARCH (v5.2.32)`` which requires a license. Follow the commands in the instructions to install `bioBakery dependencies that require licences <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
+PhyloPhlAn can be run from a Docker image. Please note, if you are using bioBakery (Vagrant VM) you do not need to install PhyloPhlAn because the tool and its dependencies are already installed (at ``$HOME/phylophlan/``). However, you will need to install the dependency ``USEARCH (v5.2.32)`` which requires a license. Follow the commands in the instructions to install `bioBakery dependencies that require licences <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies>`_.
 
 Install with Docker: ``$ docker run -it biobakery/phylophlan bash`` 
 

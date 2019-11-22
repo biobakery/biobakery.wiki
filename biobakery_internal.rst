@@ -50,7 +50,7 @@ To add a new tool, follow these steps:
 
    c. Push your changes to the repository.
 
-5. `Add a demo for the tool to biobakery demos <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_internal#rst-header-add-a-new-demo>`_.
+5. `Add a demo for the tool to biobakery demos <https://github.com/biobakery/biobakery/wiki/biobakery_internal#rst-header-add-a-new-demo>`_.
 
    a. It is important you add a new demo for your new tool as these demos are used to test that your new tool is installed and running with out errors on the bioBakery box and Google Cloud images.
 
@@ -61,9 +61,9 @@ To add a new tool, follow these steps:
 
 The bioBakery start up scripts download and install the bioBakery box hosted by Atlas. 
 
-To build and upload a new version of the box, use the instructions that follow. If you need to update the packages included in the box, first update the box provisioning scripts. See the section on `provisioning <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_internal#rst-header-provisioning-scripts>`_ for more information.
+To build and upload a new version of the box, use the instructions that follow. If you need to update the packages included in the box, first update the box provisioning scripts. See the section on `provisioning <https://github.com/biobakery/biobakery/wiki/biobakery_internal#rst-header-provisioning-scripts>`_ for more information.
 
-1. `Build a new GUI bioBakery box <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-with-a-gui>`_
+1. `Build a new GUI bioBakery box <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-with-a-gui>`_
   
    a. When the box is built the latest version of the bioBakery tool suite will be installed. This will include the latest versions of all of the bioBakery tools.
 
@@ -111,7 +111,7 @@ The second script is specific to the type of box you are trying to build. For ex
 
 The public Google Cloud image is hosted in the hutlab biobakery bucket. Follow these instructions to add a new public image to the bucket. 
 
-1. `Build a new bioBakery Google Cloud instance <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-google-cloud>`_
+1. `Build a new bioBakery Google Cloud instance <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-google-cloud>`_
 
    a. **SKIP** the step that installs tools with licenses.
 
@@ -159,9 +159,9 @@ The public Google Cloud image is hosted in the hutlab biobakery bucket. Follow t
 
 10. Go to ``Storage -> Browser -> biobakery_bucket`` and click on the link to make the new image public
 
-11. Follow the `basic user instructions to run bioBakery in Google Cloud <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud>`_ to create a new instance.
+11. Follow the `basic user instructions to run bioBakery in Google Cloud <https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud>`_ to create a new instance.
 
-12. `Test the bioBakery install <https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced#rst-header-test-biobakery>`_.
+12. `Test the bioBakery install <https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-test-biobakery>`_.
 
 13. Delete the test instance.
 

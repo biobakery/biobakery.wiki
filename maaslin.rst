@@ -48,7 +48,7 @@ To install from source, first `download the latest version of MaAsLin <https://b
 **2. Identify associations**
 ----------------------------
 
-Once you have obtained the microbial abundance tables through `MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_ (See `MetaPhlAn2 tutorial <https://bitbucket.org/biobakery/biobakery/wiki/metaphlan2>`_ for details) or other tools, MaAsLin allows you to determine associations between the microbial abundances (or functions) and the metadata.
+Once you have obtained the microbial abundance tables through `MetaPhlAn2 <http://huttenhower.sph.harvard.edu/metaphlan2>`_ (See `MetaPhlAn2 tutorial <https://github.com/biobakery/biobakery/wiki/metaphlan2>`_ for details) or other tools, MaAsLin allows you to determine associations between the microbial abundances (or functions) and the metadata.
 
 
 **2.1 Input files**

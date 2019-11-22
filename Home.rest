@@ -33,7 +33,7 @@ This set of methods generally provide reference-based profiles of microbial comm
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1465035284-PhyloPhlAn.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/phylophlan
+   :target: https://github.com/biobakery/biobakery/wiki/phylophlan
    :align: center
    :alt: PhyloPhlAn
    :scale: 100
@@ -47,28 +47,28 @@ This set of methods generally provide reference-based profiles of microbial comm
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1688137420-ShortBRED.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/shortbred
+   :target: https://github.com/biobakery/biobakery/wiki/shortbred
    :align: center
    :alt: ShortBRED
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/4233159523-PPANINI.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/ppanini
+   :target: https://github.com/biobakery/biobakery/wiki/ppanini
    :align: center
    :alt: PPANINI
    :scale: 100
    :height: 100
    
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/878015430-StrainPhlAn.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/strainphlan
+   :target: https://github.com/biobakery/biobakery/wiki/strainphlan
    :align: center
    :alt: StrainPhlAn
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1978093036-MelonnPan.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/melonnpan
+   :target: https://github.com/biobakery/biobakery/wiki/melonnpan
    :align: center
    :alt: MelonnPan
    :scale: 100
@@ -101,21 +101,21 @@ The methods in this section generally provide quantitative models for interpreti
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3539496555-CCREPE.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/ccrepe
+   :target: https://github.com/biobakery/biobakery/wiki/ccrepe
    :align: center
    :alt: CCREPE
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/2196154061-LEfSe.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/lefse
+   :target: https://github.com/biobakery/biobakery/wiki/lefse
    :align: center
    :alt: LEfSe
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/2350879162-MaAsLin.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/maaslin
+   :target: https://github.com/biobakery/biobakery/wiki/maaslin
    :align: center
    :alt: MaAsLin
    :scale: 100
@@ -129,21 +129,21 @@ The methods in this section generally provide quantitative models for interpreti
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/255233476-MicroPITA.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/micropita
+   :target: https://github.com/biobakery/biobakery/wiki/micropita
    :align: center
    :alt: microPITA
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3488299857-SparseDOSSA.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/SparseDOSSA
+   :target: https://github.com/biobakery/biobakery/wiki/SparseDOSSA
    :align: center
    :alt: SparseDOSSA
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1871766089-BAnOCC.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/banocc
+   :target: https://github.com/biobakery/biobakery/wiki/banocc
    :align: center
    :alt: BAN
    :scale: 100
@@ -156,7 +156,7 @@ The methods in this section generally provide quantitative models for interpreti
 ------------------
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3212034723-GraPhlAn.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/graphlan
+   :target: https://github.com/biobakery/biobakery/wiki/graphlan
    :align: center
    :alt: GraPhlAn
    :scale: 100
@@ -164,21 +164,21 @@ The methods in this section generally provide quantitative models for interpreti
 
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3968267398-KneadData.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/kneaddata
+   :target: https://github.com/biobakery/biobakery/wiki/kneaddata
    :align: center
    :alt: KneadData
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/1668386270-AnADAMA.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/anadama2
+   :target: https://github.com/biobakery/biobakery/wiki/anadama2
    :align: center
    :alt: AnADAMA
    :scale: 100
    :height: 100
 
 .. image:: https://github.com/biobakery/biobakery/blob/master/images/3531676205-workflows.png
-   :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_workflows
+   :target: https://github.com/biobakery/biobakery/wiki/biobakery_workflows
    :align: center
    :alt: workflows
    :scale: 100
