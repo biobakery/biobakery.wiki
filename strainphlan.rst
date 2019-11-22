@@ -20,7 +20,7 @@
 
 The following figure shows the workflow of StrainPhlAn.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2560115261-StrainPhlAn.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png
    :alt: StrainPhlAn.png
    :target: ttps://bitbucket.org/repo/49y6o9/images/2560115261-StrainPhlAn.png
    :height: 300
@@ -270,7 +270,7 @@ In your browser, go to the `ETE Toolkit Phylogenetic tree viewer <http://etetool
 The tree generated will appear as follows:
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4126480391-Screenshot%20from%202016-07-27%2010-24-05.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4126480391-Screenshot%20from%202016-07-27%2010-24-05.png
 
 **Visualization with GraPhlAn**
 ............
@@ -296,7 +296,7 @@ Next provide the tree with metadata to create a dendrogram. ::
 The resulting image is shown below:
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2787151956-Screenshot%20from%202016-08-02%2010-34-29.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2787151956-Screenshot%20from%202016-08-02%2010-34-29.png
 
 **Visualization with ggtree**
 ..........
@@ -320,12 +320,12 @@ Run the following command, to generate two dendrograms, providing the output fil
 The dendrograms created will look like the following images: 
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3704099652-strainphlan_tree_1.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3704099652-strainphlan_tree_1.png
 
 Here we are decorating the dendrogram with subject ID metadata. Notice that the two samples from subject ID13530241 have identical strains, without any SNPs between them.  While this can be a true observation of phylogenetic relatedness, in this case it is an artifact of subsampling. The input files for this tutorial were subsampled to approximately 2,000 reads per file. The scale bar at the bottom of the dendrogram shows the units of branch length; i.e. the number of nucleotide substitutions per site. 
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1322382356-strainphlan_tree_2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1322382356-strainphlan_tree_2.png
 
 The second dendrogram is also decorated with a slice of the multiple sequence alignment of unique gene marker sequences, where colors in the alignment reveal SNPs.
 
@@ -350,7 +350,7 @@ When prompted for output file, press the ``Enter`` key to accept the default nam
 If you open the distmat output file in a text editor, you should see something like this:
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2475940934-snapshot_esiraeum_distmat.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2475940934-snapshot_esiraeum_distmat.png
    :alt: snapshot_esiraeum_distmat.png
 
 You can download the distance matrix file from this link: `s__eubacterium_siraeum.distmat <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/strainphlan/output/s__eubacterium_siraeum.distmat>`_
@@ -371,7 +371,7 @@ Now run the following command to generate an ordination plot from the distance m
 The plot created will look like that below: 
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3010390286-strainphlan_ordination.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3010390286-strainphlan_ordination.png
    :alt: strainphlan_ordination.png
 
 Notice again that, as in the dendrograms above, the two samples from subject ID13530241 have identical strains, without any SNPs between them and are hence overlaid one on top of the other in the ordination. 

@@ -18,7 +18,7 @@ We provide support for PPANINI users via our `Google group <https://groups.googl
 
 
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1523954696-PPANINI.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1523954696-PPANINI.png
    :alt: PPANINI.png
 
 ----------------
@@ -209,7 +209,7 @@ To plot a summary of the gene characterization in the sample community.
 Which yields:
 
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3298986167-ppanini_barplot.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3298986167-ppanini_barplot.png
    :alt: ppanini_barplot.png
 
 

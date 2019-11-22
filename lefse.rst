@@ -19,9 +19,9 @@ We provide support for LEfSe users. Please join our `Google group <https://group
 
 The following figure shows LEfSe's workflow.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2985856989-LEfSe.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2985856989-LEfSe.png
    :alt: LEfSe.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2985856989-LEfSe.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2985856989-LEfSe.png
    :height: 300
    :scale: 100
 
@@ -36,48 +36,48 @@ For the purpose of this tutorial we will be using a sample input file (`hmp_smal
 * Go to the Huttenhower Galaxy Server: `http://huttenhower.sph.harvard.edu/galaxy/ <http://huttenhower.sph.harvard.edu/galaxy/>`_
 * Click on the ``Get Data -> Upload File`` link on the left pane and upload the demo file (`hmp_small_aerobiosis.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt>`_). You can do this by clicking on the ``Browse`` button, selecting the demo file, and then pressing the ``Start`` button. Select the format ``tabular``.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
 
 * Click on the ``LEfSe -> Format Data for LEfSe`` link on the left pane, and select the specific rows for Class, Subclass and Subjects in your file, and press the ``Execute`` button as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2001597285-format_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2001597285-format_lefse_graphlan.png
    :alt: format_lefse_graphlan.png
    :height: 300
    :scale: 100
 
 * Click on the ``LEfSe -> LDA Effect Size (LEfSe)`` link on the left pane, and select parameter values according to your analysis requirements. Press ``Execute``, when done.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1973367308-lda_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1973367308-lda_lefse_graphlan.png
    :alt: lda_lefse_graphlan.png
    :height: 300
    :scale: 100
 
 * Once complete, you may now plot the LEfSe results, by click on the ``LEfSe -> Plot LEfSe Results`` link on the left pane, and press the ``Execute`` button as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2471592795-plot_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2471592795-plot_lefse_graphlan.png
    :alt: plot_lefse_graphlan.png
    :height: 300
    :scale: 100
 
 * This will produce a figure, that will look like as shown below (To visualize the figure in the browser, click on the ``Eye`` symbol against the resulting output in the right pane).
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2404748873-plotii_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2404748873-plotii_lefse_graphlan.png
    :alt: plotii_lefse_graphlan.png
    :height: 300
    :scale: 100
 
 * To plot a cladogram of your results, you may click on the ``Plot Cladogram`` link on the left pane, and press the ``Execute`` button when ready.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1957816832-clad_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1957816832-clad_lefse_graphlan.png
    :alt: clad_lefse_graphlan.png
    :height: 300
    :scale: 100
 
 * This action will produce a cladogram, as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4022640217-cladii_lefse_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4022640217-cladii_lefse_graphlan.png
    :alt: cladii_lefse_graphlan.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/4022640217-cladii_lefse_graphlan.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/4022640217-cladii_lefse_graphlan.png
    :height: 300
    :scale: 100
 
@@ -126,9 +126,9 @@ To visualize the results, LEfSe provides a couple of options. For all the option
 
 * This will produce a figure as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4185706318-hmp_aerobiosis_small.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4185706318-hmp_aerobiosis_small.png
    :alt: hmp_aerobiosis_small.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/4185706318-hmp_aerobiosis_small.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/4185706318-hmp_aerobiosis_small.png
    :height: 300
    :scale: 100
 
@@ -140,9 +140,9 @@ To visualize the results, LEfSe provides a couple of options. For all the option
 
 * The resulting figure is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2429145998-hmp_aerobiosis_small.cladogram.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2429145998-hmp_aerobiosis_small.cladogram.png
    :alt: hmp_aerobiosis_small.cladogram.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2429145998-hmp_aerobiosis_small.cladogram.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2429145998-hmp_aerobiosis_small.cladogram.png
    :height: 300
    :scale: 80
 

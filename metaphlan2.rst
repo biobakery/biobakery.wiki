@@ -23,9 +23,9 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 
 The basic steps of MetaPhlAn2 are:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2526749054-MetaPhlAn2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png
    :alt: MetaPhlAn2.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2526749054-MetaPhlAn2.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png
    :height: 300
    :scale: 100
 ----------
@@ -68,7 +68,7 @@ Alternatively, you can manually install MetaPhlAn2 from source and then manually
     $ ls
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2259139385-Meta_Source.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2259139385-Meta_Source.png
    :alt: Meta_Source.png
 
 **Step 2:** Add all of the scripts to your PATH:
@@ -107,7 +107,7 @@ MetaPhlAn2 accepts metagenomic sequence in several formats, including ``.fasta``
 To see all the input formats type ``metaphlan2.py -h | less``. Use the arrow key to move up and down. Type ``q`` to quit back to the prompt.
     
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/243670473-Metaphlan_help.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/243670473-Metaphlan_help.png
    :alt: Metaphlan_help.png
 
 ----
@@ -182,7 +182,7 @@ Alignments are listed one per line in tab-separated columns of read and referenc
     $ less -S SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1333151900-Run1_Metaphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1333151900-Run1_Metaphlan.png
    :alt: Run1_Metaphlan.png
 
 **File 2:** `SRS014476-Supragingival_plaque_profile.txt <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/metaphlan2/output/SRS014476-Supragingival_plaque_profile.txt>`_
@@ -194,7 +194,7 @@ Organism abundances are listed one clade per line, tab-separated from the clade'
     $ less -S SRS014476-Supragingival_plaque_profile.txt
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3643370717-MetaphLan_Output2.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3643370717-MetaphLan_Output2.png
    :alt: MetaphLan_Output2.png
 
 The first column lists clades, ranging from taxonomic kingdoms (Bacteria, Archaea, etc.) through species.  The taxonomic level of each clade is prefixed to indicate its level: ``Kingdom: k__, Phylum: p__, Class: c__, Order: o__, Family: f__, Genus: g__, Species: s__``.  Since sequence-based profiling is relative and does not provide absolute cellular abundance measures, clades are hierarchically summed.  Each level will sum to 100%; that is, the sum of all kindom-level clades is 100%, the sum of all genus-level clades (including unclassified) is also 100%, and so forth.  OTU equivalents can be extracted by using only the species-level ``s__`` clades from this file (again, making sure to include clades unclassified at this level).
@@ -268,7 +268,7 @@ The resulting table can be opened in Excel, any gene expression analysis program
     $ less -S merged_abundance_table.txt
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/6630472-Screenshot%20from%202016-07-11%2016-35-07.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/6630472-Screenshot%20from%202016-07-11%2016-35-07.png
 
 ----
 
@@ -410,12 +410,12 @@ The generated cladogram (`merged_abundance.png <https://bitbucket.org/biobakery/
 The annotation (`merged_abundance_annot.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance_annot.png>`_ ) should be:
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/522880068-Screenshot%20from%202016-07-11%2017-10-49.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/522880068-Screenshot%20from%202016-07-11%2017-10-49.png
 
 And the legend (`merged_abundance_legend.png <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/graphlan/output/merged_abundance_legend.png>`_ ) is:
 
 |
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3082487950-Screenshot%20from%202016-07-11%2017-11-31.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3082487950-Screenshot%20from%202016-07-11%2017-11-31.png
 
 As above, if you generated these images on your local computer, open them by simply double clicking.  If you're using a server with only a terminal interface, transfer the file locally first using a tool like ``scp``. If you're using a server with a graphical interface, you can open the file using a command like ``see merged_abundance.png``).
 

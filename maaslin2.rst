@@ -22,7 +22,7 @@ Please join our `Google group <https://groups.google.com/forum/#!forum/maaslin-u
 
 The following figure shows the workflow for MaAsLin2.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2617889585-maaslin2_flow_figure.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2617889585-maaslin2_flow_figure.png
    :alt: maaslin2_flow_figure.png
 
 ----
@@ -113,7 +113,7 @@ For this tutorial, we'll use a taxonomic profile that's been lightly edited from
 
 If you open up this file in a spreadsheet editor like Excel, you should see:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1582102335-ibdmdb_taxa_week0_cleaned_edits.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1582102335-ibdmdb_taxa_week0_cleaned_edits.png
    :alt: ibdmdb_taxa_week0_cleaned_edits.png
 
 In order to load this into an R data frame, place the file in a folder called ``input`` in your working directory (or use the MaAsLin2 demo folder), and run::
@@ -241,7 +241,7 @@ _____________________________
 
 MaAsLin2 saves the coefficient values (effect sizes), p-values, and FDR-corrected q-values, along with a small amount of diagnostic information, in the `significant_results.tsv<https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/significant_results.tsv>`_ file:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3334543700-significant_results.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3334543700-significant_results.png
    :alt: significant_results.png
 
 The columns here are:
@@ -263,7 +263,7 @@ __________________________
 
 MaAsLin2 summarizes all significant associations in an overview `heatmap.pdf <https://bitbucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/maaslin2/output/heatmap.pdf>`_ that visualizes the effect sizes of coefficients by color and indicates those that reach the specified significance (FDR) threshold:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/29058215-heatmap.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/29058215-heatmap.png
    :alt: heatmap.png
 
 This heatmap is a good way to summarize an entire analysis for publication, but it's critical to inspect the data underlying each significant association to ensure that it's believable.
@@ -273,12 +273,12 @@ __________________________
 
 To do this, MaAsLin2 provides diagnostic plots that show the raw data underlying each significant feature-metadatum association. One PDF booklet is produced per metadatum (e.g. `consent_age.pdf <***>`_ or `site_name.pdf <***>`_), with one page per feature associated with that metadatum. Continuously valued metadata (such as the age at which an IBDMDB participant was consented for enrollment) are shown in scatter plots:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3659873216-consent_age.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3659873216-consent_age.png
    :alt: consent_age.png
 
 Categorical (discretely valued) metadata (such as the recruitment site of IBDMDB participants) are shown as stripcharted box plots (annotated with the sample counts within each level):
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4182669395-site_name.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4182669395-site_name.png
    :alt: name
 
 All plots are annotated with the significant coefficient (effect size) and FDR q-value.

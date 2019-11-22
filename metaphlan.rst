@@ -19,7 +19,7 @@ We provide support for MetaPhlAn users. Please join our `Google group <http://gr
 
 The following figure shows the workflow of MetaPhlAn.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2448742986-overview_metaphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2448742986-overview_metaphlan.png
    :height: 300
 
 ----------
@@ -80,7 +80,7 @@ Input Samples: Buccal mucosal(SRS063417, SRS022158, SRS052620, SRS019379), Poste
 
 * The output microbial abundance tables (tab-delimited) contain the microbial species (Column 1) and their associated relative abundances (Column 2) per sample.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1284509036-metaphlan2_out.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1284509036-metaphlan2_out.png
    :alt: metaphlan2_out.png
 
 ----
@@ -109,7 +109,7 @@ To visualize the MetaPhlAn results in the form of a heatmap, please follow the i
 
 The resulting heatmap is shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1349935560-abundance_heatmap.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1349935560-abundance_heatmap.png
      :alt: abundance_heatmap.png
      :height: 400
      :scale: 100
@@ -142,7 +142,7 @@ To visualize using the GraPhlAn bitbucket repository, please ensure that the PAT
 
 The generated cladogram is shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/76382452-merged_abundance.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/76382452-merged_abundance.png
    :alt: merged_abundance.png
 
 
@@ -157,36 +157,36 @@ You can also use the GraPhlAn Galaxy module to visualize the results. Follow the
 * *  Select the File Format as **circl**
 * * Click on the ``Execute`` button to upload the Tree, as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3445894745-graphlan_load.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3445894745-graphlan_load.png
    :alt: graphlan_load.png
 
 * Click on the ``Annotate tree`` under ``GraPhlAn`` link on the left pane
 * * From the ``Input Tree``, select the tree you uploaded (merged_abundance.tree.txt in this tutorial).
 * * From the ``Select Clade(s)`` list, select the clades you want to be displayed on the figure.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/634261406-graphlan_annotate_metaphlan_galaxy.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/634261406-graphlan_annotate_metaphlan_galaxy.png
 
 * * In the text field ``Annotation Label``, enter *
 * * From the ``Annotation Label Clade Selector`` drop-down menu, select the ``Clade and its leaf nodes`` option
 * * Click on the ``Execute`` button.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2951080268-1391247145-Screenshot%20from%202014-09-12%2011-27-22.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2951080268-1391247145-Screenshot%20from%202014-09-12%2011-27-22.png
    :alt: 1391247145-Screenshot from 2014-09-12 11-27-22.png
 
 * Click on the ``Get Data`` link on the left pane, under the ``LOAD DATA MODULE``, and upload the annotation file (merged_table.annot) as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1826634485-upload_annotation_grpahlmetaphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1826634485-upload_annotation_grpahlmetaphlan.png
    :alt: upload_annotation_grpahlmetaphlan.png
 
 * Click on the ``Add rings to the tree`` link under the GraPhlAn module on the left pane.
 * * Select the annotated tree (produced from the ``Annotate tree`` step) from the ``Input Tree`` drop-down menu, and from the ``Ring Input File`` drop-down menu, select the annotation file (merged_abundance.annot.txt) that you just uploaded, as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2527272102-addrings_metaphlan_galaxy_graphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2527272102-addrings_metaphlan_galaxy_graphlan.png
    :alt: addrings_metaphlan_galaxy_graphlan.png
 
 * Click on the ``Plot Tree`` link from the left pane, and select the result (produced from the step above), and click on the ``Execute`` button, as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1218868008-execute_graphlan_galaxy_metaphlan.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1218868008-execute_graphlan_galaxy_metaphlan.png
    :alt: execute_graphlan_galaxy_metaphlan.png
 
 The resulting image is going to be the same as shown above.

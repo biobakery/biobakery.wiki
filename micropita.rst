@@ -18,9 +18,9 @@ We provide support for microPITA users. Please join our Google group designated 
 
 The following figure shows the workflow for microPITA.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1222762766-microPITA.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png
    :alt: microPITA.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1222762766-microPITA.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png
    :height: 300
    :scale: 100
 
@@ -33,7 +33,7 @@ microPITA requires a PCL or BIOM input file. For further information on details 
 * Go to the Huttenhower Galaxy Server: `http://huttenhower.sph.harvard.edu/galaxy/ <http://huttenhower.sph.harvard.edu/galaxy/>`_
 * Click on the ``Get Data -> Upload File`` link on the left pane and upload the demo file `Test.pcl  <https://bitbucket.org/biobakery/micropita/raw/tip/input/Test.pcl>`_. You can do this by clicking on the ``Browse`` button, selecting the demo file, and then pressing the ``Start`` button. Select the format ``micropita``.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
 
 * Click on the ``microPITA -> Run`` link on the left pane.
 
@@ -42,7 +42,7 @@ microPITA requires a PCL or BIOM input file. For further information on details 
   * Select the sample selection method from the ``Select method`` drop-down menu. For this demo, select ``representative``.
   * Click on Execute
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3783979542-Screenshot%20from%202017-09-05%2018-40-14.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3783979542-Screenshot%20from%202017-09-05%2018-40-14.png
 
 The results will appear on the right pane. You may proceed with viewing it (by clicking on the Eye symbol) or downloading it on your computer (by clicking on the Save symbol). The output file will depict the samples that are representative of the survey.
 

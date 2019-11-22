@@ -33,7 +33,7 @@ Follow the instructions below to connect to your instance through your web brows
 
 The Guacamole Server log in screen is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/265032143-Screenshot%20from%202016-07-22%2017-06-21.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/265032143-Screenshot%20from%202016-07-22%2017-06-21.png
    :target: http://huttenhower.sph.harvard.edu/guacamole
 
 
@@ -43,18 +43,18 @@ The Guacamole Server log in screen is shown below.
 
 The initial Guacamole bioBakery home screen is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2028032693-Screenshot%20from%202016-07-25%2013-12-25.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2028032693-Screenshot%20from%202016-07-25%2013-12-25.png
 
 The Guacamole bioBakery home screen, after you have connected to an instance, is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3971816300-Screenshot%20from%202016-07-25%2013-14-24.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3971816300-Screenshot%20from%202016-07-25%2013-14-24.png
 
 * Double click on the name of your instance, ``provided by your instructor``, to connect to the desktop of your instance.
 * If you see the following error, "The Guacamole server is denying access to this connection because you have exhausted the limit for simultaneous connection...", you have selected an instance that is currently being used by another student. Please select ``Home`` from the options and then connect to a different instance.
 
 The bioBakery Google Cloud desktop through the Guacamole server is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3595709878-Screenshot%20from%202016-07-25%2010-54-18.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3595709878-Screenshot%20from%202016-07-25%2010-54-18.png
   :height: 400
   :width: 600
 
@@ -72,7 +72,7 @@ You can download and upload files to your instance. First connect to your instan
 
 The file transfer status box is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4095188877-Screenshot%20from%202016-07-22%2018-09-34.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4095188877-Screenshot%20from%202016-07-22%2018-09-34.png
 
 * An alternative to the drag and drop method is to upload the files from the menu
 * To upload the files from the menu follow these steps
@@ -82,7 +82,7 @@ The file transfer status box is shown below.
 
 The menu is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1704640908-Screenshot%20from%202016-07-22%2017-50-41.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1704640908-Screenshot%20from%202016-07-22%2017-50-41.png
 
 3. Click on the ``Upload Files`` button on the upper right-hand side of the menu
 4. Select the file to upload and click ``Open``
@@ -98,19 +98,19 @@ The menu is shown below.
 
 The menu is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1704640908-Screenshot%20from%202016-07-22%2017-50-41.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1704640908-Screenshot%20from%202016-07-22%2017-50-41.png
 
 3. A new menu will appear, listing the root folders on your instance
 
 The menu of root folders is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4013987295-Screenshot%20from%202016-07-22%2017-52-39.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4013987295-Screenshot%20from%202016-07-22%2017-52-39.png
 
 4. In the menu, double click on the folders to get to the folder containing the file(s) on your instance you would like to download
 
 The menu of the ``$HOME`` folder, ``/home/hutlab_public/``, is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3153672608-Screenshot%20from%202016-07-22%2018-24-48.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3153672608-Screenshot%20from%202016-07-22%2018-24-48.png
 
 5. In the menu, double click on the file(s) you would like to download
 6. A file transfer status box will appear in the lower right-hand corner listing the files you selected to download
@@ -118,7 +118,7 @@ The menu of the ``$HOME`` folder, ``/home/hutlab_public/``, is shown below.
 
 The file transfer status box with download links is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2616271791-Screenshot%20from%202016-07-22%2018-18-47.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2616271791-Screenshot%20from%202016-07-22%2018-18-47.png
 
 8. Type ``Ctrl+Alt+Shift`` to close the menu on the right side of the page and return to your desktop
 
@@ -131,7 +131,7 @@ To copy text from your computer to your bioBakery instance, first highlight and 
 
 The menu with the clipboard section is shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3105651311-Screenshot%20from%202016-08-10%2018-01-03.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3105651311-Screenshot%20from%202016-08-10%2018-01-03.png
 
 
 **How to Disconnect**
@@ -143,13 +143,13 @@ If you type ``Ctrl+Alt+Shift`` and you do not see a menu, click on the page to a
 
 The menu with the drop down selection is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3534566775-Screenshot%20from%202016-07-22%2017-31-52.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3534566775-Screenshot%20from%202016-07-22%2017-31-52.png
 
 To log out of the Guacamole server, click on the menu on the top right-hand side of the home page and select ``Logout``.
 
 The Guacamole home page menu is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/4101346292-Screenshot%20from%202016-07-22%2018-37-18.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/4101346292-Screenshot%20from%202016-07-22%2018-37-18.png
 
 -------
 
@@ -175,7 +175,7 @@ Follow the instructions below to connect to your instance through VNC Viewer.
 * If you installed Real VNC Viewer, just launch the Chrome App (or run the download) to start it.
 * The login screen for Real VNC Viewer is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2413832762-Screenshot%20from%202016-07-21%2014-03-13.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2413832762-Screenshot%20from%202016-07-21%2014-03-13.png
 
 **Step 3: Connect to the instance**
 
@@ -192,7 +192,7 @@ During the login, with Real VNC Viewer (the free version) you will see a message
 
 The bioBakery Google Cloud desktop is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1931781027-Screenshot%20from%202016-07-25%2011-00-29.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1931781027-Screenshot%20from%202016-07-25%2011-00-29.png
   :height: 450
   :width: 600
 
@@ -203,7 +203,7 @@ To disconnect from your VNC Viewer connection, click the ``X`` in the menu on th
 
 The Real VNC Viewer, Google Chrome App, menu is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2724341281-Screenshot%20from%202016-07-22%2017-40-41.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2724341281-Screenshot%20from%202016-07-22%2017-40-41.png
 
 -------
 
@@ -233,11 +233,11 @@ Follow the instructions below to connect to your instance with SSH.
 
 The Google Cloud Compute Engine/VM instances list with the ``SSH`` connect button is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3810137379-Screenshot%20from%202016-07-21%2019-15-28.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3810137379-Screenshot%20from%202016-07-21%2019-15-28.png
 
 The Google Cloud SSH terminal is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/902402808-Screenshot%20from%202016-07-21%2019-11-24.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/902402808-Screenshot%20from%202016-07-21%2019-11-24.png
 
 
 **How to Disconnect**

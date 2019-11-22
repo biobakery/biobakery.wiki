@@ -59,22 +59,22 @@ We provide support for bioBakery users. Please join the `bioBakery users google 
 
 ---------------------
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1383146924-Basic.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1383146924-Basic.png
    :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_basic
    :height: 400
    :scale: 62
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3656536415-workshop.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3656536415-workshop.png
    :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_workshop
    :height: 400
    :scale: 62
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2084484892-Advance.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2084484892-Advance.png
    :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_advanced
    :height: 400
    :scale: 62
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3249691509-Internal.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3249691509-Internal.png
    :target: https://bitbucket.org/biobakery/biobakery/wiki/biobakery_internal
    :height: 400
    :scale: 62

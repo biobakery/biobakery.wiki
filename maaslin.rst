@@ -18,9 +18,9 @@ We provide support for MaAsLin users. Please join our `Google group <https://gro
 
 The following figure shows the workflow for MaAsLin.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/837923134-MaAsLin.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png
    :alt: MaAsLin.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/837923134-MaAsLin.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png
    :height: 300
    :scale: 100
   
@@ -217,7 +217,7 @@ Running the demo input files will generate a pair of analysis files for the STSi
 
 The corresponding pdf file of plots includes only those taxa which pass the significance threshold. An example plot from the demo output set is shown below.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1617609270-Screenshot%20from%202018-04-09%2018-27-16.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1617609270-Screenshot%20from%202018-04-09%2018-27-16.png
 
 **2.3.2 Log**
 ~~~~~~~~~~~~~
@@ -335,7 +335,7 @@ Once you have your feature table with metadata ready, you can run it through MaA
 * Go to the Huttenhower Galaxy Server: `http://huttenhower.sph.harvard.edu/galaxy/ <http://huttenhower.sph.harvard.edu/galaxy/>`_.
 * Click on the ``Get Data -> Upload File`` link on the left pane and upload the demo file `maaslin_demo2.pcl <https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/maaslin_demo2.pcl>`_. You can do this by clicking on the ``Browse`` button, selecting the demo file, and then pressing the ``Start`` button. Select format ``tabular``.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3266810747-Screenshot%20from%202017-09-01%2018-41-15.png
 
 * Click on the ``MaAsLin`` link on the left pane.
 
@@ -343,6 +343,6 @@ Once you have your feature table with metadata ready, you can run it through MaA
   * Specify the last metadata row in the sample, after which the microbial species are listed (this is Weight in our sample dataset).
   * Click on Execute
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2497207550-Screenshot%20from%202017-09-05%2017-58-38.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2497207550-Screenshot%20from%202017-09-05%2017-58-38.png
 
 The results will appear on the right pane. You may proceed with viewing it (by clicking on the Eye symbol) or downloading it on your computer (by clicking on the Save symbol).

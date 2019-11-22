@@ -57,8 +57,8 @@ This process may take some time (~1.5 hours) depending on your machine and netwo
 
 Once the process is complete, a window will automatically launch displaying bioBakery as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1943734345-home%20page.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1943734345-home%20page.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1943734345-home%20page.png
    :height: 700
    :scale: 50
 
@@ -109,33 +109,33 @@ To see the list of shared folders with bioBakery follow the instructions below:
 
 * Open ``VirtualBox``. *You will see the bioBakery virtual image listed on the left pane. The name may vary. (The format is that it starts from the folder name that it is installed in. So in our case, the name will be vagrant_…)*. 
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3275429623-vbox%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png
    :alt: vbox home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3275429623-vbox%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png
    :height: 700
    :scale: 50
 
 
 * Click on the name of the bioBakery virtual image: *vagrant_…*, and click on ``Settings`` on the top pane.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
    :height: 700
    :scale: 50
 
 * Click on the Shared folders icon
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1526383854-shared%20folder%20local.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png
    :alt: shared folder local.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1526383854-shared%20folder%20local.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png
    :height: 700
    :scale: 50
 
 * The list will show the folder shared from your local computer (red), and the folder that it is on the bioBakery (blue).
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/748530968-folder%20listed%20now.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png
    :alt: folder listed now.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/748530968-folder%20listed%20now.png 
+   :target: https://github.com/biobakery/biobakery/blob/master/images/748530968-folder%20listed%20now.png 
    :height: 700
    :scale: 50
 
@@ -148,36 +148,36 @@ You may choose to share more folders with bioBakery for easy access of the exist
 
 * Open ``VirtualBox``
   *You will see the bioBakery virtual image listed on the left pane. The name may vary. *(The format is that it starts from the folder name that it is installed in. So in our case, the name will be vagrant_...)*. 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/3275429623-vbox%20home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/3275429623-vbox%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/3275429623-vbox%20home.png
    :height: 700
    :scale: 50
  
 * Click on the name of the bioBakery virtual image: *vagrant_…*, and click on ``Settings`` on the top pane.
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
    :height: 700
    :scale: 50
 
 * Click on the Shared folders icon
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1526383854-shared%20folder%20local.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1526383854-shared%20folder%20local.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1526383854-shared%20folder%20local.png
    :height: 700
    :scale: 50
 
 * Click on the Add folder icon on the right pane (folder icon with the ``+`` sign).
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2770651638-add%20folder%20highlighted.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png
    :alt: add folder highlighted.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2770651638-add%20folder%20highlighted.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2770651638-add%20folder%20highlighted.png
    :height: 700
    :scale: 50
 
 * Select the folder you would like to share with bioBakery, by clicking on the icon at the end of the field and selecting the folder as shown below:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/528726481-add%20folder%201.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/528726481-add%20folder%201.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png
    :height: 700
    :scale: 50
 
@@ -185,16 +185,16 @@ You may choose to share more folders with bioBakery for easy access of the exist
 * * Make sure the ``Auto-mount`` checkbox is checked.
 * * Press ``OK``
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2830427497-add%20folder%202-3.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2830427497-add%20folder%202-3.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png
    :height: 700
    :scale: 50
 
 * Once added, the folder will show up in the list of shared folders for bioBakery:
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/2955486071-folder%20listed%20now%20(1).png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png
    :alt: folder listed now (1).png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/2955486071-folder%20listed%20now%20(1).png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/2955486071-folder%20listed%20now%20(1).png
    :height: 700
    :scale: 50
 
@@ -205,30 +205,30 @@ Now you should have access to all the files in the folder you added every time y
 
 * Open ``VirtualBox``
   *You will see the bioBakery virtual image listed on the left pane. The name may vary. (The format is that it starts from the folder name that it is installed in. So in our case, the name will be vagrant_...)*. 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
    :height: 700
    :scale: 50
 
 * Click on the name of the bioBakery virtual image: *vagrant_…*, and click on ``Settings`` on the top pane.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1421664103-settings%20home.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1421664103-settings%20home.png
    :height: 700
    :scale: 50
 
 * Click on the Shared folders icon
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/439037540-shared%20folders%20icon.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/439037540-shared%20folders%20icon.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/439037540-shared%20folders%20icon.png
    :height: 700
    :scale: 50
 
 * Select the folder you would like to delete from being shared with bioBakery, and click on the ``Remove folder`` icon on the right pane.
 
-.. image:: https://github.com/biobakery/biobakery/blob/master/images/images/1836723032-remove%20folder.png
+.. image:: https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png
    :alt: remove folder.png
-   :target: https://github.com/biobakery/biobakery/blob/master/images/images/1836723032-remove%20folder.png
+   :target: https://github.com/biobakery/biobakery/blob/master/images/1836723032-remove%20folder.png
    :height: 700
    :scale: 50
 
