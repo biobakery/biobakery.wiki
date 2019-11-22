@@ -10,21 +10,20 @@ environment.
 
 Table of Contents
 
-- [**1. Install bioBakery (Manually)**](#--1-install-biobakery--manually---)
-- [**1. Install bioBakery (Manually)**](#--1-install-biobakery--manually----1)
-- [**2. Build bioBakery (Local Install)**](#--2-build-biobakery--local-install---)
-  * [**2.1. Build bioBakery with a GUI**](#--21-build-biobakery-with-a-gui--)
-  * [**2.2. Build bioBakery without a GUI**](#--22-build-biobakery-without-a-gui--)
-  * [**2.3. Running and Stopping bioBakery**](#--23-running-and-stopping-biobakery--)
-- [**3. Shared folders**](#--3-shared-folders--)
-  * [**3.1. Adding shared folders**](#--31-adding-shared-folders--)
-  * [**3.2. Deleting shared folders**](#--32-deleting-shared-folders--)
-- [**4. bioBakery Memory Allocation**](#--4-biobakery-memory-allocation--)
-- [**5. Build bioBakery (Google Cloud)**](#--5-build-biobakery--google-cloud---)
-- [**6. Installing individual bioBakery tools**](#--6-installing-individual-biobakery-tools--)
-  * [**6.1 Install with Conda**](#--61-install-with-conda--)
-  * [**6.2 Install with Docker**](#--62-install-with-docker--)
-- [**7. Test bioBakery**](#--7-test-biobakery--)
+- [**1. Install bioBakery (Manually)**](#1-install-biobakery--manually)
+- [**2. Build bioBakery (Local Install)**](#2-build-biobakery-local-install)
+  * [**2.1. Build bioBakery with a GUI**](#21-build-biobakery-with-a-gui)
+  * [**2.2. Build bioBakery without a GUI**](#22-build-biobakery-without-a-gui)
+  * [**2.3. Running and Stopping bioBakery**](#23-running-and-stopping-biobakery)
+- [**3. Shared folders**](#3-shared-folders)
+  * [**3.1. Adding shared folders**](#31-adding-shared-folders)
+  * [**3.2. Deleting shared folders**](#32-deleting-shared-folders)
+- [**4. bioBakery Memory Allocation**](#4-biobakery-memory-allocation)
+- [**5. Build bioBakery (Google Cloud)**](#5-build-biobakery-google-cloud)
+- [**6. Installing individual bioBakery tools**](#6-installing-individual-biobakery-tools)
+  * [**6.1 Install with Conda**](#61-install-with-conda)
+  * [**6.2 Install with Docker**](#62-install-with-docker)
+- [**7. Test bioBakery**](#7-test-biobakery)
 
 ------------------------------------------------------------------------
 

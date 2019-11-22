@@ -14,10 +14,10 @@ to join the group or to post any questions directly by emailing
 
 Table of Contents
 
-- [**Overview**](#--overview--)
-- [**1. Setup**](#--1-setup--)
-  * [**1.1 Requirements**](#--11-requirements--)
-  * [**1.2 Installation**](#--12-installation--)
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
 
 ------------------------------------------------------------------------
 
