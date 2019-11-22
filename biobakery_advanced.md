@@ -167,7 +167,7 @@ bioBakery please follow the instructions below:
 
 \* Open `VirtualBox`
 
-:   *You will see the bioBakery virtual image listed on the left pane.
+   *You will see the bioBakery virtual image listed on the left pane.
     The name may vary.*(The format is that it starts from the folder
     name that it is installed in. So in our case, the name will be
     vagrant\_)\*.
@@ -194,9 +194,7 @@ click on `Settings` on the top pane.
 
 [![image](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png)](https://github.com/biobakery/biobakery/blob/master/images/528726481-add%20folder%201.png)
 
--   Select the appropriate folder
--   \* Make sure the `Auto-mount` checkbox is checked.
--   -   Press `OK`
+-   Select the appropriate folder. Make sure the `Auto-mount` checkbox is checked. Now press `OK`.
 
 [![image](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png)](https://github.com/biobakery/biobakery/blob/master/images/2830427497-add%20folder%202-3.png)
 
@@ -214,7 +212,7 @@ Folders&gt;&gt;Computer&gt;&gt;media.
 
 \* Open `VirtualBox`
 
-:   *You will see the bioBakery virtual image listed on the left pane.
+   *You will see the bioBakery virtual image listed on the left pane.
     The name may vary. (The format is that it starts from the folder
     name that it is installed in. So in our case, the name will be
     vagrant\_...)*.
