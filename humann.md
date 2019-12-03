@@ -19,18 +19,30 @@ google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. HUMAnN (bitbucket)**](#1-humann--bitbucket)
+  * [**1.1 Input**](#11-input)
+  * [**1.2 Running HUMAnN**](#12-running-humann)
+- [**2. Visualization using GraPhlAn**](#2-visualization-using-graphlan)
+  * [**2.1 Using GraPhlAn package (bitbucket)**](#21-using-graphlan-package--bitbucket)
+  * [**2.2 Using GraPhlAn module (Galaxy)**](#22-using-graphlan-module--galaxy)
+- [**3. Further analysis**](#3-further-analysis)
+  * [**3.1 Using MaAsLin**](#31-using-maaslin)
+  * [**3.2 Using LEfSe**](#32-using-lefse)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
 **Overview**
 ------------
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/3097442220-humann_overview.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3097442220-humann_overview.png)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/3097442220-humann_overview.png)](https://github.com/biobakery/biobakery/blob/master/images/3097442220-humann_overview.png)
 
 ------------------------------------------------------------------------
 
-**1. HUMAnN (bitbucket)**
+## **1. HUMAnN (bitbucket)**
 -------------------------
 
 Please refer to the [HUMAnN
@@ -133,9 +145,9 @@ tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 
 ------------------------------------------------------------------------
 
-**3. Further analysis** ----------------------
+## **3. Further analysis**
 
-**3.1 Using MaAsLin** ..................
+### **3.1 Using MaAsLin**
 
 -   *Modifications*
 -   \* Select a file from the HUMAnN output folder (named
@@ -148,7 +160,7 @@ For instructions on how to use
 module](http://huttenhower.sph.harvard.edu/maaslin), please refer to the
 [MaAsLin tutorial](https://github.com/biobakery/biobakery/wiki/maaslin)
 
-**3.2 Using LEfSe** ..................
+### **3.2 Using LEfSe**
 
 -   **Modifications**
 -   \* Select a file from the HUMAnN output folder (named
@@ -202,5 +214,7 @@ module](http://huttenhower.sph.harvard.edu/galaxy), please refer to the
 
 ------------------------------------------------------------------------
 
-**Notes** ------For more information please refer to the [HUMAnN
+## **Notes**
+
+For more information please refer to the [HUMAnN
 Documentation](http://bitbucket.org/biobakery/humann).
