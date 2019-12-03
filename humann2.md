@@ -65,7 +65,7 @@ Table of contents
 **Overview**
 ------------
 
-[![HUMAnN2.png](https://github.com/biobakery/biobakery/blob/master/images/3513439921-HUMAnN2.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3513439921-HUMAnN2.png)
+[![HUMAnN2.png](https://github.com/biobakery/biobakery/blob/master/images/3513439921-HUMAnN2.png)](https://github.com/biobakery/biobakery/blob/master/images/3513439921-HUMAnN2.png)
 
 ------------------------------------------------------------------------
 
@@ -943,7 +943,6 @@ environment.) :
 
 | .. image::
 <https://github.com/biobakery/biobakery/blob/master/images/2394490026-plot1.png>
-:alt: plot1.png :height: 400px
 
 Not terribly informative... Let's try adding a "sort" on the summed
 stratified abundance:
