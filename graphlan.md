@@ -19,7 +19,12 @@ questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. GraPhlAn (Galaxy module)**](#1-graphlan--galaxy-module)
+- [**2. GraPhlAn (Conda/Docker/VM)**](#2-graphlan--conda-docker-vm)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
@@ -32,7 +37,7 @@ The following figure shows the workflow of GraPhlAn.
 
 ------------------------------------------------------------------------
 
-**1. GraPhlAn (Galaxy module)**
+## **1. GraPhlAn (Galaxy module)**
 -------------------------------
 
 For information about the input formats, and further options, please
@@ -118,7 +123,7 @@ documentation](https://bitbucket.org/nsegata/graphlan/wiki/Home).
 
 ------------------------------------------------------------------------
 
-**2. GraPhlAn (Conda/Docker/VM)** ----------------------------
+## **2. GraPhlAn (Conda/Docker/VM)**
 
 GraPhlAn can be installed with Conda or run from a Docker image. Please
 note, if you are using bioBakery (Vagrant VM or cloud) you do not need
@@ -157,7 +162,7 @@ PM.png](https://github.com/biobakery/biobakery/blob/master/images/2015921164-Scr
 
 ------------------------------------------------------------------------
 
-**Notes**
+## **Notes**
 ---------
 
 For further information about manipulating the output, other input
