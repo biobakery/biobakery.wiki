@@ -1,4 +1,5 @@
-**KneadData Tutorial** ===================
+**KneadData Tutorial** 
+===================
 
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is a tool
 designed to perform quality control on metagenomic sequencing data,
@@ -10,10 +11,6 @@ sequences, or other user-defined sources.
 We provide support for KneadData users. Please report any issues on the
 [KneadData Issues
 page](http://bitbucket.org/biobakery/kneaddata/issues).
-
-------------------------------------------------------------------------
-
-[TOC]
 
 ------------------------------------------------------------------------
 
