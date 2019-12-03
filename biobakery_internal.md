@@ -9,59 +9,27 @@ we add new tools and release new images.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**1. Add a new tool**](#1-add-a-new-tool)
+- [**2. Add a new public Atlas Vagrant box**](#2-add-a-new-public-atlas-vagrant-box)
+- [**2.2. Provisioning scripts**](#22-provisioning-scripts)
+- [**3. Add a new public Google Cloud image**](#3-add-a-new-public-google-cloud-image)
+- [**4. Add a new demo**](#4-add-a-new-demo)
+- [**5. Set up for a workshop**](#5-set-up-for-a-workshop)
 
 ------------------------------------------------------------------------
 
 **1. Add a new tool**
 ---------------------
 
-Each bioBakery tool has its own Homebrew formula. There is also a
-bioBakery tool suite formula that will install all of the bioBakery tool
-formulas.
+Each bioBakery tool has its own conda recipe and Docker image. All tools are also included in the biobakery VM and cloud images.
 
-To add a new tool, follow these steps:
+To add a new tool to the biobakery public release repositories, follow these steps:
 
-1.  Write a Homebrew formula for your tool
-    a.  The Homebrew formula is a ruby script named newtool.rb (if your
-        tool is named "newtool").
-    b.  Refer to
-        [halla.rb](https://github.com/biobakery/homebrew-biobakery/blob/master/halla.rb)
-        as an example formula for a python package.
-    c.  Refer to
-        [maaslin.rb](https://github.com/biobakery/homebrew-biobakery/blob/master/maaslin.rb)
-        as an example formula for an R package with a command line
-        interface.
-2.  Test your formula
-    a.  Run `$ brew install newtool.rb` to install your tool with your
-        new formula.
-    b.  Run your tool to make sure it is operating as expected.
-    c.  Verify all dependencies of your tool are included in your
-        formula.
-3.  Add your formula to the bioBakery Homebrew repository
-    a.  Push your formula to the repository
-
-        i.  `$ git clone https://github.com/biobakery/homebrew-biobakery.git`
-        ii. `$ git add newtool.rb`
-        iii. `$ git commit -m 'add formula for newtool'`
-
-        iv\. `$ git push`
-    b.  Update the readme in the repository to include your tool.
-
-4.  Add your tool to the tool suite
-    a.  If your tool is named newtool, you would add the following line
-        to the biobakery\_tool\_suite formula.
-        i.  `depends_on "biobakery/biobakery/newtool" => :recommended`
-    b.  Test that the updated tool suite installs as expected after your
-        change.
-        i.  `$ brew install biobakery_tool_suite.rb`
-    c.  Push your changes to the repository.
-5.  [Add a demo for the tool to biobakery
-    demos](https://github.com/biobakery/biobakery/wiki/biobakery_internal#rst-header-add-a-new-demo).
-    a.  It is important you add a new demo for your new tool as these
-        demos are used to test that your new tool is installed and
-        running with out errors on the bioBakery box and Google Cloud
-        images.
+1. Write a conda recipe for your tool. Once built and tested, push the package to the conda biobakery repository. See the kneaddata conda recipe as an example: https://github.com/biobakery/conda-biobakery . 
+2. Write a Dockerfile for your tool using the conda package. Once built and tested, push the package to the biobakery Dockerhub repository. See the kneaddata Dockerfile as an example: https://github.com/biobakery/biobakery/tree/master/docker .
+3. Update the biobakery VM and google cloud images to include the new tool.
 
 ------------------------------------------------------------------------
 
@@ -78,23 +46,22 @@ update the box provisioning scripts. See the section on
 for more information.
 
 1.  [Build a new GUI bioBakery
-    box](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-with-a-gui)
-    a.  When the box is built the latest version of the bioBakery tool
-        suite will be installed. This will include the latest versions
-        of all of the bioBakery tools.
+    box](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-with-a-gui) . When the box is built the latest version of the bioBakery tool suite will be installed. This will include the latest versions of all of the bioBakery tools.
 2.  Package the box
-    a.  Find the box name with Virtualbox
-        i.  `$ vboxmanage list vms`
-    b.  Package the box with vagrant
-        i.  `$ vagrant package --base BOXNAME --output biobakery-gui.box --vagrantfile Vagrantfile.package`
-        ii. In the above command, replace BOXNAME with the name of the
-            box from the prior step.
+
+    a.  Find the box name with Virtualbox: `$ vboxmanage list vms`
+
+    b.  Package the box with vagrant: `$ vagrant package --base BOXNAME --output biobakery-gui.box --vagrantfile Vagrantfile.package` (replace BOXNAME with the name of the box from the prior step)
+
 3.  Test that the packaged box works as expected
-    a.  Add the box to your box list
-        i.  `$ vagrant box add biobakery-gui.box --name biobakery-gui-test`
+
+    a.  Add the box to your box list: `$ vagrant box add biobakery-gui.box --name biobakery-gui-test`
+
     b.  Start a new box from the packaged box
+
         i.  `$ vagrant init biobakery-gui-test`
         ii. `$ vagrant up --provider=virtualbox`
+
 4.  Add the new bioBakery box version to the [bioBakery Atlas box
     set](https://atlas.hashicorp.com/biobakery/boxes/biobakery/)
 
@@ -137,42 +104,59 @@ Follow these instructions to add a new public image to the bucket.
 
 1.  [Build a new bioBakery Google Cloud
     instance](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-build-biobakery-google-cloud)
+
     a.  **SKIP** the step that installs tools with licenses.
+
 2.  Stop the instance
 3.  Go to `Compute Engine -> Snapshot -> Create snapshot` and create a
     snapshot of the stopped instance
 4.  Delete the original instance
 5.  Go to `Compute Engine -> Disks -> Create disk`
+
     a.  Create a disk from the snapshot
+
         i.  Name the disk: `disk-biobakery-image`
+
     b.  Create a temp disk
+
         i.  Name the disk: `disk-temp`
         ii. This disk is 50% larger than the snapshot disk.
         iii. This disk is blank.
+
 6.  Go to `Compute Engine -> VM instances -> Create new instance`
+
     a.  Create a new instance with the following:
+
         i.  Ubuntu 16.04 (10 GB memory, 1 core, 3.75 GB RAM)
         ii. `Identity and API Access -> Add Storage read / write`
+
 7.  **AFTER** the instance has been created add the disks by editing the
     instance properties
+
     a.  Add the snapshot and temp disk
     b.  As of June 2016, there exists an issue with Google Cloud
         instances boot ordering. Adding the additional disks when the
         instance is created will cause errors in the remaining steps
         when trying to export the image. Please only add the additional
         disks after the instance has been created.
+
 8.  SSH to the instance to run the script to package and export the
     image
+
     a.  Clone the bioBakery repository
+
         i.  `$ sudo apt-get install mercurial`
         ii. `$ hg clone https://bitbucket.org/biobakery/biobakery`
+
     b.  Run the script to package and export the bioBakery image
+
         i.  `$ cd biobakery/google_cloud`
         ii. `$ bash -x package_biobakery.sh $VERSION` (replace \$VERSION
             with the version number, ie 1.1)
         iii. This script will take some time to run. It will shred files
             (following AWS security best practices), build the image,
             and then export it to the bioBakery bucket.
+
 9.  Delete the instance
 10. Go to `Storage -> Browser -> biobakery_bucket` and click on the link
     to make the new image public
@@ -194,39 +178,25 @@ new demo. You will not need to edit the biobakery demos software. The
 software will discover any new demos that are added to its sub-folders
 and make them available as new tool options.
 
-1.  
+1.  Make new data folders for your tool (replace NEWTOOL with tool name)
 
-    Make new data folders for your tool (replace NEWTOOL with tool name)
+        a. `$ mkdir biobakery_demos/data/NEWTOOL/input`
+        b. `$ mkdir biobakery_demos/data/NEWTOOL/output`
 
-    :   -   `$ mkdir biobakery_demos/data/NEWTOOL/input`
-        -   `$ mkdir biobakery_demos/data/NEWTOOL/output`
+2.  Add the input files for the demo to the folder `biobakery_demos/data/NEWTOOL/input`
+3.  Add the output files from running the demo to the folder `biobakery_demos/data/NEWTOOL/output`
+4.  Create a bash script with demo commands for your tool (see `biobakery_demos/demos/kneaddata.bash` as an example)
 
-2.  Add the input files for the demo to the folder
-    `biobakery_demos/data/NEWTOOL/input`
-3.  Add the output files from running the demo to the folder
-    `biobakery_demos/data/NEWTOOL/output`
-4.  
-
-    Create a bash script with demo commands for your tool (see `biobakery_demos/demos/kneaddata.bash` as an example)
-
-    :   -   This bash script should be added to the folder
+        a.   This bash script should be added to the folder
             `biobakery_demos/demos/`
-        -   This bash script should be named `NEWTOOL.bash` (replace
+        b.   This bash script should be named `NEWTOOL.bash` (replace
             NEWTOOL with tool name)
-        -   Note in the bash script `$INPUT_FOLDER` and `$OUTPUT_FOLDER`
+        c.   Note in the bash script `$INPUT_FOLDER` and `$OUTPUT_FOLDER`
             will be replaced with the full paths to these folders.
 
-5.  
+5.  Reinstall biobakery_demos (this will add the new files to the install folder): `$ python setup.py install`
 
-    Reinstall biobakery\_demos (this will add the new files to the install folder)
-
-    :   -   `$ python setup.py install`
-
-6.  
-
-    Test running your new demo (replace NEWTOOL with tool name)
-
-    :   -   `$ biobakery_demos --tool NEWTOOL --mode test`
+6.  Test running your new demo (replace NEWTOOL with tool name): `$ biobakery_demos --tool NEWTOOL --mode test`
 
 ------------------------------------------------------------------------
 
@@ -238,21 +208,17 @@ bioBakery Google Cloud instances for a workshop ( Web Browser, VNC
 Viewer, and SSH ). The following instructions describe how to setup a
 workshop that will allow for all three methods.
 
-1.  
+1.  Log in to the google cloud console using the hutlab.public account: [<http://console.cloud.google.com>](http://console.cloud.google.com)
 
-    Log in to the google cloud console using the hutlab.public account: [<http://console.cloud.google.com>](http://console.cloud.google.com)
-
-    :   a.  If you are not prompted to login, please log out of your
+       a.  If you are not prompted to login, please log out of your
             personal google account and try the link again.
             Alternatively you can login through an incognito window if
             in other windows you would like to remain in your personal
             google cloud account.
 
-2.  
+2.  Go to `Compute Engine -> Instance templates` to create a new template that will capture the settings for all of the instances.
 
-    Go to `Compute Engine -> Instance templates` to create a new template that will capture the settings for all of the instances.
-
-    :   a.  In general instances should have 1 core, 6.5 GB of memory,
+       a.  In general instances should have 1 core, 6.5 GB of memory,
             and an image that includes a desktop with vncserver
             installed and set to run on startup. Also instances should
             have the latest bioBakery tool suite installed. The
@@ -263,11 +229,9 @@ workshop that will allow for all three methods.
             tools and changing the desktop configuration (ie new items
             on menus, increasing font).
 
-3.  
+3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.*
 
-    Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.*
-
-    :   a.  If a large number of instances are required, you will need
+       a.  If a large number of instances are required, you will need
             to create a couple groups of instances each in a different
             region to not overload the max quotas. For information on
             quotas, including max and use, go to
@@ -275,11 +239,9 @@ workshop that will allow for all three methods.
         b.  Once this step is complete, students can access the
             instances through SSH.
 
-4.  
+4.  Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
 
-    Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
-
-    :   a.  **NOTE:** An automated script will run on the guacamole
+       a.  **NOTE:** An automated script will run on the guacamole
             server to find the group of student instances and update its
             configuration to include their IPs. This script will run
             about four minutes after the machine is started. The file
