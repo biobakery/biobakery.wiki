@@ -44,16 +44,32 @@ similarity score.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+
+- [**Overview**](#overview)
+- [**Requirements**](#requirements)
+- [**Installation**](#installation)
+  * [**Conda**](#conda)
+  * [**pip install**](#pip-install)
+  * [**From Source**](#from-source)
+- [**How to run**](#how-to-run)
+  * [**Synthetic data**](#synthetic-data)
+- [**Visualizing HAllA results**](#visualizing-halla-results)
+- [**HAllA extensions**](#halla-extensions)
+  * [**Pairwise association testing**](#pairwise-association-testing)
+  * [**Similarity metrics**](#similarity-metrics)
+  * [**Multiple tests correction FDR methods**](#multiple-tests-correction-fdr-methods)
+  * [**Power evaluation for different data types and similarity metrics**](#power-evaluation-for-different-data-types-and-similarity-metrics)
 
 ------------------------------------------------------------------------
 
 **Overview**
 ------------
 
-[![HAllA.png](https://github.com/biobakery/biobakery/blob/master/images/2176366947-HAllA.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/2176366947-HAllA.png)
+[![HAllA.png](https://github.com/biobakery/biobakery/blob/master/images/2176366947-HAllA.png)](https://github.com/biobakery/biobakery/blob/master/images/2176366947-HAllA.png)
 
-**Requirements** ---------------
+## **Requirements**
 
 -   [Python](http://www.python.org) (version &gt;= 2.7)
 -   [Numpy](http://www.numpy.org/) (&gt;= 1.9.2)
@@ -65,7 +81,7 @@ similarity score.
 
 ------------------------------------------------------------------------
 
-**Installation** ---------------
+## **Installation**
 
 ### **Conda**
 
@@ -77,7 +93,7 @@ You can install HAllA and other bioBakery tools automatically with
 This will also install all [HAllA
 dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements).
 
-**pip install** .............
+### **pip install**
 
 You can install HAllA automatically with pip. :
 
@@ -109,10 +125,10 @@ dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requi
 
 ------------------------------------------------------------------------
 
-**How to run**
+## **How to run**
 --------------
 
-**Synthetic data** .............
+### **Synthetic data**
 
 HAllA requires as input two tab-delimited text files representing two
 paired datasets describing the same set of samples. Download the set of
@@ -269,7 +285,6 @@ HAllA starts performing tests from level 1.
 ------------------------------------------------------------------------
 
 **Human gut microbiome versus host transcriptome in ulcerative colitis**
-.............
 
 Here we will consider subsets of a published dataset [(Morgan et al.,
 Genome Biology 2015)](https://www.ncbi.nlm.nih.gov/pubmed/25887922) that
@@ -299,7 +314,7 @@ datasets to find common columns (samples) and reorder them.
 
 ------------------------------------------------------------------------
 
-**Visualizing HAllA results** ---------------------
+## **Visualizing HAllA results**
 
 `hallagram` is a tool included with HAllA for visualizing the three
 output files we looked at in text-form above. Run `hallagram` as follows
@@ -350,9 +365,9 @@ dataset (gut OTUs and host gene expression): :
 
 ------------------------------------------------------------------------
 
-**HAllA extensions** ---------------
+## **HAllA extensions**
 
-**Pairwise association testing** .............
+### **Pairwise association testing**
 
 HAllA uses a hierarchical approach for blockwise association testing
 between clusters in different levels in hierarchies. Naive
@@ -368,7 +383,7 @@ synthetic data: :
 
 ------------------------------------------------------------------------
 
-**Similarity metrics** .............
+### **Similarity metrics**
 
 HAllA is extensible to similarity metrics. By default, HAllA uses
 normalized mutual information (NMI) and discretizes datasets to use NMI.
@@ -390,7 +405,7 @@ line. Let's try `dcor` as similarity metric: :
 
 ------------------------------------------------------------------------
 
-**Multiple tests correction (FDR) methods** .............
+### **Multiple tests correction FDR methods**
 
 Benjamini–Hochberg(BH) as default, Benjamini–Yekutieli (BY), and
 Bonferroni are implemented as multiple test correction methods in HAllA.
@@ -406,7 +421,7 @@ Let's try `bonferroni`: :
 
 ------------------------------------------------------------------------
 
-**Decomposition (representative) methods** .............
+**Decomposition representative methods**
 
 Medoid of a cluster is used as a representative to participate in
 association testing. Decomposition methods such as principal component
@@ -420,8 +435,7 @@ be used for both categorical and continuous data. Let's try `pca`: :
 
 ------------------------------------------------------------------------
 
-**Power evaluation for different data types and similarity metrics**
-.............
+### **Power evaluation for different data types and similarity metrics**
 
 Let's start with mixed data and try different similarity metrics: The
 following command generates a pair of datasets with mixed (categorical
@@ -462,5 +476,3 @@ different? What do you think causes this?**
 
 ------------------------------------------------------------------------
 
-**Clusters structure and noise in the data affect the HAllA's
-performance** ............. Coming soon! -------
