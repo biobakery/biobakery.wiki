@@ -158,7 +158,7 @@ and Annotation file:
 The generated cladogram is shown below:
 
 [![Screen Shot 2015-03-16 at 12.58.15
-PM.png](https://github.com/biobakery/biobakery/blob/master/images/2015921164-Screen%20Shot%202015-03-16%20at%2012.58.15%20PM.png){height="500px"}](https://github.com/biobakery/biobakery/blob/master/images/2015921164-Screen%20Shot%202015-03-16%20at%2012.58.15%20PM.png)
+PM.png](https://github.com/biobakery/biobakery/blob/master/images/2015921164-Screen%20Shot%202015-03-16%20at%2012.58.15%20PM.png)](https://github.com/biobakery/biobakery/blob/master/images/2015921164-Screen%20Shot%202015-03-16%20at%2012.58.15%20PM.png)
 
 ------------------------------------------------------------------------
 
