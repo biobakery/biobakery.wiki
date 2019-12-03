@@ -1,4 +1,4 @@
-**Welcome to the bioBakery Workshop!** ===========================
+# **Welcome to the bioBakery Workshop!**
 
 Your instructor will provide you with the information for the current
 workshop:
@@ -15,18 +15,31 @@ your workshop to get started in bioBakery Google Cloud.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Option 1: Web Browser Connection**](#option-1--web-browser-connection)
+  * [**How to Connect**](#how-to-connect)
+  * [**File Transfer**](#file-transfer)
+  * [**Upload Files**](#upload-files)
+  * [**Download Files**](#download-files)
+  * [**Clipboard**](#clipboard)
+  * [**How to Disconnect**](#how-to-disconnect)
+- [**Option 2: VNC Viewer Connection**](#option-2--vnc-viewer-connection)
+  * [**How to Connect**](#how-to-connect)
+  * [**How to Disconnect**](#how-to-disconnect)
+- [**Option 3: SSH Connection**](#option-3--ssh-connection)
+  * [**How to Connect**](#how-to-connect)
+  * [**How to Disconnect**](#how-to-disconnect)
 
 ------------------------------------------------------------------------
 
-**Option 1: Web Browser Connection**
-====================================
+## **Option 1: Web Browser Connection**
 
 The web browser based connection will provide you with desktop access to
 the bioBakery Google Cloud instance. It will also provide you with a
 method to download and upload files to your bioBakery instance.
 
-**How to Connect**
+### **How to Connect**
 ------------------
 
 Follow the instructions below to connect to your instance through your
@@ -70,15 +83,7 @@ below.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/3595709878-Screenshot%20from%202016-07-25%2010-54-18.png)
 
-> height
->
-> :   400
->
-> width
->
-> :   600
->
-**File Transfer**
+### **File Transfer**
 -----------------
 
 You can download and upload files to your instance. First connect to
@@ -155,7 +160,7 @@ The file transfer status box with download links is shown below.
 8.  Type `Ctrl+Alt+Shift` to close the menu on the right side of the
     page and return to your desktop
 
-**Clipboard**
+### **Clipboard**
 -------------
 
 To copy text from your bioBakery instance to your computer, first
@@ -174,7 +179,7 @@ The menu with the clipboard section is shown below:
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/3105651311-Screenshot%20from%202016-08-10%2018-01-03.png)
 
-**How to Disconnect**
+### **How to Disconnect**
 ---------------------
 
 To disconnect from your instance, type `Ctrl+Alt+Shift` to bring up the
@@ -197,13 +202,12 @@ The Guacamole home page menu is shown below.
 
 ------------------------------------------------------------------------
 
-**Option 2: VNC Viewer Connection**
-\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~
+## **Option 2: VNC Viewer Connection**
 
 The VNC Viewer connection will provide you with desktop access to the
 bioBakery Google Cloud instance.
 
-**How to Connect** ````````\`
+### **How to Connect** 
 
 Follow the instructions below to connect to your instance through VNC
 Viewer.
@@ -246,15 +250,7 @@ The bioBakery Google Cloud desktop is shown below.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/1931781027-Screenshot%20from%202016-07-25%2011-00-29.png)
 
-> height
->
-> :   450
->
-> width
->
-> :   600
->
-**How to Disconnect**
+### **How to Disconnect**
 ---------------------
 
 To disconnect from your VNC Viewer connection, click the `X` in the menu
@@ -267,13 +263,12 @@ The Real VNC Viewer, Google Chrome App, menu is shown below.
 
 ------------------------------------------------------------------------
 
-**Option 3: SSH Connection**
-============================
+## **Option 3: SSH Connection**
 
 The SSH connection will provide you with a terminal and command prompt
 to access the bioBakery Google Cloud instance.
 
-**How to Connect**
+### **How to Connect**
 ------------------
 
 Follow the instructions below to connect to your instance with SSH.
@@ -306,7 +301,7 @@ The Google Cloud SSH terminal is shown below.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/902402808-Screenshot%20from%202016-07-21%2019-11-24.png)
 
-**How to Disconnect**
+### **How to Disconnect**
 ---------------------
 
 To disconnect from your SSH connection, type `exit` at the command
