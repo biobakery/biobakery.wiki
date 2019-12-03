@@ -11,7 +11,52 @@ and metatranscriptomes.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of Contents
+
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
+    + [**1.2.1 Install with Conda**](#121-install-with-conda)
+    + [**1.2.2 Install with Docker**](#122-install-with-docker)
+    + [**1.2.3 Install with pip**](#123-install-with-pip)
+    + [**1.2.4 Install dependencies with licenses**](#124-install-dependencies-with-licenses)
+    + [**1.2.5 Install databases**](#125-install-databases)
+- [**2. Metagenome profiling**](#2-metagenome-profiling)
+  * [**2.1 Input files**](#21-input-files)
+  * [**2.2 Run the workflow**](#22-run-the-workflow)
+    + [**2.2.1 Scaling up**](#221-scaling-up)
+    + [**2.2.2 Expected run time**](#222-expected-run-time)
+    + [**2.2.3 Standard output**](#223-standard-output)
+  * [**2.3 Output files**](#23-output-files)
+    + [**2.3.1 Quality control data**](#231-quality-control-data)
+    + [**2.3.2 Taxonomic profiling data**](#232-taxonomic-profiling-data)
+    + [**2.3.3 Functional profiling data**](#233-functional-profiling-data)
+    + [**2.3.4 Strain profiling data**](#234-strain-profiling-data)
+    + [**2.3.5 Log file**](#235-log-file)
+  * [**2.4 Visualization**](#24-visualization)
+    + [**2.4.1 Input files**](#241-input-files)
+    + [**2.4.2 Run the workflow**](#242-run-the-workflow)
+    + [**2.4.3 Output files**](#243-output-files)
+- [**3. 16S profiling**](#3-16s-profiling)
+  * [**3.1 Input files**](#31-input-files)
+  * [**3.2 Run the workflow**](#32-run-the-workflow)
+    + [**3.2.1 Expected run time**](#321-expected-run-time)
+  * [**3.3 UPARSE output files**](#33-uparse-output-files)
+    + [**3.3.1 Quality control data**](#331-quality-control-data)
+    + [**3.3.2 OTU mapping data**](#332-otu-mapping-data)
+    + [**3.3.3 Taxonomic profiling data**](#333-taxonomic-profiling-data)
+    + [**3.3.4 Phylogenetic tree**](#334-phylogenetic-tree)
+    + [**3.3.5 Functional profiling data**](#335-functional-profiling-data)
+  * [**3.4 DADA2 output files**](#34-dada2-output-files)
+    + [**3.4.1 Quality control data**](#341-quality-control-data)
+    + [**3.4.2 Taxonomic profiling data**](#342-taxonomic-profiling-data)
+    + [**3.4.3 Phylogenetic tree**](#343-phylogenetic-tree)
+    + [**3.4.4 RDS files**](#344-rds-files)
+  * [**3.5 Visualization**](#35-visualization)
+    + [**3.5.1 Input files**](#351-input-files)
+    + [**3.5.2 Run the workflow**](#352-run-the-workflow)
+    + [**2.4.3 Output files**](#243-output-files)
 
 ------------------------------------------------------------------------
 
@@ -22,7 +67,7 @@ and metatranscriptomes.
 
 ------------------------------------------------------------------------
 
-**1. Setup**
+## **1. Setup**
 ------------
 
 ### **1.1 Requirements**
@@ -109,7 +154,7 @@ To install the full 16s databases:
 
     $ biobakery_workflows_databases --install 16s
 
-**2. Metagenome profiling**
+## **2. Metagenome profiling**
 ---------------------------
 
 Raw metagenome shotgun sequencing reads can be processed through the
@@ -191,21 +236,17 @@ The run time will vary depending on the number of input files and the
 workflow options. All run time estimates are based on the use of a
 single core.
 
--   
+-   Run a single sample
 
-    Run a single sample
-
-    :   -   **5 minutes**: Run bypassing the strain profiling steps
+       -   **5 minutes**: Run bypassing the strain profiling steps
             (option `--bypass-strain-profiling`)
-        -   **15 minutes**: Run the full workflow.
+       -   **15 minutes**: Run the full workflow.
 
--   
+-   Run all six samples
 
-    Run all six samples
-
-    :   -   **30 minutes**: Run bypassing the strain profiling steps
+       -   **30 minutes**: Run bypassing the strain profiling steps
             (option `--bypass-strain-profiling`)
-        -   **60 minutes**: Run the full workflow.
+       -   **60 minutes**: Run the full workflow.
 
 When running the subsampled files with strain profiling it is
 recommended to add the option
@@ -599,7 +640,7 @@ section.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/894080452-Screenshot%20from%202017-07-18%2019-36-49.png)
 
-**3. 16S profiling**
+## **3. 16S profiling**
 --------------------
 
 16S sequencing reads can be processed through the workflow with a single
@@ -667,20 +708,16 @@ The run time will vary depending on the number of input files and the
 workflow options. All run time estimates are based on the use of a
 single core.
 
--   
+-   Run a single sample
 
-    Run a single sample
-
-    :   -   **5 minutes**: UPARSE method
-        -   **5 minutes**: DADA2 method with green genes or rdp
+       -   **5 minutes**: UPARSE method
+       -   **5 minutes**: DADA2 method with green genes or rdp
             databases
 
--   
+-   Run all samples
 
-    Run all samples
-
-    :   -   **10 minutes**: UPARSE method
-        -   **10 minutes**: DADA2 method with green genes or rdp
+       -   **10 minutes**: UPARSE method
+       -   **10 minutes**: DADA2 method with green genes or rdp
             databases
         -   **60 minutes**: DADA2 method with silva database
 
