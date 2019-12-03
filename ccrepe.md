@@ -15,7 +15,7 @@ information, please refer to the CCREPE paper (in progress) and the
 
 If you use this package, please cite as below:
 
-:   *Emma Schwager and Colleagues. Detecting statistically significant
+   *Emma Schwager and Colleagues. Detecting statistically significant
     associations between sparse and high dimensional compositional data.
     In Progress*
 
@@ -27,18 +27,27 @@ google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Installation**](#1-installation)
+  * [**1.1 Pre-requisites**](#11-pre-requisites)
+  * [**1.2 Installing CCREPE**](#12-installing-ccrepe)
+- [**2. Running CCREPE**](#2-running-ccrepe)
+  * [**2.2 ccrepe function**](#22-ccrepe-function)
+  * [**2.3 nc.score function**](#23-ncscore-function)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
 **Overview**
 ------------
 
-[![CCREPE.png](https://github.com/biobakery/biobakery/blob/master/images/1597576325-CCREPE.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/1597576325-CCREPE.png)
+[![CCREPE.png](https://github.com/biobakery/biobakery/blob/master/images/1597576325-CCREPE.png)](https://github.com/biobakery/biobakery/blob/master/images/1597576325-CCREPE.png)
 
 ------------------------------------------------------------------------
 
-**1. Installation**
+## **1. Installation**
 -------------------
 
 CCREPE can be installed using either of the following two options.
@@ -59,7 +68,7 @@ package.:
 
     > install.packages('infotheo')
 
-**1.2 Installing CCREPE** .......................
+### **1.2 Installing CCREPE**
 
 -   **Download**: You may download the `ccrepe-package`from the
     [list](http://bitbucket.org/biobakery/ccrepe/downloads).
@@ -88,7 +97,7 @@ the following command to import the ccrepe-package.:
 
 ------------------------------------------------------------------------
 
-**2. Running CCREPE**
+## **2. Running CCREPE**
 ---------------------
 
 Once the `ccrepe-package` is installed, you may now proceed with use it.
@@ -98,7 +107,7 @@ installing R please refer to their [website](http://www.r-project.org/).
 The package contains two packages (i) ccrepe and (ii) nc-score. For
 instructions on each, please see below.
 
-**2.2 ccrepe function** ......................
+### **2.2 ccrepe function**
 
 ccrepe calculates compositionality-corrected p-values and q-values for
 compositional data using an arbitrary distance metric. For details about
