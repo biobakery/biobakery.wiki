@@ -33,7 +33,7 @@ Table of contents
 
 The following figure shows the workflow of GraPhlAn.
 
-[![GraPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2393432517-GraPhlAn.png){height="300px"}](https://github.com/biobakery/biobakery/blob/master/images/2393432517-GraPhlAn.png)
+[![GraPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2393432517-GraPhlAn.png)](https://github.com/biobakery/biobakery/blob/master/images/2393432517-GraPhlAn.png)
 
 ------------------------------------------------------------------------
 
