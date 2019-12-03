@@ -3,9 +3,9 @@
 
 ------------------------------------------------------------------------
 
-**Quick Start: Local Compute** ..........................
+## **Quick Start: Local Compute**
 
-Vagrantbox
+### Vagrantbox
 ----------
 
 1.  Install [Virtualbox](http://www.virtualbox.org/) and
@@ -23,7 +23,7 @@ extract the box (\~10 GB in size). This can take a bit of time depending
 on your internet connection. When you run bioBakery in the future, it
 will start up much faster (\~30 seconds).
 
-Conda
+### Conda
 -----
 
 After installing
@@ -35,7 +35,7 @@ to install and run a demo using a bioBakery Conda package, see the
 section on [bioBakery Conda
 packages](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-header-installing-individual-biobakery-tools).
 
-Docker
+### Docker
 ------
 
 After installing [Docker](https://docs.docker.com/install/), run the
@@ -46,9 +46,9 @@ images](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-heade
 
 ------------------------------------------------------------------------
 
-**Quick Start: Cloud Compute** ...........................
+## **Quick Start: Cloud Compute** 
 
-Google Cloud
+### Google Cloud
 ------------
 
 The biobakery tool suite is available pre-installed on a Google Cloud
@@ -57,7 +57,7 @@ image (Ubuntu 16.04 plus miniconda) from the bucket:
 the section on [bioBakery in Google
 Cloud](https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud).
 
-Amazon Web Services
+### Amazon Web Services
 -------------------
 
 The biobakery tool suite is also available pre-installed on an AMI
@@ -93,13 +93,7 @@ and feel free to post questions directly to the group or by emailing
 
 ------------------------------------------------------------------------
 
-[![image](https://github.com/biobakery/biobakery/blob/master/images/1383146924-Basic.png){height="400"}](https://github.com/biobakery/biobakery/wiki/biobakery_basic)
-
-[![image](https://github.com/biobakery/biobakery/blob/master/images/3656536415-workshop.png){height="400"}](https://github.com/biobakery/biobakery/wiki/biobakery_workshop)
-
-[![image](https://github.com/biobakery/biobakery/blob/master/images/2084484892-Advance.png){height="400"}](https://github.com/biobakery/biobakery/wiki/biobakery_advanced)
-
-[![image](https://github.com/biobakery/biobakery/blob/master/images/3249691509-Internal.png){height="400"}](https://github.com/biobakery/biobakery/wiki/biobakery_internal)
+[![image](https://github.com/biobakery/biobakery/blob/master/images/1383146924-Basic.png)](https://github.com/biobakery/biobakery/wiki/biobakery_basic) [![image](https://github.com/biobakery/biobakery/blob/master/images/3656536415-workshop.png)](https://github.com/biobakery/biobakery/wiki/biobakery_workshop) [![image](https://github.com/biobakery/biobakery/blob/master/images/2084484892-Advance.png)](https://github.com/biobakery/biobakery/wiki/biobakery_advanced) [![image](https://github.com/biobakery/biobakery/blob/master/images/3249691509-Internal.png)](https://github.com/biobakery/biobakery/wiki/biobakery_internal)
 
 ------------------------------------------------------------------------
 
