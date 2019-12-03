@@ -31,7 +31,34 @@ Manual](http://huttenhower.sph.harvard.edu/humann2/manual).
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
+    + [**1.2.1 Install HUMAnN2**](#121-install-humann2)
+    + [**1.2.2 Install MetaPhlAn2**](#122-install-metaphlan2)
+- [**2. Metagenome functional profiling**](#2-metagenome-functional-profiling)
+  * [**2.1 HUMAnN2 input formats**](#21-humann2-input-formats)
+  * [**2.2 Running HUMAnN2: the basics**](#22-running-humann2--the-basics)
+  * [**2.3 HUMAnN2 default output**](#23-humann2-default-output)
+    + [**demo\_genefamilies.tsv**](#demo--genefamiliestsv)
+    + [**demo\_pathabundance.tsv**](#demo--pathabundancetsv)
+    + [**demo\_pathcoverage.tsv**](#demo--pathcoveragetsv)
+  * [**2.4 Running HUMAnN2: pre-mapped SAM/BAM input**](#24-running-humann2--pre-mapped-sam-bam-input)
+  * [**2.5 Running HUMAnN2: pre-searched protein BLASTX M8 input**](#25-running-humann2--pre-searched-protein-blastx-m8-input)
+  * [**2.6 Running HUMAnN2: nucleotide search alone**](#26-running-humann2--nucleotide-search-alone)
+- [**3. Manipulating HUMAnN2 output tables**](#3-manipulating-humann2-output-tables)
+  * [**3.1 Attaching names to features**](#31-attaching-names-to-features)
+  * [**3.2 Normalizing RPKs to relative abundance**](#32-normalizing-rpks-to-relative-abundance)
+  * [**3.3 Regrouping genes to other functional categories**](#33-regrouping-genes-to-other-functional-categories)
+- [**4. Advanced HUMAnN2 topics**](#4-advanced-humann2-topics)
+  * [**4.1 HUMAnN2 intermediate files**](#41-humann2-intermediate-files)
+  * [**4.2 HUMAnN2 for multiple samples**](#42-humann2-for-multiple-samples)
+- [**5. Downstream analyses**](#5-downstream-analyses)
+  * [**5.1 Associating HUMAnN2 functions with metadata**](#51-associating-humann2-functions-with-metadata)
+  * [**5.2 Visualizing stratified HUMAnN2 output**](#52-visualizing-stratified-humann2-output)
 
 ------------------------------------------------------------------------
 
@@ -42,7 +69,7 @@ Manual](http://huttenhower.sph.harvard.edu/humann2/manual).
 
 ------------------------------------------------------------------------
 
-**1. Setup**
+## **1. Setup**
 ------------
 
 ### **1.1 Requirements**
@@ -95,7 +122,6 @@ should be installed based on project needs. A typical environment,
 however, will require one of each, and we default to ChocoPhlAn for the
 former and UniRef90 for the latter (note that **for the purposes of this
 tutorial alone, you will download demo databases to reduce run time**):
-:
 
     $ humann2_databases --download chocophlan DEMO humann2_database_downloads
     $ humann2_databases --download uniref DEMO_diamond humann2_database_downloads
@@ -106,11 +132,11 @@ databases to any location on your machine. HUMAnN2 will track where you
 have placed the databases and update its configuration file.
 
 After installation from `pip` or another source, you may optionally test
-your local HUMAnN2 environment: :
+your local HUMAnN2 environment:
 
     $ humann2_test
 
-Which yields (abbreviated): :
+Which yields (abbreviated):
 
     test_add_length_annotation (basic_tests_utilities.TestHumann2UtilitiesFunctions) ... ok
     test_add_length_annotation_spaces (basic_tests_utilities.TestHumann2UtilitiesFunctions) ... ok
@@ -130,7 +156,7 @@ running HUMAnN2.
 
 ------------------------------------------------------------------------
 
-**2. Metagenome functional profiling**
+## **2. Metagenome functional profiling**
 --------------------------------------
 
 **A note on viewing files from the command line**: During this tutorial
@@ -168,12 +194,12 @@ search to provide organism-specific gene and pathway abundance profiles
 from a single metagenome. By default, gene families are annotated using
 [UniRef90](http://www.uniprot.org/help/uniref) identifiers and pathways
 using [MetaCyc](http://metacyc.org/) IDs. From the `examples` folder (or
-the location where you saved `demo.fastq` above) execute the following:
+the location where you saved `demo.fastq` above) execute the following
 :
 
     $ humann2 --input demo.fastq --output demo_fastq
 
-Which yields (blank lines removed): :
+Which yields (blank lines removed):
 
     Creating output directory: demo_fastq
     Output files will be written to: demo_fastq
@@ -265,7 +291,7 @@ To inspect the `demo_genefamilies.tsv` file, use: :
 
     $ less -S demo_fastq/demo_genefamilies.tsv
 
-Which yields: :
+Which yields:
 
     # Gene Family   demo_Abundance-RPKs
     UNMAPPED    3897.0000000000
@@ -279,11 +305,11 @@ Which yields: :
     UniRef90_D1K9F5 66.6666666667
 
 Let's find some of the "unclassified" stratifications in this file using
-the `grep` command: :
+the `grep` command:
 
     $ grep 'unclassified' demo_fastq/demo_genefamilies.tsv | less -S
 
-Which yields: :
+Which yields:
 
     UniRef90_X6L320|unclassified    28.0905985144
     UniRef90_U5FT06|unclassified    25.9926484436
@@ -313,7 +339,7 @@ To inspect the `demo_pathabundance.tsv` file, use:
 
     $ less -S demo_fastq/demo_pathabundance.tsv
 
-Which yields: :
+Which yields:
 
     # Pathway   demo_Abundance
     UNMAPPED    1225.9730368639
@@ -360,7 +386,7 @@ analyzed this way. To inspect the `demo_pathcoverage.tsv` file, use: :
 
     $ less -S demo_fastq/demo_pathcoverage.tsv
 
-Which yields: :
+Which yields:
 
     # Pathway   demo_Coverage
     UNMAPPED    1.0000000000
@@ -396,7 +422,7 @@ database as are unmapped reads in a "full" HUMAnN2 run. :
 
     $ less -S demo.sam
 
-which yields: :
+which yields:
 
     s__Bacteroides_dorei_read000001  16  gi|423242213|ref|NZ_JH724160.1|:185833-186759|357276|g__Bacteroides.s__Bacteroides_dorei|UniRef90_R7NX76|UniRef50_R5GDB8|927     423   11  100M  *  0  0  TTTCGTATTAGTGGAGTATGGCATTGAAAGTACGGATGATGACACGTTGCGCAGGATAAACCGGGGACATACTTTTGCCGTTTCTGCAGAGGCTGTTCGG  IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  AS:i:-12  XS:i:-30  XN:i:0  XM:i:2  XO:i:0  XG:i:0  NM:i:2              MD:Z:3T38A57       YT:Z:UU
     s__Bacteroides_dorei_read000002  0   gi|423245752|ref|NZ_JH724135.1|:381614-382081|357276|g__Bacteroides.s__Bacteroides_dorei|UniRef90_A6L5K0|UniRef50_A6L5K0|468     88    25  100M  *  0  0  TTTACTGTAGTCGCCCTATTGGGATTACAGGATTCAGACTCTAACATAACCATCGGAAACAACTTCGAGAGCAAAAAGCTAGGTAAAAAAGGAATTTTCA  IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  AS:i:-6   XS:i:-42  XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1              MD:Z:96A3          YT:Z:UU
@@ -410,11 +436,11 @@ which yields: :
     s__Bacteroides_dorei_read000013  16  gi|423227774|ref|NZ_JH724110.1|:c157707-156019|357276|g__Bacteroides.s__Bacteroides_dorei|UniRef90_R6AN66|UniRef50_P9WQK2|1689   1394  12  100M  *  0  0  TGGCACTGAAGGAAGAAGGCAACGTGCTGCTGCTGGACGAGCCTACCAATGATATTGACGTGAACTCGCTGCGCGCGCTGGAGGAAGGTCTGGACGATTT  IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  AS:i:-6   XS:i:-18  XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1              MD:Z:65A34         YT:Z:UU
 
 Here, we can also demonstrate speeding up a HUMAnN2 run by taking
-advantage of multiple cores using the `--threads` argument: :
+advantage of multiple cores using the `--threads` argument:
 
     $ humann2 --input demo.sam --output demo_sam --threads 4
 
-which yields (blank lines removed): :
+which yields (blank lines removed):
 
     Creating output directory: demo_sam
     Output files will be written to: demo_sam
@@ -444,7 +470,7 @@ providing the appropriate input format. Let's examine such a file: :
 
     $ less -S demo.m8
 
-Which yields: :
+Which yields:
 
     s__Bacteroides_vulgatus_read000635|100  UniRef90_X8JRH1|978   57.9  19  8   0  95   39  189  207  2.0e-01  21.6
     unclassified_read000001|100             UniRef90_W8YTG4|1614  90.6  32  3   0  98   3   382  413  9.0e-15  65.9
@@ -457,11 +483,11 @@ Which yields: :
     unclassified_read000007|100             UniRef90_Q9SPV4|1077  65.6  32  11  0  3    98  129  160  1.5e-09  48.5
     unclassified_read000008|100             UniRef90_Z9JUT2|1308  90.6  32  3   0  98   3   222  253  2.4e-15  67.8
 
-To run HUMAnN2 using this file as input, use: :
+To run HUMAnN2 using this file as input, use:
 
     $ humann2 --input demo.m8 --output demo_m8
 
-This again produces the three expected outputs (blank lines removed): :
+This again produces the three expected outputs (blank lines removed):
 
     Creating output directory: /demo_m8
     Output files will be written to: /demo_m8
@@ -478,12 +504,12 @@ This again produces the three expected outputs (blank lines removed): :
 Conversely, to run HUMAnN2 without any translated protein search (i.e.
 using only rapid nucleotide mapping alone), one can provide the
 `--bypass-translated-search` flag. This applies to `FASTA`, `FASTQ`,
-`SAM/BAM`, or other raw nucleotide inputs: :
+`SAM/BAM`, or other raw nucleotide inputs:
 
     $ humann2 --input demo.fastq --output demo_fastq_noaa --threads 4 --bypass-translated-search
 
 Note the lack of `DIAMOND` execution in this example as compared to the
-`FASTQ` analysis above: :
+`FASTQ` analysis above:
 
     Creating output directory: demo_fastq_noaa
     Output files will be written to: demo_fastq_noaa
@@ -512,7 +538,7 @@ It is informative to compare the results of this demo file with and
 without translated search; even in a small, subsampled input, including
 amino acid search is more computationally costly but recovers additional
 gene families. To count unique gene families in the original file,
-execute: :
+execute:
 
     $ cut -f1 demo_fastq/demo_genefamilies.tsv | tail -n +3 | grep -v "|" | sort -u | wc -l
 
@@ -542,7 +568,7 @@ Manual](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-workfl
 
 ------------------------------------------------------------------------
 
-**3. Manipulating HUMAnN2 output tables**
+## **3. Manipulating HUMAnN2 output tables**
 -----------------------------------------
 
 ### **3.1 Attaching names to features**
@@ -556,7 +582,7 @@ names to a table containing only feature identifiers, use the
 
 Features without names will be named "NO\_NAME". Inspect the named
 features in the output file `demo_fastq/demo_genefamilies-names.tsv`
-using `less`: :
+using `less`:
 
     # Gene Family                                                                                                   demo_Abundance-RPKs
     UniRef90_C3R7K2: Polysaccharide deacetylase                                                                     45.7650273224
@@ -576,12 +602,12 @@ depths, it is beneficial to normalize gene family and pathway abundance
 RPK values to compositional units (copies per million or relative
 abundance). Pathway coverage does not need to be normalized in this
 manner. We can normalize a HUMAnN2 abundance file using the utility
-script `humann2_renorm_table`: :
+script `humann2_renorm_table`:
 
     $ humann2_renorm_table --input demo_fastq/demo_genefamilies.tsv --output demo_fastq/demo_genefamilies-cpm.tsv --units cpm --update-snames
 
 Inspect the output file `demo_fastq/demo_genefamilies-cpm.tsv` using the
-`less` command as we did above: :
+`less` command as we did above:
 
     # Gene Family   demo_Abundance-CPM
     UNMAPPED    167194
@@ -598,7 +624,7 @@ Note the difference in scale: units tend to be larger than in the
 original file as a result of being scaled to sum to 1 million. Also note
 that the sample header has been updated from demo\_Abundance-RPK to
 `demo_Abundance-CPM` courtesy of the `--update-snames` flag. Let's
-verify that the unstratified abundance values sum up to 1 million: :
+verify that the unstratified abundance values sum up to 1 million:
 
     $ grep -v "#" demo_fastq/demo_genefamilies-cpm.tsv | grep -v "|" | cut -f2 | python -c "import sys; print sum(float(l) for l in sys.stdin)"
 
@@ -628,18 +654,18 @@ a microbiome using the `humann2_regroup_table` script. Inspect the
 regrouping options using the `humann2_regroup_table -h command`.
 
 Let's regroup our CPM-normalized gene family abundance values to enzyme
-commission (EC) categories: :
+commission (EC) categories:
 
     $ humann2_regroup_table --input demo_fastq/demo_genefamilies-cpm.tsv --output demo_fastq/level4ec-cpm.tsv --groups uniref90_level4ec
 
-We are given the output message: :
+We are given the output message:
 
     Original Feature Count: 3729; Grouped 1+ times: 283 (%7.6); Grouped 2+ times: 4 (%0.1)
 
 Indicating that the original file contained 3,729 features (UniRef90
 gene families). Of these, 283 were annotated to a level-4 EC, and 4 were
 annotated to more than one level-4 EC. Inspect the output file
-`demo_fastq/level4ec-cpm.tsv` using the `less` command: :
+`demo_fastq/level4ec-cpm.tsv` using the `less` command:
 
     # Gene Family   demo_Abundance-CPM
     UNMAPPED    167194.0
@@ -663,7 +689,7 @@ would still be 1 million. The actual sum (1,003,757.446) is slightly
 higher than 1 million due to the three UniRef90 features whose abundance
 was counted in two different level-4 EC features. Using the
 `humann2_rename_table` script, attach names to the unnamed level-4 EC
-features using the option `--names ec`. :
+features using the option `--names ec`.
 
     1.1.1.169: 2-dehydropantoate 2-reductase                                      52.771
     1.1.1.169: 2-dehydropantoate 2-reductase|g__Bacteroides.s__Bacteroides_dorei  52.771
@@ -684,7 +710,7 @@ features using the option `--names ec`. :
 
 ------------------------------------------------------------------------
 
-**4. Advanced HUMAnN2 topics**
+## **4. Advanced HUMAnN2 topics**
 ------------------------------
 
 ### **4.1 HUMAnN2 intermediate files**
@@ -694,7 +720,7 @@ files generated by the individual steps of a typical HUMAnN2 run: :
 
     $ ls -lh demo_fastq/demo_humann2_temp/
 
-Which yields: :
+Which yields:
 
     -rw-rw-r-- 1   11M Aug  2 11:22 demo_bowtie2_aligned.sam
     -rw-rw-r-- 1  2.9M Aug  2 11:22 demo_bowtie2_aligned.tsv
@@ -749,7 +775,7 @@ and change directories into the folder where you have downloaded the
 files.
 
 You will see something like the following contents if you run
-`$ ls -lh`: :
+`$ ls -lh`:
 
     -rw-r--r-- 1  2.7M Jun  4 11:33 763577454-SRS014459-Stool.fasta
     -rw-r--r-- 1  2.6M Jun  4 11:33 763577454-SRS014464-Anterior_nares.fasta
@@ -758,7 +784,7 @@ You will see something like the following contents if you run
     -rw-r--r-- 1  2.7M Jun  4 11:34 763577454-SRS014476-Supragingival_plaque.fasta
     -rw-r--r-- 1  2.7M Jun  4 11:34 763577454-SRS014494-Posterior_fornix.fasta
 
-Process each input file into a single output directory: :
+Process each input file into a single output directory:
 
     $ humann2 -i 763577454-SRS014459-Stool.fasta -o 763577454
     $ humann2 -i 763577454-SRS014464-Anterior_nares.fasta -o 763577454
@@ -768,7 +794,7 @@ Process each input file into a single output directory: :
     $ humann2 -i 763577454-SRS014494-Posterior_fornix.fasta -o 763577454
 
 Alternatively, if you're comfortable with shell scripting, you can use
-the following command to process all six at once: :
+the following command to process all six at once:
 
     $ for f in *.fasta; do humann2 -i $f -o 763577454; done
 
@@ -780,11 +806,11 @@ directories each containing the three main analysis types (gene
 families, pathway abundances, and pathway coverages) along with
 intermediate files. Let's merge the 6 per-sample gene family abundance
 outputs into a single table for this dataset using the script
-`humann2_join_tables`: :
+`humann2_join_tables`:
 
     $ humann2_join_tables -i 763577454 -o 763577454_genefamilies.tsv --file_name genefamilies
 
-Inspect this file using the `less` command: :
+Inspect this file using the `less` command:
 
     # Gene Family   763577454-SRS014459-Stool_Abundance-RPKs    763577454-SRS014464-Anterior_nares_Abundance-RPKs   763577454-SRS014470-Tongue_dorsum_Abundance-RPKs    763577454-SRS014472-Buccal_mucosa_Abundance-RPKs    763577454-SRS014476-Supragingival_plaque_Abundance-RPKs 763577454-SRS014494-Posterior_fornix_Abundance-RPKs
     UNMAPPED    14210.0000000000    17696.0000000000    16623.00000000009766.0000000000 16605.0000000000    13612.0000000000
@@ -799,7 +825,7 @@ Inspect this file using the `less` command: :
                                                     0
 
 It is especially important to renormalize this merged file as we're now
-comparing samples with different sequencing depths: :
+comparing samples with different sequencing depths:
 
     $ humann2_renorm_table -i 763577454_genefamilies.tsv -o 763577454_genefamilies_cpm.tsv --units cpm
 
@@ -809,7 +835,7 @@ workflow](https://bitbucket.org/biobakery/humann2/src/tip/doc/UserManual.md?file
 
 ------------------------------------------------------------------------
 
-**5. Downstream analyses**
+## **5. Downstream analyses**
 --------------------------
 
 ### **5.1 Associating HUMAnN2 functions with metadata**
@@ -843,7 +869,7 @@ Download this file to your working directory and examine it using
 
     $ less -S hmp_pathabund.pcl
 
-Which yields: :
+Which yields:
 
     FEATURE \ SAMPLE                                                                                      SRS011084    SRS011086      SRS011090
     STSite                                                                                                Stool        Tongue_dorsum  Buccal_mucosa
@@ -862,18 +888,18 @@ N10-formyl-tetrahydrofolate biosynthesis, and its stratifications are
 visible. In these three samples, the pathway can only be assigned to the
 unclassified stratum, and with very low abundance.
 
-Let's associate pathway totals in this file with sample body site: :
+Let's associate pathway totals in this file with sample body site:
 
     $ humann2_associate --input hmp_pathabund.pcl --last-metadatum STSite --focal-metadatum STSite --focal-type categorical --output stats.txt
 
 This call will perform a Kruskal-Wallis H-test between each feature's
 community total and sample body site, summarizing by per-site means and
 ranking by statistical significance. Let's examine the first few lines
-of the file: :
+of the file:
 
     $ less -S stats.txt
 
-Which yields: :
+Which yields:
 
     # kruskal-wallis analysis of metadatum: STSite
     # feature                                                                        level means                                                                                                                                         p-value    q-value
@@ -894,7 +920,7 @@ and nares).
 
 Now that we have identified this enrichment, use the `grep` command to
 explore the stratifications of this pathway from the `hmp_pathabund.pcl`
-file. :
+file.
 
     $ grep 'METSYN-PWY' hmp_pathabund.pcl | less -S
 
@@ -920,13 +946,12 @@ environment.) :
 :alt: plot1.png :height: 400px
 
 Not terribly informative... Let's try adding a "sort" on the summed
-stratified abundance: :
+stratified abundance:
 
     $ humann2_barplot --sort sum --input hmp_pathabund.pcl --focal-feature METSYN-PWY --focal-metadatum STSite --last-metadatum STSite --output plot2.png
 
 | .. image::
 <https://github.com/biobakery/biobakery/blob/master/images/3800938642-plot2.png>
-:alt: plot2.png :height: 400px
 
 A pattern has started to emerge: we can clearly see that the oral body
 sites are enriched on the left (high) end of the plot, consistent with
@@ -937,7 +962,6 @@ analysis with an additional grouping by body site: :
 
 | .. image::
 <https://github.com/biobakery/biobakery/blob/master/images/2772616365-plot3.png>
-:alt: plot3.png :height: 400px
 
 We see now that the pathway is most strongly enriched in the buccal
 mucosa, where it is contributed almost exclusively by *Streptococcus*
@@ -958,13 +982,12 @@ site.
 ------------------------------------------------------------------------
 
 Let's examine one additional pathway, COA-PWY: coenzyme A biosynthesis,
-which is more broadly conserved across body sites: :
+which is more broadly conserved across body sites:
 
     $ humann2_barplot --sort sum --input hmp_pathabund.pcl --focal-feature COA-PWY --focal-metadatum STSite --last-metadatum STSite --output plot4.png
 
 | .. image::
 <https://github.com/biobakery/biobakery/blob/master/images/1505385172-plot4.png>
-:alt: plot4.png :height: 400px
 
 Now sorting by total abundance is less informative. Let's try some
 additional options: sorting by ecological similarity, normalizing
@@ -975,7 +998,6 @@ highlighted: :
 
 | .. image::
 <https://github.com/biobakery/biobakery/blob/master/images/362719213-plot5.png>
-:alt: plot5.png :height: 400px
 
 Notably, sorting by similarity of pathway contributions has tended to
 group samples from the same body site even without the explicit metadata
