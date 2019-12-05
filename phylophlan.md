@@ -37,7 +37,7 @@ Table of contents
 ## **Overview**
 ------------
 
-[![PhyloPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)
+[![PhyloPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)
 
 ------------------------------------------------------------------------
 
