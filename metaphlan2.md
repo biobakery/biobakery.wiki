@@ -51,7 +51,7 @@ Table of contents
 
 The basic steps of MetaPhlAn2 are:
 
-[![MetaPhlAn2.png](https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png)
+[![MetaPhlAn2.png](https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png)](https://github.com/biobakery/biobakery/blob/master/images/2526749054-MetaPhlAn2.png)
 
 ------------------------------------------------------------------------
 
@@ -472,7 +472,6 @@ any of these methods, the results should look like:
 
 | .. image::
 <https://bytebucket.org/biobakery/biobakery/raw/tip/demos/biobakery_demos/data/hclust2/output/abundance_heatmap_species.png>
-:height: 600 :width: 400
 
 Notice that due to the very large differences between body site
 communities in the human microbiome, we can still easily see
@@ -581,7 +580,6 @@ is:
 
 | .. image::
 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.png>
-:height: 600 :width: 600
 
 The annotation
 ([merged\_abundance\_annot.png](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance_annot.png)
@@ -718,7 +716,6 @@ in the clustered heatmap:
 
 | .. image::
 <https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/siraeum_tracker.png>
-:height: 600 :width: 400
 
 The strain level marker heatmap is an example of PanPhlAn results. For
 additional information on strain-level profiling, see the [PanPhlAn
