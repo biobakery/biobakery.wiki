@@ -25,11 +25,28 @@ formatted like this:
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**Prerequisites**](#prerequisites)
+- [**Installation**](#installation)
+  * [**Conda**](#conda)
+  * [**From Source**](#from-source)
+- [**Create taxonomic profiles**](#create-taxonomic-profiles)
+  * [**Input files**](#input-files)
+  * [**Run a single sample**](#run-a-single-sample)
+  * [**Output files**](#output-files)
+  * [**Run on multiple cores**](#run-on-multiple-cores)
+  * [**Run multiple samples**](#run-multiple-samples)
+- [**Visualize results**](#visualize-results)
+  * [**Create a heatmap with hclust2**](#create-a-heatmap-with-hclust2)
+  * [**Create a cladogram with GraPhlAn**](#create-a-cladogram-with-graphlan)
+- [**Create a strain-level marker-based heatmap (PanPhlAn)**](#create-a-strain-level-marker-based-heatmap--panphlan-)
+- [**Additional tools**](#additional-tools)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 The basic steps of MetaPhlAn2 are:
@@ -38,7 +55,8 @@ The basic steps of MetaPhlAn2 are:
 
 ------------------------------------------------------------------------
 
-**Prerequisites** ---------------
+## **Prerequisites** 
+---------------
 
 -   [Python](http://www.python.org) (version &gt;= 2.7)
 -   [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
@@ -56,7 +74,8 @@ The basic steps of MetaPhlAn2 are:
 
 ------------------------------------------------------------------------
 
-**Installation** ---------------
+## **Installation** 
+---------------
 
 ### **Conda**
 
@@ -358,7 +377,7 @@ subsequent tutorial sections. :
 
 ------------------------------------------------------------------------
 
-**Visualize results**
+## **Visualize results**
 ---------------------
 
 ### **Create a heatmap with hclust2**
@@ -596,7 +615,7 @@ the file using a command like `see merged_abundance.png`).
 
 ------------------------------------------------------------------------
 
-**Create a strain-level marker-based heatmap (PanPhlAn)**
+## **Create a strain-level marker-based heatmap (PanPhlAn)**
 --------------------------
 
 [PanPhlAn](http://segatalab.cibio.unitn.it/tools/panphlan/) provides one
@@ -707,7 +726,8 @@ Tutorial](https://bitbucket.org/CibioCM/panphlan/wiki/Home).
 
 ------------------------------------------------------------------------
 
-**Additional tools** ----------
+## **Additional tools** 
+----------
 
 The [LEfSe](https://github.com/biobakery/biobakery/wiki/lefse) and
 [MaAsLin](https://github.com/biobakery/biobakery/wiki/maaslin) tutorials
