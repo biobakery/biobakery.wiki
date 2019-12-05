@@ -20,20 +20,25 @@ post any questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. microPITA (Galaxy module)**](#1-micropita--galaxy-module-)
+- [**2. microPITA (Docker/VM)**](#2-micropita--docker-vm-)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 The following figure shows the workflow for microPITA.
 
-[![microPITA.png](https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png)
+[![microPITA.png](https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png)](https://github.com/biobakery/biobakery/blob/master/images/1222762766-microPITA.png)
 
 ------------------------------------------------------------------------
 
-**1. microPITA (Galaxy module)**
+## **1. microPITA (Galaxy module)**
 --------------------------------
 
 microPITA requires a PCL or BIOM input file. For further information on
@@ -71,7 +76,7 @@ samples that are representative of the survey.
 
 ------------------------------------------------------------------------
 
-**2. microPITA (Docker/VM)**
+## **2. microPITA (Docker/VM)**
 ----------------------------
 
 microPITA can be installed and run from a Docker image. Please note, if
@@ -101,7 +106,7 @@ detailed
 
 ------------------------------------------------------------------------
 
-**Notes**
+## **Notes**
 ---------
 
 Please visit <http://huttenhower.sph.harvard.edu/micropita> for more
