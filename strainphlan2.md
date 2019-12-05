@@ -1,4 +1,5 @@
-**StrainPhlAn2 tutorial** ========================
+**StrainPhlAn2 tutorial** 
+========================
 
 [StrainPhlA2n](https://bitbucket.org/biobakery/metaphlan2/wiki/StrainPhlAn2)
 is a tool for strain-level resolution of species across large sample
@@ -20,20 +21,31 @@ workflow is to run
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**Requirements**](#requirements)
+- [**Installation**](#installation)
+  * [**With MetaPhlAn2**](#with-metaphlan2)
+- [**How to run**](#how-to-run)
+- [**Visualize results**](#visualize-results)
+  * [**Visualization with ETE**](#visualization-with-ete)
+  * [**Visualization with GraPhlAn**](#visualization-with-graphlan)
+  * [**Visualization with ggtree**](#visualization-with-ggtree)
 
 ------------------------------------------------------------------------
 
-**Overview**
-============
+## **Overview**
+-------------
 
 The following figure shows the workflow of StrainPhlAn.
 
-[![StrainPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)
+[![StrainPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)
 
 ------------------------------------------------------------------------
 
-**Requirements** ---------------
+## **Requirements** 
+--------------------
 
 -   [Python](http://www.python.org) (version &gt;= 3.5)
 -   [Numpy](http://www.numpy.org/) (tested on version 1.16.2)
@@ -48,14 +60,15 @@ The following figure shows the workflow of StrainPhlAn.
 
 ------------------------------------------------------------------------
 
-**Installation** ---------------
+## **Installation** 
+--------------------
 
 **NOTE** if you are running StrainPhlAn2 in bioBakery (either locally in
 the VM or in Google Cloud) than you do not need to install StrainPhlAn2
 because StrainPhlAn2 and its dependencies are already preinstalled. You
 can then proceed to the **How to run** section.
 
-**With MetaPhlAn2** .............
+### **With MetaPhlAn2**
 
 StrainPhlan2 must be installed with MetaPhlan2. You can found the
 installation instructions
@@ -63,8 +76,7 @@ installation instructions
 
 ------------------------------------------------------------------------
 
-**How to run**
-==============
+## **How to run**
 
 Follow these steps to learn how to process a set of 25 samples with
 StrainPhlAn. For the purpose of this tutorial, we will use the following
@@ -196,8 +208,7 @@ from the following link:
 
 ------------------------------------------------------------------------
 
-**Visualize results**
-=====================
+## **Visualize results**
 
 The sections that follow cover some of the common methods to visualize
 the results of a StrainPhlAn anlaysis. We will use the ETE Toolkit for
@@ -215,7 +226,7 @@ Multiple sequence alignment files can be explored with the R package
 [msa](https://bioconductor.org/packages/release/bioc/html/msa.html) and
 interactively with [Jalview](http://www.jalview.org/).
 
-**Visualization with ETE** ................
+### **Visualization with ETE**
 
 The tree and multiple marker sequence alignment file from the previous
 tutorial steps can be input together for an online visualization using
@@ -229,11 +240,9 @@ on `View Tree!`.
 
 The tree generated will appear as follows:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/2669832806-ETE-tree.png>
-:alt: ETE-tree.png
+![](https://github.com/biobakery/biobakery/blob/master/images/2669832806-ETE-tree.png)
 
-**Visualization with GraPhlAn** ............
+### **Visualization with GraPhlAn** 
 
 **Step 1:** Install GraPhlAn with Homebrew: :
 
@@ -264,12 +273,9 @@ Next provide the tree with metadata to create a dendrogram. :
 
 The resulting image is shown below:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png>
-:alt:
-RAxML\_bestTree.s\_\_Eubacterium\_rectale.StrainPhlAn2.tre.metadata.png
+![]https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png)
 
-**Visualization with ggtree** ..........
+### **Visualization with ggtree**
 
 Follow these steps to create dendrograms and an ordination plot using
 StrainPhlAn output files, ggtree and distmat.
@@ -293,12 +299,11 @@ file for the steps that follow. :
 
 The dendrogram created will look like the following images:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/61221656-tree1.png>
+![]https://github.com/biobakery/biobakery/blob/master/images/61221656-tree1.png)
+
 Here we are decorating the dendrogram with Country metadata.
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/2429369618-tree2.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/2429369618-tree2.png)
 
 The second dendrogram is also decorated with a slice of the multiple
 sequence alignment of unique gene marker sequences, where colors in the
@@ -357,8 +362,8 @@ distance matrix: :
 
 The plot created will look like that below:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/3943173283-strainphlan2_concatenated.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/3943173283-strainphlan2_concatenated.png)
+
 ----
 
 -   **What do you observe about the relative similarity of strains in
