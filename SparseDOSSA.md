@@ -15,21 +15,27 @@ questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Install**](#1-install)
+- [**2. How to Run**](#2-how-to-run)
+  * [**2.1. Basic Usage**](#21-basic-usage)
+  * [**2.2. Output**](#22-output)
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
+## **Overview**
+-----------------
 
 The following figure shows the workflow for SparseDOSSA.
 
-[![SparseDOSSA.png](https://github.com/biobakery/biobakery/blob/master/images/119511738-SparseDOSSA.png){height="1000"}](https://github.com/biobakery/biobakery/blob/master/images/119511738-SparseDOSSA.png)
+[![SparseDOSSA.png](https://github.com/biobakery/biobakery/blob/master/images/119511738-SparseDOSSA.png)](https://github.com/biobakery/biobakery/blob/master/images/119511738-SparseDOSSA.png)
 
 ------------------------------------------------------------------------
 
-**1. Install**
---------------
+## **1. Install**
+------------------
 
 SparseDOSSA can be installed and run from a Docker image. Please note,
 if you are using bioBakery (Vagrant VM or Google Cloud) you do not need
@@ -42,11 +48,11 @@ If you would like to install from source, refer to the [SparseDOSSA user
 manual](https://bitbucket.org/biobakery/sparsedossa) for the
 pre-requisites/dependencies and installation instructions.
 
-**2. How to Run**
------------------
+## **2. How to Run**
+---------------------
 
-**2.1. Basic Usage**
---------------------
+### **2.1. Basic Usage**
+------------------------
 
 This section presents some basic usages of SparseDOSSA.
 
@@ -93,8 +99,8 @@ the data is:
 
     $ synthetic_datasets_script.R -c mice.txt -m 1 -p 10
 
-**2.2. Output**
----------------
+### **2.2. Output**
+--------------------
 
 For each simulation using default model parameters, SparseDOSSA will
 produce three txt files: *SyntheticMicrobiome.pcl*,
