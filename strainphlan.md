@@ -18,20 +18,32 @@ workflow is to run
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**Requirements**](#requirements)
+- [**Installation**](#installation)
+  * [**Conda**](#conda)
+  * [**From Source**](#from-source)
+- [**How to run**](#how-to-run)
+- [**Visualize results**](#visualize-results)
+  * [**Visualization with ETE**](#visualization-with-ete)
+  * [**Visualization with GraPhlAn**](#visualization-with-graphlan)
+  * [**Visualization with ggtree**](#visualization-with-ggtree)
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
+## **Overview**
+----------------
 
 The following figure shows the workflow of StrainPhlAn.
 
-[![StrainPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)
+[![StrainPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)](https://github.com/biobakery/biobakery/blob/master/images/2560115261-StrainPhlAn.png)
 
 ------------------------------------------------------------------------
 
-**Requirements** ---------------
+## **Requirements** 
+--------------------
 
 -   [Python](http://www.python.org) (version &gt;= 2.7)
 -   [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
@@ -53,7 +65,8 @@ The following figure shows the workflow of StrainPhlAn.
 
 ------------------------------------------------------------------------
 
-**Installation** ---------------
+## **Installation** 
+--------------------
 
 **NOTE** if you are running StrainPhlAn in bioBakery (either locally in
 the VM or in Google Cloud) than you do not need to install StrainPhlAn
@@ -113,8 +126,8 @@ of StrainPhlAn using the option `--bowtie2_exe <bowtie2>`.
 
 ------------------------------------------------------------------------
 
-**How to run**
---------------
+## **How to run**
+------------------
 
 Follow these steps to learn how to process a set of 6 samples with
 StrainPhlAn. For the purpose of this tutorial, we will use the following
@@ -333,8 +346,8 @@ from the following link:
 
 ------------------------------------------------------------------------
 
-**Visualize results**
----------------------
+## **Visualize results**
+-------------------------
 
 The sections that follow cover some of the common methods to visualize
 the results of a StrainPhlAn anlaysis. We will use the ETE Toolkit for
@@ -352,7 +365,8 @@ Multiple sequence alignment files can be explored with the R package
 [msa](https://bioconductor.org/packages/release/bioc/html/msa.html) and
 interactively with [Jalview](http://www.jalview.org/).
 
-**Visualization with ETE** ................
+### **Visualization with ETE** 
+..............................
 
 The tree and multiple marker sequence alignment file from the previous
 tutorial steps can be input together for an online visualization using
@@ -366,10 +380,10 @@ on `View Tree!`.
 
 The tree generated will appear as follows:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/4126480391-Screenshot%20from%202016-07-27%2010-24-05.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/4126480391-Screenshot%20from%202016-07-27%2010-24-05.png)
 
-**Visualization with GraPhlAn** ............
+### **Visualization with GraPhlAn** 
+....................................
 
 **Step 1:** Install GraPhlAn with Conda: :
 
@@ -399,10 +413,10 @@ Next provide the tree with metadata to create a dendrogram. :
 
 The resulting image is shown below:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/2787151956-Screenshot%20from%202016-08-02%2010-34-29.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/2787151956-Screenshot%20from%202016-08-02%2010-34-29.png)
 
-**Visualization with ggtree** ..........
+### **Visualization with ggtree** 
+..................................
 
 Follow these steps to create dendrograms and an ordination plot using
 StrainPhlAn output files, ggtree, distmat, and scripts from Breadcrumbs.
@@ -430,8 +444,7 @@ file for the steps that follow. :
 
 The dendrograms created will look like the following images:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/3704099652-strainphlan_tree_1.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/3704099652-strainphlan_tree_1.png)
 
 Here we are decorating the dendrogram with subject ID metadata. Notice
 that the two samples from subject ID13530241 have identical strains,
@@ -442,8 +455,7 @@ reads per file. The scale bar at the bottom of the dendrogram shows the
 units of branch length; i.e. the number of nucleotide substitutions per
 site.
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/1322382356-strainphlan_tree_2.png>
+![](https://github.com/biobakery/biobakery/blob/master/images/1322382356-strainphlan_tree_2.png)
 
 The second dendrogram is also decorated with a slice of the multiple
 sequence alignment of unique gene marker sequences, where colors in the
@@ -479,9 +491,7 @@ default name `[s__eubacterium_siraeum.distmat]`.
 If you open the distmat output file in a text editor, you should see
 something like this:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/2475940934-snapshot_esiraeum_distmat.png>
-:alt: snapshot\_esiraeum\_distmat.png
+![](https://github.com/biobakery/biobakery/blob/master/images/2475940934-snapshot_esiraeum_distmat.png)
 
 You can download the distance matrix file from this link:
 [s\_\_eubacterium\_siraeum.distmat](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/strainphlan/output/s__eubacterium_siraeum.distmat)
@@ -509,9 +519,7 @@ distance matrix: :
 
 The plot created will look like that below:
 
-| .. image::
-<https://github.com/biobakery/biobakery/blob/master/images/3010390286-strainphlan_ordination.png>
-:alt: strainphlan\_ordination.png
+![](https://github.com/biobakery/biobakery/blob/master/images/3010390286-strainphlan_ordination.png)
 
 Notice again that, as in the dendrograms above, the two samples from
 subject ID13530241 have identical strains, without any SNPs between them
