@@ -31,11 +31,27 @@ with any questions or troubleshooting requests.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Install**](#1-install)
+  * [**1.1 From R**](#11-from-r)
+  * [**1.2 From the command line**](#12-from-the-command-line)
+- [**2. Running MaAsLin2**](#2-running-maaslin2)
+  * [**2.1 Input files**](#21-input-files)
+  * [**2.2 Input data frames**](#22-input-data-frames)
+  * [**2.3 Running MaAsLin2**](#23-running-maaslin2)
+    + [**2.3.1 Prevalence and abundance filtering in MaAsLin2**](#231-prevalence-and-abundance-filtering-in-maaslin2)
+  * [**2.4 MaAsLin2 output**](#24-maaslin2-output)
+    + [**2.4.1 Significant results**](#241-significant-results)
+    + [**2.4.2 Heatmap overview**](#242-heatmap-overview)
+    + [**2.4.3 Diagnostic plots**](#243-diagnostic-plots)
+    + [**2.4.4 Log files**](#244-log-files)
+- [**3. Next steps**](#3-next-steps)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 The following figure shows the workflow for MaAsLin2.
@@ -44,7 +60,7 @@ The following figure shows the workflow for MaAsLin2.
 
 ------------------------------------------------------------------------
 
-**1. Install**
+## **1. Install**
 --------------
 
 MaAsLin2 can be run from the command line or as an R function. If only
@@ -101,7 +117,7 @@ what you want to be doing!
 
 ------------------------------------------------------------------------
 
-**2. Running MaAsLin2**
+## **2. Running MaAsLin2**
 -----------------------
 
 **TUTORIAL IN DEVELOPMENT!!** This is not the recommended way to run
@@ -392,7 +408,7 @@ and results::
     2019-07-31 10:17:53 INFO::Verifying options selected are valid
     ...
 
-**3. Next steps**
+## **3. Next steps**
 -----------------
 
 As above, note that this tutorial is **still in development**. However,
