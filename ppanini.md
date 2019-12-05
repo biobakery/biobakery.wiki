@@ -18,19 +18,30 @@ emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
+  * [**1.3 Input**](#13-input)
+- [**2. Quick Demo**](#2-quick-demo)
+  * [**2.1 Input file**](#21-input-file)
+  * [**2.2 Running PPANINI**](#22-running-ppanini)
+  * [**2.3 Sample Output**](#23-sample-output)
+  * [**2.2 Visualize the summary of characterization of genes**](#22-visualize-the-summary-of-characterization-of-genes)
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
+## **Overview**
+---------------
 
 ![PPANINI.png](https://github.com/biobakery/biobakery/blob/master/images/1523954696-PPANINI.png)
 
 ------------------------------------------------------------------------
 
-**1. Setup**
-------------
+## **1. Setup**
+----------------
 
 ### **1.1 Requirements**
 
@@ -53,7 +64,7 @@ environment:
 
     $ ppanini_test
 
-Which yields : :
+Which yields :
 
     test_annotate_genes (basic_tests_annotate_genes.TestAnnotateGenesBasicFunctions) ... ok
     test_read_gene_table (basic_tests_ppanini.TestPPANINIBasicFunctions)
@@ -68,7 +79,7 @@ Which yields : :
 
 > BiopythonWarning)
 >
-> :   ok test\_pullgenes\_fromcontigs
+>     ok test\_pullgenes\_fromcontigs
 >     (basic\_tests\_utilities.TestUtilitiesBasicFunctions) ... ok
 >     test\_read\_fasta
 >     (basic\_tests\_utilities.TestUtilitiesBasicFunctions) ... ok
@@ -106,7 +117,7 @@ Such tables can be obtained using:
 
 ------------------------------------------------------------------------
 
-**2. Quick Demo**
+## **2. Quick Demo**
 -----------------
 
 ### **2.1 Input file**
@@ -120,7 +131,7 @@ selecting "save link as":
 This file can have metadata rows as well and metadata row names should
 start with \#.
 
-**2.2 Running PPANINI**
+### **2.2 Running PPANINI**
 
 To execute PPANINI , you can use the demo input file described above and
 run the following:
@@ -149,11 +160,11 @@ A list of important genes families based on prevalence, abundance, and
 ppanini score is the output of PPANINI. At the end of the analysis, a
 number of files are generated as an output.
 
-The output: :
+The output:
 
     $ ls ppanini_demo_output/* 
 
-Which yields: :
+Which yields:
 
     ppanini_table.txt
 
@@ -162,7 +173,7 @@ Which yields: :
 
     $ column -t -s $'\t' ppanini_demo_output/ppanini_table.txt | less -S ```
 
-which yields: :
+which yields:
 
     alpha_prevalence        prevalence_percentile  mean_abundance  abund_percentile   beta_prevalence  ppanini_score    GO
      Cluster 3236            0.6                    99.4765702891   0.0796948281516    99.850448654     24.9157897073
@@ -210,7 +221,7 @@ which yields: :
      UniRef90_D5VA18         0.4                    64.5812562313   0.00107770647666   87.3878364905    18.5683028003
      ...
 
-**2.2 Visualize the summary of characterization of genes**
+### **2.2 Visualize the summary of characterization of genes**
 
 To plot a summary of the gene characterization in the sample community.:
 
