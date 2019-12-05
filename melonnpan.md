@@ -23,23 +23,32 @@ metagenomic sequences. Nature Communications 10(1):3136-3146.
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
+- [**2. How to Run**](#2-how-to-run)
+  * [**2.1 Basic Usage of MelonnPan-Predict**](#21-basic-usage-of-melonnpan-predict)
+  * [**2.2 Basic Usage of MelonnPan-Train**](#22-basic-usage-of-melonnpan-train)
+- [**3. Next steps**](#3-next-steps)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 > ![MelonnPan\_Tutorial.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/MelonnPan_Tutorial.png)
 
-### ----------------**1. Setup**
+## **1. Setup**
 
-#### **1.1 Requirements**
+### **1.1 Requirements**
 
 -   [R software](https://www.r-project.org/) ( version &gt;= 3.5.0)
 -   Plus the following R packages: GenABEL, GenABEL.data
 
-#### **1.2 Installation**
+### **1.2 Installation**
 
 Install MelonnPan by first obtaining the source code. Then install the
 dependencies and install the software. Run the following commands to
@@ -51,9 +60,9 @@ install MelonnPan and its dependencies. :
     $ R -q -e "devtools::install_version("GenABEL", version = "1.8-0", repos = "http://cran.us.r-project.org")"
     $ R CMD INSTALL melonnpan
 
-### **2. How to Run**
+## **2. How to Run**
 
-#### **2.1 Basic Usage of MelonnPan-Predict**
+### **2.1 Basic Usage of MelonnPan-Predict**
 
 This section presents an example run of MelonnPan-Predict.
 
@@ -100,7 +109,7 @@ the second file records RTSI scores per sample.
 
 > ![Predict\_output\_2.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/Predict_output_2.png)
 
-#### **2.2 Basic Usage of MelonnPan-Train**
+### **2.2 Basic Usage of MelonnPan-Train**
 
 This section presents an example run of MelonnPan-Train.
 
@@ -170,7 +179,7 @@ NMR, etc.) and sequence features' data (amplicon or metagenomic
 taxonomic or functional profiles) provided they are measured from the
 same biological specimens (i.e. the datasets are paired).**
 
-### **3. Next steps**
+## **3. Next steps**
 
 This tutorial is **still in development** but we will periodically
 update the tutorial to include other use of MelonnPan. Some specific
