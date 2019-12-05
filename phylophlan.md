@@ -35,14 +35,14 @@ Table of contents
 ------------------------------------------------------------------------
 
 ## **Overview**
-------------
+----------------
 
 [![PhyloPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)
 
 ------------------------------------------------------------------------
 
 ## **1. Install**
---------------
+-----------------
 
 PhyloPhlAn can be run from a Docker image. Please note, if you are using
 bioBakery (Vagrant VM) you do not need to install PhyloPhlAn because the
@@ -59,7 +59,8 @@ manual](http://bitbucket.org/nsegata/phylophlan) for the
 pre-requisites/dependencies and installation instructions.
 
 ## **2. Phylogenetic tree building with any sets of genomes**
----------------------------------PhyloPhlAn provides the functionality
+------------------------------------------------------------
+PhyloPhlAn provides the functionality
 to build a phylogenetic tree using any set of private or public genomes.
 To build the tree using genome data follow the instructions below. For
 instructions on installation and dependencies, please refer to the
@@ -140,7 +141,7 @@ tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 ------------------------------------------------------------------------
 
 ## **3. Inserting new genomes to the tree of life**
---------------------------
+---------------------------------------------------
 
 To insert new genomes in the existing tree in the PhyloPhlAn repository,
 follow the instructions below.
@@ -177,7 +178,7 @@ For further details and additional options, please refer to the
 ------------------------------------------------------------------------
 
 ## **Notes**
----------
+------------
 
 For more information on PhyloPhlAn, please refer to the following wiki
 page:
