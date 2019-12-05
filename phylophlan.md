@@ -22,18 +22,26 @@ questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Install**](#1-install)
+- [**2. Phylogenetic tree building with any sets of genomes**](#2-phylogenetic-tree-building-with-any-sets-of-genomes)
+  * [**2.1 Running PhyloPhlAn**](#21-running-phylophlan)
+  * [**2.2 Visualization with GraPhlAn (Galaxy module)**](#22-visualization-with-graphlan--galaxy-module-)
+- [**3. Inserting new genomes to the tree of life**](#3-inserting-new-genomes-to-the-tree-of-life)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 [![PhyloPhlAn.png](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/3692045317-PhyloPhlAn.png)
 
 ------------------------------------------------------------------------
 
-**1. Install**
+## **1. Install**
 --------------
 
 PhyloPhlAn can be run from a Docker image. Please note, if you are using
@@ -50,7 +58,7 @@ If you would like to install from source, refer to the [PhyloPhlAn user
 manual](http://bitbucket.org/nsegata/phylophlan) for the
 pre-requisites/dependencies and installation instructions.
 
-**2. Phylogenetic tree building with any sets of genomes**
+## **2. Phylogenetic tree building with any sets of genomes**
 ---------------------------------PhyloPhlAn provides the functionality
 to build a phylogenetic tree using any set of private or public genomes.
 To build the tree using genome data follow the instructions below. For
@@ -58,7 +66,8 @@ instructions on installation and dependencies, please refer to the
 [PhyloPhlAn
 documentation](http://bitbucket.org/nsegata/phylophlan/wiki/Home).
 
-**2.1 Running PhyloPhlAn** ........................
+### **2.1 Running PhyloPhlAn** 
+........................
 
 -   Create a folder under the `phylophlan/input` directory.
 -   Place all the genome files in the folder you created. For each
@@ -81,7 +90,7 @@ as the folder containing the genome files.
 -   The folder will contain two files: (i) Newick tree file and (ii)
     PhyloXML file.
 
-**2.2 Visualization with GraPhlAn (Galaxy module)**
+### **2.2 Visualization with GraPhlAn (Galaxy module)**
 ................................................
 
 You may use [tree visualization
@@ -132,7 +141,7 @@ tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 
 ------------------------------------------------------------------------
 
-**3. Inserting new genomes to the tree of life**
+## **3. Inserting new genomes to the tree of life**
 --------------------------
 
 To insert new genomes in the existing tree in the PhyloPhlAn repository,
@@ -169,7 +178,7 @@ For further details and additional options, please refer to the
 
 ------------------------------------------------------------------------
 
-**Notes**
+## **Notes**
 ---------
 
 For more information on PhyloPhlAn, please refer to the following wiki
