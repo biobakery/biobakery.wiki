@@ -37,9 +37,8 @@ Table of contents
 ------------------------------------------------------------------------
 
 ## **Overview**
-------------
 
-> ![MelonnPan\_Tutorial.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/MelonnPan_Tutorial.png)
+![MelonnPan\_Tutorial.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/MelonnPan_Tutorial.png)
 
 ## **1. Setup**
 
