@@ -19,20 +19,32 @@ questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. MetaPhlAn (Galaxy Module)**](#1-metaphlan--galaxy-module-)
+- [**2. MetaPhlAn (bitbucket)**](#2-metaphlan--bitbucket-)
+  * [**2.1 MetaPhlan: Input**](#21-metaphlan--input)
+  * [**2.2 Running MetaPhlAn**](#22-running-metaphlan)
+- [**3. MetaPhlAn Visualization**](#3-metaphlan-visualization)
+  * [**3.1 Built-in Heatmap visualization (Bitbucket)**](#31-built-in-heatmap-visualization--bitbucket-)
+  * [**3.2 Using GraPhlAn**](#32-using-graphlan)
+    + [**3.2.1 Using the GraPhlAn Bitbucket repository**](#321-using-the-graphlan-bitbucket-repository)
+    + [**3.2.2 Using the GraPhlAn Galaxy module**](#322-using-the-graphlan-galaxy-module)
+- [**Notes**](#notes)
 
 ------------------------------------------------------------------------
 
-**Overview**
+## **Overview**
 ------------
 
 The following figure shows the workflow of MetaPhlAn.
 
-![image](https://github.com/biobakery/biobakery/blob/master/images/2448742986-overview_metaphlan.png){height="300"}
+![image](https://github.com/biobakery/biobakery/blob/master/images/2448742986-overview_metaphlan.png)
 
 ------------------------------------------------------------------------
 
-**1. MetaPhlAn (Galaxy Module)**
+## **1. MetaPhlAn (Galaxy Module)**
 --------------------------------
 
 MetaPhlAn accepts the metagenomic shotgun sequencing data for metagenome
@@ -62,7 +74,8 @@ using the Galaxy module.
 
 ------------------------------------------------------------------------
 
-**2. MetaPhlAn (bitbucket)** --------------------------
+## **2. MetaPhlAn (bitbucket)** 
+--------------------------
 
 Please refer to the [MetaPhlAn
 documentation](http://bitbucket.org/nsegata/metaphlan) for the
@@ -110,7 +123,7 @@ SRS019379), Posterior Fornix(SRS016297, SRS014575, SRS019024, SRS058186)
 
 ------------------------------------------------------------------------
 
-**3. MetaPhlAn Visualization**
+## **3. MetaPhlAn Visualization**
 ------------------------------
 
 ### **3.1 Built-in Heatmap visualization (Bitbucket)**
@@ -134,7 +147,7 @@ tutorial we will plot the heatmap for all of the samples.
 
 The resulting heatmap is shown below:
 
-![abundance\_heatmap.png](https://github.com/biobakery/biobakery/blob/master/images/1349935560-abundance_heatmap.png){height="400"}
+![abundance\_heatmap.png](https://github.com/biobakery/biobakery/blob/master/images/1349935560-abundance_heatmap.png)
 
 ### **3.2 Using GraPhlAn**
 
@@ -242,7 +255,7 @@ The resulting image is going to be the same as shown above.
 
 ------------------------------------------------------------------------
 
-**Notes**
+## **Notes**
 ---------
 
 For further analysis, please refer to the tutorials for
