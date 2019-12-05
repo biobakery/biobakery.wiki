@@ -366,7 +366,6 @@ Multiple sequence alignment files can be explored with the R package
 interactively with [Jalview](http://www.jalview.org/).
 
 ### **Visualization with ETE** 
-..............................
 
 The tree and multiple marker sequence alignment file from the previous
 tutorial steps can be input together for an online visualization using
@@ -383,7 +382,6 @@ The tree generated will appear as follows:
 ![](https://github.com/biobakery/biobakery/blob/master/images/4126480391-Screenshot%20from%202016-07-27%2010-24-05.png)
 
 ### **Visualization with GraPhlAn** 
-....................................
 
 **Step 1:** Install GraPhlAn with Conda: :
 
@@ -416,7 +414,6 @@ The resulting image is shown below:
 ![](https://github.com/biobakery/biobakery/blob/master/images/2787151956-Screenshot%20from%202016-08-02%2010-34-29.png)
 
 ### **Visualization with ggtree** 
-..................................
 
 Follow these steps to create dendrograms and an ordination plot using
 StrainPhlAn output files, ggtree, distmat, and scripts from Breadcrumbs.
