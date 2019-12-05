@@ -67,7 +67,6 @@ instructions on installation and dependencies, please refer to the
 documentation](http://bitbucket.org/nsegata/phylophlan/wiki/Home).
 
 ### **2.1 Running PhyloPhlAn** 
-........................
 
 -   Create a folder under the `phylophlan/input` directory.
 -   Place all the genome files in the folder you created. For each
@@ -91,7 +90,6 @@ as the folder containing the genome files.
     PhyloXML file.
 
 ### **2.2 Visualization with GraPhlAn (Galaxy module)**
-................................................
 
 You may use [tree visualization
 softwares](http://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)
