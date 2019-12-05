@@ -1,4 +1,4 @@
-**MaAsLin Tutorial** =================
+**MaAsLin Tutorial**
 
 [MaAsLin](http://huttenhower.sph.harvard.edu/maaslin) is a multivariate
 statistical framework that finds associations between clinical metadata
@@ -24,21 +24,37 @@ google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Setup**](#1-setup)
+  * [**1.1 Requirements**](#11-requirements)
+  * [**1.2 Installation**](#12-installation)
+- [**2. Identify associations**](#2-identify-associations)
+  * [**2.1 Input files**](#21-input-files)
+    + [**2.1.1 Metadata file**](#211-metadata-file)
+    + [**2.1.2 Abundance file**](#212-abundance-file)
+    + [**2.1.3 Merged PCL file**](#213-merged-pcl-file)
+    + [**2.1.4 Read config file**](#214-read-config-file)
+  * [**2.2 Running MaAsLin**](#22-running-maaslin)
+    + [**2.2.1 Random Effects**](#221-random-effects)
+  * [**2.3 Output files**](#23-output-files)
+    + [**2.3.1 Analysis files**](#231-analysis-files)
+    + [**2.3.2 Log**](#232-log)
+  * [**2.4 Additional options**](#24-additional-options)
+- [**3. MaAsLin in Galaxy**](#3-maaslin-in-galaxy)
 
 ------------------------------------------------------------------------
 
-**Overview**
-============
+## **Overview**
 
 The following figure shows the workflow for MaAsLin.
 
-[![MaAsLin.png](https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png){height="300"}](https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png)
+[![MaAsLin.png](https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png)](https://github.com/biobakery/biobakery/blob/master/images/837923134-MaAsLin.png)
 
 ------------------------------------------------------------------------
 
-**1. Setup**
-============
+## **1. Setup**
 
 MaAsLin can be run from the command line, as an R module, or through
 Galaxy. Follow these steps to install MaAsLin locally. **Please note, if
@@ -47,7 +63,7 @@ install MaAsLin because the tool and its dependencies are already
 installed.** For detailed information on how to run MaAsLin in Galaxy
 see the Galaxy section at the end of this tutorial.
 
-**1.1 Requirements**
+### **1.1 Requirements**
 --------------------
 
 MaAsLin requires the following R packages: agricolae, gam (version
@@ -57,7 +73,7 @@ installing MaAsLin with Docker, these dependencies will be automatically
 installed. If you are installing MaAsLin from source, install these
 packages before installing MaAsLin.
 
-**1.2 Installation**
+### **1.2 Installation**
 --------------------
 
 To install with Docker: `$ docker run -it biobakery/maaslin bash`
@@ -69,8 +85,7 @@ Next install MaAsLin, replacing X.Y.Z with the version number:
 
 ------------------------------------------------------------------------
 
-**2. Identify associations**
-============================
+## **2. Identify associations**
 
 Once you have obtained the microbial abundance tables through
 [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2) (See
@@ -79,15 +94,14 @@ tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2) for
 details) or other tools, MaAsLin allows you to determine associations
 between the microbial abundances (or functions) and the metadata.
 
-**2.1 Input files**
--------------------
+### **2.1 Input files**
 
 MaAsLin requires a single input file that contains the metadata and the
 microbial abundances. Most likely you will have these as separate files.
 A utility script is included in MaAsLin to merge these into a single
 file.
 
-### **2.1.1 Metadata file**
+#### **2.1.1 Metadata file**
 
 The metadata file contains all of the clinical metadata you would like
 to analyze to determine if there exist any significant associations with
@@ -108,7 +122,7 @@ Bash command to download the file:
 
     $ curl -O https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.metadata.tsv
 
-### **2.1.2 Abundance file**
+#### **2.1.2 Abundance file**
 
 The microbial abundance (or function) file contains values normalized to
 relative abundances. It includes data for all of the samples that are
@@ -128,7 +142,7 @@ Bash command to download the file:
 
     $ curl -O https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.abundances.tsv
 
-**2.1.3 Merged PCL file** \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~
+#### **2.1.3 Merged PCL file**
 
 Follow the instructions below to attach the metadata to the microbial
 abundance table. This section is optional if you are starting with a
@@ -173,7 +187,7 @@ MaAsLin. This file format has the following requirements.
     feature name, the default delimiter between clades is the pipe
     ("|").
 
-### **2.1.4 Read config file**
+#### **2.1.4 Read config file**
 
 The read config file determines which rows/columns to process without
 modifying the input metadata-merged-microbial abundance table. A sample
@@ -199,8 +213,7 @@ documentation](http://bitbucket.org/biobakery/maaslin).
 
 ------------------------------------------------------------------------
 
-**2.2 Running MaAsLin**
------------------------
+### **2.2 Running MaAsLin**
 
 Once you have the metadata-merged-microbial abundance table, and the
 .read.config file (see the samples to ensure the format), you are ready
@@ -222,7 +235,7 @@ the results.
 
 ------------------------------------------------------------------------
 
-### **2.2.1 Random Effects**
+#### **2.2.1 Random Effects**
 
 The first example shows how to run a data set with one sample per
 subject. If you were to have multiple samples per subject, you would
@@ -266,8 +279,7 @@ contain the results. These results are different than the prior run.
 
 ------------------------------------------------------------------------
 
-**2.3 Output files**
---------------------
+### **2.3 Output files**
 
 Each MaAsLin run will generate multiple output files. The output files
 in the QC subfolder are all generated by the initial quality control
@@ -277,7 +289,7 @@ abundance data. The file `QC/*cleaned.tsv` will contain the original
 input file after it has been run through all of the QC steps. The main
 output files of interest are the analysis files and the log file.
 
-### **2.3.1 Analysis files**
+#### **2.3.1 Analysis files**
 
 Each metadata row will have at most one txt output file. If significant
 associations were found for at least one taxon, a pdf of figures will
@@ -305,7 +317,7 @@ shown below.
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/1617609270-Screenshot%20from%202018-04-09%2018-27-16.png)
 
-### **2.3.2 Log**
+#### **2.3.2 Log**
 
 The log file includes the formulas and values for all of the taxons
 processed. Each taxon has its own section including formulas and values.
@@ -387,8 +399,7 @@ following link,
 
 ------------------------------------------------------------------------
 
-**2.4 Additional options**
---------------------------
+### **2.4 Additional options**
 
 Although we recommend using the default options, arguments exist to
 modify both the MaAsLin methodology and output files. To see an
@@ -446,8 +457,7 @@ command line environment) as seen here:
     strForcedPredictors = "sex"
     strModelSelection = "none"
 
-**3. MaAsLin in Galaxy**
-========================
+## **3. MaAsLin in Galaxy**
 
 MaAsLin can be run from the Huttenhower lab Galaxy instance. With this
 method, you do not need to install MaAsLin on your local machine.
