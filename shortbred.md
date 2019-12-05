@@ -23,21 +23,30 @@ questions on the google group by posting directly or emailing
 
 ------------------------------------------------------------------------
 
-[TOC]
+Table of contents
+
+- [**Overview**](#overview)
+- [**1. Install**](#1-install)
+- [**2. ShortBRED-Identify**](#2-shortbred-identify)
+  * [**2.1 Input Files**](#21-input-files)
+  * [**2.2 Running ShortBRED-Identify**](#22-running-shortbred-identify)
+- [**3. ShortBRED-Quantify**](#3-shortbred-quantify)
+  * [**3.1 Input Files**](#31-input-files)
+  * [**3.2 Running ShortBRED-Quantify**](#32-running-shortbred-quantify)
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
+## **Overview**
+---------------
 
 The following figure shows the workflow of ShortBRED.
 
-[![image](http://huttenhower.sph.harvard.edu/sites/default/files/webfm/Jim/Figure1.png){height="1000"}](http://huttenhower.sph.harvard.edu/sites/default/files/webfm/Jim/Figure1.png)
+[![image](http://huttenhower.sph.harvard.edu/sites/default/files/webfm/Jim/Figure1.png)](http://huttenhower.sph.harvard.edu/sites/default/files/webfm/Jim/Figure1.png)
 
 ------------------------------------------------------------------------
 
-**1. Install**
---------------
+## **1. Install**
+------------------
 
 ShortBRED can be installed with Conda or run from a Docker image. Please
 note, if you are using bioBakery (Vagrant VM or cloud) you do not need
@@ -57,8 +66,8 @@ If you would like to install from source, refer to the [ShortBRED user
 manual](http://bitbucket.org/biobakery/shortbred) for the
 pre-requisites/dependencies and installation instructions.
 
-**2. ShortBRED-Identify**
--------------------------
+## **2. ShortBRED-Identify**
+----------------------------
 
 ShortBRED-Identify clusters the input protein sequences into families,
 builds consensus sequences, and then identifies regions of overlap among
@@ -138,8 +147,8 @@ results). Please refer to the documentation for further details.
 
 ------------------------------------------------------------------------
 
-**3. ShortBRED-Quantify**
--------------------------
+## **3. ShortBRED-Quantify**
+-----------------------------
 
 ShortBRED-Quantify then searches for the markers in nucleotide data, and
 returns a normalized, relative abundance table of the protein families
