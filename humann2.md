@@ -278,8 +278,10 @@ possible (delineated by the pipe character, e.g.
 `unclassified` when mappings are only found using translated search
 (which is not organism-specific). We refer to this format as "stratified
 output" and the individual per-organism and unclassified contributions
-are referred to as "strata" (singular "stratum"). The RPKs of reads that
-map to gene families that lack UniRef90 IDs are captured as
+are referred to as "strata" (singular "stratum"). By default, gene families
+are identified by their unique UniRef90 identifiers (e.g. UniRef90_R6HHA8 in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll explore [in a subsequent section](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2_rename_table) how to attach human-readable names to UniRef90 (and other) identifiers.
+
+The RPKs of reads that map to gene families that lack UniRef90 IDs are captured as
 `UniRef90_unknown`, and unmapped read abundances as `UNMAPPED`. The
 total RPK of each community is thus captured by summing either 1)
 `UNMAPPED`, `_unknown`, and all UniRef IDs prior to organism-specific
