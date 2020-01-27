@@ -1,3 +1,5 @@
+## Welcome to the WAAFLE Demo
+
 ## Table of contents
 
 - [What is WAAFLE?](#what-is-waafle-)
