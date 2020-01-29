@@ -12,7 +12,7 @@ models to accommodate most modern study designs, including
 cross-sectional and longitudinal sampling, and offers a variety of data
 exploration, normalization, and transformation methods. More detailed
 information may be found in the [MaAsLin2 User
-Manual](https://bitbucket.org/biobakery/maaslin2/).
+Manual](https://github.com/biobakery/maaslin2).
 
 If you find MaAsLin2 helpful to your research efforts, please cite our
 manuscript: Mallick H, Tickle TL, McIver LJ, Rahnavard G, Nguyen LH,
@@ -86,7 +86,7 @@ package but you will need to install the MaAsLin2 dependencies.
 2.  Install MaAsLin2 (which will also automatically retrieve all
     dependencies from CRAN). To check the latest tagged release version,
     please [visit the bioBakery page for
-    MaAsLin2](https://bitbucket.org/biobakery/maaslin2/) . Using
+    MaAsLin2](https://github.com/biobakery/maaslin2) . Using
     `ref="tip"` will download the latest development build:
 
         > devtools::install_bitbucket("biobakery/maaslin2@default", ref="0.99.12")
@@ -97,7 +97,7 @@ Note that this is not recommended unless you're really sure that it's
 what you want to be doing!
 
 1.  Download the [MaAsLin2
-    source](https://bitbucket.org/biobakery/maaslin2/get/tip.zip)
+    source](https://github.com/biobakery/Maaslin2/archive/master.zip)
 2.  Decompress the download:
 
         $ unzip biobakery-maaslin2.zip
