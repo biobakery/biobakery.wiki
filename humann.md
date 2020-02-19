@@ -6,23 +6,21 @@ Metabolic Analysis Network) is a pipeline for efficiently and accurately
 determining the presence/absence and abundance of microbial pathways in
 a community from metagenomic data.
 
-HUMAnN is available as a [bitbucket
-repository](http://bitbucket.org/biobakery/humann). For additional
+HUMAnN is available as a [Github
+repository](https://github.com/biobakery/humann_legacy). For additional
 information, please refer to the [HUMAnN
 paper](http://www.ncbi.nlm.nih.gov/pubmed/22719234).
 
-We provide support for HUMAnN users. Please join our [Google
-group](https://groups.google.com/forum/#!forum/humann-users) designated
+We provide support for HUMAnN users. Please sign up for the [support forum](https://forum.biobakery.org/c/Microbial-community-profiling/HUMAnN2) designated
 specifically for HUMAnN users. Feel free to post any questions on the
-google group by posting directly or emailing
-[<humann-users@googlegroups.com>](mailto:humann-users@googlegroups.com).
+forum group by posting directly.
 
 ------------------------------------------------------------------------
 
 Table of contents
 
 - [**Overview**](#overview)
-- [**1. HUMAnN (bitbucket)**](#1-humann--bitbucket)
+- [**1. HUMAnN (github)**](#1-humann--github)
   * [**1.1 Input**](#11-input)
   * [**1.2 Running HUMAnN**](#12-running-humann)
 - [**2. Visualization using GraPhlAn**](#2-visualization-using-graphlan)
@@ -42,11 +40,11 @@ Table of contents
 
 ------------------------------------------------------------------------
 
-## **1. HUMAnN (bitbucket)**
+## **1. HUMAnN (github)**
 -------------------------
 
 Please refer to the [HUMAnN
-documentation](http://bitbucket.org/biobakery/humann) for the
+documentation](https://github.com/biobakery/humann_legacy) for the
 pre-requisites/dependencies and installation instructions.
 
 ------------------------------------------------------------------------
@@ -75,7 +73,7 @@ This command will execute HUMAnN on the input files in the input
 directory, and save the output files under `/humann/output/`. Please
 find all of your output files under the output directory. For details on
 what each output file depict, please refer to the [HUMAnN
-documentation](https://bitbucket.org/biobakery/humann).
+documentation](https://github.com/biobakery/humann_legacy).
 
 ------------------------------------------------------------------------
 
@@ -217,4 +215,4 @@ module](http://huttenhower.sph.harvard.edu/galaxy), please refer to the
 ## **Notes**
 
 For more information please refer to the [HUMAnN
-Documentation](http://bitbucket.org/biobakery/humann).
+Documentation](https://github.com/biobakery/humann_legacy).
