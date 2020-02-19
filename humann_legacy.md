@@ -1,17 +1,17 @@
-**HUMAnN Tutorial**
+**HUMAnN 1.0 Tutorial**
 ===================
 
-[HUMAnN](http://huttenhower.sph.harvard.edu/humann) (HMP Unified
+[HUMAnN 1.0](http://huttenhower.sph.harvard.edu/humann_legacy) (HMP Unified
 Metabolic Analysis Network) is a pipeline for efficiently and accurately
 determining the presence/absence and abundance of microbial pathways in
 a community from metagenomic data.
 
-HUMAnN is available as a [Github
+HUMAnN 1.0 is available as a [Github
 repository](https://github.com/biobakery/humann_legacy). For additional
 information, please refer to the [HUMAnN
 paper](http://www.ncbi.nlm.nih.gov/pubmed/22719234).
 
-We provide support for HUMAnN users. Please sign up for the [support forum](https://forum.biobakery.org/c/Microbial-community-profiling/HUMAnN2) designated
+We provide support for HUMAnN users. Please sign up for the [support forum](https://forum.biobakery.org/c/Microbial-community-profiling/HUMAnN) designated
 specifically for HUMAnN users. Feel free to post any questions on the
 forum group by posting directly.
 
@@ -40,7 +40,7 @@ Table of contents
 
 ------------------------------------------------------------------------
 
-## **1. HUMAnN (github)**
+## **1. HUMAnN 1.0 (github)**
 -------------------------
 
 Please refer to the [HUMAnN
@@ -62,7 +62,7 @@ HUMAnN accepts the following input formats:
 
 ------------------------------------------------------------------------
 
-### **1.2 Running HUMAnN**
+### **1.2 Running HUMAnN 1.0 **
 
 -   Place input in the `/humann/input` folder
 
