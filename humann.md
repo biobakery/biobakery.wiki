@@ -1,10 +1,10 @@
-**HUMAnN2 Tutorial**
+**HUMAnN 2.0 Tutorial**
 ====================
 
 > **Legacy** [HUMAnN1
 > tutorial](https://github.com/biobakery/biobakery/wiki/humann/)
 
-[HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) (the HMP Unified
+[HUMAnN 2.0](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified
 Metabolic Analysis Network) is a method for efficiently and accurately
 determining the presence, absence, and abundance of metabolic pathways
 in a microbial community from metagenomic or metatranscriptomic
