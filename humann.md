@@ -2,7 +2,7 @@
 ====================
 
 > **Legacy** [HUMAnN1
-> tutorial](https://github.com/biobakery/biobakery/wiki/humann/)
+> tutorial](https://github.com/biobakery/biobakery/wiki/humann_legacy/)
 
 [HUMAnN 2.0](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified
 Metabolic Analysis Network) is a method for efficiently and accurately
@@ -13,21 +13,18 @@ shotgun sequence profiling (i.e. not just the human microbiome; the name
 is a historical product of its origin in a [Human Microbiome
 Project](http://hmpdacc.org) working group).
 
-HUMAnN2 can be installed from
+HUMAnN 2.0 can be installed from
 [PyPI](https://pypi.python.org/pypi/humann2), as source code from [the
-HUMAnN2 Bitbucket repository](http://bitbucket.org/biobakery/humann2),
+HUMAnN 2.0 Github repository](https://github.com/biobakery/humann),
 or using [our quickstart
-documentation](http://huttenhower.sph.harvard.edu/humann2).
+documentation](http://huttenhower.sph.harvard.edu/humann).
 
-Support is available from [the HUMAnN2 Google
-Group](https://groups.google.com/forum/#!forum/humann-users). Feel free
-to join the group or to post any questions directly by emailing
-[<humann-users@googlegroups.com>](mailto:humann-users@googlegroups.com).
+Support is available from [the HUMAnN Forum](https://forum.biobakery.org/c/Microbial-community-profiling/HUMAnN). Feel free to join the group.
 
-If you have already installed HUMAnN2 and would like to upgrade your
+If you have already installed HUMAnN 2.0 and would like to upgrade your
 installed version to the latest version, please see [the installation
-update section of the HUMAnN2 User
-Manual](http://huttenhower.sph.harvard.edu/humann2/manual).
+update section of the HUMAnN 2.0 User
+Manual](https://github.com/biobakery/humann).
 
 ------------------------------------------------------------------------
 
@@ -84,26 +81,26 @@ Table of contents
 -   [Python](http://www.python.org) (version &gt;= 2.7)
 
 NOTE: Bowtie2, Diamond, and MinPath are automatically installed when
-installing HUMAnN2. If these dependencies do not appear to be installed
-after installing HUMAnN2 with pip, it might be that your environment is
-setup to use wheels instead of installing from source. HUMAnN2 must be
+installing HUMAnN 2.0. If these dependencies do not appear to be installed
+after installing HUMAnN 2.0 with pip, it might be that your environment is
+setup to use wheels instead of installing from source. HUMAnN 2.0 must be
 installed from source for it to also be able to install dependencies. To
-force pip to install HUMAnN2 from source add one of the following
+force pip to install HUMAnN 2.0 from source add one of the following
 options to your install command, "--no-use-wheel" or "--no-binary
 :all:".
 
 ### **1.2 Installation**
 
 Please note, if you are using bioBakery (Vagrant VM or Google Cloud) you
-do not need to install HUMAnN2 because the tool and its dependencies are
+do not need to install HUMAnN 2.0 because the tool and its dependencies are
 already installed.
 
-#### **1.2.1 Install HUMAnN2**
+#### **1.2.1 Install HUMAnN 2.0**
 
-The easiest way to install HUMAnN2 is with
+The easiest way to install HUMAnN 2.0 is with
 [pip](https://pypi.python.org/pypi/pip), Conda, or Docker. For other
-options, please refer to the [HUMAnN2 User
-Manual](http://huttenhower.sph.harvard.edu/humann2/manual).
+options, please refer to the [HUMAnN 2.0 User
+Manual](https://github.com/biobakery/humann).
 
 To install with pip:
 
@@ -115,7 +112,7 @@ dependencies):
     $ conda install -c biobakery humann2
     * Before installing with conda, make sure to configure your channels so biobakery is at the top of the list.
 
-Note that by default, a `pip` or other HUMAnN2 install will NOT include
+Note that by default, a `pip` or other HUMAnN 2.0 install will NOT include
 the full nucleotide or amino acid search databases needed for raw
 metagenome or metatranscriptome profiling, as these are quite large and
 should be installed based on project needs. A typical environment,
@@ -128,11 +125,11 @@ tutorial alone, you will download demo databases to reduce run time**):
 
 The commands above download the databases to a folder named
 `humann2_database_downloads`. Please note you can download these
-databases to any location on your machine. HUMAnN2 will track where you
+databases to any location on your machine. HUMAnN 2.0 will track where you
 have placed the databases and update its configuration file.
 
 After installation from `pip` or another source, you may optionally test
-your local HUMAnN2 environment:
+your local HUMAnN 2.0 environment:
 
     $ humann2_test
 
@@ -146,13 +143,13 @@ Which yields (abbreviated):
 
 #### **1.2.2 Install MetaPhlAn2**
 
-HUMAnN2 provides organism-specific community functional profiles, and to
+HUMAnN 2.0 provides organism-specific community functional profiles, and to
 do so it first detects the organisms present in a community using
 [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2). As
-MetaPhlAn2 is thus a prerequisite for running the HUMAnN2 software,
+MetaPhlAn2 is thus a prerequisite for running the HUMAnN 2.0 software,
 please ensure that you've [installed
 MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2) before
-running HUMAnN2.
+running HUMAnN 2.0
 
 ------------------------------------------------------------------------
 
@@ -167,9 +164,9 @@ command, as in:
 
     column -t -s $'\t' file.tsv | less -S
 
-### **2.1 HUMAnN2 input formats**
+### **2.1 HUMAnN 2.0 input formats**
 
-Each HUMAnN2 run can process either a single community sample's raw
+Each HUMAnN 2.0 run can process either a single community sample's raw
 reads, or (in more advanced usage) pre-computed gene data from multiple
 samples. Input files can thus be of the following types:
 
@@ -178,7 +175,7 @@ samples. Input files can thus be of the following types:
 -   Mapping results (`sam`, `bam` or `blastm8`)
 -   Gene abundance tables (`tsv` or `biom`)
 
-This tutorial will use demo inputs distributed with the HUMAnN2
+This tutorial will use demo inputs distributed with the HUMAnN 2.0
 installation under the `examples` directory. If you installed from `pip`
 or `Conda` and don't have this handy, you can obtain a copy by
 right-clicking these links and selecting "save link as":
@@ -187,9 +184,9 @@ right-clicking these links and selecting "save link as":
 -   [demo.sam](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.sam)
 -   [demo.m8](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.m8)
 
-### **2.2 Running HUMAnN2: the basics**
+### **2.2 Running HUMAnN 2.0: the basics**
 
-The most basic HUMAnN2 execution uses nucleotide mapping and translated
+The most basic HUMAnN 2.0 execution uses nucleotide mapping and translated
 search to provide organism-specific gene and pathway abundance profiles
 from a single metagenome. By default, gene families are annotated using
 [UniRef90](http://www.uniprot.org/help/uniref) identifiers and pathways
@@ -231,7 +228,7 @@ Which yields (blank lines removed):
     demo_fastq/demo_pathabundance.tsv
     demo_fastq/demo_pathcoverage.tsv
 
-In newer versions of HUMAnN2 the flag `--gap-fill` is set to `on` by
+In newer versions of HUMAnN 2.0 the flag `--gap-fill` is set to `on` by
 default. If you are using a version prior to v0.9.7, you will want to
 add `--gap-fill on` to the commands. Gap-filling provides robustness to
 missing (undersampled) reactions when quantifying metabolic pathways,
@@ -239,8 +236,8 @@ which occurs frequently in the demo datasets due to their low sequencing
 depth.
 
 Please note, the demo outputs in this tutorial were generated using
-HUMAnN2 v0.11.1 with the demo databases. If you are running a different
-version of HUMAnN2 or are using a different set of databases, the
+HUMAnN 2.0 v0.11.1 with the demo databases. If you are running a different
+version of HUMAnN 2.0 or are using a different set of databases, the
 outputs might differ.
 
 ------------------------------------------------------------------------
@@ -251,9 +248,9 @@ outputs might differ.
 
 ------------------------------------------------------------------------
 
-### **2.3 HUMAnN2 default output**
+### **2.3 HUMAnN 2.0 default output**
 
-When HUMAnN2 is run from any input type, three main output files will be
+When HUMAnN 2.0 is run from any input type, three main output files will be
 created:
 
     $OUTPUT_DIR/$SAMPLE_genefamilies.tsv
@@ -279,7 +276,7 @@ possible (delineated by the pipe character, e.g.
 (which is not organism-specific). We refer to this format as "stratified
 output" and the individual per-organism and unclassified contributions
 are referred to as "strata" (singular "stratum"). By default, gene families
-are identified by their unique UniRef90 identifiers (e.g. UniRef90_R6HHA8 in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll explore [in a subsequent section](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2_rename_table) how to attach human-readable names to UniRef90 (and other) identifiers.
+are identified by their unique UniRef90 identifiers (e.g. UniRef90_R6HHA8 in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll explore [in a subsequent section](https://github.com/biobakery/humann) how to attach human-readable names to UniRef90 (and other) identifiers.
 
 The RPKs of reads that map to gene families that lack UniRef90 IDs are captured as
 `UniRef90_unknown`, and unmapped read abundances as `UNMAPPED`. The
@@ -288,7 +285,7 @@ total RPK of each community is thus captured by summing either 1)
 decomposition, **or** 2) `UNMAPPED`, `_unknown|<organism>`, and all
 `UniRef|<organism>` IDs. The sum of either set of values can then be
 [normalized to CPMs (Copies Per Million) or relative
-abundances](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2_renorm_table).
+abundances](https://github.com/biobakery/humann).
 To inspect the `demo_genefamilies.tsv` file, use:
 
     $ less -S demo_fastq/demo_genefamilies.tsv
@@ -326,7 +323,7 @@ Which yields:
 
 ------------------------------------------------------------------------
 
--   **Out of the box, HUMAnN2 can quantify protein families at 90 or 50%
+-   **Out of the box, HUMAnN 2.0 can quantify protein families at 90 or 50%
     identity (via UniRef90 and UniRef50, respectively). What are the
     advantages of quantifying UniRef90 gene families? UniRef50
     families?**
@@ -335,7 +332,7 @@ Which yields:
 
 #### **demo\_pathabundance.tsv**
 
-This file lists the abundances of each **pathway** in the community, also in RPK units as described for gene families.  For details on the calculation of pathway abundances from constituent gene family abundances, see [the HUMAnN2 User Manual](https://bitbucket.org/biobakery/humann2/).  Like gene families, pathways are broken down into per-organism contributions when possible (again delineated by the pipe character), with the total read abundance consisting of pathways assigned to organisms, `UNMAPPED` reads, and `UNINTEGRATED` reads that are attributable to specific gene families (typically also within specific organisms), but for gene families that are not annotated to any pathway in the corresponding database (e.g. MetaCyc). As with gene families, RPKs can be normalized to copies per million or relative abundances by summing either 1) `UNMAPPED` reads, `UNINTEGRATED` organism-specific features, and organism-specific (i.e. pipe-containing) pathways, _or_ 2) `UNMAPPED` reads, total `UNINTEGRATED` features, and pathways that are not broken down per organism.
+This file lists the abundances of each **pathway** in the community, also in RPK units as described for gene families.  For details on the calculation of pathway abundances from constituent gene family abundances, see [the HUMAnN 2.0 User Manual](https://github.com/biobakery/humann).  Like gene families, pathways are broken down into per-organism contributions when possible (again delineated by the pipe character), with the total read abundance consisting of pathways assigned to organisms, `UNMAPPED` reads, and `UNINTEGRATED` reads that are attributable to specific gene families (typically also within specific organisms), but for gene families that are not annotated to any pathway in the corresponding database (e.g. MetaCyc). As with gene families, RPKs can be normalized to copies per million or relative abundances by summing either 1) `UNMAPPED` reads, `UNINTEGRATED` organism-specific features, and organism-specific (i.e. pipe-containing) pathways, _or_ 2) `UNMAPPED` reads, total `UNINTEGRATED` features, and pathways that are not broken down per organism.
 
 To inspect the `demo_pathabundance.tsv` file, use:
 
@@ -368,7 +365,7 @@ Which yields:
 
 -   **Unlike gene family abundance, stratified pathway abundance does
     not necessarily sum to yield the community total pathway abundance.
-    Why not? (Hint: HUMAnN2 estimates the number of *complete* pathways
+    Why not? (Hint: HUMAnN 2.0 estimates the number of *complete* pathways
     in the community or a given stratification.)**
 
 ------------------------------------------------------------------------
@@ -380,8 +377,8 @@ that is, the probability that it is provided as a unit to the metagenome
 or metatranscriptome either 1) within one or more particular organisms
 (again pipe-delimited) or 2) across one or more organisms in aggregate.
 For details on the calculation of pathway coverage from constituent gene
-family abundances, see [the HUMAnN2 User
-Manual](https://bitbucket.org/biobakery/humann2/). Pathways' coverages
+family abundances, see [the HUMAnN 2.0 User
+Manual](https://github.com/biobakery/humann). Pathways' coverages
 should be considered probabilistic presence/absence calls for each
 pathway and NOT summed, and only cataloged pathways are individually
 analyzed this way. To inspect the `demo_pathcoverage.tsv` file, use:
@@ -411,16 +408,16 @@ Which yields:
     PWY-7279: aerobic respiration II (cytochrome c) (yeast) 0.9883574322
     PWY-7279: aerobic respiration II (cytochrome c) (yeast)|unclassified    0.2386440470
 
-### **2.4 Running HUMAnN2: pre-mapped SAM/BAM input**
+### **2.4 Running HUMAnN 2.0: pre-mapped SAM/BAM input**
 
 The raw results of mapping metagenome/metatranscriptome reads against a
 gene family nucleotide database can be saved as a SAM/BAM file and used
-to run HUMAnN2 after the mapping (e.g. `bowtie2`) step. The only
+to run HUMAnN 2.0 after the mapping (e.g. `bowtie2`) step. The only
 requirement is that gene family names provided in such a file be
-annotated using either 1) identifiers compatible with HUMAnN2's default
+annotated using either 1) identifiers compatible with HUMAnN 2.0's default
 mapping to UniRef, or 2) UniRef identifiers directly. Unmapped reads in
 such an input file are searched against a non-organism-specific protein
-database as are unmapped reads in a "full" HUMAnN2 run. :
+database as are unmapped reads in a "full" HUMAnN 2.0 run. :
 
     $ less -S demo.sam
 
@@ -437,7 +434,7 @@ which yields:
     s__Bacteroides_dorei_read000012  16  gi|423227774|ref|NZ_JH724110.1|:c1276847-1276389|357276|g__Bacteroides.s__Bacteroides_dorei|UniRef90_R6HWU5|UniRef50_R5JSB1|459  11    40  100M  *  0  0  TATCTTATAAAATGTCCTACTATGCTTTATATGTCTGCTTTGCCGTTATTTTGGTAGTATTGGGCATGTTCTTCTTGGTAGGTTATAATAATCCGGTGGG  IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  AS:i:-12  XN:i:0    XM:i:2  XO:i:0  XG:i:0  NM:i:2  MD:Z:4A77A17        YT:Z:UU
     s__Bacteroides_dorei_read000013  16  gi|423227774|ref|NZ_JH724110.1|:c157707-156019|357276|g__Bacteroides.s__Bacteroides_dorei|UniRef90_R6AN66|UniRef50_P9WQK2|1689   1394  12  100M  *  0  0  TGGCACTGAAGGAAGAAGGCAACGTGCTGCTGCTGGACGAGCCTACCAATGATATTGACGTGAACTCGCTGCGCGCGCTGGAGGAAGGTCTGGACGATTT  IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  AS:i:-6   XS:i:-18  XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1              MD:Z:65A34         YT:Z:UU
 
-Here, we can also demonstrate speeding up a HUMAnN2 run by taking
+Here, we can also demonstrate speeding up a HUMAnN 2.0 run by taking
 advantage of multiple cores using the `--threads` argument:
 
     $ humann2 --input demo.sam --output demo_sam --threads 4
@@ -456,18 +453,18 @@ which yields (blank lines removed):
 
 Note the creation of the three expected output files.
 
-### **2.5 Running HUMAnN2: pre-searched protein BLASTX M8 input**
+### **2.5 Running HUMAnN 2.0: pre-searched protein BLASTX M8 input**
 
-HUMAnN2 typically searches metagenome/metatranscriptome reads against
+HUMAnN 2.0 typically searches metagenome/metatranscriptome reads against
 two databases: first a nucleotide database using rapid mapping, then a
 broader protein database using more computationally expensive translated
-search. One can execute HUMAnN2 using either search alone, however;
+search. One can execute HUMAnN 2.0 using either search alone, however;
 using nucleotides only is more computationally efficient but less
-sensitive, and using translated search alone can emulate HUMAnN1 output
+sensitive, and using translated search alone can emulate HUMAnN 1.0 output
 or be carried out even for very novel or unusual microbial communities
 (i.e. those with few reference genomes available). If BLASTX
 tab-delimited M8 format search results have already been generated for
-HUMAnN2-compatible protein IDs (UniRef90 by default), they can be run by
+HUMAnN 2.0-compatible protein IDs (UniRef90 by default), they can be run by
 providing the appropriate input format. Let's examine such a file:
 
     $ less -S demo.m8
@@ -485,7 +482,7 @@ Which yields:
     unclassified_read000007|100             UniRef90_Q9SPV4|1077  65.6  32  11  0  3    98  129  160  1.5e-09  48.5
     unclassified_read000008|100             UniRef90_Z9JUT2|1308  90.6  32  3   0  98   3   222  253  2.4e-15  67.8
 
-To run HUMAnN2 using this file as input, use:
+To run HUMAnN 2.0 using this file as input, use:
 
     $ humann2 --input demo.m8 --output demo_m8
 
@@ -501,9 +498,9 @@ This again produces the three expected outputs (blank lines removed):
     /demo_m8/demo_pathabundance.tsv
     /demo_m8/demo_pathcoverage.tsv
 
-### **2.6 Running HUMAnN2: nucleotide search alone**
+### **2.6 Running HUMAnN 2.0: nucleotide search alone**
 
-Conversely, to run HUMAnN2 without any translated protein search (i.e.
+Conversely, to run HUMAnN 2.0 without any translated protein search (i.e.
 using only rapid nucleotide mapping alone), one can provide the
 `--bypass-translated-search` flag. This applies to `FASTA`, `FASTQ`,
 `SAM/BAM`, or other raw nucleotide inputs:
@@ -553,29 +550,29 @@ executed on the file `demo_fastq_noaa/demo_genefamilies.tsv` yields
 `3687` unique gene families. We infer that `3728 - 3685 = 43` additional
 gene families were uncovered using translated search.
 
-In general, any HUMAnN2 intermediate file can be saved and used to
+In general, any HUMAnN 2.0 intermediate file can be saved and used to
 resume processing from an intermediate point in the analysis pipeline,
 and several steps including taxonomic pre-screening, nucleotide search,
 or amino acid search can be independently skipped. For more information,
-see [the relevant sections of the HUMAnN2 User
-Manual](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-workflow-by-bypass-mode).
+see [the relevant sections of the HUMAnN 2.0 User
+Manual](https://github.com/biobakery/humann).
 
 ------------------------------------------------------------------------
 
 -   **Why is nucleotide-level search generally faster than translated
-    search? What makes nucleotide-level search extra fast in HUMAnN2?**
+    search? What makes nucleotide-level search extra fast in HUMAnN 2.0?**
 -   **Under what circumstances would skipping translated search be
     reasonable? Under what circumstances would skipping translated
     search be a terrible idea?**
 
 ------------------------------------------------------------------------
 
-## **3. Manipulating HUMAnN2 output tables**
+## **3. Manipulating HUMAnN 2.0 output tables**
 -----------------------------------------
 
 ### **3.1 Attaching names to features**
 
-To reduce file size in HUMAnN2 tables containing large numbers of
+To reduce file size in HUMAnN 2.0 tables containing large numbers of
 features, feature names are not included by default. To attach feature
 names to a table containing only feature identifiers, use the
 `humann2_rename_table` script:
@@ -603,7 +600,7 @@ To facilitate comparisons between samples with different sequencing
 depths, it is beneficial to normalize gene family and pathway abundance
 RPK values to compositional units (copies per million or relative
 abundance). Pathway coverage does not need to be normalized in this
-manner. We can normalize a HUMAnN2 abundance file using the utility
+manner. We can normalize a HUMAnN 2.0 abundance file using the utility
 script `humann2_renorm_table`:
 
     $ humann2_renorm_table --input demo_fastq/demo_genefamilies.tsv --output demo_fastq/demo_genefamilies-cpm.tsv --units cpm --update-snames
@@ -639,7 +636,7 @@ error).
 
 ------------------------------------------------------------------------
 
--   **HUMAnN2 natively normalizes gene family abundance by gene length.
+-   **HUMAnN 2.0 natively normalizes gene family abundance by gene length.
     Why is this step important? (In other words, why are RPK units more
     useful than raw read counts?)**
 -   **Under what circumstances would it be useful to consider
@@ -649,7 +646,7 @@ error).
 
 ### **3.3 Regrouping genes to other functional categories**
 
-HUMAnN2's default "units" of microbial function are gene families and
+HUMAnN 2.0's default "units" of microbial function are gene families and
 metabolic pathways. However, starting from gene family abundance, it is
 possible to reconstruct the abundance of other functional categories in
 a microbiome using the `humann2_regroup_table` script. Inspect the
@@ -712,13 +709,13 @@ features using the option `--names ec`.
 
 ------------------------------------------------------------------------
 
-## **4. Advanced HUMAnN2 topics**
+## **4. Advanced HUMAnN 2.0 topics**
 ------------------------------
 
-### **4.1 HUMAnN2 intermediate files**
+### **4.1 HUMAnN 2.0 intermediate files**
 
 It is in some cases useful to understand the collection of intermediate
-files generated by the individual steps of a typical HUMAnN2 run:
+files generated by the individual steps of a typical HUMAnN 2.0 run:
 
     $ ls -lh demo_fastq/demo_humann2_temp/
 
@@ -748,15 +745,15 @@ mapping (`bowtie2_unaligned.fa`) or, more likely, the reads still
 unaligned after amino acid search. Finally, the MetaPhlAn2 `bowtie2.txt`
 intermediate output is itself saved for e.g. [PanPhlAn strain
 profiling](https://bitbucket.org/CibioCM/panphlan/). For more
-information, see the [HUMAnN2 User Manual's output file
-section](https://bitbucket.org/biobakery/humann2/).
+information, see the [HUMAnN 2.0 User Manual's output file
+section](https://github.com/biobakery/humann/).
 
-### **4.2 HUMAnN2 for multiple samples**
+### **4.2 HUMAnN 2.0 for multiple samples**
 
-It is typical to execute HUMAnN2 on multiple individual samples, then
+It is typical to execute HUMAnN 2.0 on multiple individual samples, then
 merge the resulting gene families or pathways into a single
 tab-delimited multi-sample table. When combining or comparing any
-HUMAnN2 output, it is critical to normalize the default RPK abundance
+HUMAnN 2.0 output, it is critical to normalize the default RPK abundance
 units (which will be sensitive to the sequencing depth of each sample)
 into RPKMs (which will not).
 
@@ -803,7 +800,7 @@ the following command to process all six at once:
 If you're feeling particularly impatient, add a & at the end (i.e.
 `763577454 &`), but use that form with caution.
 
-Regardless of how you run HUMAnN2, this will result in six output
+Regardless of how you run HUMAnN 2.0, this will result in six output
 directories each containing the three main analysis types (gene
 families, pathway abundances, and pathway coverages) along with
 intermediate files. Let's merge the 6 per-sample gene family abundance
@@ -831,16 +828,16 @@ comparing samples with different sequencing depths:
 
     $ humann2_renorm_table -i 763577454_genefamilies.tsv -o 763577454_genefamilies_cpm.tsv --units cpm
 
-For more information, see the [HUMAnN2 User Manual's description of a
+For more information, see the [HUMAnN 2.0 User Manual's description of a
 standard analysis
-workflow](https://bitbucket.org/biobakery/humann2/src/tip/doc/UserManual.md?fileviewer=file-view-default#markdown-header-standard-workflow).
+workflow](https://github.com/biobakery/humann).
 
 ------------------------------------------------------------------------
 
 ## **5. Downstream analyses**
 --------------------------
 
-### **5.1 Associating HUMAnN2 functions with metadata**
+### **5.1 Associating HUMAnN 2.0 functions with metadata**
 
 There are many approaches for associating microbial measurements with
 sample metadata, including several options in the bioBakery:
@@ -852,10 +849,10 @@ sample metadata, including several options in the bioBakery:
 -   [HAllA (for high-dimensional
     metadata)](http://huttenhower.sph.harvard.edu/halla)
 
-When associating metadata with HUMAnN2 features, it is often beneficial
+When associating metadata with HUMAnN 2.0 features, it is often beneficial
 to associate with community totals and avoid testing each individual
 feature stratification (to improve statistical power). This is the
-approach used by the HUMAnN2 utility script `humann2_associate`, which
+approach used by the HUMAnN 2.0 utility script `humann2_associate`, which
 can compare feature totals across samples with 1) a single continuous
 metadatum (via the Spearman Correlation) or 2) a single categorical
 metadatum (via the Kruskal-Wallis H-test). Notably, this is a naive
@@ -933,9 +930,9 @@ file.
 
 ------------------------------------------------------------------------
 
-### **5.2 Visualizing stratified HUMAnN2 output**
+### **5.2 Visualizing stratified HUMAnN 2.0 output**
 
-HUMAnN2 includes a utility `humann2_barplot` to assist with visualizing
+HUMAnN 2.0 includes a utility `humann2_barplot` to assist with visualizing
 stratified outputs. Let's use this tool to make a plot of the
 significantly differentially abundant pathway we identified above. (Use
 `see plot1.png` to open the resulting figure if working in a graphical
@@ -995,7 +992,7 @@ highlighted:
 
 ![](https://github.com/biobakery/biobakery/blob/master/images/362719213-plot5.png)
 
-Notably, sorting by similarity of pathway contributions has tended to
+Notably, sorting by the similarity of pathway contributions has tended to
 group samples from the same body site even without the explicit metadata
 sort. This is because, for broadly distributed pathways, organismal
 contributions tend to follow overall sample ecology (which tends to be
