@@ -20,9 +20,9 @@ forum group by posting directly.
 Table of contents
 
 - [**Overview**](#overview)
-- [**1. HUMAnN (github)**](#1-humann--github)
+- [**1. HUMAnN (github)**](#1-humann-10-github)
   * [**1.1 Input**](#11-input)
-  * [**1.2 Running HUMAnN**](#12-running-humann)
+  * [**1.2 Running HUMAnN**](#12-running-humann-10-)
 - [**2. Visualization using GraPhlAn**](#2-visualization-using-graphlan)
   * [**2.1 Using GraPhlAn package (bitbucket)**](#21-using-graphlan-package--bitbucket)
   * [**2.2 Using GraPhlAn module (Galaxy)**](#22-using-graphlan-module--galaxy)
