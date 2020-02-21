@@ -1,7 +1,7 @@
 **HUMAnN 2.0 Tutorial**
 ====================
 
-> **Legacy** [HUMAnN1
+> **Legacy** [HUMAnN 1.0
 > tutorial](https://github.com/biobakery/biobakery/wiki/humann_legacy/)
 
 [HUMAnN 2.0](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified
