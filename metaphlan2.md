@@ -8,10 +8,7 @@ shotgun sequencing data.
 -   For information on the first generation of MetaPhlAn, see the
     [MetaPhlAn1
     tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan).
--   Please direct questions to the [MetaPhlAn2 Google
-    Group](http://groups.google.com/forum/#!forum/metaphlan-users) (
-    [<metaphlan-users@googlegroups.com>](mailto:metaphlan-users@googlegroups.com)
-    ) and subscribe to receive MetaPhlAn2 news.
+-   Please direct questions to the [MetaPhlAn2 biobakery support forum](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn2).
 -   For additional information, see the [MetaPhlAn2 User
     Manual](http://bitbucket.org/biobakery/metaphlan2).
 
