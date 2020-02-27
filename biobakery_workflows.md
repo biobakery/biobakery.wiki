@@ -1001,7 +1001,7 @@ links in the report (pdf and html format) will be preserved.
 -   Workflow visualization output USEARCH (\~2MB):
     [usearch\_output\_gg\_tutorial\_visualizations.zip](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/usearch_output_gg_tutorial_visualizations.zip)
 -   Workflow visualization output DADA2 (\~3MB):
-    [dada\_output\_silva\_tutorial\_visualizations.zip](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/dada_output_silva_tutorial_visualizations.zip)
+    [dada\_output\_silva\_tutorial\_visualizations.zip](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/dada_output_siva_tutorial_visualizations.zip)
 
 The report is over 20 pages for this demo set. The report sections
 include 1) quality control 2) taxonomic profiling and 3) workflow
