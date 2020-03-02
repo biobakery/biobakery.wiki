@@ -1,7 +1,7 @@
 **StrainPhlAn2 tutorial** 
 ========================
 
-[StrainPhlA2n](https://bitbucket.org/biobakery/metaphlan2/wiki/StrainPhlAn2)
+[StrainPhlAn2](https://bitbucket.org/biobakery/metaphlan2/wiki/StrainPhlAn2)
 is a tool for strain-level resolution of species across large sample
 sets, based on single nucleotide polymorphisms (SNPs) within conserved
 and unique species marker genes. The first step in the StrainPhlAn
