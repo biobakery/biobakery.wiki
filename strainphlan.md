@@ -1,8 +1,7 @@
 **StrainPhlAn tutorial**
 ========================
 
-[StrainPhlAn](https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics)
-is a tool for strain-level resolution of species across large sample
+StrainPhlAn is a tool for strain-level resolution of species across large sample
 sets, based on single nucleotide polymorphisms (SNPs) within conserved
 and unique species marker genes. The first step in the StrainPhlAn
 workflow is to run
