@@ -6,7 +6,7 @@ Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/biobake
 ---
 
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed].
+Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/03_metagenomic`
