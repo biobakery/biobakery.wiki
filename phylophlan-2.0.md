@@ -1,4 +1,4 @@
-**PhyloPhlAn Tutorial**
+**PhyloPhlAn 2.0 Tutorial**
 =======================
 
 [PhyloPhlAn](http://huttenhower.sph.harvard.edu/phylophlan) is a
