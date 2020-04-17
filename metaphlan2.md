@@ -82,7 +82,7 @@ cloud), MetaPhlAn2 is already installed!** Otherwise, you can install
 MetaPhlAn2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
 
-    $ conda install -c bioconda metaphlan2
+    $ conda install -c bioconda metaphlan2=2.7
 
 This will also install all [MetaPhlAn2
 dependencies](#rst-header-requirements).
