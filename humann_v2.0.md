@@ -2,7 +2,11 @@
 ====================
 
 > **Legacy** [HUMAnN 1.0
-> tutorial](https://github.com/biobakery/biobakery/wiki/humann_legacy/)
+> tutorial](https://github.com/biobakery/biobakery/wiki/humann_legacy/) 
+
+> **Next Release** [HUMAnN 3.0
+> tutorial](https://github.com/biobakery/biobakery/wiki/humann_v3.0)
+
 
 [HUMAnN 2.0](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified
 Metabolic Analysis Network) is a method for efficiently and accurately
