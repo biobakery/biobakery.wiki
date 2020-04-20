@@ -12,7 +12,7 @@ shotgun sequencing data.
     - Upcoming Release [MetaPhlAn 3.0 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan3).
 -   Please direct questions to the [MetaPhlAn2 biobakery support forum](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn2).
 -   For additional information, see the [MetaPhlAn2 User
-    Manual](http://bitbucket.org/biobakery/metaphlan2).
+    Manual](http://bitbucket.org/biobakery/metaphlan).
 
 If you're using this tutorial as part of a workshop, or if you'd like to
 think about the algorithm and implementation details a bit, you'll
