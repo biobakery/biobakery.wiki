@@ -2,7 +2,7 @@
 ====================
 
 > **Legacy** [HUMAnN 1.0
-> tutorial](https://github.com/biobakery/biobakery/wiki/humann_legacy/) 
+> tutorial](https://github.com/biobakery/biobakery/wiki/humann1/) 
 
 > **Next Release** [HUMAnN 3.0
 > tutorial](https://github.com/biobakery/biobakery/wiki/humann_v3.0)
