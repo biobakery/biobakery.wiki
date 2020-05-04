@@ -49,12 +49,12 @@ You'll find these two files in the example folder. To automatically download the
 ~~~
 
 
-# Step 3. Download reference genomes for each species in the Espilonproteobacteria class
+# Step 3. Download reference genomes for each species in the Epsilonproteobacteria class
 
 Now we are going to download up to one reference genome for each species in the Epsilonproteobacteria class with:
 
 ~~~Bash
-phylophlan_get_reference -g c__Espilonproteobacteria \
+phylophlan_get_reference -g c__Epsilonproteobacteria\
     -n -1 \
     -o input_bins \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
