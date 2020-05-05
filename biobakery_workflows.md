@@ -129,7 +129,7 @@ To install with pip:
 
     $ pip install biobakery_workflows
 
-To install the core wmgx dependencies for the tutorial (minus strainphlan), first please ensure that python3, python3-dev, gcc, and gcc-c++ are installed. If yum is your package manager then install with the following command `$ yum install python36 python36-devel python36-pip gcc gcc-c++`. 
+To install the core wmgx dependencies for the tutorial (minus strainphlan), first please ensure that python3, python3-dev, gcc, and gcc-c++ are installed.
 
 To install the core wmgx dependencies running biobakery workflows for version 3:
 
