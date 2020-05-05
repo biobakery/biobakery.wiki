@@ -129,6 +129,20 @@ To install with pip:
 
     $ pip install biobakery_workflows
 
+To install the core wmgx dependencies for the tutorial (minus strainphlan), first please ensure that python3, python3-dev, gcc, and gcc-c++ are installed. If yum is your package manager then install with the following command `$ yum install python36 python36-devel python36-pip gcc gcc-c++`. 
+
+To install the core wmgx dependencies running biobakery workflows for version 3:
+
+    # installing kneaddata and humann from source to also install dependencies
+    $ pip install kneaddata --no-binary :all:
+    $ pip install humann --no-binary :all:
+
+    # install metaphlan and databases (set nproc to total cores to use to build database)
+    $ pip install metaphlan
+    $ metaphlan --install --nproc 4
+
+If running biobakery workflows with version 2 of HUMAnN and MetaPhlAn, replace `humann` with `humann2` in the command above and manually install MetaPhlAn from source following the instructions in the tools readme as MetaPhlAn is only available from PyPI starting with version 3. 
+
 #### **1.2.4 Install dependencies with licenses**
 
 The 16s workflow optionally depends on usearch which requires a license.
