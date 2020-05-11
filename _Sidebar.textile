@@ -1,4 +1,5 @@
-[![image](https://github.com/biobakery/biobakery/blob/master/images/2814622477-biobakery_logo.png)](https://github.com/biobakery/biobakery/wiki/biobakery_wiki)
+[!image](https://github.com/biobakery/biobakery/blob/master/images/2814622477-biobakery_logo.png)
+
 
 Wiki Home
 
