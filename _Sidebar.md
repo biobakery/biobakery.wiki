@@ -1,4 +1,4 @@
-[Tutorials Home](https://github.com/biobakery/biobakery)
+[Tutorials Home](https://github.com/biobakery/biobakery/wiki)
 ##### Microbial community profiling
 - [HUMAnN 2.0](https://github.com/biobakery/biobakery/wiki/humann2)
 - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
