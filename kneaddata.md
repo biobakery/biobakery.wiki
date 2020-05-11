@@ -4,9 +4,9 @@
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is a tool designed to perform quality control on metagenomic sequencing data, especially data from microbiome experiments. This tool aims to perform
 principled in silico separation of bacterial reads from these "contaminant" reads, be they from the host, from bacterial 16S sequences, or other user-defined sources.
 
-We provide support for KneadData users. Please report any issues on the
-[KneadData Issues
-page](http://bitbucket.org/biobakery/kneaddata/issues).
+**[KneadData User Manual](https://github.com/biobakery/kneaddata) || [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8)**
+
+Please report any issues on the [KneadData Issues page](http://bitbucket.org/biobakery/kneaddata/issues).
 
 ------------------------------------------------------------------------
 
