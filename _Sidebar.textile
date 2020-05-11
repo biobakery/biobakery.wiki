@@ -1,5 +1,11 @@
-[!image](https://github.com/biobakery/biobakery/blob/master/images/2814622477-biobakery_logo.png)
-
-
-Wiki Home
-
+[Tutorials Home](https://github.com/biobakery/biobakery)
+##### Tutorial - Microbial community profiling
+- [HUMAnN 2.0](https://github.com/biobakery/biobakery/wiki/humann2)
+- [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
+- [PhyloPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)
+- [PICRUSt](http://picrust.github.io/picrust/)
+- [ShortBRED](https://github.com/biobakery/biobakery/wiki/shortbred)
+- [PPANINI](https://github.com/biobakery/biobakery/wiki/ppanini)
+- [StrainPhlAn](https://github.com/biobakery/biobakery/wiki/strainphlan)
+- [MelonnPan](https://github.com/biobakery/biobakery/wiki/melonnpan)
+- [WAAFLE](https://github.com/biobakery/biobakery/wiki/WAAFLE)
