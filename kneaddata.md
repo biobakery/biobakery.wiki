@@ -81,11 +81,12 @@ Sample Output: `kneaddata v0.7.6`
 KneadData supports both single end and paired end reads.
 
 ### Single End Reads (SE)
-Usage:  
+Example:  
 ```
 $ kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput
 ```  
 
+**Description :** The above command takes three argument (--input, --reference-db, --output). Please note that all of the three arguments are required. 
 **Output :** 
 KneadData produces at mininimum four primary output files when running a single-ended dataset (this number will increase when dealing with a paired-end dataset).
 
@@ -187,11 +188,102 @@ It's a good idea to take a look at the baseline QC statistics for a dataset prio
 ![fastqc](https://huttenhower.sph.harvard.edu/wp-content/uploads/2020/05/Screen-Shot-2020-05-12-at-1.38.45-AM.png)
 
 #### Additional optional Arguments
-- [--run-fastqc-start]: Run fastqc at the beginning of the workflow
-- [--run-fastqc-end]: Run fastqc at the end of the workflow
+- `[--run-fastqc-start]`: Run fastqc at the beginning of the workflow
+- `[--run-fastqc-end]`: Run fastqc at the end of the workflow
   
 ---
 
-**5. KneadData + Bowtie2/BMTagger**
+**5. Trimmomatic (Default)**
+==============
+Kneaddata will run Trimmomatic as a default as the first quality control step in the workflow. Please see the example above (Single end and paired end reads) for running Kneaddata using `--input` samples being passed to Trimmomatic. 
+
+Trimmomatic Option Example:
+```
+$ kneaddata --input input/demo.fastq --output kneaddata_output --reference-db input/demo_db --trimmomatic-options="LEADING:3" --trimmomatic-options="TRAILING:3"
+```
+
+Additional optional Flags
+- `--max-memory MAX_MEMORY` [ DEFAULT : 500m ]
+                        max amount of memory
+                       
+-  `--trimmomatic-options TRIMMOMATIC_OPTIONS` [ DEFAULT : SLIDINGWINDOW:4:20 MINLEN:50 ]
+                        options for trimmomatic
+                        
+                       
+
+
+**6. Bowtie2 (Default)**
 ==============
 
+Kneaddata will run Bowtie2 as a default. Please see the example above (Single end and paired end reads) for running Bowtie2 using `--reference-db` or `--db`. 
+
+If you want to specify additional arguments for Bowtie2 using the `--bowtie2-options` flag, you will need to use the equals sign along with quotes. Add additional flags for each option.
+
+Example: 
+```
+$ kneaddata --input input/demo.fastq --output kneaddata_output --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
+```
+Here are the list of available options: 
+- `--very-sesitive` (Default)
+- `--very-fast`
+- `-p 2`
+
+**7. BMTagger (Optional)**
+==============
+Optionally, **BMTagger** can be used instead of **Bowtie2**.The executables for the required software packages should be installed in your $PATH. 
+
+#### Single end mode with BMTagger example: 
+```
+$ kneaddata --input input/demo.fastq --reference-db input/demo_db --run-bmtagger
+```
+
+By default, this will create the same four files as running with bowtie2. The only differences are the contaminants file will have "bmtagger" in the name instead of "bowtie2" and the included $DATABASE name would differ.
+
+#### Paired end mode with BMTagger example: 
+```
+$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddata_output
+```
+
+**8. Tandem Repeats Finder(TRF) (Optional)**
+==============
+A tandem repeat in DNA is two or more adjacent, approximate copies of a pattern of nucleotides. Kneaddata used TRF to locate and remove tandem repeats in DNA sequences.
+```
+$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --output kneaddata_output --run-trf
+```
+
+Additional flags: 
+- `--trf TRF_PATH`   [ DEFAULT : $PATH ]      
+    path to TRF            
+-  `--match MATCH`   [ DEFAULT : 2 ]      
+    matching weight                    
+-  `--mismatch MISMATCH` [ DEFAULT : 7 ]  
+    mismatching penalty                    
+-  `--delta DELTA`     [ DEFAULT : 7 ]    
+     indel penalty                   
+-  `--pm PM`     [ DEFAULT : 80 ]          
+     match probability                   
+-  `--pi PI`    [ DEFAULT : 10 ]            
+    indel probability                   
+-  `--minscore MINSCORE`  [ DEFAULT : 50 ]
+    minimum alignment score to report                    
+-  `--maxperiod MAXPERIOD`  [ DEFAULT : 500 ]
+    maximum period size to report
+                       
+**8. Example usage of other Kneaddata options**
+==============
+- **Quality Scores** 
+  Example:
+  ``` 
+  kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores {phred33}
+  ```
+  Other Options: 
+    - ` --quality-scores {phred33,phred64}` [ DEFAULT : phred33 ]
+
+- **Threads and Processed** 
+  Example: 
+  ``` 
+  kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput --threads 4 --processes 4}
+  ```
+  Other Options: 
+    - ` --threads <1>`  [ Default : 1 ]
+    - ` --processes <1>`  [ Default : 1 ]
