@@ -195,7 +195,7 @@ It's a good idea to take a look at the baseline QC statistics for a dataset prio
 
 **5. Trimmomatic (Default)**
 ==============
-Kneaddata will run Trimmomatic as a default as the first quality control step in the workflow. Please see the example above (Single end and paired end reads) for running Kneaddata using `--input` samples being passed to Trimmomatic. 
+Kneaddata will run Trimmomatic as a default as the first quality control step in the workflow. Please see the example above [(Single end and paired end reads)](https://github.com/biobakery/biobakery/wiki/kneaddata#single-end-reads-se) for running Kneaddata using `--input` samples being passed to Trimmomatic. 
 
 Trimmomatic Option Example:
 ```
@@ -215,7 +215,7 @@ Additional optional Flags
 **6. Bowtie2 (Default)**
 ==============
 
-Kneaddata will run Bowtie2 as a default. Please see the example above (Single end and paired end reads) for running Bowtie2 using `--reference-db` or `--db`. 
+Kneaddata will run Bowtie2 as a default. Please see the example above [(Single end and paired end reads)](https://github.com/biobakery/biobakery/wiki/kneaddata#single-end-reads-se) for running Bowtie2 using `--reference-db` or `--db`. 
 
 If you want to specify additional arguments for Bowtie2 using the `--bowtie2-options` flag, you will need to use the equals sign along with quotes. Add additional flags for each option.
 
