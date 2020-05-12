@@ -5,7 +5,7 @@
 
 **[KneadData User Manual](https://github.com/biobakery/kneaddata) || [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8)**
 
-Please report any issues on the [KneadData Issues page](http://bitbucket.org/biobakery/kneaddata/issues).
+Please report any issues on the [KneadData Issues page](https://github.com/biobakery/kneaddata/issues).
 
 ------------------------------------------------------------------------
 
@@ -23,7 +23,8 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 ----
 
 ##### Install with PyPi:  
-`$ pip install kneaddata`  
+`$ pip install kneaddata`    
+
 **Requirements:**   
 - [Python 2.7](https://www.python.org/downloads/release/python-2718/) 
 - [Pip](https://pip.pypa.io/en/stable/installing/)
@@ -34,6 +35,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 
 ##### Install with Conda: 
 `$ conda install -c biobakery kneaddata`  
+  
 **Requirements :**   
 - [Python 2.7](https://www.python.org/downloads/release/python-2718/)  
 - [Conda](https://docs.conda.io/en/latest/miniconda.html)
@@ -41,17 +43,21 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 ----
 
 ##### Install with Docker: 
+`$ docker run -it biobakery/kneaddata bash`  
+
 **Requirements :**   
 - [Docker](https://docs.docker.com/get-docker/) 
 
-`$ docker run -it biobakery/kneaddata bash`
+
 
 ----
+**Requirements :**   
+- [Git](https://git-scm.com/downloads) 
 
-##### Install from source: 
-**STEP 1 :**  `$ git clone https://github.com/biobakery/kneaddata.git`  
-**STEP 2 :**  `$ cd kneaddata`  
-**STEP 3 :**  `$ python setup.py install`  
+##### Install from source:   
+**STEP 1 :**  `$ git clone https://github.com/biobakery/kneaddata.git`   
+**STEP 2 :**  `$ cd kneaddata`   
+**STEP 3 :**  `$ python setup.py install`   
 
 ---
 
