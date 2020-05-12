@@ -120,47 +120,6 @@ Output:
 | seq1_kneaddata_unmatched_1.fastq                        | This file includes reads that did not match the database.                           |
 | seq1_kneaddata_unmatched_2.fastq                        | This file includes reads that did not match the database.                           |
 
- ---
- 
- KneadData Log File
-The KneadData log file provides us with some of the same output information we see printed to the screen when the software is running in addition to much more logging and debugging information.
-
-04/09/2018 11:29:37 PM - kneaddata.knead_data - INFO: Running kneaddata v0.6.1
-04/09/2018 11:29:37 PM - kneaddata.knead_data - INFO: Output files will be written to: /home/hutlab_public/Tutorials/kneaddata/output
-04/09/2018 11:29:37 PM - kneaddata.knead_data - DEBUG: Running with the following arguments: 
-verbose = False
-bmtagger_path = None
-minscore = 50
-bowtie2_path = /usr/local/bin/bowtie2
-maxperiod = 500
-no_discordant = False
-serial = False
-fastqc_start = False
-bmtagger = False
-cat_final_output = False
-log_level = DEBUG
-log = /home/hutlab_public/Tutorials/kneaddata/output/p144C_kneaddata.log
-max_memory = 500m
-The first section of the log file contains the version of KneadData being run and all of the options provided to the software. This will include all the default settings so we will see many more options than the ones we provided on the command-line here.
-
-04/09/2018 11:29:37 PM - kneaddata.utilities - INFO: Decompressing gzipped file ...
-04/09/2018 11:29:37 PM - kneaddata.utilities - INFO: Decompressed file created: /home/hutlab_public/Tutorials/kneaddata/output/decompressed_boYAFi_p144C.
-fastq
-04/09/2018 11:29:37 PM - kneaddata.utilities - INFO: READ COUNT: raw single : Initial number of reads ( /home/hutlab_public/Tutorials/kneaddata/output/de
-compressed_boYAFi_p144C.fastq ): 75000
-04/09/2018 11:29:37 PM - kneaddata.utilities - DEBUG: Checking input file to Trimmomatic : /home/hutlab_public/Tutorials/kneaddata/output/decompressed_bo
-YAFi_p144C.fastq
-04/09/2018 11:29:37 PM - kneaddata.utilities - INFO: Running Trimmomatic ... 
-04/09/2018 11:29:37 PM - kneaddata.utilities - INFO: Execute command: java -Xmx500m -d64 -jar /usr/local/bin/trimmomatic-0.33.jar SE -threads 1 -phred33 
-/home/hutlab_public/Tutorials/kneaddata/output/decompressed_boYAFi_p144C.fastq /home/hutlab_public/Tutorials/kneaddata/output/p144C_kneaddata.trimmed.fas
-tq SLIDINGWINDOW:4:20 MINLEN:70
-04/09/2018 11:29:38 PM - kneaddata.utilities - DEBUG: TrimmomaticSE: Started with arguments: -threads 1 -phred33 /home/hutlab_public/Tutorials/kneaddata/output/decompressed_boYAFi_p144C.fastq /home/hutlab_public/Tutorials/kneaddata/output/p144C_kneaddata.trimmed.fastq SLIDINGWINDOW:4:20 MINLEN:70
-Input Reads: 75000 Surviving: 49907 (66.54%) Dropped: 25093 (33.46%)
-TrimmomaticSE: Completed successfully
-Each subsequent section will contain information about each step that is run in the KneadData software package (Trimmomatic, bowtie2/BMTagger, etc.).
-
-We see all the commands executed (Trimmomatic, Bowtie2, BMtagger) and can copy these command and run them on the command-line for verification purposes. This information can also be very useful when any errors are encountered.
-
 ---
 
 **3. KneadData Log File**
