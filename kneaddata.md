@@ -11,7 +11,7 @@ Please report any issues on the [KneadData Issues page](https://github.com/bioba
 
 **Overview**
 ============
-![image](https://huttenhower.sph.harvard.edu/wp-content/uploads/2020/05/Screen-Shot-2020-05-12-at-1.37.15-AM.png)
+![image](https://huttenhower.sph.harvard.edu/wp-content/uploads/2020/05/Untitled-Diagram.png)
 
 ------------------------------------------------------------------------
 
