@@ -65,7 +65,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 ==============
 
 ##### Demo Run: 
-  KneadData uses either Bowtie2 (default) or BMTagger to identify the contaminant reads.
+  KneadData uses either Bowtie2 (default) or BMTagger to identify the contaminant reads.  
 **Step 1 - Downloading demo input files:** 
 As input, KneadData requires FASTQ files. Please [click here](https://github.com/biobakery/kneaddata/files/4611421/input.zip) to download the demo input files. 
 
