@@ -25,4 +25,7 @@
 - [GraPhlAn](https://github.com/biobakery/biobakery/wiki/graphlan)
 - [KneadData](https://github.com/biobakery/biobakery/wiki/kneaddata)
 - [AnADAMA 2.0](https://github.com/biobakery/biobakery/wiki/anadama2)
-- [bioBakery Workflows](https://github.com/biobakery/biobakery/wiki/biobakery_workflows)
+- [bioBakery](https://github.com/biobakery/biobakery/wiki/biobakery_workflows)
+  - [bioBakery: Basic Usage](https://github.com/biobakery/biobakery/wiki/biobakery_basic)
+  - [bioBakery: Advanced configuration](https://github.com/biobakery/biobakery/wiki/biobakery_advanced)
+  - [bioBakery: Internal documentation](https://github.com/biobakery/biobakery/wiki/biobakery_internal)
