@@ -232,7 +232,7 @@ Kneaddata will run Trimmomatic as a default as the first quality control step in
 
 Trimmomatic Option Example:
 ```
-$ kneaddata --input input/demo.fastq --output kneaddata_output --reference-db input/demo_db --trimmomatic-options="LEADING:3" --trimmomatic-options="TRAILING:3"
+$ kneaddata --input input/demo.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="LEADING:3" --trimmomatic-options="MINLEN:90"
 ```
 
 Additional optional Flags
@@ -246,7 +246,7 @@ Additional optional Flags
 
 **6. Contaminant removal** 
 ==============
-Please note that we either use **Bowtie2** or **BMTagger** for contamination removal in the sequences. Both **BowTie2** and **BMTagger** is never ran at the same time in KneadData.  
+Please note that we either use **Bowtie2** or **BMTagger** for contamination removal in the sequences. Both **BowTie2** and **BMTagger** is **NEVER USED** at the same time in KneadData.  
 
 **6a. Bowtie2 (Default)**
 ==============
@@ -257,7 +257,7 @@ If you want to specify additional arguments for Bowtie2 using the `--bowtie2-opt
 
 Example: 
 ```
-$ kneaddata --input input/demo.fastq --output kneaddata_output --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
+$ kneaddata --input input/demo.fastq --output kneaddataOutputBowtie2 --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
 ```
 Here are the list of available options: 
 - `--very-sesitive` (Default)
@@ -277,14 +277,14 @@ By default, this will create the same four files as running with bowtie2. The on
 
 #### Paired end mode with BMTagger example: 
 ```
-$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddata_output
+$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
 ```
 
 **8. Tandem Repeats Finder(TRF) (Optional)**
 ==============
 A tandem repeat in DNA is two or more adjacent, approximate copies of a pattern of nucleotides. Kneaddata used TRF to locate and remove tandem repeats in DNA sequences.
 ```
-$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --output kneaddata_output --run-trf
+$ kneaddata --input input/demo.fastq -db input/demo_db --output kneaddataOutputTRF --run-trf
 ```
 
 Additional flags: 
@@ -305,7 +305,7 @@ Additional flags:
 -  `--maxperiod MAXPERIOD`  [ DEFAULT : 500 ]
     maximum period size to report
                        
-**8. Example usage of other Kneaddata options**
+**9. Example usage of other Kneaddata options**
 ==============
 - **Quality Scores** 
   Example:
