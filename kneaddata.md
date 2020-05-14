@@ -9,6 +9,38 @@ Please report any issues on the [KneadData Issues page](https://github.com/bioba
 
 ------------------------------------------------------------------------
 
+**Contents**
+============
+- [**KneadData Tutorial**](#--kneaddata-tutorial--)
+- [**Contents**](#--contents--)
+- [**Overview**](#--overview--)
+- [**1. Install**](#--1-install--)
+        * [Install with PyPi:](#install-with-pypi-)
+        * [Install with Conda:](#install-with-conda-)
+        * [Install with Docker:](#install-with-docker-)
+        * [Install from source:](#install-from-source-)
+- [**2. Running KneadData**](#--2-running-kneaddata--)
+        * [Demo Run:](#demo-run-)
+    + [Single End Reads (SE)](#single-end-reads--se-)
+    + [Paired End Reads (PE)](#paired-end-reads--pe-)
+- [**3. KneadData Log File**](#--3-kneaddata-log-file--)
+- [**4. Testing with FastQC**](#--4-testing-with-fastqc--)
+      - [Additional Requirements](#additional-requirements)
+      - [Downloading FastQC](#downloading-fastqc)
+      - [Installing FastQC](#installing-fastqc)
+      - [Output of FastQC](#output-of-fastqc)
+      - [Additional optional Arguments](#additional-optional-arguments)
+- [**5. Trimmomatic (Default)**](#--5-trimmomatic--default---)
+- [**6. Contaminant removal**](#--6-contaminant-removal--)
+- [**6a. Bowtie2 (Default)**](#--6a-bowtie2--default---)
+- [**6b. BMTagger (Optional)**](#--6b-bmtagger--optional---)
+      - [Single end mode with BMTagger example:](#single-end-mode-with-bmtagger-example-)
+      - [Paired end mode with BMTagger example:](#paired-end-mode-with-bmtagger-example-)
+- [**8. Tandem Repeats Finder(TRF) (Optional)**](#--8-tandem-repeats-finder-trf---optional---)
+- [**8. Example usage of other Kneaddata options**](#--8-example-usage-of-other-kneaddata-options--)
+
+------------------------------------------------------------------------
+
 **Overview**
 ============
 ![image](https://huttenhower.sph.harvard.edu/wp-content/uploads/2020/05/Untitled-Diagram.png)
@@ -67,7 +99,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 ##### Demo Run: 
   KneadData uses either Bowtie2 (default) or BMTagger to identify the contaminant reads.  
 **Step 1 - Downloading demo input files:** 
-As input, KneadData requires FASTQ files. Please [click here](https://github.com/biobakery/kneaddata/files/4611421/input.zip) to download the demo input files. 
+As input, KneadData requires FASTQ files. Please [click here](https://github.com/biobakery/kneaddata/files/4628633/input.zip) to download the demo input files. 
 
 **Step 2 - Unzip the directory :** 
 Navigate to the **input.zip** directory and unzip using `$ unzip input.zip -d /input` command. 
@@ -83,7 +115,7 @@ KneadData supports both single end and paired end reads.
 ### Single End Reads (SE)
 Example:  
 ```
-$ kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput
+$ kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutputSingleEnd
 ```  
 
 **Description :** The above command takes three argument (--input, --reference-db, --output). Please note that all of the three arguments are required. 
@@ -92,34 +124,35 @@ KneadData produces at mininimum four primary output files when running a single-
 
 | Output File Name                                                      | Description                                                                         |
 |-------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| kneaddata_demo_output/demo_kneaddata.fastq                        | This file includes reads that were not in the reference database.                   |
-| kneaddata_demo_output/demo_kneaddata_demo_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database. |
+| kneaddata_demo_output/demo_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools                   |
+| kneaddata_demo_output/demo_kneaddata_demo_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
 | kneaddata_demo_output/demo_kneaddata.log                          | Log file of the kneaddata run                                                       |
-| kneaddata_demo_output/demo_kneaddata.trimmed.fastq                | This file has trimmed reads.                                                        |
+| kneaddata_demo_output/demo_kneaddata.trimmed.fastq                | This file has trimmed reads after running Trimmomatic                                                        |
 
 ### Paired End Reads (PE)
 Usage: 
 ``` 
-$ kneaddata --input input/seq1.fastq --input input/seq2.fastq --reference-db input/demo_db --output kneaddataOutput 
+$ kneaddata --input input/seq1.fastq --input input/seq2.fastq --reference-db input/demo_db --output kneaddataOutputPairedEnd 
 ```
 
 Output: 
 | Output File Name                                            | Description                                                                         |
 |---------------------------------------------------------|-------------------------------------------------------------------------------------|
-| seq1_kneaddata.log                                      | Log file of the kneaddata run                                                       |
+| seq1_kneaddata_paired_1.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools for seq1                 |
+| seq1_kneaddata_paired_2.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools for seq2                   |
+| seq1_kneaddata.log                                      | Log file of the kneaddata run for seq1                                                       |
 | seq1_kneaddata.trimmed.1.fastq                          | This file has trimmed reads as a output of Paired Ends run in Trimmomatic           |
 | seq1_kneaddata.trimmed.2.fastq                          | This file has trimmed reads as a output of Paired Ends run in Trimmomatic           |
-| kneaddata_demo_output/demo_kneaddata.trimmed.fastq      | This file has trimmed reads.                                                        |
 | seq1_kneaddata.trimmed.single.1.fastq                   | This file has trimmed reads as a output of Single Ends run in Trimmomatic           |
 | seq1_kneaddata.trimmed.single.2.fastq                   | This file has trimmed reads as a output of Single Ends run in Trimmomatic           |
+| seq1_kneaddata_unmatched_1.fastq                        | This file includes reads that did not match the database.                           |
+| seq1_kneaddata_unmatched_2.fastq                        | This file includes reads that did not match the database.                           |
 | seq1_kneaddata_demo_db_bowtie2_paired_contam_1.fastq    | FASTQ file containing reads that were identified as contaminants from the database. |
 | seq1_kneaddata_demo_db_bowtie2_paired_contam_2.fastq    | FASTQ file containing reads that were identified as contaminants from the database. |
 | seq1_kneaddata_demo_db_bowtie2_unmatched_1_contam.fastq | FASTQ file containing reads for which no match were found in the database.          |
 | seq1_kneaddata_demo_db_bowtie2_unmatched_2_contam.fastq | FASTQ file containing reads for which no match were found in the database.          |
-| seq1_kneaddata_paired_1.fastq                           | This file includes reads that were not in the reference database.                   |
-| seq1_kneaddata_paired_2.fastq                           | This file includes reads that were not in the reference database.                   |
-| seq1_kneaddata_unmatched_1.fastq                        | This file includes reads that did not match the database.                           |
-| seq1_kneaddata_unmatched_2.fastq                        | This file includes reads that did not match the database.                           |
+
+
 
 ---
 
@@ -181,7 +214,7 @@ It's a good idea to take a look at the baseline QC statistics for a dataset prio
 - Unzip the downloaded **fastqc_v0.11.9.zip** using `unzip fastqc_v0.11.9.zip -d fastqc/`
 - Change your directory to **fastqc** and either you can double click on FastQc icon to run the graphical interface or use Kneaddata to run FastQC using command line. 
 - Run Command: 
-  ```kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput     --fastqc Path/to/FastQC/fastqc```
+  ```kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --fastqc Path/to/FastQC/fastqc --run-fastqc-start --run-fastqc-end```
 
 
 #### Output of FastQC
@@ -211,8 +244,11 @@ Additional optional Flags
                         
                        
 
+**6. Contaminant removal** 
+==============
+Please note that we either use **Bowtie2** or **BMTagger** for contamination removal in the sequences. Both **BowTie2** and **BMTagger** is never ran at the same time in KneadData.  
 
-**6. Bowtie2 (Default)**
+**6a. Bowtie2 (Default)**
 ==============
 
 Kneaddata will run Bowtie2 as a default. Please see the example above [(Single end and paired end reads)](https://github.com/biobakery/biobakery/wiki/kneaddata#single-end-reads-se) for running Bowtie2 using `--reference-db` or `--db`. 
@@ -226,9 +262,9 @@ $ kneaddata --input input/demo.fastq --output kneaddata_output --reference-db de
 Here are the list of available options: 
 - `--very-sesitive` (Default)
 - `--very-fast`
-- `-p 2`
 
-**7. BMTagger (Optional)**
+
+**6b. BMTagger (Optional)**
 ==============
 Optionally, **BMTagger** can be used instead of **Bowtie2**.The executables for the required software packages should be installed in your $PATH. 
 
