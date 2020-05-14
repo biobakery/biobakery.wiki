@@ -263,6 +263,23 @@ Here are the list of available options:
 - `--very-sesitive` (Default)
 - `--very-fast`
 
+#### Download Bowtie2 database:
+It is recommended that you download the human (hg37_and_human_contamination) reference database (approx. size = 3.5 GB). However, this step is not required if you are using your own custom reference database or if you will not be running with a reference database.
+
+This database is based on the Decoy Genome (http://www.cureffi.org/2013/02/01/the-decoy-genome/) and contaminants taken from “Human contamination in bacterial genomes has created thousands of spurious proteins” (Salzberg et. al. 2019)
+
+$ `kneaddata_database --download human_genome bowtie2 $DIR`
+When running this command, $DIR should be replaced with the full path to the directory you have selected to store the database.
+If you are running with bmtagger instead of bowtie2, then download the bmtagger database instead of the bowtie2 database with the following command.
+
+$ `kneaddata_database --download human_transcriptome bowtie2 $DIR`
+The SILVA Ribosomal RNA reference database is also available for download (approx. size = 11 GB).
+
+$ `kneaddata_database --download ribosomal_RNA bowtie2 $DIR`
+The mouse (C57BL) reference database is also available for download (approx. size = 3 GB).
+
+$ `kneaddata_database --download mouse_C57BL bowtie2 $DIR`
+
 
 **6b. BMTagger (Optional)**
 ==============
@@ -279,6 +296,10 @@ By default, this will create the same four files as running with bowtie2. The on
 ```
 $ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
 ```
+#### Download the database:
+`$ kneaddata_database --download human_genome bmtagger $DIR`
+When running this command, $DIR should be replaced with the full path to the directory you have selected to store the database.
+The human transcriptome (hg38) reference database is also available for download (approx. size = 254 MB).
 
 **8. Tandem Repeats Finder(TRF) (Optional)**
 ==============
@@ -323,3 +344,5 @@ Additional flags:
   Other Options: 
     - ` --threads <1>`  [ Default : 1 ]
     - ` --processes <1>`  [ Default : 1 ]
+    
+
