@@ -142,23 +142,21 @@ $ kneaddata --input input/seq1.fastq --input input/seq2.fastq --reference-db inp
 ```
 
 Output: 
-| Output File Name                                            | Description                                                                         |
-|---------------------------------------------------------|-------------------------------------------------------------------------------------|
-| seq1_kneaddata_paired_1.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools for seq1                 |
-| seq1_kneaddata_paired_2.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools for seq2                   |
-| seq1_kneaddata.log                                      | Log file of the kneaddata run for seq1                                                       |
-| seq1_kneaddata.trimmed.1.fastq                          | This file has trimmed reads as a output of Paired Ends run in Trimmomatic           |
-| seq1_kneaddata.trimmed.2.fastq                          | This file has trimmed reads as a output of Paired Ends run in Trimmomatic           |
-| seq1_kneaddata.trimmed.single.1.fastq                   | This file has trimmed reads as a output of Single Ends run in Trimmomatic           |
-| seq1_kneaddata.trimmed.single.2.fastq                   | This file has trimmed reads as a output of Single Ends run in Trimmomatic           |
-| seq1_kneaddata_unmatched_1.fastq                        | This file includes reads that did not match the database.                           |
-| seq1_kneaddata_unmatched_2.fastq                        | This file includes reads that did not match the database.                           |
-| seq1_kneaddata_demo_db_bowtie2_paired_contam_1.fastq    | FASTQ file containing reads that were identified as contaminants from the database. |
-| seq1_kneaddata_demo_db_bowtie2_paired_contam_2.fastq    | FASTQ file containing reads that were identified as contaminants from the database. |
-| seq1_kneaddata_demo_db_bowtie2_unmatched_1_contam.fastq | FASTQ file containing reads for which no match were found in the database.          |
-| seq1_kneaddata_demo_db_bowtie2_unmatched_2_contam.fastq | FASTQ file containing reads for which no match were found in the database.          |
-
-
+| Output Files (Listed in the order created)              | Description                                                                                   |
+|---------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| seq1_kneaddata.log                                      | Log file of the kneaddata run                                                                 |
+| seq1_kneaddata.trimmed.1.fastq                          | This file has trimmed reads (Mate 1) as a output of Paired Ends run in Trimmomatic            |
+| seq1_kneaddata.trimmed.2.fastq                          | This file has trimmed reads (Mate 2) as a output of Paired Ends run in Trimmomatic            |
+| seq1_kneaddata.trimmed.single.1.fastq                   | This file has trimmed reads (only Mate 1 survived) after running Trimmomatic                  |
+| seq1_kneaddata.trimmed.single.2.fastq                   | This file has trimmed reads (only Mate 2 survived) after running Trimmomatic                  |
+| seq1_kneaddata_demo_db_bowtie2_paired_contam_1.fastq    | FASTQ file containing reads that were identified as contaminants from the database.           |
+| seq1_kneaddata_demo_db_bowtie2_paired_contam_2.fastq    | FASTQ file containing reads that were identified as contaminants from the database.           |
+| seq1_kneaddata_demo_db_bowtie2_unmatched_1_contam.fastq | This file includes reads (Mate 1) that were identified as contaminants from the database      |
+| seq1_kneaddata_demo_db_bowtie2_unmatched_2_contam.fastq | This file includes reads (Mate 2) that were identified as contaminants from the database      |
+| seq1_kneaddata_paired_1.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2 for seq1                        |
+| seq1_kneaddata_paired_2.fastq                           | Final output of KneadData after running Trimmomatic + Bowtie2 for seq1                        |
+| seq1_kneaddata_unmatched_1.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2 for seq1 (only Mate 1 survived) |
+| seq1_kneaddata_unmatched_2.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2 for seq1 (only Mate 2 survived) |
 
 ---
  
