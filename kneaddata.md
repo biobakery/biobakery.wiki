@@ -180,9 +180,10 @@ It's a good idea to take a look at the baseline QC statistics for a dataset prio
   ```
   sudo chmod -R 777 FastQC
   ```
+#### Running KneadData with FastQC
 - Run Command: 
     ```
-    kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --fastqc FastQC --run-fastqc-start 
+    kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --fastqc /usr/local/bin --run-fastqc-start
     ```
 
 
