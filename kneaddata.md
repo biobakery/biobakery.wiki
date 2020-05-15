@@ -5,7 +5,6 @@
 
 **[KneadData User Manual](https://github.com/biobakery/kneaddata) || [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8)**
 
-Please report any issues on the [KneadData Issues page](https://github.com/biobakery/kneaddata/issues).
 
 ------------------------------------------------------------------------
 
