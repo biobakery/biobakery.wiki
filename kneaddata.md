@@ -114,10 +114,10 @@ KneadData produces at mininimum four primary output files when running a single-
 
 | Output File Name                                                      | Description                                                                         |
 |-------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| kneaddata_demo_output/demo_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools                   |
-| kneaddata_demo_output/demo_kneaddata_demo_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
-| kneaddata_demo_output/demo_kneaddata.log                          | Log file of the kneaddata run                                                       |
-| kneaddata_demo_output/demo_kneaddata.trimmed.fastq                | This file has trimmed reads after running Trimmomatic                                                        |
+| kneaddata_singleEnd_output/singleEnd_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools                   |
+| kneaddata_singleEnd_output/singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
+| kneaddata_singleEnd_output/singleEnd_kneaddata.log                          | Log file of the kneaddata run                                                       |
+| kneaddata_singleEnd_output/singleEnd_kneaddata.trimmed.fastq                | This file has trimmed reads after running Trimmomatic                                                        |
 
 #### 2b. Available databases: 
 Kneaddata provides **human_genome, mouse_C57BL, human_transcriptome, ribosomal_RNA** databases by default.
