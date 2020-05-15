@@ -178,11 +178,11 @@ It's a good idea to take a look at the baseline QC statistics for a dataset prio
 - Change your directory to **fastqc** and either you can double click on FastQc icon to run the graphical interface or use Kneaddata to run FastQC using command line. 
 - Please make sure that the downloaded fastqc is executable. If you get **Permission Error**, 
   ```
-  sudo chmod -R 777 /FastQc
+  sudo chmod -R 777 FastQC
   ```
 - Run Command: 
     ```
-    kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --fastqc Kneaddata/FastQC --run-fastqc-start 
+    kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --fastqc FastQC --run-fastqc-start 
     ```
 
 
@@ -206,7 +206,7 @@ Kneaddata will run Trimmomatic as a default as the first quality control step in
 
 Trimmomatic Option Example:
 ```
-$ kneaddata --input input/demo.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="LEADING:3" --trimmomatic-options="MINLEN:90"
+$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="LEADING:3" --trimmomatic-options="MINLEN:90"
 ```
 
 
@@ -229,7 +229,7 @@ If you want to specify additional arguments for Bowtie2 using the `--bowtie2-opt
 
 Example: 
 ```
-$ kneaddata --input input/demo.fastq --output kneaddataOutputBowtie2 --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
+$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputBowtie2 --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
 ```
 
 
@@ -241,7 +241,7 @@ Optionally, **BMTagger** can be used instead of **Bowtie2**.The executables for 
 
 #### Single end mode with BMTagger example: 
 ```
-$ kneaddata --input input/demo.fastq --reference-db input/demo_db --run-bmtagger
+$ kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --run-bmtagger
 ```
 
 By default, this will create the same four files as running with bowtie2. The only differences are the contaminants file will have "bmtagger" in the name instead of "bowtie2" and the included $DATABASE name would differ.
@@ -256,7 +256,7 @@ $ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db
 ==============
 A tandem repeat in DNA is two or more adjacent, approximate copies of a pattern of nucleotides. Kneaddata used TRF to locate and remove tandem repeats in DNA sequences.
 ```
-$ kneaddata --input input/demo.fastq -db input/demo_db --output kneaddataOutputTRF --run-trf
+$ kneaddata --input input/singleEnd.fastq -db input/demo_db --output kneaddataOutputTRF --run-trf
 ```
 
 Additional flags: 
