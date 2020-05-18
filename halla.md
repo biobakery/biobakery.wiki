@@ -35,12 +35,10 @@ measures of statistical significance and the effect size of the
 association between the clusters (by *p*-value, *q*-value, and
 similarity score.
 
--   Please direct questions to the [HAllA Google
-    Group](https://groups.google.com/forum/#!forum/halla-users) (
-    [<halla-users@googlegroups.com>](mailto:halla-users@googlegroups.com)
-    ) and subscribe to receive HAllA news.
+-   Please direct questions to the [HAllA support
+    forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/HAllA/30)
 -   For additional information, see the [HAllA User
-    Manual](http://bitbucket.org/biobakery/halla).
+    Manual](http://github.com/biobakery/halla).
 
 ------------------------------------------------------------------------
 
