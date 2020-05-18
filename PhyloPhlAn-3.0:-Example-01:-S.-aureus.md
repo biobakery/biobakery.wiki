@@ -1,6 +1,6 @@
 # High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes
 
-Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)**
+Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)**
 
 
 ---
@@ -78,7 +78,7 @@ The output phylogeny is `RAxML_bestTree.output_isolates_refined.tre` and can be 
 
 **Note 1**: in this example, we use the `--diversity low` option since we are building a phylogenetic tree with genomes belonging to a single bacterial species.
 
-**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the main [tutorial](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
+**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the [User Manual](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
 Using 4 CPUs, the process should take approximately 24 hours.
 
 The configuration file is provided in the example folder and can be generated with:
