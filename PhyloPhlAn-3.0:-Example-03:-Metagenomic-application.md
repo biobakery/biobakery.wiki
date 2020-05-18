@@ -1,6 +1,6 @@
 # **Metagenomic analysis of the Ethiopian cohort** #
 
-Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)**
+Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)**
 
 
 ---
