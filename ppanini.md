@@ -7,15 +7,11 @@ via automated data Network Integration) is a computational pipeline that
 ranks genes by employing a combination of community parameters such as
 prevalence and abundance across samples.The resulting prioritized list
 of gene candidates can then be further analyzed using our visualization
-tools. PPANINI is available as a [Bitbucket
-repository](https://bitbucket.org/biobakery/ppanini).
+tools. PPANINI is available as a [Github
+repository](https://github.com/biobakery/ppanini).
 
-We provide support for PPANINI users via our [Google
-group](https://groups.google.com/forum/#!forum/ppanini-users). Please
-feel free to send any questions to the group by posting directly or
-emailing
-[<ppanini-users@googlegroups.com>](mailto:ppanini-users@googlegroups.com).
-
+We provide support for PPANINI users via our [bioBakery support forum](https://forum.biobakery.org/c/Microbial-community-profiling/PPANINI/25). Please
+feel free to send any questions to the group by posting directly in the forum.
 ------------------------------------------------------------------------
 
 Table of contents
