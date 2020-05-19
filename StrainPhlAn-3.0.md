@@ -10,8 +10,8 @@ workflow is to run
 -   For information on the first generation of StrainPhlAn, see the
     [StrainPhlAn 1.0
     tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan).
--   For information on MetaPhlAn, see the [MetaPhlAn
-    tutorial](https://github.com/biobakery/MetaPhlAn/wiki).
+-   For information on MetaPhlAn 3.0, see the [MetaPhlAn
+    User Manuals](https://github.com/biobakery/MetaPhlAn/wiki).
 -   Please direct questions to the [bioBakery forum](https://forum.biobakery.org/).
 -   For additional information, see the [StrainPhlAn User
     Manual](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3.0).
@@ -21,9 +21,8 @@ workflow is to run
 Table of contents
 
 - [**Overview**](#overview)
-- [**Requirements**](#requirements)
 - [**Installation**](#installation)
-  * [**With MetaPhlAn2**](#with-metaphlan2)
+  * [**With MetaPhlAn 3.0**](#with-metaphlan3)
 - [**How to run**](#how-to-run)
 - [**Visualize results**](#visualize-results)
   * [**Visualization with ETE**](#visualization-with-ete)
@@ -41,35 +40,19 @@ The following figure shows the workflow of StrainPhlAn.
 
 ------------------------------------------------------------------------
 
-## **Requirements** 
---------------------
-
--   [Python](http://www.python.org) (version &gt;= 3.5)
--   [Numpy](http://www.numpy.org/) (tested on version 1.16.2)
--   [BioPython](http://biopython.org/wiki/Biopython) (tested on version
-    1.73)
--   [MsgPack](https://pypi.python.org/pypi/msgpack-python) (tested on
-    version 1.73)
--   [CMSeq](https://bitbucket.org/CibioCM/cmseq/src/)
--   [PhylopPhlAn2](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2/)
--   [Blast+](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)
--   [Samtools](http://samtools.sourceforge.net/)
-
-------------------------------------------------------------------------
-
 ## **Installation** 
 --------------------
 
-**NOTE** if you are running StrainPhlAn2 in bioBakery (either locally in
-the VM or in Google Cloud) than you do not need to install StrainPhlAn2
-because StrainPhlAn2 and its dependencies are already preinstalled. You
+**NOTE** if you are running StrainPhlAn in bioBakery (either locally in
+the VM or in Google Cloud) than you do not need to install StrainPhlAn
+because StrainPhlAn and its dependencies are already preinstalled. You
 can then proceed to the **How to run** section.
 
-### **With MetaPhlAn2**
+### **With MetaPhlAn 3.0**
 
-StrainPhlan2 must be installed with MetaPhlan2. You can found the
+StrainPhlan 3.0 must be installed together with MetaPhlan 3.0. You can found the
 installation instructions
-[here](https://github.com/biobakery/biobakery/wiki/metaphlan2).
+[here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
 
 ------------------------------------------------------------------------
 
@@ -84,20 +67,34 @@ input `.fasta`, `.fastq`, `.fasta.gz`, and `.fastq.gz` files. Download
 [here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/reads/)
 the set of 25 demo files to get started on the tutorial.
 
-=================== ================= ======= Sample Study Country
-=================== ================= ======= G78505 VatanenT\_2016 RUS
-CMD64776337ST-21-0 ZellerG\_2014 DEU G78505 VatanenT\_2016 RUS G88884
-SchirmerM\_2016 NLD G88970 SchirmerM\_2016 NLD G89027 SchirmerM\_2016
-NLD H2M514903 LiJ\_2017 CHN H3M518116 LiJ\_2017 CHN HD-1 QinN\_2014 CHN
-HD-5 QinN\_2014 CHN HV-6 QinN\_2014 CHN LD-48 QinN\_2014 CHN M1.42.ST
-BritoIL\_2016 FJI M2.48.ST BritoIL\_2016 FJI M2.58.ST BritoIL\_2016 FJI
-N021 WenC\_2017 CHN RA023 WenC\_2017 CHN S353 KarlssonFH\_2013 SWE
-SID530054 FengQ\_2015 AUT SRS011302 HMP\_2012 USA SZAXPI003417-4
-YuJ\_2015 CHN T2D-025 QinJ\_2012 CHN T2D-063 QinJ\_2012 CHN T2D-105
-QinJ\_2012 CHN W1.27.ST BritoIL\_2016 FJI YSZC12003\_36795 XieH\_2016
-GBR
+| Sample | Study | Country |
+| ------------- | ------------- | ------------- |
+| CMD64776337ST-21-0 | ZellerG\_2014 | DEU|
+| G78505 | VatanenT\_2016 | RUS |
+| G88884 | SchirmerM\_2016 | NLD |
+| G88970 | SchirmerM\_2016 | NLD |
+| G89027 | SchirmerM\_2016 | NLD |
+| H2M514903 | LiJ\_2017 | CHN |
+| H3M518116 | LiJ\_2017 | CHN |
+| HD-1 | QinN\_2014 | CHN |
+| HD-5 | QinN\_2014 | CHN |
+| HV-6 | QinN\_2014 | CHN |
+| LD-48 | QinN\_2014 | CHN |
+| M1.42.ST | BritoIL\_2016 | FJI |
+| M2.48.ST | BritoIL\_2016 | FJI |
+| M2.58.ST | BritoIL\_2016 | FJI |
+| N021 | WenC\_2017 | CHN |
+| RA023 | WenC\_2017 | CHN |
+| S353 | KarlssonFH\_2013 | SWE |
+| SID530054 | FengQ\_2015 | AUT |
+| SRS011302 | HMP\_2012 | USA |
+| SZAXPI003417-4 | YuJ\_2015 | CHN |
+| T2D-025 | QinJ\_2012 | CHN |
+| T2D-063 | QinJ\_2012 | CHN |
+| T2D-105 | QinJ\_2012 | CHN |
+| W1.27.ST | BritoIL\_2016 | FJI |
+| YSZC12003_36795 | XieH\_2016 | GBR |
 
-=================== ================= =======
 
 ------------------------------------------------------------------------
 
@@ -109,9 +106,9 @@ GBR
 
 There are four steps to run the subsequent StrainPhlAn analysis.
 
-**Step 1:** Run MetaPhlAn2
+**Step 1:** Run MetaPhlAn
 
-The first step is to run MetaPhlAn2 to obtain the sam output files. The
+The first step is to run MetaPhlAn 3.0 to obtain the sam output files. The
 sam files contain the alignment information from mapping the reads of
 each sample against the MetaPhlAn2 marker database. For that, run the
 following Script: :
@@ -121,9 +118,9 @@ following Script: :
     mkdir -p profiles
     for f in fastq/*
     do
-        echo "Running metaphlan2 on ${f}"
+        echo "Running metaphlan 3.0 on ${f}"
         bn=$(basename ${f})
-        python metaphlan2.py $f --index mpa_v294_CHOCOPhlAn_201901 --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
+        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
     done
 
 If you would like to run with multiple cores, add the option `--nproc`.
@@ -150,7 +147,7 @@ the command below to generate the marker files in your current working
 directory. :
 
     $ mkdir consensus_markers
-    $ python sample_to_markers.py -i sams/*.sam.bz2 -o consensus_markers
+    $ sample_to_markers.py -i sams/*.sam.bz2 -o consensus_markers
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
@@ -182,7 +179,7 @@ purposes, which can be downloaded
 . :
 
     $ mkdir output
-    $ python strainphlan2.py -s consensus_markers/*.pkl -m s__Eubacterium_rectale.fna -r reference_genomes/*.fna.bz2 -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode accurate
+    $ python strainphlan -s consensus_markers/*.pkl -m s__Eubacterium_rectale.fna -r reference_genomes/*.fna.bz2 -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode accurate
 
 The tree generated from the command above, can be downloaded from the
 following link:
