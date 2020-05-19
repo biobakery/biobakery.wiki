@@ -169,7 +169,7 @@ clade is prefixed to indicate its level:
 * The second column lists the respective NCBI Taxon IDs
 * The third column lists relative abundances. Since sequence-based profiling is relative and does not provide absolute
 cellular abundance measures, clades are hierarchically summed. Each
-level will sum to 100%; that is, the sum of all kindom-level clades is
+level will sum to 100%; that is, the sum of all kingdom-level clades is
 100%, the sum of all genus-level clades (including unclassified) is also
 100%, and so forth. OTU equivalents can be extracted by using only the
 species-level `s__` clades from this file (again, making sure to include
