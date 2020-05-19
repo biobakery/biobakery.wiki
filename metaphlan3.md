@@ -174,7 +174,7 @@ level will sum to 100%; that is, the sum of all kindom-level clades is
 100%, and so forth. OTU equivalents can be extracted by using only the
 species-level `s__` clades from this file (again, making sure to include
 clades unclassified at this level).
-*The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species merged into a single representative
+* The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species merged into a single representative
 
 ------------------------------------------------------------------------
 
