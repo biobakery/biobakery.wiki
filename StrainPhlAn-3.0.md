@@ -111,24 +111,23 @@ There are four steps to run the subsequent StrainPhlAn analysis.
 The first step is to run MetaPhlAn 3.0 to obtain the sam output files. The
 sam files contain the alignment information from mapping the reads of
 each sample against the MetaPhlAn2 marker database. For that, run the
-following Script: :
+following Script:
 
     mkdir -p sams
     mkdir -p bowtie2
     mkdir -p profiles
-    for f in fastq/*
+    for f in reads/*
     do
         echo "Running metaphlan 3.0 on ${f}"
-        bn=$(basename ${f})
-        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/profiled_${bn}.txt 
+        bn=$(basename ${f%fastq.bz2})
+        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv 
     done
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
 The sam output files generated from the commands above, can be
 downloaded
-[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/sams/)
-.
+[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/sams/).
 
 ------------------------------------------------------------------------
 
@@ -144,17 +143,16 @@ sample\_to\_markers script will generate a marker file for each sample.
 The marker files contain the consensus of unique marker genes for each
 species found in the sample, which will be used for SNP profiling. Run
 the command below to generate the marker files in your current working
-directory. :
+directory:
 
     $ mkdir consensus_markers
-    $ sample_to_markers.py -i sams/*.sam.bz2 -o consensus_markers
+    $ sample2markers.py -i sams/*.sam.bz2 -o consensus_markers
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
 The marker output files generated from the commands above, can be
 **downloaded if you're in a hurry**
-[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/consensus_markers/)
-.
+[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/consensus_markers/).
 
 ------------------------------------------------------------------------
 
@@ -167,34 +165,33 @@ The marker output files generated from the commands above, can be
 **Step 3:** Generate trees from alignments
 
 Run StrainPhlAn to generate alignments and then trees, providing the
-sample marker files and the clade reference marker file generated in
-prior steps. The marker reference file can be downloaded from the
-following link:
+sample marker files and the clade reference marker file. Also provide 
+some genome sequence for *E. rectale*, for comparative purposes, 
+which can be downloaded
+[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/reference_genomes/):
 
--   [s\_\_Eubacterium\_rectale.fna](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna)
-
-Also provide some genome sequence for *E. rectale*, for comparative
-purposes, which can be downloaded
-[here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/reference_genomes/)
-. :
-
+    $ mkdir clade_markers
     $ mkdir output
-    $ python strainphlan -s consensus_markers/*.pkl -m s__Eubacterium_rectale.fna -r reference_genomes/*.fna.bz2 -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode accurate
+    $ extract_markers.py -c s__Eubacterium_rectale -o clade_markers
+    $ strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna.bz2 -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode accurate
 
+If you're in a hurry, the marker reference file can be also downloaded from [here](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna). 
+
+    
 The tree generated from the command above, can be downloaded from the
 following link:
 
--   [RAxML\_bestTree.s\_\_Eubacterium\_rectale.StrainPhlAn2.tre](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/output/RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre)
+-   [RAxML\_bestTree.s\_\_Eubacterium\_rectale.StrainPhlAn3.tre](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/output/RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre)
 
 The alignment file generated from the command above, can be downloaded
 from the following link:
 
--   [s\_\_Eubacterium\_rectale.StrainPhlAn2\_concatenated.aln](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/output/s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln)
+-   [s\_\_Eubacterium\_rectale.StrainPhlAn3\_concatenated.aln](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/output/s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln)
 
 ------------------------------------------------------------------------
 
 -   **Explain the contents of the
-    s\_\_Eubacterium\_rectale.StrainPhlAn2\_concatenated.aln file.**
+    s\_\_Eubacterium\_rectale.StrainPhlAn3\_concatenated.aln file.**
 -   **Explain the format and contents of the phylogenetic tree output
     file.**
 -   **Explain the format and contents of the multiple alignment output
@@ -259,15 +256,15 @@ First add the metadata to your tree. Download the
 [metadata.txt](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre --ifn_metadata metadata.txt
+    $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
 
-    $ plot_tree_graphlan.py --ifn_tree RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
+    $ plot_tree_graphlan.py --ifn_tree RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
 
 The resulting image is shown below:
 
-![]https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png)
 
 ### **Visualization with ggtree**
 
@@ -289,11 +286,11 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln metadata.txt strainphlan_tree_1.png strainphlan_tree_2.png
+    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln metadata.txt strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
-![]https://github.com/biobakery/biobakery/blob/master/images/61221656-tree1.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/61221656-tree1.png)
 
 Here we are decorating the dendrogram with Country metadata.
 
@@ -323,15 +320,12 @@ Enter this command from your terminal: :
 Following this command provide the MSA input file.
 
 -   `Create a distance matrix from a multiple sequence alignment`
--   `Input aligned sequence set: s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln`
+-   `Input aligned sequence set: s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln`
 
 When prompted for the correction method, enter `2` (Kimura 2-parameter).
 
 When prompted for output file, press the `Enter` key to accept the
-default name `[strainphlan2_concatenated.distmat]`.
-
-You can download the distance matrix file from this link:
-[strainphlan2\_concatenated.distmat](https://bitbucket.org/biobakery/biobakery/src/default/demos/biobakery_demos/data/strainphlan2/output/strainphlan2_concatenated.distmat)
+default name `[strainphlan3_concatenated.distmat]`.
 
 The values in the distance matrix represent the nucleotide substitution
 rate, i.e. the number of substitutions per 100 nucleotides of sequence
@@ -352,7 +346,7 @@ between a given pair of samples.
 Now run the following command to generate an ordination plot from the
 distance matrix: :
 
-    $ strainphlan_ordination.R strainphlan2_concatenated.distmat metadata.txt strainphlan_ordination.png
+    $ strainphlan_ordination.R strainphlan3_concatenated.distmat metadata.txt strainphlan_ordination.png
 
 The plot created will look like that below:
 
