@@ -34,9 +34,6 @@ Table of contents
   * [**Run multiple samples**](#run-multiple-samples)
 - [**Visualize results**](#visualize-results)
   * [**Create a heatmap with hclust2**](#create-a-heatmap-with-hclust2)
-  * [**Create a cladogram with GraPhlAn**](#create-a-cladogram-with-graphlan)
-- [**Create a strain-level marker-based heatmap (PanPhlAn)**](#create-a-strain-level-marker-based-heatmap--panphlan-)
-- [**Additional tools**](#additional-tools)
 
 ------------------------------------------------------------------------
 ## **Overview**
