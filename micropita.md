@@ -43,16 +43,16 @@ The following figure shows the workflow for microPITA.
 
 microPITA requires a PCL or BIOM input file. For further information on
 details of format, please refer to the [microPITA user
-manual](https://bitbucket.org/biobakery/micropita). For the purpose of
+manual](https://github.com/biobakery/micropita). For the purpose of
 this tutorial we will be using a sample input file
-[Test.pcl](https://bitbucket.org/biobakery/micropita/raw/tip/input/Test.pcl)
+[Test.pcl](https://github.com/biobakery/micropita/tree/master/input/Test.pcl)
 depicting the general format of the input file.
 
 -   Go to the Huttenhower Galaxy Server:
     [<http://huttenhower.sph.harvard.edu/galaxy/>](http://huttenhower.sph.harvard.edu/galaxy/)
 -   Click on the `Get Data -> Upload File` link on the left pane and
     upload the demo file
-    [Test.pcl](https://bitbucket.org/biobakery/micropita/raw/tip/input/Test.pcl).
+    [Test.pcl](https://github.com/biobakery/micropita/tree/master/input/Test.pcl).
     You can do this by clicking on the `Browse` button, selecting the
     demo file, and then pressing the `Start` button. Select the format
     `micropita`.
@@ -86,14 +86,14 @@ microPITA because the tool and its dependencies are already installed.
 Install with Docker: `$ docker run -it biobakery/micropita bash`
 
 If you would like to install from source, refer to the [microPITA user
-manual](http://bitbucket.org/biobakery/micropita) for the dependencies
+manual](http://github.com/biobakery/micropita) for the dependencies
 and installation instructions.
 
 To run MicroPITA:
 
 -   Open a terminal and create an input folder.
 -   Place the [sample input
-    file](https://bitbucket.org/biobakery/micropita/src/fc3acbfff810ca9e226e1b75a61114d7467dd1ea/input/Test.pcl?at=default)
+    file](https://github.com/biobakery/micropita/tree/master/input/Test.pcl?at=default)
     in the input folder, and run the following command:
 
         $ MicroPITA.py --lastmeta Label -m representative input/Test.pcl output.txt
@@ -102,7 +102,7 @@ This will generate an output.txt file containing the results.
 
 For further analysis options and more information, please refer to the
 detailed
-[documentation](http://bitbucket.org/biobakery/micropita/overview).
+[documentation](http://github.com/biobakery/micropita).
 
 ------------------------------------------------------------------------
 
