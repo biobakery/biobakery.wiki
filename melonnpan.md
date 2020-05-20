@@ -11,7 +11,7 @@ free to join the group or post any questions directly by emailing
 [<melonnpan-user@googlegroups.com>](mailto:melonnpan-user@googlegroups.com).
 
 For additional information, see the [MelonnPan User
-Manual](http://bitbucket.org/biobakery/melonnpan).
+Manual](http://github.com/biobakery/melonnpan).
 
 **Citation:**
 
