@@ -6,7 +6,7 @@
 - [PICRUSt](http://picrust.github.io/picrust/)
 - [ShortBRED](https://github.com/biobakery/biobakery/wiki/shortbred)
 - [PPANINI](https://github.com/biobakery/biobakery/wiki/ppanini)
-- [StrainPhlAn](https://github.com/biobakery/biobakery/wiki/strainphlan3)
+- [StrainPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/strainphlan3)
 - [MelonnPan](https://github.com/biobakery/biobakery/wiki/melonnpan)
 - [WAAFLE](https://github.com/biobakery/biobakery/wiki/WAAFLE)
 
