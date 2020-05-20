@@ -51,10 +51,9 @@ below for detailed tutorials:
 Notes
 -----
 
--   In case of any issue with any tool, please feel free to report it
-    under the [Issues section of the
-    repository](https://bitbucket.org/biobakery/biobakery/issues).
--   [Source code repository](http://bitbucket.org/biobakery)
+-   In case of any issue with any tool, please feel free post it
+    in [bioBakery Support Forum](http://forum.biobakery.org/).
+-   [Source code repository](https://github.com/biobakery)
 -   [Galaxy server](http://huttenhower.sph.harvard.edu/galaxy)
--   [Lab website](http://huttenhower.sph.harvard.edu)
+-   [Lab website](https://huttenhower.sph.harvard.edu)
 
