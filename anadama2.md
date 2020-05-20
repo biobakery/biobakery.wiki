@@ -1,7 +1,7 @@
 **AnADAMA2 tutorial**
 =====================
 
-[AnADAMA2](http://bitbucket.org/biobakery/anadama2) is the next
+[AnADAMA2](https://github.com/biobakery/anadama2) is the next
 generation of AnADAMA (Another Automated Data Analysis Management
 Application). AnADAMA is a tool to create reproducible workflows and
 execute them efficiently. Tasks can be run locally or in a grid
@@ -11,9 +11,9 @@ A auto-doc feature allows for workflows to generate documentation
 automatically to further ensure reproducibility.
 
 -   For additional information, see the [AnADAMA2 User
-    Manual](http://bitbucket.org/biobakery/anadama2).
--   For questions about the software, please email the group
-    [<anadama-users@googlegroups.com>](mailto:anadama-users@googlegroups.com).
+    Manual](https://github.com/biobakery/anadama2#anadama2-user-manual).
+-   For questions about the software, please reach out to 
+    [bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/AnADAMA2/18).
 
 ------------------------------------------------------------------------
 
@@ -68,7 +68,7 @@ tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2). The
 auto-doc section of this tutorial requires bioBakery workflows to be
 installed as it uses some of the utility functions from this software
 package. See the [bioBakery Workflows User
-Manual](https://bitbucket.org/biobakery/biobakery_workflows/wiki/Home)
+Manual](https://github.com/biobakery/biobakery_workflows#biobakery-workflows)
 for information on how to install.
 
 ------------------------------------------------------------------------
@@ -113,8 +113,8 @@ code (lines starting with "\#" are comments in python code).:
 Download the following demo files to your current working directory
 prior to running the workflow:
 
--   [sample1.fastq](https://bitbucket.org/biobakery/anadama2/raw/tip/examples/tutorial/sample1.fastq)
--   [sample2.fastq](https://bitbucket.org/biobakery/anadama2/raw/tip/examples/tutorial/sample2.fastq)
+-   [sample1.fastq](https://github.com/biobakery/anadama2/tree/master/examples/tutorial/sample1.fastq)
+-   [sample2.fastq](https://github.com/biobakery/anadama2/tree/master/examples/tutorial/sample2.fastq)
 
 ### **Run a workflow**
 
@@ -403,4 +403,4 @@ An example document running with two small demo samples is shown below.
 ## **Workflow examples**
 
 For examples of workflows written with AnADAMA2, see the [bioBakery
-Workflows software](http://bitbucket.org/biobakery/biobakery_workflows).
+Workflows software](https://github.com/biobakery/biobakery_workflows).
