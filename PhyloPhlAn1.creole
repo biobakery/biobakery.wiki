@@ -29,7 +29,7 @@ If you find the software or methodology useful, please cite the accompanying man
 Nature Communications 4, 2013
 
 You can download PhyloPhlAn's [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.nwk|inferred phylogenetic tree as a Newick file]] (with bootstrapping support) in which the genome 
-labels are encoded with [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi|IMG]] taxon ID (prefixed with 't'). The same tree with leaf nodes annotated with labels for [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.spe_labels.nwk|species]], [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.gen_labels.nwk|genera]], [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.fam_labels.nwk|families]], and [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.phy_labels.nwk|phyla]] are available. In addition, we provide the [[https://bitbucket.org/nsegata/phylophlan/src/ee2e2ed911c8/data/ppaalns/ppa.aln.tar.bz2|400 alignments]], and the [[https://github.com/biobakery/phylophlan/wiki/ppafull.aln.faa.tar.bz2|subsampled concatenated alignment]].
+labels are encoded with [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi|IMG]] taxon ID (prefixed with 't'). The same tree with leaf nodes annotated with labels for [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.spe_labels.nwk|species]], [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.gen_labels.nwk|genera]], [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.fam_labels.nwk|families]], and [[https://github.com/biobakery/phylophlan/wiki/bs_tree.reroot.phy_labels.nwk|phyla]] are available. In addition, we provide the [[https://github.com/biobakery/phylophlan/wiki/ppafull.aln.faa.tar.bz2|subsampled concatenated alignment]].
 
 
 ----
@@ -45,11 +45,11 @@ A high-resolution version of this image can be downloaded [[https://github.com/b
 
 == Updates and mailing list ==
 
-Software updates will be posted on the [[https://bitbucket.org/nsegata/phylophlan/|bitbucket repository]]. You are more than welcome to use the [[https://bitbucket.org/nsegata/phylophlan/issues|Issue Tracking system]] on Bitbucket (or email [[mailto:nsegata@hsph.harvard.edu|us]]) to provide feedback, report bugs, and suggest/request new features.
+Software updates will be posted on the [[https://github.com/biobakery/phylophlan |github repository]]. 
 
-If you questions and comments or you would like to be notified about new version, new features, or any other news related to PhyloPhlAn please join our mailing list:
+If you questions and comments or you would like to be notified about new version, new features, or any other news related to PhyloPhlAn please join our bioBakery support forum:
 
-[[https://groups.google.com/d/forum/phylophlan-users|PhyloPhlAn google group]]
+[[https://forum.biobakery.org/c/Microbial-community-profiling/PhyloPhlAn/13|PhyloPhlAn Forum]]
 
 
 ----
@@ -77,7 +77,7 @@ $ ./phylophlan.py -u example_corynebacteria --nproc 4
 }}}
 Using 4 threads (specified with {{{--nproc 4}}}) this operation should take no more than 4-5 minutes, but even using one processor only (default) should give you the results in 10 minutes or so.
 
-In the {{{output/example_corynebacteria/}}} folder you'll find a [[http://en.wikipedia.org/wiki/Newick_format|newick]] file of the resulting tree as provided by [[http://www.microbesonline.org/fasttree/|FastTree]], and a [[http://en.wikipedia.org/wiki/PhyloXML|PhyloXML]] file containing the same tree rerooted with a procedure which tries to maximize the distance from the root to any leaf. The two files are available for download ([[example_corynebacteria.tree.nwk]], [[example_corynebacteria.tree.reroot.xml]] and can be inspected with [[http://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software|tree visualization software]] and drawn with [[https://bitbucket.org/nsegata/graphlan|GraPhlAn]]. Figure 3B in the [[http://www.ncbi.nlm.nih.gov/pubmed/xxxxxx|PhyloPhlAn paper]] reports and discuss this example.
+In the {{{output/example_corynebacteria/}}} folder you'll find a [[http://en.wikipedia.org/wiki/Newick_format|newick]] file of the resulting tree as provided by [[http://www.microbesonline.org/fasttree/|FastTree]], and a [[http://en.wikipedia.org/wiki/PhyloXML|PhyloXML]] file containing the same tree rerooted with a procedure which tries to maximize the distance from the root to any leaf. The two files are available for download ([[example_corynebacteria.tree.nwk]], [[example_corynebacteria.tree.reroot.xml]] and can be inspected with [[http://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software|tree visualization software]] and drawn with [[https://github.com/biobakery/graphlan|GraPhlAn]]. Figure 3B in the [[http://www.ncbi.nlm.nih.gov/pubmed/xxxxxx|PhyloPhlAn paper]] reports and discuss this example.
 
 Also the full three of life reported above has been originally generated in this way. Notice that the concatenated alignment used to generate the tree with FastTree is stored in {{{data/example_corynebacteria/aln.fna}}} and can be used as input for other phylogenetic reconstruction software such as [[https://github.com/stamatak/standard-RAxML|RAxML]] or [[http://www.megasoftware.net/|Mega]] among [[http://en.wikipedia.org/wiki/List_of_phylogenetics_software|many others]].
 
