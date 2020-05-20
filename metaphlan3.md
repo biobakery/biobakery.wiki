@@ -294,7 +294,7 @@ samples in a MetaPhlAn table. In this tutorial we will plot the heatmap
 for all of the samples.
 
 **If you're using this tutorial from the** [bioBakery
-VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the
+VM](https://github.com/biobakery/biobakery/wiki) **(locally or on the
 cloud), hclust2 is already installed!** Otherwise, you can install
 hclust2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
