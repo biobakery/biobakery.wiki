@@ -2,7 +2,7 @@
 ================================
 
 [bioBakery
-workflows](https://bitbucket.org/biobakery/biobakery_workflows) is a
+workflows](https://github.com/biobakery/biobakery_workflows) is a
 collection of workflows and tasks for executing common microbial
 community analyses using standardized, validated tools and parameters.
 Quality control and statistical summary reports are automatically
@@ -78,9 +78,9 @@ workflows. Depending on the workflows to be run additional software is
 required. For this tutorial, we will be running the whole metagenome
 shotgun workflow. It requires the following software.
 
-1.  [Kneaddata](https://bitbucket.org/biobakery/kneaddata) (v0.6.1+)
-2.  [MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2)
-3.  [HUMAnN2](https://bitbucket.org/biobakery/humann2)
+1.  [Kneaddata](https://github.com/biobakery/kneaddata) (v0.6.1+)
+2.  [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn)
+3.  [HUMAnN2](https://github.com/biobakery/humann)
 4.  [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/)
 
 ### **1.2 Installation**
@@ -192,12 +192,12 @@ six healthy and diseased samples ([Alterations of the human gut
 microbiome in liver cirrhosis. Nature. 2014 Sep
 4;513(7516):59-64.](http://www.ncbi.nlm.nih.gov/pubmed/25079328))
 
--   [HD32R1\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/HD32R1_subsample.fastq.gz)
--   [HD42R4\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/HD42R4_subsample.fastq.gz)
--   [HD48R4\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/HD48R4_subsample.fastq.gz)
--   [LD96R2\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/LD96R2_subsample.fastq.gz)
--   [LV16R4\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/LV16R4_subsample.fastq.gz)
--   [LV20R4\_subsample.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/input/LV20R4_subsample.fastq.gz)
+-   [HD32R1\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/HD32R1_subsample.fastq.gz)
+-   [HD42R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/HD42R4_subsample.fastq.gz)
+-   [HD48R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/HD48R4_subsample.fastq.gz)
+-   [LD96R2\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/LD96R2_subsample.fastq.gz)
+-   [LV16R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/LV16R4_subsample.fastq.gz)
+-   [LV20R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/LV20R4_subsample.fastq.gz)
 
 Download all of the files to run the full tutorial. If you have limited
 time, only download one or two files. Place these files in a folder
@@ -399,7 +399,7 @@ each tool on all samples.
 
 [Kneaddata](http://huttenhower.sph.harvard.edu/kneaddata) is used for
 quality control. For more information on Kneaddata, see the [Kneaddata
-user manual](http://bitbucket.org/biobakery/kneaddata).
+user manual](https://github.com/biobakery/kneaddata).
 
 The `kneaddata/main` folder contains all of the main outputs from
 running Kneaddata on all samples. The files named
@@ -408,7 +408,7 @@ running Kneaddata on all samples. The files named
 reads for a specific sample that have passed quality control. These are
 the reads that are used for the next steps in the workflow. For more
 information on the core output files, see the [Kneaddata user
-manual](http://bitbucket.org/biobakery/kneaddata).
+manual](https://github.com/biobakery/kneaddata).
 
     $ ls output_data/kneaddata/main/
     HD42R4_subsample.fastq
@@ -431,9 +431,7 @@ each input file.
 
 [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2) is used for
 taxonomic profiling. For more information on MetaPhlAn2, see the
-[MetaPhlAn2 user manual](http://bitbucket.org/biobakery/metaphlan2) or
-the [MetaPhlAn2
-tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2).
+[MetaPhlAn2 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2).
 
 The `metaphlan2/main` folder contains all of the main outputs from
 running MetaPhlAn2 on all samples. The files named
@@ -443,7 +441,7 @@ alignments of the reads for a specific sample to the MetaPhlAn2 marker
 database. The taxonomic profiles are used for the functional profiling
 steps while the marker alignments are used for the strain profiling
 steps. For more information on the core output files, see the
-[MetaPhlAn2 user manual](http://bitbucket.org/biobakery/metaphlan2).
+[MetaPhlAn2 user manual](https://github.com/biobakery/MetaPhlAn).
 
     $ ls output_data/metaphlan2/main/
     HD42R4_subsample_bowtie2.sam
@@ -460,7 +458,7 @@ species identified for each sample.
 
 [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) is used for
 functional profiling. For more information on HUMAnN2, see the [HUMANn2
-user manual](http://bitbucket.org/biobakery/humann2) or the [HUMAnN2
+user manual](http://github.com/biobakery/humann) or the [HUMAnN2
 tutorial](https://github.com/biobakery/biobakery/wiki/humann2).
 
 The `humann2/main` folder contains all of the output files from running
@@ -468,7 +466,7 @@ the core HUMAnN2 software. Each input file will generate a file of gene
 family and pathway abundances, pathway coverage, a log, and a folder of
 intermediate output files. For details on each of the main HUMAnN2
 output files, see the [HUMAnN2 user manual section on output
-files](http://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-output-files).
+files](https://github.com/biobakery/humann#output-files).
 
     $ ls output_data/humann2/main/
     HD42R4_subsample_genefamilies.tsv
@@ -506,15 +504,11 @@ nucleotide and translated search) for each sample.
 
 [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/) is
 used for strain profiling. For more information on StrainPhlAn, see the
-[StrainPhlAn user
-manual](https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics)
-or the [StrainPhlAn
-tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan).
+[StrainPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan1).
 
 The `strainphlan` folder contains all of the core outputs from running
 the StrainPhlAn software. For more information on the core output files,
-see the [StrainPhlAn user
-manual](https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics).
+see the [StrainPhlAn user manual](https://github.com/biobakery/MetaPhlAn).
 By default, at most ten species identified in the set of samples are
 profiled. The `RAxML` files contain the trees generated for each
 species. If the markers are not present in sufficient quantities for
@@ -687,12 +681,12 @@ errors for amplicon sequencing with the Illumina MiSeq platform, Nucleic
 Acids Research, Volume 43, Issue 6, 31 March 2015, Pages e37,
 <https://doi.org/10.1093/nar/gku1341>.
 
--   [sample1\_R1\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample1_R1_001.fastq.gz)
--   [sample1\_R2\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample1_R2_001.fastq.gz)
--   [sample2\_R1\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample2_R1_001.fastq.gz)
--   [sample2\_R2\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample2_R2_001.fastq.gz)
--   [sample3\_R1\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample3_R1_001.fastq.gz)
--   [sample3\_R2\_001.fastq.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/input/sample3_R2_001.fastq.gz)
+-   [sample1\_R1\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample1_R1_001.fastq.gz)
+-   [sample1\_R2\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample1_R2_001.fastq.gz)
+-   [sample2\_R1\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample2_R1_001.fastq.gz)
+-   [sample2\_R2\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample2_R2_001.fastq.gz)
+-   [sample3\_R1\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample3_R1_001.fastq.gz)
+-   [sample3\_R2\_001.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/input/sample3_R2_001.fastq.gz)
 
 Download all of the files to run the full tutorial. If you have limited
 time, only download one or two pairs of files. Place these files in a
@@ -750,7 +744,7 @@ command as included above, the output folder will be named
 `output_data`.
 
 -   Workflow output (51MB):
-    [usearch\_data\_gg\_tutorial.tar.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/usearch_data_gg_tutorial.tar.gz)
+    [usearch\_data\_gg\_tutorial.tar.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/output/usearch_data_gg_tutorial.tar.gz)
 
 If you used the same command as included above, the output folder will
 be named `output_data`. Run the command to list the contents of the
@@ -869,7 +863,7 @@ command as included above, the output folder will be named
 `output_data`.
 
 -   Workflow output (15MB):
-    [dada\_data\_silva\_tutorial.tar.gz](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/dada_data_silva_tutorial.tar.gz)
+    [dada\_data\_silva\_tutorial.tar.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/output/dada_data_silva_tutorial.tar.gz)
 
 If you used the same command as included above, the output folder will
 be named `output_data`. Run the following command to list the contents
@@ -1013,9 +1007,9 @@ archive is useful if transferring the visualization products because the
 links in the report (pdf and html format) will be preserved.
 
 -   Workflow visualization output USEARCH (\~2MB):
-    [usearch\_output\_gg\_tutorial\_visualizations.zip](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/usearch_output_gg_tutorial_visualizations.zip)
+    [usearch\_output\_gg\_tutorial\_visualizations.zip](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/output/usearch_output_gg_tutorial_visualizations.zip)
 -   Workflow visualization output DADA2 (\~3MB):
-    [dada\_output\_silva\_tutorial\_visualizations.zip](https://bitbucket.org/biobakery/biobakery_workflows/raw/tip/examples/tutorial/16s/output/dada_output_siva_tutorial_visualizations.zip)
+    [dada\_output\_silva\_tutorial\_visualizations.zip](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/16s/output/dada_output_siva_tutorial_visualizations.zip)
 
 The report is over 20 pages for this demo set. The report sections
 include 1) quality control 2) taxonomic profiling and 3) workflow
