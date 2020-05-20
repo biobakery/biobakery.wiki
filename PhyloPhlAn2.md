@@ -14,11 +14,8 @@ microbes. Nicola Segata, Daniela Börnigen, Xochitl C. Morgan, and Curtis
 Huttenhower. Nature Communications 4,
 2013](http://www.ncbi.nlm.nih.gov/pubmed/23942190).
 
-We provide support for PhyloPhlAn users. Please join our [Google
-group](http://groups.google.com/forum/#!forum/phylophlan-users)
-designated specifically for PhyloPhlAn users. Feel free to post any
-questions on the google group by posting directly or emailing
-[<phylophlan-users@googlegroups.com>](mailto:phylophlan-users@googlegroups.com)
+We provide support for PhyloPhlAn users. Please join our [bioBakery Forum support](https://forum.biobakery.org/c/Microbial-community-profiling/PhyloPhlAn/13)
+designated specifically for PhyloPhlAn users. 
 
 ------------------------------------------------------------------------
 
@@ -55,7 +52,7 @@ licences](https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header
 Install with Docker: `$ docker run -it biobakery/phylophlan bash`
 
 If you would like to install from source, refer to the [PhyloPhlAn user
-manual](http://bitbucket.org/nsegata/phylophlan) for the
+manual](http://github/nsegata/phylophlan) for the
 pre-requisites/dependencies and installation instructions.
 
 ## **2. Phylogenetic tree building with any sets of genomes**
@@ -65,7 +62,7 @@ to build a phylogenetic tree using any set of private or public genomes.
 To build the tree using genome data follow the instructions below. For
 instructions on installation and dependencies, please refer to the
 [PhyloPhlAn
-documentation](http://bitbucket.org/nsegata/phylophlan/wiki/Home).
+documentation](https://github.com/biobakery/phylophlan).
 
 ### **2.1 Running PhyloPhlAn** 
 
@@ -135,7 +132,7 @@ The resulting image is shown below:
 
 For more information on additional features and further manipualtions
 provided by GraPhlAn, please refer to the [GraPhlAn
-documentation](http://bitbucket.org/nsegata/graphlan) or [GraPhlAn
+documentation](https://github.com/biobakery/graphlan) or [GraPhlAn
 tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 
 ------------------------------------------------------------------------
@@ -151,7 +148,7 @@ follow the instructions below.
     be in the multifasta format; extension ".faa")
 
 For the purpose of this tutorial we will use
-[example\_insertion](http://bitbucket.org/nsegata/phylophlan/src/7ea4a971d282cd3e4d1d5b918d58b63e2af82e2d/input/example_insertion/?at=default)
+[example\_insertion](https://github.com/biobakery/phylophlan/tree/master/phylophlan/examples)
 as the folder containing the genome files.
 
 -   Once the folder has been created, run the following command from the
@@ -173,7 +170,7 @@ as the folder containing the genome files.
 ![image](https://github.com/biobakery/biobakery/blob/master/images/1452281618-Screenshot%20from%202017-09-01%2018-49-10.png)
 
 For further details and additional options, please refer to the
-[PhyloPhlAn documentation](http://bitbucket.org/nsegata/phylophlan)
+[PhyloPhlAn documentation](https://github.com/biobakery/phylophlan)
 
 ------------------------------------------------------------------------
 
@@ -183,7 +180,7 @@ For further details and additional options, please refer to the
 For more information on PhyloPhlAn, please refer to the following wiki
 page:
 
--   [PhyloPhlAn documentation](http://bitbucket.org/nsegata/phylophlan).
+-   [PhyloPhlAn documentation](https://github.com/biobakery/phylophlan).
 -   [PhyloPhlAn main
     page](http://huttenhower.sph.harvard.edu/phylophlan)
 
