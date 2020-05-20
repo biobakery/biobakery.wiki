@@ -6,8 +6,8 @@ computational tool for profiling the composition of microbial
 communities from metagenomic shotgun sequencing data.
 
 MetaPhlAn is available as a [Galaxy
-module](http://huttenhower.sph.harvard.edu/galaxy) and as a [bitbucket
-repository](http://bitbucket.org/nsegata/metaphlan). For additional
+module](http://huttenhower.sph.harvard.edu/galaxy) and as a [github
+repository](https://github.com/biobakery/MetaPhlAn). For additional
 information, please refer to the [MetaPhlAn
 paper](http://www.nature.com/nmeth/journal/vaop/ncurrent/full/nmeth.2066.html).
 
@@ -23,13 +23,13 @@ Table of contents
 
 - [**Overview**](#overview)
 - [**1. MetaPhlAn (Galaxy Module)**](#1-metaphlan--galaxy-module-)
-- [**2. MetaPhlAn (bitbucket)**](#2-metaphlan--bitbucket-)
+- [**2. MetaPhlAn (github)**](#2-metaphlan--github-)
   * [**2.1 MetaPhlan: Input**](#21-metaphlan--input)
   * [**2.2 Running MetaPhlAn**](#22-running-metaphlan)
 - [**3. MetaPhlAn Visualization**](#3-metaphlan-visualization)
-  * [**3.1 Built-in Heatmap visualization (Bitbucket)**](#31-built-in-heatmap-visualization--bitbucket-)
+  * [**3.1 Built-in Heatmap visualization (Github)**](#31-built-in-heatmap-visualization--github-)
   * [**3.2 Using GraPhlAn**](#32-using-graphlan)
-    + [**3.2.1 Using the GraPhlAn Bitbucket repository**](#321-using-the-graphlan-bitbucket-repository)
+    + [**3.2.1 Using the GraPhlAn Github repository**](#321-using-the-graphlan-github-repository)
     + [**3.2.2 Using the GraPhlAn Galaxy module**](#322-using-the-graphlan-galaxy-module)
 - [**Notes**](#notes)
 
@@ -74,11 +74,11 @@ using the Galaxy module.
 
 ------------------------------------------------------------------------
 
-## **2. MetaPhlAn (bitbucket)** 
+## **2. MetaPhlAn (github)** 
 --------------------------
 
 Please refer to the [MetaPhlAn
-documentation](http://bitbucket.org/nsegata/metaphlan) for the
+documentation](https://github.com/biobakery/MetaPhlAn) for the
 pre-requisites/dependencies and installation instructions.
 
 ### **2.1 MetaPhlan: Input**
@@ -126,7 +126,7 @@ SRS019379), Posterior Fornix(SRS016297, SRS014575, SRS019024, SRS058186)
 ## **3. MetaPhlAn Visualization**
 ------------------------------
 
-### **3.1 Built-in Heatmap visualization (Bitbucket)**
+### **3.1 Built-in Heatmap visualization (Github)**
 
 To visualize the MetaPhlAn results in the form of a heatmap, please
 follow the instructions below. The heatmap can be plotted for any, some
@@ -154,10 +154,10 @@ The resulting heatmap is shown below:
 You may use GraPhlAn ([Galaxy
 module](http://huttenhower.sph.harvard.edu/galaxy) (see [Section
 3.2.2](#rst-header-using-the-graphlan-galaxy-module) for instructions)
-or [bitbucket repository](http://bitbucket.org/nsegata/graphlan) (see
-[Section 3.2.1](#rst-header-using-the-graphlan-bitbucket-repository))
+or [Github repository](https://github.com/biobakery/graphlan) (see
+[Section 3.2.1](#rst-header-using-the-graphlan-github-repository))
 for instructions). For information on dependencies and installation for
-the GraPhlAn bitbucket repository please refer to the [GraPhlAn
+the GraPhlAn github repository please refer to the [GraPhlAn
 tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 
 GraPhlAn requires two inputs: (i) a tree structure to represent and (ii)
@@ -175,14 +175,14 @@ generate the GraPhlAn input files.
         $ python plotting_scripts/metaphlan2graphlan.py output/merged_abundance_table.txt --tree_file tmp/merged_abundance.tree.txt --annot_file tmp/merged_abundance.annot.txt
 
 Once generated, you can use these files to visualize the results using
-either the GraPhlAn bitbucket repository ([Section
-3.2.1](#rst-header-using-the-graphlan-bitbucket-repository)) or the
+either the GraPhlAn github repository ([Section
+3.2.1](#rst-header-using-the-graphlan-github-repository)) or the
 GraPhlAn Galaxy module ([Section
 3.2.2](#rst-header-using-the-graphlan-galaxy-module)).
 
-#### **3.2.1 Using the GraPhlAn Bitbucket repository**
+#### **3.2.1 Using the GraPhlAn Github repository**
 
-To visualize using the GraPhlAn bitbucket repository, please ensure that
+To visualize using the GraPhlAn Github repository, please ensure that
 the PATH environment variable is set to have access to the graphlan
 repository (for more information please see the
 [documentation](http://bitbucket.org/nsegata/graphlan) for GraPhlAn).
@@ -266,7 +266,5 @@ For more information on MetaPhlAn, please refer to the following wiki
 pages:
 
 -   [MetaPhlAn wiki
-    page](http://bitbucket.org/nsegata/metaphlan/wiki/Home)
--   Step 1 from the [MetaPhlAn Pipelines
-    Tutorial](http://bitbucket.org/nsegata/metaphlan/wiki/MetaPhlAn_Pipelines_Tutorial)
+    page](https://github.com/biobakery/biobakery/wiki/metaphlan1)
 
