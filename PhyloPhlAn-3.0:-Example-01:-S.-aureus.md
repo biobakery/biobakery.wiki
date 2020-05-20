@@ -1,6 +1,6 @@
 # High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes
 
-Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)**
+Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
 
 
 ---
