@@ -314,7 +314,7 @@ Bioconductor >= 3.10. You can check your Bioconductor version with
 you can update with
 
 ```
-BiocManager::install(version = "3.10)
+BiocManager::install(version = "3.10")
 ```
 
 And then
@@ -426,18 +426,21 @@ associations. These are provided in `significant_results.tsv`:
 These are the full list of associations that pass MaAsLin2's significance 
 threshold, ordered by increasing q-values. Columns are:
 
-* The first columns are the metadata and feature names.
-* The next two columns are the value and coefficient from the model.
+* `metadata`: the variable name being associated with a microbial feature.
+* `feature`: the microbial feature (taxon, gene, pathway, etc.).
+* `value`: for categorical features, the specific feature level for which the coefficient and significance of association is being reported. 
+* `coef`: the model coefficient value (effect size).
   * Coefficients for categorical variables indicate the contrast between the
     category specified in `value` versus the reference category.
   * MaAsLin2 by default sets the first category in alphabetical order as the 
     reference. See [4.1 Setting Reference Levels](#41-setting-reference-levels) on
     how to change this behavior.
-* The next column is the standard deviation from the model.
-* The ``N`` column is the total number of data points.
-* The ``N.not.zero`` column is the total of non-zero data points.
-* The pvalue from the calculation is the second to last column.
-* The qvalue is computed with `p.adjust` with the correction method.
+* `stderr`: the standard error from the model.
+* `N`: the total number of samples used in the model for this association (since e.g. missing values can be excluded).
+* `N.not.0`: the total of number of these samples in which the feature is non-zero.
+* `pval`: the nominal significance of this association.
+* `qval`: the corrected significance is computed with `p.adjust` with the correction method (BH, etc.).
+
 
 * Question: how would you interpret the first row of this table?
 
