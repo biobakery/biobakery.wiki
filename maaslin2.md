@@ -1,4 +1,4 @@
-# MaAsLin2 tutorial (with a brief introduction to R)
+# MaAsLin 2.0 tutorial (with a brief introduction to R)
 
 
 MaAsLin2 is the next generation of MaAsLin (Microbiome Multivariable Association with Linear Models).
