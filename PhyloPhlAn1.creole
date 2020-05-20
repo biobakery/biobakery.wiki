@@ -1,4 +1,4 @@
-== PhyloPhlAn: microbial Tree of Life using 400 universal proteins ==
+== PhyloPhlAn 1.0: microbial Tree of Life using 400 universal proteins ==
 
 PhyloPhlAn is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. 
 The pipeline is scalable to thousands of genomes and uses the most conserved 400 proteins for extracting the phylogenetic signal. PhyloPhlAn also 
