@@ -15,7 +15,7 @@
 - [ARepA](http://huttenhower.sph.harvard.edu/arepa/tutorial)
 - [CCREPE](https://github.com/biobakery/biobakery/wiki/ccrepe)
 - [LEfSe](https://github.com/biobakery/biobakery/wiki/lefse)
-- [MaAsLin 2.0](https://github.com/biobakery/biobakery/wiki/maaslin)
+- [MaAsLin 2.0](https://github.com/biobakery/biobakery/wiki/maaslin2)
 - [MMUPHin](https://bioconductor.org/packages/release/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
 - [microPITA](https://github.com/biobakery/biobakery/wiki/micropita)
 - [SparseDOSSA](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
