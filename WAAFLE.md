@@ -24,7 +24,7 @@ WAAFLE integrates gene sequence homology and taxonomic provenance to identify me
 
 Consider the following pair of examples:
 
-![Fig. 1](https://bitbucket.org/biobakery/waafle/raw/tip/website/webfig1.png "Fig. 1")
+![Fig. 1](https://github.com/biobakery/waafle/tree/master/website/webfig1.png "Fig. 1")
 
 Both cases consider contigs with six protein-coding loci (determined from WAAFLE itself or an independent ORF-calling program such as [Prodigal](https://github.com/hyattpd/Prodigal)). In Example 1, genes from species **C** are able to explain all of the loci reasonably well (with scores exceeding k~1~). Hence, WAAFLE will report this contig as a one-species contig explained by species **C**.
 
@@ -34,9 +34,9 @@ Note that in Example 2, if species **C** had hits to the 2nd and 5th loci that e
 
 ## Getting started with WAAFLE
 
-You can test if WAAFLE is available in your computing environment by running `waafle_search -h`, which should return a help menu. If it doesn't, then please consult the [WAAFLE manual](https://bitbucket.org/biobakery/waafle/src/default/README.md) for help installing and setting up WAAFLE.
+You can test if WAAFLE is available in your computing environment by running `waafle_search -h`, which should return a help menu. If it doesn't, then please consult the [WAAFLE manual](https://github.com/biobakery/waafle) for help installing and setting up WAAFLE.
 
-If you cloned the WAAFLE repository, or are working in a bioBakery computing environment, you may already have the WAAFLE demo files available to you. If not, or if you're not sure, you can [download them from here](https://bitbucket.org/biobakery/waafle/get/tip.zip).
+If you cloned the WAAFLE repository, or are working in a bioBakery computing environment, you may already have the WAAFLE demo files available to you. If not, or if you're not sure, you can [download them from here](https://github.com/biobakery/waafle/archive/0.1.0.zip).
 
 When the download is complete (a file called `tip.zip`), unpack it by running `unzip tip.zip` on the command line. Then use the `cd` command to enter the resulting folder (called `biobakery-waafle-###`, where `###` is a random string of letters and numbers). You will find a `demo/` as a subfolder of the folder you just entered.
 
@@ -50,9 +50,9 @@ Under the WAAFLE `demo/` folder you'll find three subfolders:
 
 The `input/` folder contains three pieces of data:
 
-* [`demo_contigs.fna`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/input/demo_contigs.fna) is a set of input contigs derived from [HMP stool sample SRS011084](https://www.hmpdacc.org/hmp/). (These contigs have been pre-screened for uniform coverage to help rule out misassembly events.)
+* [`demo_contigs.fna`](https://github.com/biobakery/waafle/tree/master/demo/input/demo_contigs.fna) is a set of input contigs derived from [HMP stool sample SRS011084](https://www.hmpdacc.org/hmp/). (These contigs have been pre-screened for uniform coverage to help rule out misassembly events.)
 * `demo_waafledb/` is a reduced, WAAFLE-formatted BLAST database.
-* [`demo_taxonomy.tsv`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/input/demo_taxonomy.tsv) is a reduced taxonomy file for the species in the BLAST database.
+* [`demo_taxonomy.tsv`](https://github.com/biobakery/waafle/tree/master/demo/input/demo_taxonomy.tsv) is a reduced taxonomy file for the species in the BLAST database.
 
 Inspect the demo files with `less` or other shell commands to answer the following discussion questions.
 
@@ -70,13 +70,13 @@ The first step in the WAAFLE workflow is to search the input contigs against a W
 $ waafle_search.py --help
 ```
 
-The two critical parameters are the query (contigs) and database. Let's search the demo contigs ([`demo_contigs.fna`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/input/demo_contigs.fna)) against the demo database:
+The two critical parameters are the query (contigs) and database. Let's search the demo contigs ([`demo_contigs.fna`](https://github.com/biobakery/waafle/tree/master/demo/input/demo_contigs.fna)) against the demo database:
 
 ```
 $ waafle_search.py input/demo_contigs.fna input/demo_waafledb/demo_waafledb
 ```
 
-The command will finish quickly as both the input and database are small. By default, this produces an output file [`demo_contigs.blastout`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output/demo_contigs.blastout). Let's inspect this output file with `$ less demo_contigs.blastout`:
+The command will finish quickly as both the input and database are small. By default, this produces an output file [`demo_contigs.blastout`](https://github.com/biobakery/waafle/tree/master/demo/output/demo_contigs.blastout). Let's inspect this output file with `$ less demo_contigs.blastout`:
 
 ```
 1458  GENE000041992|s__Faecalibacterium_prausnitzii|UniProt=D4JZK5  5194  1347  1347  3675  5021  1347  1     92.72  1249  0   0.0     1947  minus
@@ -118,7 +118,7 @@ This utility requires a single input to run: the BLAST output file:
 $ waafle_genecaller.py demo_contigs.blastout
 ```
 
-This produced a file in GFF format called [`demo_contigs.gff`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output/demo_contigs.gff). Inspect its contents using the `less` command:
+This produced a file in GFF format called [`demo_contigs.gff`](https://github.com/biobakery/waafle/tree/master/demo/output/demo_contigs.gff). Inspect its contents using the `less` command:
 
 ```
 1458  waafle_genecaller  gene  106   679   .  +  0  .
@@ -183,9 +183,9 @@ $ waafle_orgscorer.py \
 
 This produces three output files:
 
-* [`demo_contigs.lgt.tsv`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output/demo_contigs.lgt.tsv) contains a description of predicted LGT events.
-* [`demo_contigs.no_lgt.tsv`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output/demo_contigs.no_lgt.tsv) contains descriptions of contigs explained by single species/clades.
-* [`demo_contigs.unclassified.tsv`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output/demo_contigs.unclassified.tsv) contains descriptions of contigs that could not be explained by either single species or pairs of species.
+* [`demo_contigs.lgt.tsv`](https://github.com/biobakery/waafle/tree/master/demo/output/demo_contigs.lgt.tsv) contains a description of predicted LGT events.
+* [`demo_contigs.no_lgt.tsv`](https://github.com/biobakery/waafle/tree/master/demo/output/demo_contigs.no_lgt.tsv) contains descriptions of contigs explained by single species/clades.
+* [`demo_contigs.unclassified.tsv`](https://github.com/biobakery/waafle/tree/master/demo/output/demo_contigs.unclassified.tsv) contains descriptions of contigs that could not be explained by either single species or pairs of species.
 
 ### Examining one-clade (no-LGT) contigs
 
@@ -283,7 +283,7 @@ $ ./prodigal.linux \
 	-o demo_contigs.prodigal.gff
 ```
 
-(If you don't have Prodigal available on your system, you can use the Prodigal GFF file in `output_prodigal/`.) Inspect the alternate GFF file [`demo_contigs.prodigal.gff`](https://bitbucket.org/biobakery/waafle/raw/tip/demo/output_prodigal/demo_contigs.prodigal.gff) with `less`. You'll find it has more details than the equivalent file produced by WAAFLE, but the overall format is the same.
+(If you don't have Prodigal available on your system, you can use the Prodigal GFF file in `output_prodigal/`.) Inspect the alternate GFF file [`demo_contigs.prodigal.gff`](https://github.com/biobakery/waafle/tree/master/demo/output_prodigal/demo_contigs.prodigal.gff) with `less`. You'll find it has more details than the equivalent file produced by WAAFLE, but the overall format is the same.
 
 Repeat **Step 3** above using the alternate GFF file and adding the argument `--basename demo_contigs.prodigal` to the `waafle_orgscorer` call (this will prevent overwriting the original outputs). Inspect the outputs.
 
