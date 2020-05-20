@@ -1,14 +1,11 @@
 **BAnOCC Tutorial**
 ===================
 
-[BAnOCC](https://bitbucket.org/biobakery/banocc) (Bayesian Analysis of
+[BAnOCC](http://huttenhower.sph.harvard.edu/BAnOCC) (Bayesian Analysis of
 Compositional Correlations) is a novel Bayesian model to infer
 appropriate associations between features in compositional data.
 
-Support is available from [the BAnOCC Google
-Group](https://groups.google.com/forum/#!forum/banocc-users). Feel free
-to join the group or to post any questions directly by emailing
-[<banocc-user@googlegroups.com>](mailto:banocc-user@googlegroups.com).
+Support is available: [bioBakery Support Forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/BAnOCC/16). Feel free to join the forum or to post any questions directly.
 
 ------------------------------------------------------------------------
 
