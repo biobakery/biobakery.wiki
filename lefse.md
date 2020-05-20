@@ -105,10 +105,6 @@ Install with Conda: `$ conda install -c biobakery lefse`
 
 Install with Docker: `$ docker run -it biobakery/lefse bash`
 
-If you would like to install from source, refer to the [LEfSe
-documentation](https://bitbucket.org/nsegata/metaphlan/wiki/MetaPhlAn_Pipelines_Tutorial)
-(Step 4).
-
 For the purpose of this tutorial we will be using a [sample input file:
 hmp\_small\_aerobiosis.txt](http://huttenhower.sph.harvard.edu/webfm_send/129)
 depicting the general format of the input file (two rows of metadata,
@@ -155,9 +151,3 @@ the options you will need the output from run\_lefse.py (in this case:
 [![hmp\_aerobiosis\_small.cladogram.png](https://github.com/biobakery/biobakery/blob/master/images/2429145998-hmp_aerobiosis_small.cladogram.png)](https://github.com/biobakery/biobakery/blob/master/images/2429145998-hmp_aerobiosis_small.cladogram.png)
 
 ------------------------------------------------------------------------
-
-## **Notes** 
-
-For information on more options, and further analyses, please refer to
-Step 4 in the [MetaPhlAn Pipeline
-Tutorials](http://bitbucket.org/nsegata/metaphlan/wiki/MetaPhlAn_Pipelines_Tutorial).
