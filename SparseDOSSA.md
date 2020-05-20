@@ -45,7 +45,7 @@ installed.
 Install with Docker: `$ docker run -it biobakery/sparsedossa bash`
 
 If you would like to install from source, refer to the [SparseDOSSA user
-manual](https://bitbucket.org/biobakery/sparsedossa) for the
+manual](https://github.com/biobakery/SparseDOSSA) for the
 pre-requisites/dependencies and installation instructions.
 
 ## **2. How to Run**
