@@ -18,8 +18,7 @@ communities with ShortBRED. PLoS Comput Biol. 2015 Dec
 We provide support for ShortBRED users. Please join our [Google
 group](http://groups.google.com/forum/#!forum/shortbred-users)
 designated specifically for ShortBRED users. Feel free to post any
-questions on the google group by posting directly or emailing
-[<shortbred-users@googlegroups.com>](mailto:shortbred-users@googlegroups.com)
+questions on the [bioBakery forum](https://forum.biobakery.org/c/Microbial-community-profiling/ShortBRED/24): 
 
 ------------------------------------------------------------------------
 
@@ -63,7 +62,7 @@ the list.
 Install with Docker: `$ docker run -it biobakery/shortbred bash`
 
 If you would like to install from source, refer to the [ShortBRED user
-manual](http://bitbucket.org/biobakery/shortbred) for the
+manual](http://github.com/biobakery/shortbred) for the
 pre-requisites/dependencies and installation instructions.
 
 ## **2. ShortBRED-Identify**
@@ -81,9 +80,9 @@ The input files required for the script are the following (Sample input
 files for the purpose of this tutorial are provided) :
 
 -   Proteins of interest
-    ([input\_prots.faa](https://bitbucket.org/biobakery/shortbred/src/65067596534bdc60776fb06547da740c13d9a70e/example/input_prots.faa?at=default))
+    ([input\_prots.faa](https://github.com/biobakery/shortbred/tree/master/example/input_prots.faa?at=default))
 -   Reference set of proteins
-    ([refprots.faa](https://bitbucket.org/biobakery/shortbred/src/65067596534bdc60776fb06547da740c13d9a70e/example/ref_prots.faa?at=default))
+    ([refprots.faa](https://github.com/biobakery/shortbred/tree/master/example/ref_prots.faa?at=default))
 
 ### **2.2 Running ShortBRED-Identify**
 
@@ -163,7 +162,7 @@ files for the purpose of this tutorial are provided) :
 
 -   Markers file (generated from Section 1)
 -   Short nucleotide reads
-    ([wgs.fna](https://bitbucket.org/biobakery/shortbred/src/65067596534bdc60776fb06547da740c13d9a70e/example/wgs.fna?at=default))
+    ([wgs.fna](https://github.com/biobakery/shortbred/tree/master/example/wgs.fna?at=default))
 
 ### **3.2 Running ShortBRED-Quantify**
 
