@@ -2,11 +2,11 @@
 ##### Microbial community profiling
 - [HUMAnN 2.0](https://github.com/biobakery/biobakery/wiki/humann2)
 - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
-- [PhyloPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn)
+- [PhyloPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)
 - [PICRUSt](http://picrust.github.io/picrust/)
 - [ShortBRED](https://github.com/biobakery/biobakery/wiki/shortbred)
 - [PPANINI](https://github.com/biobakery/biobakery/wiki/ppanini)
-- [StrainPhlAn](https://github.com/biobakery/biobakery/wiki/strainphlan)
+- [StrainPhlAn](https://github.com/biobakery/biobakery/wiki/strainphlan3)
 - [MelonnPan](https://github.com/biobakery/biobakery/wiki/melonnpan)
 - [WAAFLE](https://github.com/biobakery/biobakery/wiki/WAAFLE)
 
