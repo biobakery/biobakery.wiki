@@ -1,15 +1,12 @@
 **MetaPhlAn 3.0 Tutorial**
 ===========================
 
-MetaPhlAn 3.0 or [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/3.0) is a tool
+[MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/3.0) is a tool
 for profiling the composition of microbial communities from metagenomic
-shotgun sequencing data. This is the latest version of MetaPhlAn (Segata,2012).
+shotgun sequencing data.
 
-- For information on the first version, see the
-[MetaPhlAn1 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan1).
-- For information on the second version, see the 
-[MetaPhlAn2 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2).
--   Please direct questions to the [MetaPhlAn2 biobakery support forum](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
+- Tutorials for [MetaPhlAn1](https://github.com/biobakery/biobakery/wiki/metaphlan1) and [MetaPhlAn2](https://github.com/biobakery/biobakery/wiki/metaphlan2) are also available.
+-   Please direct questions to the [MetaPhlAn biobakery support forum](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
 - For information on installation and pre-requisites, see [here](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-3.0).
 
 If you're using this tutorial as part of a workshop, or if you'd like to
@@ -58,8 +55,33 @@ MetaPhlAn accepts metagenomic sequence in several formats, including
 To see all the input formats (and other arguments), type `metaphlan -h | less`. Use the
 arrow key to move up and down. Type `q` to quit back to the prompt.
 
+    usage: metaphlan --input_type {fastq,fasta,bowtie2out,sam} [--force]
+                 [--bowtie2db METAPHLAN_BOWTIE2_DB] [-x INDEX]
+                 [--bt2_ps BowTie2 presets] [--bowtie2_exe BOWTIE2_EXE]
+                 [--bowtie2_build BOWTIE2_BUILD] [--bowtie2out FILE_NAME]
+                 [--min_mapq_val MIN_MAPQ_VAL] [--no_map] [--tmp_dir]
+                 [--tax_lev TAXONOMIC_LEVEL] [--min_cu_len]
+                 [--min_alignment_len] [--add_viruses] [--ignore_eukaryotes]
+                 [--ignore_bacteria] [--ignore_archaea] [--stat_q]
+                 [--perc_nonzero] [--ignore_markers IGNORE_MARKERS]
+                 [--avoid_disqm] [--stat] [-t ANALYSIS TYPE]
+                 [--nreads NUMBER_OF_READS] [--pres_th PRESENCE_THRESHOLD]
+                 [--clade] [--min_ab] [-o output file] [--sample_id_key name]
+                 [--use_group_representative] [--sample_id value]
+                 [-s sam_output_file] [--legacy-output] [--CAMI_format_output]
+                 [--unknown_estimation] [--biom biom_output] [--mdelim mdelim]
+                 [--nproc N] [--install] [--force_download]
+                 [--read_min_len READ_MIN_LEN] [-v] [-h]
+                 [INPUT_FILE] [OUTPUT_FILE]
 
-![](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_help.png)
+    DESCRIPTION
+     MetaPhlAn version 3.0 (20 Mar 2020): 
+     METAgenomic PHyLogenetic ANalysis for metagenomic taxonomic profiling.
+
+    AUTHORS: Nicola Segata (nicola.segata@unitn.it), Duy Tin Truong, Francesco Asnicar (f.asnicar@unitn.it), 
+    Francesco Beghini (francesco.beghini@unitn.it)
+
+<!--[](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_help.png)-->
 
 ------------------------------------------------------------------------
 
@@ -72,12 +94,12 @@ arrow key to move up and down. Type `q` to quit back to the prompt.
 For the purpose of this tutorial, we will use the following set of six
 input files that have been subsampled for rapid analysis:
 
--   [SRS014476-Supragingival\_plaque.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz)
--   [SRS014494-Posterior\_fornix.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014494-Posterior_fornix.fasta.gz)
--   [SRS014459-Stool.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014459-Stool.fasta.gz)
--   [SRS014464-Anterior\_nares.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014464-Anterior_nares.fasta.gz)
--   [SRS014470-Tongue\_dorsum.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014470-Tongue_dorsum.fasta.gz)
--   [SRS014472-Buccal\_mucosa.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014472-Buccal_mucosa.fasta.gz)
+-   [SRS014476-Supragingival\_plaque.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz)
+-   [SRS014494-Posterior\_fornix.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014494-Posterior_fornix.fasta.gz)
+-   [SRS014459-Stool.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014459-Stool.fasta.gz)
+-   [SRS014464-Anterior\_nares.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014464-Anterior_nares.fasta.gz)
+-   [SRS014470-Tongue\_dorsum.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014470-Tongue_dorsum.fasta.gz)
+-   [SRS014472-Buccal\_mucosa.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014472-Buccal_mucosa.fasta.gz)
 
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
@@ -90,10 +112,10 @@ should download to your default `Downloads` folder location.
 
 -   Make a new folder in your current working directory :
 
-        $ mkdir metaphlan3_analysis
+        $ mkdir metaphlan_analysis
 -   Use this folder for all analyses:
 
-        $ cd metaphlan3_analysis
+        $ cd metaphlan_analysis
 
 -   Copy files to this location from your Downloads folder:
 
@@ -103,13 +125,13 @@ If you're running this tutorial on a server or cloud instance, you can
 use the `curl` or `wget` programs to download each file directly into the folder you created. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
 type:
 
-        $ mkdir metaphlan3_analysis
-        $ cd metaphlan3_analysis
-        $ curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz
+        $ mkdir metaphlan_analysis
+        $ cd metaphlan_analysis
+        $ curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
         or
 
-        $ wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/input/SRS014476-Supragingival_plaque.fasta.gz
+        $ wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
         
 Use the `ls` command to check if the files have been correctly copied/downloaded. 
 We are now ready to run MetaPhlAn.
@@ -118,7 +140,7 @@ We are now ready to run MetaPhlAn.
 ------------------------------------------------------------------------
 
 -   **If you're familiar with the command line and file structure, does
-    it matter where you place MetaPhlAn2's input files, or where you run
+    it matter where you place MetaPhlAn's input files, or where you run
     it from?**
 -   **What about these input files might make them particularly
     appropriate for a short demonstration?**
@@ -144,11 +166,26 @@ This file contains the intermediate mapping results to unique sequence
 markers.
 
 Alignments are listed one per line in tab-separated columns of read and
-reference marker: :
+reference marker.
 
     $ less -S SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt
 
-<img src="https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_bowtie2out.png" width= 375>
+Output:
+
+    HWUSI-EAS1568_102539179:1:100:10001:7882/1      712117__F3PCC2__HMPREF9056_02717
+    HWUSI-EAS1568_102539179:1:100:10007:17628/1     712357__A0A0K2JD54__AMK43_09330
+    HWUSI-EAS1568_102539179:1:100:10017:5224/1      2047__E3H3C1__HMPREF0733_12099
+    HWUSI-EAS1568_102539179:1:100:10023:7402/1      712122__A0A0M4H4P0__AM609_02120
+    HWUSI-EAS1568_102539179:1:100:10025:16605/1     43768__C0E1K0__murJ
+    HWUSI-EAS1568_102539179:1:100:10033:18381/1     43768__E0DI09__HMPREF0299_5319
+    HWUSI-EAS1568_102539179:1:100:10083:4412/1      2047__E3H2T8__coaBC
+    HWUSI-EAS1568_102539179:1:100:10091:12482/1     505__C4GHX6__GCWU000324_00464
+    HWUSI-EAS1568_102539179:1:100:10094:10442/1     544581__U1RE23__HMPREF1979_00736
+    HWUSI-EAS1568_102539179:1:100:10103:1753/1      28133__F9DGE7__CBG57_05925
+    HWUSI-EAS1568_102539179:1:100:10109:14464/1     43768__E0DGH3__HMPREF0299_6971
+    HWUSI-EAS1568_102539179:1:100:10112:17904/1     43768__E0DEQ2__HMPREF0299_6337
+
+<!--img src="https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_bowtie2out.png" width= 500-->
 
 **File 2:**
 [SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
@@ -156,17 +193,55 @@ reference marker: :
 This file contains the final computed organism abundances.
 
 Organism abundances are listed one clade per line, tab-separated from
-the clade's percent abundance: :
+the clade's percent abundance:
 
     $ less -S SRS014476-Supragingival_plaque_profile.txt
 
-![](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_profile.png)
+Output:
 
+    #mpa_v30_CHOCOPhlAn_201901
+    #/n/huttenhower_lab/tools/metaphlan3/bin/metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta
+    #SampleID       Metaphlan_Analysis
+    #clade_name     NCBI_tax_id     relative_abundance      additional_species
+    k__Bacteria     2       100.0   
+    k__Bacteria|p__Actinobacteria   2|201174        100.0   
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria 2|201174|1760   100.0   
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales    2|201174|1760|85007     65.25681        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales        2|201174|1760|85006     34.74319        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae      2|201174|1760|85007|1653        65.25681        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae      2|201174|1760|85006|1268        34.74319        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae|g__Corynebacterium   2|201174|1760|85007|1653|1716   65.25681        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae|g__Rothia    2|201174|1760|85006|1268|32207  34.74319        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae|g__Corynebacterium|s__Corynebacterium_matruchotii    2|201174|1760|85007|1653|1716|43768     65.25681        
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae|g__Rothia|s__Rothia_dentocariosa     2|201174|1760|85006|1268|32207|2047     34.74319        k__Bacteria|p__Actinobacteria|
+    ~
+    ~
+
+<!--img src="https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_profile.png" width=2400-->
+
+* The file has a 4-lines header. The **first line** lists the reference marker genes database that MetaPhlAn uses. There are ~1.1M unique clade-specific marker genes identified from ~100k reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic). The **second line** lists the path to the tool, the name of the input file and the arguments that mentioned. The **fourth line** has the column headers for the columns below.
 * The first column lists clades, ranging from taxonomic kingdoms
 (Bacteria, Archaea, etc.) through species. The taxonomic level of each
 clade is prefixed to indicate its level:
-`Kingdom: k__, Phylum: p__, Class: c__, Order: o__, Family: f__, Genus: g__, Species: s__`.
-* The second column lists the respective NCBI Taxon IDs
+`Kingdom: k__, Phylum: p__, Class: c__, Order: o__, Family: f__, Genus: g__, Species: s__`. Let us examine these more clearly by listing them out as per taxonomic hierarchy.
+
+We will look for (grep) lines which contain the pattern `s__` that is associated with species and print the first match with the `-m1` argument. Remember that this file have 4 tab-separated columns and the taxonomy is listed in the first; so we will use `cut -f1` to get (cut out) the first column only (the field at position 1). Finally, the taxonomic levels are separated by the `|` character which we will replace with the new line character `\n`.
+
+
+     $ grep s__ -m1 SRS014476-Supragingival_plaque_profile.txt | cut -f1 | sed 's/|/\n/g'
+
+Output (The taxonomy of the microbe *C. matruchotti*):
+
+    k__Bacteria
+    p__Actinobacteria
+    c__Actinobacteria
+    o__Corynebacteriales
+    f__Corynebacteriaceae
+    g__Corynebacterium
+    s__Corynebacterium_matruchotii
+
+
+* The second column lists the respective NCBI Taxon IDs.
 * The third column lists relative abundances. Since sequence-based profiling is relative and does not provide absolute
 cellular abundance measures, clades are hierarchically summed. Each
 level will sum to 100%; that is, the sum of all kingdom-level clades is
@@ -174,7 +249,29 @@ level will sum to 100%; that is, the sum of all kingdom-level clades is
 100%, and so forth. OTU equivalents can be extracted by using only the
 species-level `s__` clades from this file (again, making sure to include
 clades unclassified at this level).
-* The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species merged into a single representative
+
+Let us check if all orders sum to 100% using `grep`. The orders 'Corynebacteriales' and 'Micrococcales' are in the class 'Actinobacteria'. 
+
+
+     $ grep o__ SRS014476-Supragingival_plaque_profile.txt | grep -v f__
+
+Output:
+
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales	2|201174|1760|85007	65.25681	
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales	2|201174|1760|85006	34.74319	
+    
+Similarly, the families must sum to 100%. In this example, let us also display the fields of interest i.e. taxonomy names and percentages for ease of viewing.
+  
+    $ grep f__ SRS014476-Supragingival_plaque_profile.txt | grep -v g__ | cut -f1,3
+
+Output:
+
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales	65.25681
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales	34.74319
+
+
+
+* The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species merged into a single representative.
 
 ------------------------------------------------------------------------
 
@@ -191,7 +288,7 @@ clades unclassified at this level).
 
 ### **bowtie2out file as input**
 
-If available, it is recommended to use the bowtie2out file as an input to MetaPhlAn as it significantly speeds up metagenomic profiling. Let us delete the **File 2** we created in the previous step and use the bowtie2out file (**File1**) to regenerate it. Notice that we will have to change the `--input_type` argument
+If available, it is recommended to use the bowtie2out file as an input to MetaPhlAn as it significantly speeds up metagenomic profiling. Let us delete the **File 2** we created in the previous step and use the bowtie2out file (**File1**) to regenerate it. Notice that we will have to change the `--input_type` argument.
 
     $ rm -f SRS014476-Supragingival_plaque_profile.txt
     $ metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile.txt
@@ -200,16 +297,11 @@ If available, it is recommended to use the bowtie2out file as an input to MetaPh
 ### **Run on multiple cores**
 
 When available, MetaPhlAn can take advantage of multiple cores using
-the `nproc` flag: :
+the `nproc` flag: 
 
     $ metaphlan SRS014459-Stool.fasta.gz --input_type fasta --nproc 4 > SRS014459-Stool_profile.txt
 
-------------------------------------------------------------------------
 
--   **Under typical circumstances, how many cores (threads) should you
-    ask MetaPhlAn to use?**
-
-------------------------------------------------------------------------
 
 ### **Run multiple samples**
 
@@ -255,7 +347,7 @@ to select "Save as...", or copy the URL to download on a server).
 -   [SRS014494-Posterior\_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
 
 Finally, the MetaPhlAn distribution includes a utility script that will
-create a single tab-delimited table from these files: :
+create a single tab-delimited table from these files: 
 
     $ merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
 
@@ -263,11 +355,27 @@ create a single tab-delimited table from these files: :
 
 The resulting table can be opened in Excel, any gene expression analysis
 program, `less` (example below), or visualized graphically as per
-subsequent tutorial sections. :
+subsequent tutorial sections:
 
     $ less -S merged_abundance_table.txt
 
-![](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_merged_abundance.png)
+The first few lines look like:
+
+    #mpa_v30_CHOCOPhlAn_201901
+    clade_name      NCBI_tax_id     SRS014494-Posterior_fornix_profile      SRS014476-Supragingival_plaque_profile  SRS014472-Buccal_mucosa_profile SRS014470-Tongue_dorsum_profile SRS014464-Anterior_nares_profile        SRS014459-Sto
+    k__Bacteria     2       100.0   100.0   100.0   100.0   100.0   100.0
+    k__Bacteria|p__Actinobacteria   2|201174        0       100.0   0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria 2|201174|1760   0       100.0   0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales    2|201174|1760|85007     0       65.25681        0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae      2|201174|1760|85007|1653        0       65.25681        0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae|g__Corynebacterium   2|201174|1760|85007|1653|1716   0       65.25681        0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae|g__Corynebacterium|s__Corynebacterium_matruchotii    2|201174|1760|85007|1653|1716|43768     0       65.25681        0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales        2|201174|1760|85006     0       34.743190000000006      0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae      2|201174|1760|85006|1268        0       34.743190000000006      0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae|g__Rothia    2|201174|1760|85006|1268|32207  0       34.743190000000006      0       0       0       0
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae|g__Rothia|s__Rothia_dentocariosa     2|201174|1760|85006|1268|32207|2047     0       34.743190000000006      0       0       0       0
+
+<!--[](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_merged_abundance.png)-->
 
 ------------------------------------------------------------------------
 
@@ -294,7 +402,7 @@ samples in a MetaPhlAn table. In this tutorial we will plot the heatmap
 for all of the samples.
 
 **If you're using this tutorial from the** [bioBakery
-VM](https://github.com/biobakery/biobakery/wiki) **(locally or on the
+VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the
 cloud), hclust2 is already installed!** Otherwise, you can install
 hclust2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
