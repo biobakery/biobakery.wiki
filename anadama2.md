@@ -1,7 +1,7 @@
 **AnADAMA2 tutorial**
 =====================
 
-[AnADAMA2](https://github.com/biobakery/anadama2) is the next
+[AnADAMA2](http://huttenhower.sph.harvard.edu/AnADAMA2) is the next
 generation of AnADAMA (Another Automated Data Analysis Management
 Application). AnADAMA is a tool to create reproducible workflows and
 execute them efficiently. Tasks can be run locally or in a grid
