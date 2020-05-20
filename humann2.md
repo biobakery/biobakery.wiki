@@ -5,7 +5,7 @@
 > tutorial](https://github.com/biobakery/biobakery/wiki/humann1/) 
 
 > **Next Release** [HUMAnN 3.0
-> tutorial](https://github.com/biobakery/biobakery/wiki/humann_v3.0)
+> tutorial](https://github.com/biobakery/biobakery/wiki/humann3)
 
 
 [HUMAnN 2.0](http://huttenhower.sph.harvard.edu/humann) (the HMP Unified
