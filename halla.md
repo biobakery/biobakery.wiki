@@ -106,11 +106,11 @@ Alternatively, you can manually install HAllA from source and then
 manually install the dependencies.
 
 **Step 1:** [Download
-HAllA](https://bitbucket.org/biobakery/halla/get/default.tar.gz) and
+HAllA](https://github.com/biobakery/halla/archive/0.8.17.tar.gz) and
 unpack the software: :
 
-    $ tar xzvf biobakery-halla-<versionid>.tar.gz
-    $ cd biobakery-halla-<versionid>/
+    $ tar xzvf <versionid>.tar.gz
+    $ cd <versionid>/
 
 **Step 2:** Install HAllA: :
 
