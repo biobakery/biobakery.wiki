@@ -11,7 +11,7 @@
 1.  Install [Virtualbox](http://www.virtualbox.org/) and
     [Vagrant](http://www.vagrantup.com/downloads.html)
 2.  Download and unpack
-    [bioBakery](https://bitbucket.org/biobakery/biobakery/downloads/biobakery-v1.8.tar.gz)
+    [bioBakery](https://github.com/biobakery/biobakery/archive/1.8.tar.gz)
 3.  Run bioBakery by double clicking (or executing from the command
     line) the file for your operating system
 
@@ -113,6 +113,3 @@ Please select one of the three options for documentation.
 get started.**
 
 ------------------------------------------------------------------------
-
-Please feel free to log any errors in the [bioBakery Issue Tracker
-system](https://bitbucket.org/biobakery/biobakery/issues).
