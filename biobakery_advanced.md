@@ -65,7 +65,7 @@ Before you begin building bioBakery locally, please install
 
 -   Clone the biobakery repository
 
-    `$ hg clone https://bitbucket.org/biobakery/biobakery`
+    `$ git clone https://github.com/biobakery/biobakery`
 
 -   Change directory to the biobakery-gui directory
 
@@ -94,7 +94,7 @@ follow the instructions below.
 
 -   Clone the biobakery repository
 
-    `$ hg clone https://bitbucket.org/biobakery/biobakery`
+    `$ git clone https://github.com/biobakery/biobakery`
 
 -   Change directory to the biobakery-nogui directory
 
@@ -308,8 +308,8 @@ allocation.
 4.  Build bioBakery (all commands should be executed in the cloud
     instance terminal)
     a.  Clone the bioBakery repository
-        i.  `$ sudo apt-get update && sudo apt-get install mercurial`
-        ii. `$ hg clone https://bitbucket.org/biobakery/biobakery`
+        i.  `$ sudo apt-get update && sudo apt-get install git`
+        ii. `$ git clone https://github.com/biobakery/biobakery`
     b.  Run the script to build bioBakery
         i.  `$ cd biobakery/google_cloud/`
         ii. `$ bash -xe build_biobakery.sh`
