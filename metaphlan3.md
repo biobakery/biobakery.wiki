@@ -230,7 +230,7 @@ We will look for (grep) lines which contain the pattern `s__` that is associated
 
      $ grep s__ -m1 SRS014476-Supragingival_plaque_profile.txt | cut -f1 | sed 's/|/\n/g'
 
-Output (The taxonomy of the microbe *C. matruchotti*):
+Output (The taxonomy of the microbe *C. matruchotii*):
 
     k__Bacteria
     p__Actinobacteria
