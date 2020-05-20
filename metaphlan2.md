@@ -79,7 +79,7 @@ The basic steps of MetaPhlAn2 are:
 ### **Conda**
 
 **If you're using this tutorial from the** [bioBakery
-VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the
+VM](https://github.com/biobakery/biobakery) **(locally or on the
 cloud), MetaPhlAn2 is already installed!** Otherwise, you can install
 MetaPhlAn2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
@@ -95,7 +95,7 @@ Alternatively, you can manually install MetaPhlAn2 from source and then
 manually install the dependencies.
 
 **Step 1:** [Download
-MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2/get/default.zip)
+MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/archive/2.8.zip)
 and unpack the software:
 
     $ tar xzvf biobakery-metaphlan2-<versionid>.tar.gz
@@ -379,7 +379,7 @@ samples in a MetaPhlAn2 table. In this tutorial we will plot the heatmap
 for all of the samples.
 
 **If you're using this tutorial from the** [bioBakery
-VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the
+VM](https://github.com/biobakery/biobakery) **(locally or on the
 cloud), hclust2 is already installed!** Otherwise, you can install
 hclust2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
@@ -494,7 +494,7 @@ For more information on this tool, refer to the [GraPhlAn
 tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 
 **If you're using this tutorial from the** [bioBakery
-VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the
+VM](https://github.com/biobakery/biobakery) **(locally or on the
 cloud), GraPhlAn is already installed!** Otherwise, you can install
 GraPhlAn and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
@@ -505,7 +505,7 @@ This will install GraPhlAn and all of its dependencies.
 
 Alternatively, you can manually install GraPhlAn from source by
 [downloading
-GraPhlAn](https://bitbucket.org/nsegata/graphlan/downloads/graphlan_commit_edea23c.zip)
+GraPhlAn](https://github.com/biobakery/graphlan/archive/1.1.3.zip)
 and then install the GraPhlAn dependencies (numpy, pandas, biopython,
 scipy, and matplotlib).
 
@@ -704,7 +704,7 @@ in the clustered heatmap:
 
 The strain level marker heatmap is an example of PanPhlAn results. For
 additional information on strain-level profiling, see the [PanPhlAn
-Tutorial](https://bitbucket.org/CibioCM/panphlan/wiki/Home).
+Tutorial](https://github.com/SegataLab/panphlan/wiki).
 
 ------------------------------------------------------------------------
 
