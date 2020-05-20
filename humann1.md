@@ -24,7 +24,7 @@ Table of contents
   * [**1.1 Input**](#11-input)
   * [**1.2 Running HUMAnN**](#12-running-humann-10-)
 - [**2. Visualization using GraPhlAn**](#2-visualization-using-graphlan)
-  * [**2.1 Using GraPhlAn package (bitbucket)**](#21-using-graphlan-package--bitbucket)
+  * [**2.1 Using GraPhlAn package (Github)**](#21-using-graphlan-package)
   * [**2.2 Using GraPhlAn module (Galaxy)**](#22-using-graphlan-module--galaxy)
 - [**3. Further analysis**](#3-further-analysis)
   * [**3.1 Using MaAsLin**](#31-using-maaslin)
@@ -86,7 +86,7 @@ visualization with GraPhlAn:
 -   04b-\*-(mpm or mpt)-\*-graphlan\_rings.txt (Annotation file)
 -   04b-\*-(mpm or mpt)-\*-graphlan\_tree.txt (Tree)
 
-### **2.1 Using GraPhlAn package (bitbucket)**
+### **2.1 Using GraPhlAn package (Github)**
 
 Run the following commands to generate a cladogram using GraPhlAn:
 
@@ -136,7 +136,7 @@ Run the following commands to generate a cladogram using GraPhlAn:
 [![plot\_graphlan.png](https://github.com/biobakery/biobakery/blob/master/images/3931251307-plot_graphlan.png)](https://github.com/biobakery/biobakery/blob/master/images/3931251307-plot_graphlan.png)
 
 For instructions on installing and using the [GraPhlAn
-package](http://bitbucket.org/nsegata/graphlan) or [GraPhlAn Galaxy
+package](https://github.com/biobakery/graphlan) or [GraPhlAn Galaxy
 module](http://huttenhower.sph.harvard.edu/galaxy), please refer to the
 [GraPhlAn
 tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
@@ -154,9 +154,9 @@ tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
 -   -   Remove the first column.
 
 For instructions on how to use
-[MaAsLin](http://bitbucket.org/biobakery/maaslin) or the [MaAsLin Galaxy
+[MaAsLin](https://github.com/biobakery/maaslin) or the [MaAsLin Galaxy
 module](http://huttenhower.sph.harvard.edu/maaslin), please refer to the
-[MaAsLin tutorial](https://github.com/biobakery/biobakery/wiki/maaslin)
+[MaAsLin tutorial](https://github.com/biobakery/biobakery/wiki/maaslin1)
 
 ### **3.2 Using LEfSe**
 
@@ -205,7 +205,7 @@ module](http://huttenhower.sph.harvard.edu/maaslin), please refer to the
 
 [![plot\_lefse.png](https://github.com/biobakery/biobakery/blob/master/images/2922582437-plot_lefse.png)](https://github.com/biobakery/biobakery/blob/master/images/2922582437-plot_lefse.png)
 
-For further instructions on how to use [LEfSe bitbucket
+For further instructions on how to use [LEfSe Github
 repository](http://bitbucket.org/nsegata/lefse) or the [LEfSe Galaxy
 module](http://huttenhower.sph.harvard.edu/galaxy), please refer to the
 [LEfSe tutorial](https://github.com/biobakery/biobakery/wiki/lefse).
