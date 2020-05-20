@@ -51,7 +51,7 @@ v5.1 but not with the latest VirtualBox major release (v5.2 2017-10-18).
 ### **1.2. Install bioBakery**
 
 1.  Download and unpack
-    [bioBakery](https://bitbucket.org/biobakery/biobakery/downloads/biobakery-v1.7.tar.gz)
+    [bioBakery](https://github.com/biobakery/biobakery/archive/1.8.tar.gz)
 2.  Run bioBakery by double clicking (or executing from the command
     line) the file for your operating system
     a.  Linux and MacOS: `start_biobakery.command`
@@ -94,12 +94,12 @@ Composition Analysis
 1.  [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2)
 2.  [MelonnPan](http://huttenhower.sph.harvard.edu/melonnpan) `*`
 3.  [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2)
-4.  [PanPhlAn](https://bitbucket.org/CibioCM/panphlan/wiki/Tutorial)
+4.  [PanPhlAn](http://segatalab.cibio.unitn.it/tools/panphlan/)
 5.  [PhyloPhlAn](http://huttenhower.sph.harvard.edu/phylophlan) `**`
 6.  [PICRUSt](http://picrust.github.io/)
 7.  [PPANINI](http://huttenhower.sph.harvard.edu/ppanini)
 8.  [ShortBRED](https://huttenhower.sph.harvard.edu/shortbred)
-9.  [StrainPhlAn](https://github.com/biobakery/biobakery/wiki/strainphlan)
+9.  [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/)
 
 Statistical Analysis
 
@@ -154,7 +154,7 @@ folders](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-head
 
 Once you have installed bioBakery the tool suite is ready for use on
 your datasets. Please refer to the following demo for an example of how
-to perform a [GraPhlAn](http://bitbucket.org/nsegata/graphlan)
+to perform a [GraPhlAn](https://github.com/biobakery/graphlan)
 visualization analysis.
 
 1.  Start bioBakery (all steps that follow should be performed in the
