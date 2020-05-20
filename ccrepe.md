@@ -7,11 +7,9 @@ assess the significance of general similarity measures in compositional
 datasets.
 
 CCREPE can be downloaded from this
-[link](http://bitbucket.org/biobakery/ccrepe/downloads). CCREPE is also
-available as a [bitbucket
-repository](http://bitbucket.org/biobakery/ccrepe). For additional
-information, please refer to the CCREPE paper (in progress) and the
-[documentation](https://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf).
+[link](https://github.com/biobakery/ccrepe/archive/1.0.1.tar.gz). CCREPE is also
+available as a [Github
+repository](http://github.com/biobakery/ccrepe). 
 
 If you use this package, please cite as below:
 
@@ -19,11 +17,8 @@ If you use this package, please cite as below:
     associations between sparse and high dimensional compositional data.
     In Progress*
 
-We provide support for CCREPE users. Please join our [Google
-group](http://groups.google.com/forum/#!forum/ccrepe-users) designated
-specifically for CCREPE users. Feel free to post any questions on the
-google group by posting directly or emailing
-[<ccrepe-users@googlegroups.com>](mailto:ccrepe-users@googlegroups.com)
+We provide support for CCREPE users. Please join our [bioBakery support forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/CCREPE/32) designated
+specifically for CCREPE users. 
 
 ------------------------------------------------------------------------
 
@@ -71,7 +66,7 @@ package.:
 ### **1.2 Installing CCREPE**
 
 -   **Download**: You may download the `ccrepe-package`from the
-    [list](http://bitbucket.org/biobakery/ccrepe/downloads).
+    [list](https://github.com/biobakery/ccrepe/archive/1.0.1.tar.gz).
 -   Once downloaded, please install the package in R by doing one of the
     following:
 -   \* For Linux users, you can just run the following command to
@@ -88,7 +83,7 @@ OR
 -   **Clone the repository**: You may clone the repository by running
     the following command from a Terminal.
 
-`$ hg clone http://bitbucket.org/biobakery/ccrepe ccrepe`
+`$ git clone https://github.com/biobakery/ccrepe.git`
 
 Once the package has been downloaded and incorporated in R, you may run
 the following command to import the ccrepe-package.:
@@ -110,9 +105,7 @@ instructions on each, please see below.
 ### **2.2 ccrepe function**
 
 ccrepe calculates compositionality-corrected p-values and q-values for
-compositional data using an arbitrary distance metric. For details about
-the input argument, please refer to the detailed
-[documentation](https://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf).
+compositional data using an arbitrary distance metric. 
 
 For the purpose of this tutorial we will run ccrepe on two datasets with
 a nc.score as the similarity score.
@@ -215,16 +208,12 @@ The output is shown below for your reference:
     Feature 3 -0.07792208
     Feature 4  0.16017316
 
-For more examples, please refer to the
-[documentation](https://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf)
 
 ### **2.3 nc.score function**
 
 nc.score provides a novel similarity measure (the N-dimensional
 checkerboard score: NC-score), particularly appropriate to compositions
-dervied from microbial community sequencing data. For details about the
-input argument, please refer to the detailed
-[documentation](https://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf).
+dervied from microbial community sequencing data. 
 
 For the purpose of this tutorial we will run nc.score on two datasets.
 
@@ -280,8 +269,6 @@ The output is shown below for your reference:
 > -0.3809524 -0.07792208 Feature 3 -0.7489177 -0.38095238 NA 0.38095238
 > Feature 4 -0.5887446 -0.07792208 0.3809524 NA
 
-For more examples, please refer to the
-[documentation](https://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf)
 
 ------------------------------------------------------------------------
 
@@ -291,9 +278,9 @@ For more examples, please refer to the
 For more information on CCREPE, please refer to the following wiki page:
 
 -   [CCREPE page](http://huttenhower.sph.harvard.edu/ccrepe).
--   [CCREPE repository](http://bitbucket.org/biobakery/ccrepe).
+-   [CCREPE repository](http://github.com/biobakery/ccrepe).
 -   [CCREPE
-    Manual](http://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_manual.pdf).
+    Manual](http://github.com/biobakery/ccrepe).
 -   [CCREPE
-    Documentation](http://bitbucket.org/biobakery/ccrepe/downloads/ccrepe_vignette.pdf)
+    Documentation](http://www.bioconductor.org/packages/devel/bioc/manuals/ccrepe/man/ccrepe.pdf)
 
