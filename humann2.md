@@ -747,8 +747,7 @@ counting up and tabulating the hits to each annotated gene family. It
 can be useful to reprocess either the reads unaligned after nucleotide
 mapping (`bowtie2_unaligned.fa`) or, more likely, the reads still
 unaligned after amino acid search. Finally, the MetaPhlAn2 `bowtie2.txt`
-intermediate output is itself saved for e.g. [PanPhlAn strain
-profiling](https://bitbucket.org/CibioCM/panphlan/). For more
+intermediate output is itself saved. For more
 information, see the [HUMAnN 2.0 User Manual's output file
 section](https://github.com/biobakery/humann/).
 
