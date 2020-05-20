@@ -29,6 +29,7 @@ If you have questions, please direct it to :
   * [4.2 Interactions](#42-interactions)
   * [4.3 Random Effects](#43-random-effects)
   * [4.4 Additional Options](#44-additional-options)
+     * [4.4.1 Prevalence and abundance filtering in MaAsLin2](#441-prevalence-and-abundance-filtering-in-maaslin2)
 * [5. Command Line Interface](#5-command-line-interface)
 
 ## 1. Introduction to R
@@ -605,6 +606,27 @@ filtering, transfomation) and other tasks. The full list of these options are:
 * `cores`
   * The number of R processes to run in parallel
         [ Default: `1` ]
+
+
+#### 4.4.1 Prevalence and abundance filtering in MaAsLin2
+
+Typically, it only makes sense to test for feature-metadata associations if a feature is non-zero "enough" of the time. "Enough" can vary between studies, but a 10-50% minimum prevalence threshold is not unusual (and up to 70-90% can be reasonable). Since we're already using a small, selected subset of demo data, we'll use `min_prevalence = 0.1` to test only features with at least 10% non-zero values. **Note:** this is the default parameter setting in MaAsLin2. 
+
+Similarly, it's often desirable to test only features that reach a minimum abundance threshold in at least this many samples. By default, MaAsLin2 will consider any non-zero value to be reliable, and if you've already done sufficient QC in your dataset, this is appropriate. However, if you'd like to filter more or be conservative, you can set a minimum abundance threshold like `min_abundance = 0.0001` to test only features reaching at least this (relative) abundance.
+
+Putting these arguments together, we can run MaAsLin2 (and it'll go even faster!) using both:
+
+```
+fit_data7 = Maaslin2(
+    input_data = df_input_data, 
+    input_metadata = df_input_metadata, 
+    output = "~/demo_output7", 
+    fixed_effects = c("diagnosis_modified", "dysbiosis"),
+    random_effects = c("subject"),
+    min_prevalence = 0.1,
+    min_abundance = 0.0001)
+```
+
 
 ## 5. Command Line Interface
 
