@@ -145,8 +145,8 @@ Follow these instructions to add a new public image to the bucket.
 
     a.  Clone the bioBakery repository
 
-        i.  `$ sudo apt-get install mercurial`
-        ii. `$ hg clone https://bitbucket.org/biobakery/biobakery`
+        i.  `$ sudo apt-get install git`
+        ii. `$ git clone https://github.com/biobakery/biobakery`
 
     b.  Run the script to package and export the bioBakery image
 
