@@ -8,7 +8,7 @@ workflow is to run
 [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2).
 
 -   For additional information, see the [StrainPhlAn User
-    Manual](https://bitbucket.org/biobakery/metaphlan2/overview#markdown-header-metagenomic-strain-level-population-genomics).
+    Manual](https://github.com/biobakery/MetaPhlAn).
 -   For information on MetaPhlAn2, see the [MetaPhlAn2
     tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2).
 -   Please direct questions to the [StrainPhlAn and MetaPhlAn2 Google
@@ -88,11 +88,7 @@ Alternatively, you can manually install StrainPhlAn from source and then
 manually install the dependencies.
 
 **Step 1:** [Download
-StrainPhlAn](https://bitbucket.org/biobakery/metaphlan2/get/default.tar.gz)
-and unpack the software: :
-
-    $ tar xzvf biobakery-strainphlan-<versionid>.tar.gz
-    $ cd biobakery-strainphlan-<versionid>/
+StrainPhlAn](https://github.com/biobakery/MetaPhlAn).
 
 **Step 2:** Add all of the scripts to your PATH:
 
@@ -294,9 +290,7 @@ sequence files (which have not been subsampled), expect to see many more
 species listed.
 
 A reference genome for each species is only required if you would like
-to include the reference in the phylogenetic tree. For information on
-how to obtain these sequences, see the [StrainPhlan User
-Manual](https://bitbucket.org/biobakery/metaphlan2#markdown-header-metagenomic-strain-level-population-genomics).
+to include the reference in the phylogenetic tree. 
 
 The marker reference file can be downloaded from the following link:
 
@@ -351,7 +345,7 @@ from the following link:
 The sections that follow cover some of the common methods to visualize
 the results of a StrainPhlAn anlaysis. We will use the ETE Toolkit for
 quick visualization online. We will also visualize StrainPhlAn trees
-with the [GraPhlAn](https://bitbucket.org/nsegata/graphlan/wiki/Home)
+with the [GraPhlAn](https://github.com/biobakery/graphlan)
 and the
 [ggtree](http://bioconductor.org/packages/release/bioc/html/ggtree.html)
 R package. **NOTE** that GraPhlAn and ggtree packages are already
@@ -390,7 +384,7 @@ This will install GraPhlAn and all of its dependencies.
 
 Alternatively, you can manually install GraPhlAn from source by
 [downloading
-GraPhlAn](https://bitbucket.org/nsegata/graphlan/downloads/graphlan_commit_edea23c.zip)
+GraPhlAn](https://github.com/biobakery/graphlan/archive/1.1.3.zip)
 and then installing the GraPhlAn dependencies (numpy, pandas, biopython,
 scipy, and matplotlib). **NOTE** that if you are running this tutorial
 in the bioBakery VM then you do not need to install GraPhlAn because
@@ -424,7 +418,7 @@ StrainPhlAn output files, ggtree, distmat, and scripts from Breadcrumbs.
 This will install breadcrumbs and all of its dependencies.
 
 Alternatively, you can manually install
-[Breadcrumbs](https://bitbucket.org/biobakery/breadcrumbs) from source
+[Breadcrumbs](https://github.com/biobakery/breadcrumbs) from source
 and then install the dependencies. **NOTE** that if you are running this
 tutorial in the bioBakery VM then you do not need to install Breadcrumbs
 because Breadcrumbs and its dependencies are already preinstalled.
