@@ -5,10 +5,7 @@ MelonnPan (Model-based Genomically Informed High-dimensional Predictor
 of Microbial Community Metabolic Profiles) is a computational method for
 predicting metabolite composition from microbiome sequencing data.
 
-Support is available from [the MelonnPan Google
-Group](https://groups.google.com/forum/#!forum/melonnpan-users). Feel
-free to join the group or post any questions directly by emailing
-[<melonnpan-user@googlegroups.com>](mailto:melonnpan-user@googlegroups.com).
+Support is available from the [MelonnPan bioBakery Forum](https://forum.biobakery.org/c/Microbial-community-profiling/MelonnPan/27).
 
 For additional information, see the [MelonnPan User
 Manual](http://github.com/biobakery/melonnpan).
