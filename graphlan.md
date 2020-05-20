@@ -42,7 +42,7 @@ The following figure shows the workflow of GraPhlAn.
 
 For information about the input formats, and further options, please
 refer to the [GraPhlAn
-documentation](https://bitbucket.org/nsegata/graphlan/wiki/Home).
+documentation](https://github.com/biobakery/graphlan).
 
 GraPhlAn requires an input tree and an annotation file. Download the
 following demo files for this tutorial:
@@ -119,7 +119,7 @@ The resulting image is shown below:
 
 To look into more visualization options in GraPhlAn, please refer to the
 [GraPhlAn
-documentation](https://bitbucket.org/nsegata/graphlan/wiki/Home).
+documentation](https://github.com/biobakery/graphlan).
 
 ------------------------------------------------------------------------
 
@@ -135,14 +135,10 @@ Install with Conda: `$ conda install -c biobakery graphlan`
 Install with Docker: `$ docker run -it biobakery/graphlan bash`
 
 If you would like to install from source, refer to the [GraPhlAn user
-manual](https://bitbucket.org/nsegata/graphlan/wiki/Home) for the
+manual](https://github.com/biobakery/graphlan) for the
 dependencies and installation instructions.
 
 For the purpose of this tutorial, we will use the following inputs:
-Input Tree:
-[hmptree.xml](https://bitbucket.org/nsegata/graphlan/src/c93d0d3739e651e7b84ef7777246972fbf772062/examples/HMP_tree/hmptree.xml?at=default),
-and Annotation file:
-[annot.txt](https://bitbucket.org/nsegata/graphlan/src/c93d0d3739e651e7b84ef7777246972fbf772062/examples/HMP_tree/annot.txt?at=default).
 
 -   Run the following command to annotate the Input tree (hmptree.xml)
     using the annotation file (annot.txt). This will generate an
@@ -170,7 +166,7 @@ formats, and more options, please refer to the following wiki pages for
 more information.
 
 -   Step 3 from the [MetaPhlAn Pipelines
-    Tutorial](https://bitbucket.org/nsegata/metaphlan/wiki/MetaPhlAn_Pipelines_Tutorial)
+    Tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2#create-a-cladogram-with-graphlan)
 -   [GraPhlAn
-    documentation](https://bitbucket.org/nsegata/graphlan/wiki/Home).
+    documentation](https://github.com/biobakery/graphlan).
 
