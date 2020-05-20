@@ -80,7 +80,7 @@ packages before installing MaAsLin.
 To install with Docker: `$ docker run -it biobakery/maaslin bash`
 
 To install from source, first [download the latest version of
-MaAsLin](https://bitbucket.org/biobakery/maaslin/downloads/Maaslin_0.0.4.tar.gz).
+MaAsLin](https://github.com/biobakery/maaslin/archive/0.0.4.tar.gz).
 Next install MaAsLin, replacing X.Y.Z with the version number:
 `$ R CMD INSTALL Maaslin_X.Y.Z.tar.gz`
 
@@ -111,7 +111,7 @@ formatted like the example below with the sample name as the first
 column and additional columns containing the metadata for each of the
 samples. This file is tab-delimited. Download this file from the
 following link:
-[HMP.metadata.tsv](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.metadata.tsv)
+[HMP.metadata.tsv](https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.metadata.tsv)
 .
 
     sid          RANDSID      GENDER     STSite
@@ -121,7 +121,7 @@ following link:
 
 Bash command to download the file:
 
-    $ curl -O https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.metadata.tsv
+    $ curl -O https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.metadata.tsv
 
 #### **2.1.2 Abundance file**
 
@@ -131,7 +131,7 @@ described in the metadata file. This file is tab-delimited with the
 first row the sample name and rows that follow include abundances. The
 file should be formatted like the example below. Download this file from
 the following link:
-[HMP.abundances.tsv](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.abundances.tsv).
+[HMP.abundances.tsv](https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.abundances.tsv).
 
     sid        SRS043001         SRS017127         SRS021473
     k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Porphyromonadaceae 2.57633 0.0 0.0
@@ -141,7 +141,7 @@ the following link:
 
 Bash command to download the file:
 
-    $ curl -O https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.abundances.tsv
+    $ curl -O https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.abundances.tsv
 
 #### **2.1.3 Merged PCL file**
 
@@ -193,7 +193,7 @@ MaAsLin. This file format has the following requirements.
 The read config file determines which rows/columns to process without
 modifying the input metadata-merged-microbial abundance table. A sample
 `.read.config` file
-([HMP.read.config](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.read.config))
+([HMP.read.config](https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.read.config))
 is shown below:
 
     Matrix: Metadata
@@ -204,13 +204,13 @@ is shown below:
 
 Bash command to download the file:
 
-    $ curl -O https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP.read.config
+    $ curl -O https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP.read.config
 
 The text above dictates that the Metadata matrix includes the rows
 GENDER and STSite, while the Abundance matrix starts with the row the
 clade appears in the row (as the row name). For more examples, please
 refer to the [MaAsLin
-documentation](http://bitbucket.org/biobakery/maaslin).
+documentation](http://github.com/biobakery/maaslin).
 
 ------------------------------------------------------------------------
 
@@ -305,7 +305,7 @@ Benjamini–Hochberg (BH) as default). The first few lines of the demo
 output file are included below (with the full taxonomy reduced to just
 the species to save space). Download the complete file from the
 following link,
-[HMP-STSite.txt](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP-STSite.txt).
+[HMP-STSite.txt](https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP-STSite.txt).
 
     Variable        Feature Value   Coefficient     N       N not 0 P-value Q-value
     STSite  s__Streptococcus_mitis     STSiteStool     -0.258471709381982      297     204     3.45919838845225e-166   8.02534026120922e-164
@@ -325,7 +325,7 @@ processed. Each taxon has its own section including formulas and values.
 An example section from the demo outputs follows with the samples and
 values removed to save space. Download the complete file from the
 following link,
-[HMP\_log.txt](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/HMP_log.txt)
+[HMP\_log.txt](https://github.com/biobakery/maaslin/tree/master/inst/extdata/HMP_log.txt)
 .
 
     #taxon  s__Actinomyces_viscosus [full taxonomy removed to save space]
@@ -465,7 +465,7 @@ method, you do not need to install MaAsLin on your local machine.
 
 To run on Galaxy, MaAsLin requires a microbial abundance table with
 metadata attached (e.g.:
-[maaslin\_demo2.pcl](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/maaslin_demo2.pcl)).
+[maaslin\_demo2.pcl](https://github.com/biobakery/maaslin/tree/master/inst/extdata/maaslin_demo2.pcl)).
 
 Once you have your feature table with metadata ready, you can run it
 through MaAsLin on Galaxy by following these steps (these steps use the
@@ -475,7 +475,7 @@ demo data as input):
     [<http://huttenhower.sph.harvard.edu/galaxy/>](http://huttenhower.sph.harvard.edu/galaxy/).
 -   Click on the `Get Data -> Upload File` link on the left pane and
     upload the demo file
-    [maaslin\_demo2.pcl](https://bitbucket.org/biobakery/maaslin/raw/tip/inst/extdata/maaslin_demo2.pcl).
+    [maaslin\_demo2.pcl](https://github.com/biobakery/maaslin/tree/master/inst/extdata/maaslin_demo2.pcl).
     You can do this by clicking on the `Browse` button, selecting the
     demo file, and then pressing the `Start` button. Select format
     `tabular`.
