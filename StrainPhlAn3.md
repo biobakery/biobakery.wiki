@@ -9,7 +9,7 @@ workflow is to run
 
 -   For information on the first generation of StrainPhlAn, see the
     [StrainPhlAn 1.0
-    tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan).
+    tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan1).
 -   For information on MetaPhlAn 3.0, see the [MetaPhlAn
     User Manuals](https://github.com/biobakery/MetaPhlAn/wiki).
 -   Please direct questions to the [bioBakery forum](https://forum.biobakery.org/).
