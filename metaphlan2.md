@@ -1,4 +1,4 @@
-**MetaPhlAn2 tutorial**
+**MetaPhlAn 2.0 tutorial**
 =======================
 
 [MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2) is a tool
