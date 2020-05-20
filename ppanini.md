@@ -106,9 +106,6 @@ abundance table.
 
 Such tables can be obtained using:
 
--   [PPANINI Recipes (ppanini\_gene\_caller and ppanini\_press) to
-    generate abundance
-    table](https://bitbucket.org/biobakery/ppanini/wiki/Home#markdown-header-creating-a-gene-table)
 -   [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2).
 
 ------------------------------------------------------------------------
