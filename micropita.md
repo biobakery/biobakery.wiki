@@ -12,11 +12,9 @@ module](http://huttenhower.org/galaxy/), a Docker image, and included in
 bioBakery (VM and cloud). For additional information, please refer to
 the [microPITA paper](http://www.ncbi.nlm.nih.gov/pubmed/23949665).
 
-We provide support for microPITA users. Please join our Google group
-designated specifically for [microPITA
-users](https://groups.google.com/forum/#!forum/micropita). Feel free to
-post any questions on the google group by posting directly or emailing
-[<micropita-users@googlegroups.com>](mailto:micropita-users@googlegroups.com).
+We provide support for microPITA users. Please join our bioBakery support
+forum designated specifically for [microPITA
+users](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/microPITA/14).
 
 ------------------------------------------------------------------------
 
