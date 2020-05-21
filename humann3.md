@@ -49,7 +49,7 @@ Table of contents
 **Overview**
 ------------
 
-[![humann_flow.png](https://github.com/biobakery/biobakery/blob/master/images/humann_flow.png)](https://github.com/biobakery/biobakery/blob/master/images/humann_flow.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-workflow.png)
 
 ---
 
@@ -775,7 +775,7 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
 
 > Use `see plot1.png` to open the resulting figure if working in a graphical environment.)
 
-![](https://github.com/biobakery/biobakery/blob/master/images/2394490026-plot1.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot1.png)
 
 Not terribly informative... Let's try adding a "sort" on the summed stratified abundance:
 
@@ -784,7 +784,7 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
     --output plot2.png --focal-feature METSYN-PWY --sort sum
 ```
 
-![](https://github.com/biobakery/biobakery/blob/master/images/3800938642-plot2.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot2.png)
 
 A pattern has started to emerge: we can clearly see that the oral body sites are enriched on the left (high) end of the plot. We can continue this line of analysis by adding an additional sort on body site (metadata) and "pseudolog" scaling (i.e. scaling the tops of the stacked bars in proportion to the log of community abundance, while scaling species contributions linearly within total bar height):
 
@@ -793,7 +793,7 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
     --output plot3.png --focal-feature METSYN-PWY --sort sum metadata --scaling pseudolog
 ```
 
-![](https://github.com/biobakery/biobakery/blob/master/images/2772616365-plot3.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot3.png)
 
 We see now that the pathway is most strongly enriched in the buccal mucosa, where it is contributed almost exclusively by *Streptococcus* species. The pathway's relative abundance in the other two body sites is generally lower, and is more often "unclassified" at the tongue body site.
 
@@ -809,7 +809,7 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
     --output plot4.png --focal-feature COA-PWY --sort sum
 ```
 
-![](https://github.com/biobakery/biobakery/blob/master/images/1505385172-plot4.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot4.png)
 
 Now sorting by total abundance is less informative. To remedy that, let's try some additional plotting options: 1) regrouping species to genera (`--as-genera`), 2) removing samples that lack the coenzyme A biosynthesis pathway (`--remove-zeroes`), 3) and sorting on ecological similarity (`--sort similarity`):
 
@@ -818,7 +818,7 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
     --output plot5.png --focal-feature COA-PWY --sort similarity --scaling pseudolog --as-genera --remove-zeroes 
 ```
 
-![](https://github.com/biobakery/biobakery/blob/master/images/362719213-plot5.png)
+![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot5.png)
 
 Notably, sorting by the similarity of pathway contributions has tended to group samples from the same body site even without the explicit metadata sort. This is because, for broadly distributed pathways, organismal contributions tend to follow overall sample ecology (which tends to be quite different from one body site to the next).
 
