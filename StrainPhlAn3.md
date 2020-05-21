@@ -132,7 +132,7 @@ downloaded
 ------------------------------------------------------------------------
 
 -   **Why can't this step use the "simple" bowtie2 intermediate files
-    that MetaPhlAn2 saves by default?**
+    that MetaPhlAn3 saves by default?**
 
 ------------------------------------------------------------------------
 
