@@ -14,8 +14,6 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 ---
 
-Table of contents
-
 <!-- TOC -->
 
 - [**1. Setup**](#1-setup)
@@ -44,17 +42,15 @@ Table of contents
 
 <!-- /TOC -->
 
----
+-----
 
 **Overview**
-------------
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-workflow.png)
 
----
+-----
 
 ## **1. Setup**
----------------
 
 ### **1.1 Requirements**
 
@@ -119,7 +115,6 @@ HUMAnN provides organism-specific community functional profiles, and to do so it
 ---
 
 ## **2. Metagenome functional profiling**
------------------------------------------
 
 **A note on inspecting files from the command line:** During this tutorial you'll inspect many HUMAnN input and output files, many of which are tab-delimitted tables (TSV files). For simplicity the tutorial uses `less -S file.tsv` for this task. To match the more spreadsheet-like columns seen in the tutorial document, you would first use the `column` command, as in:
 
@@ -483,7 +478,6 @@ The resulting answering is 545 (unique gene families). The same command executed
 ---
 
 ## **3. Manipulating HUMAnN output tables**
--------------------------------------------
 
 ### **3.1 Normalizing RPKs to relative abundance**
 
@@ -571,7 +565,9 @@ UNGROUPED|unclassified                            8979.128
 1.16.3.2|g__Bacteroides.s__Bacteroides_vulgatus   98.699
 ```
 
-We see that UniRef90 features have been regrouped as level-4 EC features, such as `1.1.1.6`. A new stratified feature also appears in the output: `UNGROUPED`. This feature reports the total abundance of features that were not otherwise included in a group (similar to the `UNINTEGRATED` feature of the pathways output). If each UniRef90 gene family was regrouped into at most one EC, the total community abundance of features in the regrouped file (including `UNGROUPED` and `UNMAPPED`) would still be 1 million. The actual sum here (1,003,175) is slightly higher than 1 million due to the three UniRef90 features whose abundances were counted in two different level-4 EC features. You can verify this by modifying the summation command we used above:
+We see that UniRef90 features have been regrouped as level-4 EC features, such as `1.1.1.6`. A new stratified feature also appears in the output: `UNGROUPED`. This feature reports the total abundance of features that were not otherwise included in a group (similar to the `UNINTEGRATED` feature of the pathways output). If each UniRef90 gene family was regrouped into at most one EC, the total community abundance of features in the regrouped file (including `UNGROUPED` and `UNMAPPED`) would still be 1 million. 
+
+The actual sum here (1,003,175) is slightly higher than 1 million due to the three UniRef90 features whose abundances were counted in two different level-4 EC features. You can verify this by modifying the summation command we used above:
 
 ```
 $ grep -v "#" demo_fastq/level4ec-cpm.tsv | grep -v "|" | cut -f2 | paste -s -d+ - | bc
@@ -625,11 +621,10 @@ In this case, `7.1.2.2` is no longer named, possibly because this EC designation
 The regrouping and renaming options used above are limited for demo purposes. Just as can install full-scale nucleotide and protein databases for real-world HUMAnN use, you can install a full-scale "utility mapping" database to help out with your downstream analyses. See the `humann_databases` script for acquiring these databases.
 
 ---
-- **From a statistical testing perspective, what could be an advantage of regrouping raw gene abundance to a smaller list of gene groups? Can you think of any other practical advantages?
+- **From a statistical testing perspective, what could be an advantage of regrouping raw gene abundance to a smaller list of gene groups? Can you think of any other practical advantages?**
 ---
 
 ## **4. Advanced HUMAnN topics**
-------------------------------
 
 ### **4.1 HUMAnN intermediate files**
 
@@ -726,7 +721,7 @@ For more information, see the [HUMAnN User Manual's description of a standard an
 ---
 
 ## **5. Plotting stratified functions**
---------------------------
+
 For this section, we'll operate on a table of pathway abundances from \~400 samples from the Human Microbiome Project:
 
 - [hmp\_pathabund.pcl](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl)
