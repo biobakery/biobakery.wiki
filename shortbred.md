@@ -245,7 +245,7 @@ ShortBRED-Quantify then searches for the markers in short-read sequencing data, 
 
 The input files required for the script are the following (Sample input files for the purpose of this tutorial are provided) :
 
--   Markers file (generated from Section 1)
+-   Markers file (generated from Section 3)
 -   Short nucleotide reads - [shortbred_demo_reads.fasta](https://github.com/biobakery/shortbred/blob/master/example/shortbred_demo_reads.fasta)
 
 ShortBRED uses the markers file to generate a blast database for our short reads, focusing specifically on the unique markers. This makes the search substantially faster and more specific.
