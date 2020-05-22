@@ -60,7 +60,7 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 - [DIAMOND](http://ab.inf.uni-tuebingen.de/software/diamond) (>=0.9.0)
 - [MinPath](http://omics.informatics.indiana.edu/MinPath)
 
-**NOTE:** Bowtie2, DIAMOND, and MinPath are automatically installed when installing HUMAnN. If these dependencies do not appear to be installed after installing HUMAnN with pip, it might be that your environment is setup to use wheels instead of installing from source. HUMAnN must be installed from source for it to also be able to install dependencies. To force pip to install HUMAnN from source, add one of the followingoptions to your install command, `--no-use-wheel` or `--no-binary:all:`.
+**NOTE:** Bowtie2, DIAMOND, and MinPath are automatically installed when installing HUMAnN. If these dependencies do not appear to be installed after installing HUMAnN with pip, it might be that your environment is setup to use wheels instead of installing from source. HUMAnN must be installed from source for it to also be able to install dependencies. To force pip to install HUMAnN from source, add one of the following options to your install command, `--no-use-wheel` or `--no-binary:all:`.
 
 ### **1.2 Installation**
 
@@ -128,7 +128,7 @@ HUMAnN can start from a few different types of input data each in a few differen
 
 - Quality-controlled shotgun sequencing reads
   - *This is the most common starting point*
-  - A metagenomes (DNA reads) or metatranscriptome (RNA reads)
+  - A metagenome (DNA reads) or metatranscriptome (RNA reads)
   - Formats: `fastq`, `fastq.gz`, `fasta`, or `fasta.gz`
 - Pre-computed mappings of reads to database sequences
   - Formats: `sam`, `bam`, or `blastm8`
@@ -187,15 +187,15 @@ demo_fastq/demo_pathabundance.tsv
 demo_fastq/demo_pathcoverage.tsv
 ```
 
-Note the three phases of HUMAnN2's tiered search in the above log: 1) identifying community species (with MetaPhlAn), 2) mapping reads to community pangenomes (with bowtie2), and 3) aligning unmapped reads to a protein database (with DIAMOND).
-
-(**Note:** The outputs in this tutorial were generated using `HUMAnN 3.0.0.alpha.1` with its corresponding demo databases. If you are running a different version of HUMAnN or are using a different set of databases, the outputs might differ.)
+Note the three phases of HUMAnN's tiered search in the above log: 1) identifying community species (with MetaPhlAn), 2) mapping reads to community pangenomes (with bowtie2), and 3) aligning unmapped reads to a protein database (with DIAMOND).
 
 ---
 - **Why is nucleotide-level search generally faster than translated search? What makes nucleotide-level search extra fast in HUMAnN?**
 ---
 
 ### **2.3 HUMAnN default outputs**
+
+(**Note:** The outputs in this tutorial were generated using `HUMAnN 3.0.0.alpha.1` with its corresponding demo databases. If you are running a different version of HUMAnN or are using a different set of databases, the outputs might differ.)
 
 When HUMAnN is run from any input type, three main output files will be created:
 
@@ -217,12 +217,15 @@ Let's inspect the contents of the individual files:
 
 #### **demo\_genefamilies.tsv**
 
-This file contains the abundances of each **gene family** in the communityin reads per kilobase (RPK) units. Each gene family's total abundance is broken down into the contributions from individual organisms when possible (delineated by the pipe character, e.g. `UniRef90_G1UL42|g__Bacteroides.s__Bacteroides_dorei`), or `unclassified` when mappings are only found using translated search (which is not organism-specific).
+This file contains the abundances of each **gene family** in the community in reads per kilobase (RPK) units. Each gene family's total abundance is broken down into the contributions from individual organisms when possible (delineated by the pipe character). For example:
 
-We refer to this format as "stratified output" and the individual per-organism and unclassified contributions are referred to as "stratifications". By default, gene families are identified by their unique UniRef90 identifiers (e.g. UniRef90_G1UL42 in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll see how to attach human-readable names to UniRef90 (and other) identifiers [in a subsequent section](#33-attaching-names-to-features).
+```
+UniRef90_G1UL42|g__Bacteroides.s__Bacteroides_dorei
+```
 
-Reads that map to gene families that lack UniRef90 identifiers are represented as `UniRef90_unknown` while unmapped reads are collected as `UNMAPPED`. The total coverage depth (RPK) of the sample is thus represented by summing either 1) `UNMAPPED`, `_unknown`, and all UniRef IDs prior to organism-specific decomposition, **or** 2) `UNMAPPED`, `_unknown|<organism>`, and all `UniRef|<organism>` IDs. The sum of either set of values can then be [normalized to CPMs (Copies Per Million) or relative
-abundances](#31-normalizing-rpks-to-relative-abundance). 
+Read mappings generated during (organism-agnostic) translated search are assigned to `unclassified`. We refer to this format as "stratified output" and the individual per-organism and unclassified contributions are referred to as "stratifications". By default, gene families are identified by their unique UniRef90 identifiers (e.g. `UniRef90_G1UL42` in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll see how to attach human-readable names to UniRef90 (and other) identifiers [in a subsequent section](#33-attaching-names-to-features).
+
+Reads that map to gene families that lack UniRef90 identifiers are represented as `UniRef90_unknown` while unmapped reads are collected as `UNMAPPED`. The total coverage depth (RPK) of the sample is thus represented by summing either 1) `UNMAPPED`, `UniRef90_unknown`, and all UniRef IDs prior to organism-specific decomposition, **or** 2) `UNMAPPED`, `UniRef90_unknown|<organism>`, and all other `UniRef_*|<organism>` IDs. The sum of either set of values can then be [normalized to CPMs (Copies Per Million) or relative abundances](#31-normalizing-rpks-to-relative-abundance). 
 
 To inspect the `demo_genefamilies.tsv` file, use:
 
@@ -515,12 +518,11 @@ $ grep -v "#" demo_fastq/demo_genefamilies-cpm.tsv | grep -v "|" | cut -f2 | pas
 ```
 
 > What is this command doing?
-> - `grep -v #`: excludes lines containing "#", in this case the file's header
-> - `grep -v "|"`: excludes lines containing "#", which mark stratified abundances
->   - `|`: is a special unix character used for piping (as seen in the above command), hence we protect it with quotes
-> - `cut -f1`: extracts the second column of the file containing the abundances
-> - `paste -s -d+ -`: converts a column of numbers to something resembling a summation, 1 + 2 + 3 etc.
-> - `bc`: sums the numbers
+> - `grep -v "#"`: excludes lines containing "#", in this case the file's header;
+> - `grep -v "|"`: excludes lines containing "|", which mark stratified abundances;
+> - `cut -f2`: extracts the second column of the file containing the abundances;
+> - `paste -s -d+ -`: converts the column of numbers to a summation (1 + 2 + 3 + ...);
+> - `bc`: sums the numbers.
 
 The final answer should be very close to 1 million (it may be slightly off due to rounding error). A small modification of the above command can be used to find the sum of the _stratified_ values (this sum will be < 1,000,000 unless you also account for the `UNMAPPED` value).
 
