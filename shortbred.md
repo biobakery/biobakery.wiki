@@ -56,7 +56,7 @@ which requires a license. Follow the commands in the instructions to
 install [bioBakery dependencies that require
 licences](https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-install-biobakery-dependencies).
 
-Install with Conda: `$ conda install -c biobakery shortbred` \* Before
+Install with Conda: `$ conda install -c biobakery shortbred` \**Note:** Before
 installing with conda update your channels so biobakery is at the top of
 the list.
 
