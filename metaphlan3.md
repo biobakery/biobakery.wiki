@@ -104,11 +104,6 @@ input files that have been subsampled for rapid analysis:
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
 
-If you're running this tutorial locally (your PC/laptop), click on the links to download
-each file. **NOTE** that if you are using the Google Chrome browser, it
-may automatically decompress (gunzip) the gzip-ed files. The files
-should download to your default `Downloads` folder location.
-
 
 -   Make a new folder in your current working directory :
 
@@ -117,11 +112,15 @@ should download to your default `Downloads` folder location.
 
         $ cd metaphlan_analysis
 
--   Copy files to this location from your Downloads folder:
+-   If you're running this tutorial locally (your PC/laptop), click on the links to download
+each file. **NOTE** that if you are using the Google Chrome browser, it
+may automatically decompress (gunzip) the gzip-ed files. The files
+should download to your default `Downloads` folder location.
+Copy files to this location from your Downloads folder:
 
         $ cp ~/Downloads/SRS*.fasta.gz .
 
-If you're running this tutorial on a server or cloud instance, you can
+-   If you're running this tutorial on a server or cloud instance, you can
 use the `curl` or `wget` programs to download each file directly into the folder you created. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
 type:
 
