@@ -461,14 +461,14 @@ The first few lines of the file will look like:
 Next generate the species only heatmap by running the following command:
 
 
-    $ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --ftop 25 --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 6 --slabel_size 6 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
+    $ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
 
-The command above includes options to select the top 25 features, use
-Bray-Curtis as the distance measure both between samples and between
-features (microbes), set the ratio between the width/height of cells to
-0.5, use a log scale for assigning heatmap colors, set the sample and
-feature label size to 6, set the max sample and feature label length to
-100, select the minimum value to display as 0.1, and select an image
+We have only 16 microbes in this demo file but typically, for ease of viewing one can show the top 25 species using the `--ftop 25` argument. This script uses
+Bray-Curtis as the distance measure both between samples (s) and between
+features (f) (microbes), sets the ratio between the width/height of cells to
+0.5, uses a log scale for assigning heatmap colors, sets the sample and
+feature label size to 10, sets the max sample and feature label length to
+100, selects the minimum value to display as 0.1, and selects an image
 resolution of 300 (in that order!).
 
 Open the resulting heatmap
@@ -480,7 +480,7 @@ If you're using a server with a graphical interface, you can open the
 file using a command like `see abundance_heatmap_species.png`). Using
 any of these methods, the results should look like:
 
-<img src = "https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_abundance_heatmap.png" width=350>
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_abundance_heatmap.png" width=450>
 
 Notice that due to the very large differences between body site
 communities in the human microbiome, we can still easily see
@@ -493,7 +493,5 @@ is subsampled to only 10,000 reads for efficiency).
     demonstration data?**
 -   **Under what circumstances is log-scaling the heatmap abundance
     colors good? When might it be bad (i.e. visually deceptive)?**
--   **Why do we show only the 25 most abundant features in this
-    example?**
 
 ------------------------------------------------------------------------
