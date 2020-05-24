@@ -423,14 +423,14 @@ providing the abundance table (
 [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt)
 ) created in prior tutorial steps: :
 
-    $ grep -E "(s__)|(^ID)" merged_abundance_table.txt | grep -v "t__" | sed 's/^.*s__//g' > merged_abundance_table_species.txt
+    $  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g' | cut -f1,3-8 | sed -e 's/clade_name/body_site/g' > merged_abundance_table_species.txt
 
-There are three parts to this command. The first grep searches the file
-for the regular expression `"(s__)|(^ID)"` which matches to those lines
-with species information and also to the header. The second grep does
-not print out any lines with strain information (labeled as `t__`). The
-sed removes the full taxonomy from each line so the first column only
-includes the species name.
+There are four parts to this command. The first grep searches the file
+for the regular expression `"s__|clade"` which matches to those lines
+with species information and also to the header which contains the names of the body sites. The
+`sed` removes the full taxonomy from each line so the first column only
+includes the species name. The `cut` gives us all columns except the NCBI Taxon ID (column 2) and the last `sed`
+helps us replace `clade_name` to `body_site`.
 
 The new abundance table
 ([merged\_abundance\_table\_species.txt](https://github.com/biobakery/biobakery/blob/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table_species.txt))
@@ -439,17 +439,16 @@ will contain only the species abundances with just the species names
 
 The first few lines of the file will look like: 
 
-    ID	SRS014459-Stool_profile	SRS014464-Anterior_nares_profile	SRS014470-Tongue_dorsum_profile	SRS014472-Buccal_mucosa_profile	SRS014476-Supragingival_plaque_profile	SRS014494-Posterior_fornix_profile
-    Actinomyces_graevenitzii	0.0	0.0	0.85102	0.0	0.0	0.0
-    Corynebacterium_matruchotii	0.0	0.0	0.0	0.0	58.21595	0.0
-    Corynebacterium_pseudodiphtheriticum	0.0	14.07759	0.0	0.0	0.0	0.0
-    Rothia_dentocariosa	0.0	0.0	0.0	0.0	32.10966	0.0
-    Bacteroides_cellulosilyticus	3.82206	0.0	0.0	0.0	0.0	0.0
-    Bacteroides_massiliensis	10.61295	0.0	0.0	0.0	0.0	0.0
-    Bacteroides_ovatus	4.08051	0.0	0.0	0.0	0.0	0.0
-    Bacteroides_stercoris	12.82765	0.0	0.0	0.0	0.0	0.0
-    Parabacteroides_distasonis	3.7393	0.0	0.0	0.0	0.0	0.0
-
+    body_site	SRS014494-Posterior_fornix_profile	SRS014476-Supragingival_plaque_profile	SRS014472-Buccal_mucosa_profile	SRS014470-Tongue_dorsum_profile	SRS014464-Anterior_nares_profile	SRS014459-Stool_profile
+    Corynebacterium_matruchotii	0	65.25681	0	0	0	0
+    Rothia_dentocariosa	0	34.743190000000006	0	0	0	0
+    Bacteroides_stercoris	0	0	0	0	0	31.62003
+    Prevotella_histicola	0	0	0	51.36481	0	0
+    Prevotella_pallens	0	0	0	5.10895	0	0
+    Gemella_haemolysans	0	0	19.17145	0	0	0
+    Dolosigranulum_pigrum	0	0	0	0	2.7635099999999997	0
+    Lactobacillus_crispatus	80.56118000000001	0	0	0	0	0
+    Lactobacillus_iners	19.43882	0	0	0	0	0
 ------------------------------------------------------------------------
 
 -   **Why is it useful to visualize (and particularly to cluster) only
