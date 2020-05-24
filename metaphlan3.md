@@ -324,8 +324,7 @@ Alternatively, if you are familiar with shell syntax, you can loop over all inpu
 Either way, you will now have a complete set of six profile output files
 and six intermediate mapping files. If you'd like to skip this step to
 speed things up, the 12 demo file outputs can be downloaded from the
-following links (click the link and then right-click on the preview page
-to select "Save as...", or copy the URL to download on a server).
+following links (right-click on the link and pick 'Save Link as ..' or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
 
 **Profile output files**
 
