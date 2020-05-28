@@ -1,4 +1,4 @@
-<h1><b>HUMAnN 3.0 Tutorial</b></h1>
+<h1>Welcome to the HUMAnN 3.0 tutorial</h1>
 
 Tutorials for previous versions of HUMAnN:
 
@@ -13,47 +13,47 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 ---
 
-<h2><b>Table of Contents</b></h2>
+<h2>Table of Contents</h2>
 
 <!-- TOC -->
 
-- [**1. Setup**](#1-setup)
-    - [**1.1 Requirements**](#11-requirements)
-    - [**1.2 Installation**](#12-installation)
-        - [**1.2.1 Install HUMAnN**](#121-install-humann)
-        - [**1.2.2 Install MetaPhlAn**](#122-install-metaphlan)
-- [**2. Metagenome functional profiling**](#2-metagenome-functional-profiling)
-    - [**2.1 HUMAnN input formats**](#21-humann-input-formats)
-    - [**2.2 Running HUMAnN: the basics**](#22-running-humann-the-basics)
-    - [**2.3 HUMAnN default outputs**](#23-humann-default-outputs)
-        - [**demo\_genefamilies.tsv**](#demo\_genefamiliestsv)
-        - [**demo\_pathabundance.tsv**](#demo\_pathabundancetsv)
-        - [**demo\_pathcoverage.tsv**](#demo\_pathcoveragetsv)
-    - [**2.4 Running HUMAnN: pre-mapped SAM/BAM input**](#24-running-humann-pre-mapped-sambam-input)
-    - [**2.5 Running HUMAnN: pre-computed protein blastx M8 input**](#25-running-humann-pre-computed-protein-blastx-m8-input)
-    - [**2.6 Running HUMAnN: skipping translated search**](#26-running-humann-skipping-translated-search)
-- [**3. Manipulating HUMAnN output tables**](#3-manipulating-humann-output-tables)
-    - [**3.1 Normalizing RPKs to relative abundance**](#31-normalizing-rpks-to-relative-abundance)
-    - [**3.2 Regrouping genes to other functional categories**](#32-regrouping-genes-to-other-functional-categories)
-    - [**3.3 Attaching names to features**](#33-attaching-names-to-features)
-- [**4. Advanced HUMAnN topics**](#4-advanced-humann-topics)
-    - [**4.1 HUMAnN intermediate files**](#41-humann-intermediate-files)
-    - [**4.2 HUMAnN for multiple samples**](#42-humann-for-multiple-samples)
-- [**5. Plotting stratified functions**](#5-plotting-stratified-functions)
+- [1. Setup](#1-setup)
+    - [1.1 Requirements](#11-requirements)
+    - [1.2 Installation](#12-installation)
+        - [1.2.1 Install HUMAnN](#121-install-humann)
+        - [1.2.2 Install MetaPhlAn](#122-install-metaphlan)
+- [2. Metagenome functional profiling](#2-metagenome-functional-profiling)
+    - [2.1 HUMAnN input formats](#21-humann-input-formats)
+    - [2.2 Running HUMAnN: the basics](#22-running-humann-the-basics)
+    - [2.3 HUMAnN default outputs](#23-humann-default-outputs)
+        - [demo\_genefamilies.tsv](#demo\_genefamiliestsv)
+        - [demo\_pathabundance.tsv](#demo\_pathabundancetsv)
+        - [demo\_pathcoverage.tsv](#demo\_pathcoveragetsv)
+    - [2.4 Running HUMAnN: pre-mapped SAM/BAM input](#24-running-humann-pre-mapped-sambam-input)
+    - [2.5 Running HUMAnN: pre-computed protein blastx M8 input](#25-running-humann-pre-computed-protein-blastx-m8-input)
+    - [2.6 Running HUMAnN: skipping translated search](#26-running-humann-skipping-translated-search)
+- [3. Manipulating HUMAnN output tables](#3-manipulating-humann-output-tables)
+    - [3.1 Normalizing RPKs to relative abundance](#31-normalizing-rpks-to-relative-abundance)
+    - [3.2 Regrouping genes to other functional categories](#32-regrouping-genes-to-other-functional-categories)
+    - [3.3 Attaching names to features](#33-attaching-names-to-features)
+- [4. Advanced HUMAnN topics](#4-advanced-humann-topics)
+    - [4.1 HUMAnN intermediate files](#41-humann-intermediate-files)
+    - [4.2 HUMAnN for multiple samples](#42-humann-for-multiple-samples)
+- [5. Plotting stratified functions](#5-plotting-stratified-functions)
 
 <!-- /TOC -->
 
 -----
 
-<h2><b>Overview</b></h2>
+<h2>Overview</h2>
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-workflow.png)
 
 -----
 
-## **1. Setup**
+## 1. Setup
 
-### **1.1 Requirements**
+### 1.1 Requirements
 
 - [Python](http://www.python.org) (>= 3.7)
 - [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan) (version >= 3.0)
@@ -63,11 +63,11 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 **NOTE:** Bowtie2, DIAMOND, and MinPath are automatically installed when installing HUMAnN. If these dependencies do not appear to be installed after installing HUMAnN with pip, it might be that your environment is setup to use wheels instead of installing from source. HUMAnN must be installed from source for it to also be able to install dependencies. To force pip to install HUMAnN from source, add one of the following options to your install command, `--no-use-wheel` or `--no-binary:all:`.
 
-### **1.2 Installation**
+### 1.2 Installation
 
 Please note, if you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install HUMAnN because the tool and its dependencies are already installed.
 
-#### **1.2.1 Install HUMAnN**
+#### 1.2.1 Install HUMAnN
 
 The easiest way to install HUMAnN is with [pip](https://pypi.python.org/pypi/pip), Conda, or Docker. For other options, please refer to the [HUMAnN User Manual](https://github.com/biobakery/humann).
 
@@ -109,13 +109,13 @@ test_calculate_percent_identity_multiple_M_cigar_fields (basic_tests_nucleotide_
 ...
 ```
 
-#### **1.2.2 Install MetaPhlAn**
+#### 1.2.2 Install MetaPhlAn
 
 HUMAnN provides organism-specific community functional profiles, and to do so it first detects the organisms present in a community using [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan). As MetaPhlAn is thus a prerequisite for running the HUMAnN software, please ensure that you've [installed MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan) before running HUMAnN. You can test if MetaPhlAn is available in your system path by executing `metaphlan --version`.
 
 ---
 
-## **2. Metagenome functional profiling**
+## 2. Metagenome functional profiling
 
 **A note on inspecting files from the command line:** During this tutorial you'll inspect many HUMAnN input and output files, many of which are tab-delimitted tables (TSV files). For simplicity the tutorial uses `less -S file.tsv` for this task. To match the more spreadsheet-like columns seen in the tutorial document, you would first use the `column` command, as in:
 
@@ -123,7 +123,7 @@ HUMAnN provides organism-specific community functional profiles, and to do so it
 column -t -s $'\t' file.tsv | less -S
 ```
 
-### **2.1 HUMAnN input formats**
+### 2.1 HUMAnN input formats
 
 HUMAnN can start from a few different types of input data each in a few different types of formats:
 
@@ -144,7 +144,7 @@ This tutorial will use demo input files distributed with the HUMAnN installation
 - [demo.sam](https://raw.githubusercontent.com/biobakery/humann/3.0.0-alpha-rename/examples/demo.sam)
 - [demo.m8](https://raw.githubusercontent.com/biobakery/humann/3.0.0-alpha-rename/examples/demo.m8)
 
-### **2.2 Running HUMAnN: the basics**
+### 2.2 Running HUMAnN: the basics
 
 A canonical HUMAnN run uses nucleotide mapping and translated search to provide organism-specific gene and pathway abundance profiles from a single metagenome. By default, gene families are annotated using [UniRef90](http://www.uniprot.org/help/uniref) definitions and pathways using [MetaCyc](http://metacyc.org/) definitions. From the `examples` folder (or the location where you saved `demo.fastq` above) execute the following:
 
@@ -194,7 +194,7 @@ Note the three phases of HUMAnN's tiered search in the above log: 1) identifying
 - **Why is nucleotide-level search generally faster than translated search? What makes nucleotide-level search extra fast in HUMAnN?**
 ---
 
-### **2.3 HUMAnN default outputs**
+### 2.3 HUMAnN default outputs
 
 (**Note:** The outputs in this tutorial were generated using `HUMAnN 3.0.0.alpha.1` with its corresponding demo databases. If you are running a different version of HUMAnN or are using a different set of databases, the outputs might differ.)
 
@@ -216,7 +216,7 @@ demo_fastq/demo_pathcoverage.tsv
 
 Let's inspect the contents of the individual files:
 
-#### **demo\_genefamilies.tsv**
+#### demo\_genefamilies.tsv
 
 This file contains the abundances of each **gene family** in the community in reads per kilobase (RPK) units. Each gene family's total abundance is broken down into the contributions from individual organisms when possible (delineated by the pipe character). For example:
 
@@ -278,7 +278,7 @@ UniRef90_W7DVV5|unclassified  21.2467233744
 - **HUMAnN can quantify protein families at 90 or 50% identity (via UniRef90 and UniRef50, respectively). What are the advantages of quantifying UniRef90 gene families? UniRef50 families?**
 ---
 
-#### **demo\_pathabundance.tsv**
+#### demo\_pathabundance.tsv
 
 This file lists the abundances of each **pathway** in the community, also in RPK units as described for gene families. For details on the calculation of pathway abundances from constituent gene family abundances, see [the HUMAnN User Manual](https://github.com/biobakery/humann). Like gene families, pathways are broken down into per-organism contributions when possible (again delineated by the `|` character), with the total read abundance consisting of pathways assigned to organisms, `UNMAPPED` reads, and `UNINTEGRATED` reads that are attributable to specific gene families (typically also within specific organisms), but for gene families that are not annotated to any pathway in the corresponding database (e.g. MetaCyc).
 
@@ -305,7 +305,7 @@ PWY490-3: nitrate reduction VI (assimilatory)                               21.5
 PWY490-3: nitrate reduction VI (assimilatory)|unclassified                  21.5241802375
 ```
 
-#### **demo\_pathcoverage.tsv**
+#### demo\_pathcoverage.tsv
 
 (**Note to instructors:** Pathway coverage output is being revised; you may skip reviewing it during tutorials pending these updates.)
 
@@ -313,7 +313,7 @@ PWY490-3: nitrate reduction VI (assimilatory)|unclassified                  21.5
 - **Unlike gene family abundance, stratified pathway abundance does not necessarily sum to yield the community total pathway abundance. Why not?** (Hint: HUMAnN estimates the number of *complete* pathways in the community or a given stratification.)
 ---
 
-### **2.4 Running HUMAnN: pre-mapped SAM/BAM input**
+### 2.4 Running HUMAnN: pre-mapped SAM/BAM input
 
 The raw results of mapping metagenome/metatranscriptome reads against a gene family nucleotide database can be saved as a SAM/BAM file and used to run HUMAnN after the mapping (e.g. `bowtie2`) step. The only requirement is that gene family names provided in such a file be annotated using either 1) identifiers compatible with HUMAnN's default mapping to UniRef, or 2) UniRef identifiers directly. Unmapped reads in such an input file are searched against a non-organism-specific protein database as are unmapped reads in a "full" HUMAnN run. Inspect the demo `sam` file:
 
@@ -378,7 +378,7 @@ Note the creation of the three expected output files.
 - **Gap filling allows us to quantify a pathway even when a small number of its reactions are conspicuously absent. What are some potential pros and cons of this approach in real data?**
 ---
 
-### **2.5 Running HUMAnN: pre-computed protein blastx M8 input**
+### 2.5 Running HUMAnN: pre-computed protein blastx M8 input
 
 HUMAnN typically searches metagenome/metatranscriptome reads against two databases: first a nucleotide database using rapid mapping, then a broader protein database using more computationally expensive translated search. One can execute HUMAnN using either search alone, however; using nucleotides only is more computationally efficient but less sensitive, and using translated search alone can emulate HUMAnN 1.0 output or be carried out even for very novel or unusual microbial communities (i.e. those with few reference genomes available).
 
@@ -427,7 +427,7 @@ Output files created:
 - **The BLAST m8 output fields allow us to compute the coverage of the database sequence by a single sequencing read (subject coverage) and the coverage of the read by the database sequence (query coverage). Why is subject coverage almost always smaller than query coverage?**
 ---
 
-### **2.6 Running HUMAnN: skipping translated search**
+### 2.6 Running HUMAnN: skipping translated search
 
 Conversely, to run HUMAnN without any translated protein search (i.e. using only rapid nucleotide mapping alone), one can provide the `--bypass-translated-search` flag. This applies to `FASTA`, `FASTQ`, `SAM/BAM`, or other raw nucleotide inputs:
 
@@ -478,12 +478,12 @@ $ cut -f1 demo_fastq/demo_genefamilies.tsv | tail -n +3 | grep -v "|" | sort -u 
 The resulting answering is 545 (unique gene families). The same command executed on the file `demo_fastq_fast/demo_genefamilies.tsv` yields 588 unique gene families. We infer that 588 - 545 = 43 additional gene families were uncovered using translated search. In general, any HUMAnN intermediate file can be saved and used to resume processing from an intermediate point in the analysis pipeline, and several steps including taxonomic pre-screening, nucleotide search, or amino acid search can be independently skipped. For more information, see [the relevant sections of the HUMAnN User Manual](https://github.com/biobakery/humann).
 
 ---
-- **Under what circumstances would skipping translated search be reasonable? Under what circumstances would skipping translated search be a bad idea?**
+- Under what circumstances would skipping translated search be reasonable? Under what circumstances would skipping translated search be a bad idea?
 ---
 
-## **3. Manipulating HUMAnN output tables**
+## 3. Manipulating HUMAnN output tables
 
-### **3.1 Normalizing RPKs to relative abundance**
+### 3.1 Normalizing RPKs to relative abundance
 
 To facilitate comparisons between samples with different sequencing depths, it is important to normalize HUMAnN's default RPK values prior to performing statistical analyses. Sum-normalization to relative abundance or "copies per million" (CPM) units are common approaches for this; these methods are implemented in the `humann_renorm_table` script (with special considerations for HUMAnN's output formats, e.g. feature stratification). Let's normalize our gene abundances to CPM units:
 
@@ -531,7 +531,7 @@ The final answer should be very close to 1 million (it may be slightly off due t
 - **HUMAnN natively normalizes gene family abundance by gene length. Why is this step important? (In other words, why are RPK units more interpretable than raw read counts?)**
 ---
 
-### **3.2 Regrouping genes to other functional categories**
+### 3.2 Regrouping genes to other functional categories
 
 HUMAnN's default "units" of microbial function are UniRef gene families (which we use internally to compute reaction abundances, and from there pathway abundances). However, starting from gene family abundance, it is possible to reconstruct the abundance of other functional categories in a microbiome using the `humann_regroup_table` script. Inspect the regrouping options using the `humann_regroup_table -h` command.
 
@@ -582,7 +582,7 @@ You could force the EC abundances themselves to sum to 1 million by running `hum
 - **When regrouping genes to ECs (or KOs or MetaCyc reactions), we sum over the gene sequences belonging to a particular group. Under what circumstance would it make sense to average over the members of a group rather than sum?** (Hint: the answer is related to the difference between the "is\_a" and "part\_of" relationships used in the Gene Ontology.)
 ---
 
-### **3.3 Attaching names to features**
+### 3.3 Attaching names to features
 
 So far we've been looking at a bunch of UniRef90 codes and EC codes. While HUMAnN is happy to work with these all day, it's typically helpful to attach some human-readable descriptions of these IDs to facilitate biological interpretation. This can be accomplished with the `humann_rename_table` script. Let's attach names to the EC table we generated above:
 
@@ -627,9 +627,9 @@ The regrouping and renaming options used above are limited for demo purposes. Ju
 - **From a statistical testing perspective, what could be an advantage of regrouping raw gene abundance to a smaller list of gene groups? Can you think of any other practical advantages?**
 ---
 
-## **4. Advanced HUMAnN topics**
+## 4. Advanced HUMAnN topics
 
-### **4.1 HUMAnN intermediate files**
+### 4.1 HUMAnN intermediate files
 
 It is in some cases useful to understand the collection of intermediate
 files generated by the individual steps of a typical HUMAnN run:
@@ -660,7 +660,7 @@ Which yields:
 
 These include `SAM` files containing the alignment of input reads against the default nucleotide database, which are first reduced by counting up and tabulating the hits to each annotated gene family. It can be useful to reprocess either the reads unaligned after nucleotide mapping (`bowtie2_unaligned.fa`) or, more likely, the reads still unaligned after amino acid search. Finally, the MetaPhlAn2 `bowtie2.txt` intermediate output is itself saved. For more information, see the [HUMAnN User Manual's output file section](https://github.com/biobakery/humann/).
 
-### **4.2 HUMAnN for multiple samples**
+### 4.2 HUMAnN for multiple samples
 
 It is typical to execute HUMAnN on multiple individual samples, then merge the resulting gene families or pathways into a single tab-delimited multi-sample table. When combining or comparing any HUMAnN output, it is critical to normalize the default RPK abundance units (which will be sensitive to the sequencing depth of each sample)
 into CPM units (which will not be).
@@ -723,7 +723,7 @@ For more information, see the [HUMAnN User Manual's description of a standard an
 - **When analyzing less-well-characterized metagenomes, we recommend using a UniRef50-based HUMAnN workflow rather than the default UniRef90-based workflow. Why might that be the case, and how would you expect mapping rates to over HUMAnN's search tiers to change in that context?**
 ---
 
-## **5. Plotting stratified functions**
+## 5. Plotting stratified functions
 
 For this section, we'll operate on a table of pathway abundances from \~400 samples from the Human Microbiome Project:
 
