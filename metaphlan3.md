@@ -497,3 +497,127 @@ is subsampled to only 10,000 reads for efficiency).
     colors good? When might it be bad (i.e. visually deceptive)?**
 
 ------------------------------------------------------------------------
+### **Create a cladogram with GraPhlAn**
+You can also visualize microbial abundances on a tree of life (also
+referred to as a phylogeny or cladogram) that captures their taxonomic
+(or phylogenetic) relatedness. Here, we'll use a tool called
+[GraPhlAn](http://huttenhower.sph.harvard.edu/graphlan) that can render
+trees and annotate them with microbial names or data such as abundances.
+The instructions here assume that you will run GraPhlAn from the command
+line, but if you'd like to use an online
+[Galaxy](https://galaxyproject.org) module instead, see the section on
+[GraPhlAn in
+Galaxy](https://github.com/biobakery/biobakery/wiki/graphlan#rst-header-graphlan-galaxy-module).
+For more information on this tool, refer to the [GraPhlAn
+tutorial](https://github.com/biobakery/biobakery/wiki/graphlan).
+**If you're using this tutorial from the** [bioBakery
+VM](https://github.com/biobakery/biobakery) **(locally or on the
+cloud), GraPhlAn is already installed!** Otherwise, you can install
+GraPhlAn and other bioBakery tools automatically with
+[Conda](https://docs.conda.io/en/latest/):
+
+    $ conda install -c biobakery graphlan
+
+This will install GraPhlAn and all of its dependencies.
+
+Alternatively, you can manually install GraPhlAn from source by
+[downloading
+GraPhlAn](https://github.com/biobakery/graphlan/archive/1.1.3.zip)
+and then install the GraPhlAn dependencies (numpy, pandas, biopython,
+scipy, and matplotlib).
+
+------------------------------------------------------------------------
+**Step 1:** Create the GraPhlAn input files
+
+GraPhlAn requires two inputs: (i) a tree structure to represent and (ii)
+graphical annotation options for the tree.
+
+Run the following command to generate the two input files for GraPhlAn
+(the tree and annotation files) providing the abundance table
+([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps.
+
+    $ export2graphlan.py --skip_rows 1,2 -i merged_abundance_table.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
+
+
+The command above has options to skip rows 1 and 2 (headers), select the top 100
+most abundance clades to highlight, set a minimum abundance threshold
+for clades to be annotated, extract a minimum of 10 biomarkers, select
+taxonomic levels 5 and 6 to be annotated within the tree, select
+taxonomic level 7 to be used in the external legend, and set the minimum
+size of clades annotated as biomarkers to 1. The output files created
+are `merged_abundance.tree.txt` and `merged_abundance.annot.txt`.
+
+------------------------------------------------------------------------
+
+-   **What are the contents and structure of the "tree" file?**
+-   **What are the contents and structure of the "annot" file?**
+
+------------------------------------------------------------------------
+**Step 2:** Create a cladogram
+
+Run the following commands to generate the cladogram providing the tree
+(
+[merged\_abundance.tree.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance.tree.txt)
+) and its annotation (
+[merged\_abundance.annot.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance.annot.txt)
+) files from the prior step :
+
+    $ graphlan_annotate.py --annot merged_abundance.annot.txt merged_abundance.tree.txt merged_abundance.xml
+    $ graphlan.py --dpi 300 merged_abundance.xml merged_abundance.png --external_legends
+
+The first command creates an xml file from the tree and annotation
+inputs. The second command creates the image, sets the image
+resolution to 300 and requests external legends.
+
+The first few lines of the xml file are: 
+
+    <phyloxml xmlns="http://www.phyloxml.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.phyloxml.org http://www.phyloxml.org/1.10/phyloxml.xsd">
+      <phylogeny rooted="true">
+        <clade>
+          <clade>
+            <name>k__Bacteria</name>
+            <branch_length>1.0</branch_length>
+            <property applies_to="clade" datatype="xsd:string" id_ref="clade_marker_size" ref="A:1">10.0</property>
+            <clade>
+
+The generated cladogram
+([merged\_abundance.png](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_main.png))
+is:
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_main.png"
+width=500>
+
+
+The annotation
+([merged\_abundance\_annot.png](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_annot.png)
+) should be:
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_annot.png"
+width=450>
+
+
+And the legend
+([merged\_abundance\_legend.png](https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_legend.png)
+) is:
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_GraPhlAn_legend.png"
+width=350>
+
+
+As above, if you generated these images on your local computer, open
+them by simply double clicking. If you're using a server with only a
+terminal interface, transfer the file locally first using a tool like
+`scp`. If you're using a server with a graphical interface, you can open
+the file using a command like `see merged_abundance.png`).
+
+------------------------------------------------------------------------
+
+-   **What is the PhyloXML format? Why might it be used in this
+    context?**
+-   **Why is it often particularly useful to plot circular, rather than
+    linear, cladograms?**
+-   **What other types of annotations might be useful on such a tree
+    (either different graphical formats, or different types of data to
+    take advantage of them)?**
+
+------------------------------------------------------------------------
