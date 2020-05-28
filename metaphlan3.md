@@ -31,6 +31,7 @@ Table of contents
   * [**Run multiple samples**](#run-multiple-samples)
 - [**Visualize results**](#visualize-results)
   * [**Create a heatmap with hclust2**](#create-a-heatmap-with-hclust2)
+  * [**Create a cladogram with GraPhlAn**](#create-a-cladogram-with-graphlan)
 
 ------------------------------------------------------------------------
 ## **Overview**
@@ -300,6 +301,7 @@ the `nproc` flag:
 
     $ metaphlan SRS014459-Stool.fasta.gz --input_type fasta --nproc 4 > SRS014459-Stool_profile.txt
 
+**Note:** `nproc` is used by bowtie2 which processes 10K reads per second per thread. Since we have a very small number of reads in this demo, the difference in speed up is negligible.
 
 
 ### **Run multiple samples**
