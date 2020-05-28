@@ -149,7 +149,7 @@ For the purpose of this tutorial, we will use the following inputs:
 -   Run the following command to plot the annotated tree in the form of
     a cladogram. :
 
-        $ graphlan.py hmp.annot.xml hmptree.png --dpi 150 --size 14
+        $ graphlan.py hmptree.annot.xml hmptree.png --dpi 150 --size 14
 
 The generated cladogram is shown below:
 
