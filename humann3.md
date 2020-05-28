@@ -1,5 +1,4 @@
-**HUMAnN 3.0 Tutorial**
-=======================
+<h1><b>HUMAnN 3.0 Tutorial</b></h1>
 
 Tutorials for previous versions of HUMAnN:
 
@@ -13,6 +12,8 @@ HUMAnN 3.0 can be installed 1) from [PyPI](https://pypi.python.org/pypi/humann),
 Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery.org/c/Microbial-community-profiling/HUMAnN) of the bioBakery Support Forum.
 
 ---
+
+<h2><b>Table of Contents</b></h2>
 
 <!-- TOC -->
 
@@ -44,7 +45,7 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 -----
 
-**Overview**
+<h2><b>Overview</b></h2>
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-workflow.png)
 
