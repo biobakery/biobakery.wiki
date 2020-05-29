@@ -286,7 +286,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln metadata.txt strainphlan_tree_1.png strainphlan_tree_2.png
+    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
