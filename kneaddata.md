@@ -3,21 +3,21 @@
 
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is a tool designed to perform quality control on metagenomic sequencing data, especially data from microbiome experiments. This tool aims to perform principled in silico separation of bacterial reads from these "contaminant" reads, be they from the host, from bacterial 16S sequences, or other user-defined sources.
 
-**[KneadData User Manual](https://github.com/biobakery/kneaddata) || [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8)**
+For more information, see [here](https://github.com/biobakery/kneaddata).
+
+Please direct your questions to [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8).
 
 
 ------------------------------------------------------------------------
 
-**Contents**
+Table of contents
 ============
-- [**KneadData Tutorial**](#kneaddata-tutorial)  
-- [**Contents**](#contents)  
 - [**Overview**](#overview)    
 - [**1. Install**](#1-install)  
-        * [Install with PyPi:](#install-with-pypi)  
-        * [Install with Conda:](#install-with-conda)  
-        * [Install with Docker:](#install-with-docker)  
-        * [Install from source:](#install-from-source)  
+        * [Install with PyPi](#install-with-pypi)  
+        * [Install with Conda](#install-with-conda)  
+        * [Install with Docker](#install-with-docker)  
+        * [Install from source](#install-from-source)  
 - [**2. Running KneadData**](#2-running-kneaddata)  
         * [Demo Run:](#demo-run)  
     + [Single End Reads (SE)](#single-end-reads-se)  
@@ -34,8 +34,8 @@
 
 **Overview**
 ============
-![image](https://huttenhower.sph.harvard.edu/wp-content/uploads/2020/05/Untitled-Diagram.png)
-
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/kneaddata-overview.png"
+width=600>
 ------------------------------------------------------------------------
 
 ## Important Options List ##
