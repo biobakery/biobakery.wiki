@@ -20,6 +20,7 @@ formatted like this:
 ------------------------------------------------------------------------------------
 
 Table of contents
+===================
 
 - [**Overview**](#overview)
 - [**Create taxonomic profiles**](#create-taxonomic-profiles)
