@@ -79,8 +79,8 @@ required. For this tutorial, we will be running the whole metagenome
 shotgun workflow. It requires the following software.
 
 1.  [Kneaddata](https://github.com/biobakery/kneaddata) (v0.6.1+)
-2.  [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn)
-3.  [HUMAnN2](https://github.com/biobakery/humann)
+2.  [MetaPhlAn](https://github.com/biobakery/MetaPhlAn)
+3.  [HUMAnN](https://github.com/biobakery/humann)
 4.  [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/)
 
 ### **1.2 Installation**
@@ -95,7 +95,7 @@ dependencies are already installed.**
 
 bioBakery workflows can be installed using
 [Conda](https://docs.conda.io/en/latest/). This will install almost all
-of the dependencies for all workflows (ie Kneaddata, MetaPhlan2, etc.)
+of the dependencies for all workflows (ie Kneaddata, MetaPhlan, etc.)
 excluding those dependencies that have licenses.
 
 To install with conda:
@@ -110,7 +110,7 @@ option is best if you are running in a computing environment where a
 container platform like [Docker](https://www.docker.com/) is installed
 or if you have the elevated permissions required to install Docker or a
 similar tool. The image will include all dependencies for all workflows
-(ie Kneaddata, MetaPhlan2, etc.) excluding those dependencies that have
+(ie Kneaddata, MetaPhlan, etc.) excluding those dependencies that have
 licenses.
 
 To install and run with Docker:
@@ -211,9 +211,9 @@ The sample names from the input files are used to differentiate tasks
 that are run for all samples along with their corresponding output
 files. For example, the sample name for input file
 `HD42R4_subsample.fastq.gz` is `HD42R4_subsample`. The name for the task
-to run MetaPhlAn2 on this input file is named
-`metaphlan2____HD42R4_subsample` and the output files generated from
-MetaPhlAn2 for this input file are named `HD42R4_subsample_bowtie2.sam`
+to run MetaPhlAn on this input file is named
+`metaphlan____HD42R4_subsample` and the output files generated from
+MetaPhlAn for this input file are named `HD42R4_subsample_bowtie2.sam`
 and `HD42R4_subsample_taxonomic_profile.tsv`.
 
 ### **2.2 Run the workflow**
@@ -284,63 +284,63 @@ will look something like the following:
     (Jul 18 13:53:26) [ 1/21 -   4.76%] **Ready    ** Task  3: kneaddata_read_count_table
     (Jul 18 13:53:26) [ 1/21 -   4.76%] **Started  ** Task  3: kneaddata_read_count_table
     (Jul 18 13:53:26) [ 2/21 -   9.52%] **Completed** Task  3: kneaddata_read_count_table
-    (Jul 18 13:53:26) [ 2/21 -   9.52%] **Ready    ** Task  4: metaphlan2____HD42R4_subsample
-    (Jul 18 13:53:26) [ 2/21 -   9.52%] **Started  ** Task  4: metaphlan2____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Completed** Task  4: metaphlan2____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Ready    ** Task  8: humann2____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Started  ** Task  8: humann2____HD42R4_subsample
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Completed** Task  8: humann2____HD42R4_subsample
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Ready    ** Task 10: humann2_count_alignments_species
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Started  ** Task 10: humann2_count_alignments_species
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Completed** Task 10: humann2_count_alignments_species
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Ready    ** Task 11: humann2_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Started  ** Task 11: humann2_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Completed** Task 11: humann2_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Ready    ** Task 16: humann2_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Started  ** Task 16: humann2_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Completed** Task 16: humann2_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Ready    ** Task 19: humann2_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Started  ** Task 19: humann2_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Completed** Task 19: humann2_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Ready    ** Task 22: humann2_count_features_ecs
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Started  ** Task 22: humann2_count_features_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Completed** Task 22: humann2_count_features_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Ready    ** Task 13: humann2_join_tables_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Started  ** Task 13: humann2_join_tables_ecs
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Completed** Task 13: humann2_join_tables_ecs
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Ready    ** Task 12: humann2_join_tables_genefamilies
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Started  ** Task 12: humann2_join_tables_genefamilies
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Completed** Task 12: humann2_join_tables_genefamilies
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Ready    ** Task 14: humann2_join_tables_pathabundance
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Started  ** Task 14: humann2_join_tables_pathabundance
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Completed** Task 14: humann2_join_tables_pathabundance
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Ready    ** Task 15: humann2_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Started  ** Task 15: humann2_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Completed** Task 15: humann2_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Ready    ** Task 18: humann2_join_tables_genes_relab
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Started  ** Task 18: humann2_join_tables_genes_relab
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Completed** Task 18: humann2_join_tables_genes_relab
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Ready    ** Task 21: humann2_count_features_genes
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Started  ** Task 21: humann2_count_features_genes
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Completed** Task 21: humann2_count_features_genes
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Ready    ** Task 17: humann2_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Started  ** Task 17: humann2_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Completed** Task 17: humann2_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Ready    ** Task 20: humann2_join_tables_pathways_relab
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Started  ** Task 20: humann2_join_tables_pathways_relab
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Completed** Task 20: humann2_join_tables_pathways_relab
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Ready    ** Task 23: humann2_count_features_pathways
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Started  ** Task 23: humann2_count_features_pathways
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Completed** Task 23: humann2_count_features_pathways
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Ready    ** Task 24: humann2_merge_feature_counts
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Started  ** Task 24: humann2_merge_feature_counts
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Completed** Task 24: humann2_merge_feature_counts
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Ready    ** Task  6: metaphlan2_join_taxonomic_profiles
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Started  ** Task  6: metaphlan2_join_taxonomic_profiles
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Completed** Task  6: metaphlan2_join_taxonomic_profiles
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Ready    ** Task  7: metaphlan2_count_species
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Started  ** Task  7: metaphlan2_count_species
-    (Jul 18 13:58:43) [21/21 - 100.00%] **Completed** Task  7: metaphlan2_count_species
+    (Jul 18 13:53:26) [ 2/21 -   9.52%] **Ready    ** Task  4: metaphlan____HD42R4_subsample
+    (Jul 18 13:53:26) [ 2/21 -   9.52%] **Started  ** Task  4: metaphlan____HD42R4_subsample
+    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Completed** Task  4: metaphlan____HD42R4_subsample
+    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Ready    ** Task  8: humann____HD42R4_subsample
+    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Started  ** Task  8: humann____HD42R4_subsample
+    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Completed** Task  8: humann____HD42R4_subsample
+    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Ready    ** Task 10: humann_count_alignments_species
+    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Started  ** Task 10: humann_count_alignments_species
+    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Completed** Task 10: humann_count_alignments_species
+    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Ready    ** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
+    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Started  ** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
+    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Completed** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
+    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Ready    ** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
+    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Started  ** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
+    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Completed** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
+    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Ready    ** Task 19: humann_join_tables_ecs_relab
+    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Started  ** Task 19: humann_join_tables_ecs_relab
+    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Completed** Task 19: humann_join_tables_ecs_relab
+    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Ready    ** Task 22: humann_count_features_ecs
+    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Started  ** Task 22: humann_count_features_ecs
+    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Completed** Task 22: humann_count_features_ecs
+    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Ready    ** Task 13: humann_join_tables_ecs
+    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Started  ** Task 13: humann_join_tables_ecs
+    (Jul 18 13:58:41) [10/21 -  47.62%] **Completed** Task 13: humann_join_tables_ecs
+    (Jul 18 13:58:41) [10/21 -  47.62%] **Ready    ** Task 12: humann_join_tables_genefamilies
+    (Jul 18 13:58:41) [10/21 -  47.62%] **Started  ** Task 12: humann_join_tables_genefamilies
+    (Jul 18 13:58:41) [11/21 -  52.38%] **Completed** Task 12: humann_join_tables_genefamilies
+    (Jul 18 13:58:41) [11/21 -  52.38%] **Ready    ** Task 14: humann_join_tables_pathabundance
+    (Jul 18 13:58:41) [11/21 -  52.38%] **Started  ** Task 14: humann_join_tables_pathabundance
+    (Jul 18 13:58:41) [12/21 -  57.14%] **Completed** Task 14: humann_join_tables_pathabundance
+    (Jul 18 13:58:41) [12/21 -  57.14%] **Ready    ** Task 15: humann_renorm_genes_relab____HD42R4_subsample
+    (Jul 18 13:58:41) [12/21 -  57.14%] **Started  ** Task 15: humann_renorm_genes_relab____HD42R4_subsample
+    (Jul 18 13:58:41) [13/21 -  61.90%] **Completed** Task 15: humann_renorm_genes_relab____HD42R4_subsample
+    (Jul 18 13:58:41) [13/21 -  61.90%] **Ready    ** Task 18: humann_join_tables_genes_relab
+    (Jul 18 13:58:41) [13/21 -  61.90%] **Started  ** Task 18: humann_join_tables_genes_relab
+    (Jul 18 13:58:42) [14/21 -  66.67%] **Completed** Task 18: humann_join_tables_genes_relab
+    (Jul 18 13:58:42) [14/21 -  66.67%] **Ready    ** Task 21: humann_count_features_genes
+    (Jul 18 13:58:42) [14/21 -  66.67%] **Started  ** Task 21: humann_count_features_genes
+    (Jul 18 13:58:42) [15/21 -  71.43%] **Completed** Task 21: humann_count_features_genes
+    (Jul 18 13:58:42) [15/21 -  71.43%] **Ready    ** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
+    (Jul 18 13:58:42) [15/21 -  71.43%] **Started  ** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
+    (Jul 18 13:58:42) [16/21 -  76.19%] **Completed** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
+    (Jul 18 13:58:42) [16/21 -  76.19%] **Ready    ** Task 20: humann_join_tables_pathways_relab
+    (Jul 18 13:58:42) [16/21 -  76.19%] **Started  ** Task 20: humann_join_tables_pathways_relab
+    (Jul 18 13:58:42) [17/21 -  80.95%] **Completed** Task 20: humann_join_tables_pathways_relab
+    (Jul 18 13:58:42) [17/21 -  80.95%] **Ready    ** Task 23: humann_count_features_pathways
+    (Jul 18 13:58:42) [17/21 -  80.95%] **Started  ** Task 23: humann_count_features_pathways
+    (Jul 18 13:58:42) [18/21 -  85.71%] **Completed** Task 23: humann_count_features_pathways
+    (Jul 18 13:58:42) [18/21 -  85.71%] **Ready    ** Task 24: humann_merge_feature_counts
+    (Jul 18 13:58:42) [18/21 -  85.71%] **Started  ** Task 24: humann_merge_feature_counts
+    (Jul 18 13:58:42) [19/21 -  90.48%] **Completed** Task 24: humann_merge_feature_counts
+    (Jul 18 13:58:42) [19/21 -  90.48%] **Ready    ** Task  6: metaphlan_join_taxonomic_profiles
+    (Jul 18 13:58:42) [19/21 -  90.48%] **Started  ** Task  6: metaphlan_join_taxonomic_profiles
+    (Jul 18 13:58:43) [20/21 -  95.24%] **Completed** Task  6: metaphlan_join_taxonomic_profiles
+    (Jul 18 13:58:43) [20/21 -  95.24%] **Ready    ** Task  7: metaphlan_count_species
+    (Jul 18 13:58:43) [20/21 -  95.24%] **Started  ** Task  7: metaphlan_count_species
+    (Jul 18 13:58:43) [21/21 - 100.00%] **Completed** Task  7: metaphlan_count_species
     Run Finished
 
 The output contains the following information.
@@ -357,7 +357,7 @@ The output contains the following information.
     run locally. Tasks that are completed have finished executing.
 -   Column 4: `Task  6` : This is the task number associated with the
     status.
--   Column 5: `metaphlan2_join_taxonomic_profiles` : This is the name of
+-   Column 5: `metaphlan_join_taxonomic_profiles` : This is the name of
     the task. Tasks that are specific to a sample will include the
     sample name at the end of the task name.
 
@@ -386,8 +386,8 @@ sub-folders along with the workflow log.
 
     $ ls output_data/
     anadama.log
-    humann2
-    metaphlan2
+    humann
+    metaphlan
     kneaddata
     strainphlan
 
@@ -429,65 +429,65 @@ each input file.
 
 #### **2.3.2 Taxonomic profiling data**
 
-[MetaPhlAn2](http://huttenhower.sph.harvard.edu/metaphlan2) is used for
-taxonomic profiling. For more information on MetaPhlAn2, see the
-[MetaPhlAn2 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan2).
+[MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan3) is used for
+taxonomic profiling. For more information on MetaPhlAn, see the
+[MetaPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan3).
 
-The `metaphlan2/main` folder contains all of the main outputs from
-running MetaPhlAn2 on all samples. The files named
+The `metaphlan/main` folder contains all of the main outputs from
+running MetaPhlAn on all samples. The files named
 `sample_name_taxonomic_profile.tsv` contain the taxonomic profile for
 each sample while the files named `sample_name_bowtie2.sam` contain the
-alignments of the reads for a specific sample to the MetaPhlAn2 marker
+alignments of the reads for a specific sample to the MetaPhlAn marker
 database. The taxonomic profiles are used for the functional profiling
 steps while the marker alignments are used for the strain profiling
 steps. For more information on the core output files, see the
-[MetaPhlAn2 user manual](https://github.com/biobakery/MetaPhlAn).
+[MetaPhlAn user manual](https://github.com/biobakery/MetaPhlAn).
 
-    $ ls output_data/metaphlan2/main/
+    $ ls output_data/metaphlan/main/
     HD42R4_subsample_bowtie2.sam
     HD42R4_subsample_taxonomic_profile.tsv
     HD48R4_subsample_bowtie2.sam
     HD48R4_subsample_taxonomic_profile.tsv
     ... ( a set of two files will be included in this folder for each input file )
 
-The `metaphlan2/merged` folder contains a file of the merged taxonomic
+The `metaphlan/merged` folder contains a file of the merged taxonomic
 profiles for all samples. It also contains a file of the total number of
 species identified for each sample.
 
 #### **2.3.3 Functional profiling data**
 
-[HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) is used for
-functional profiling. For more information on HUMAnN2, see the [HUMANn2
-user manual](http://github.com/biobakery/humann) or the [HUMAnN2
-tutorial](https://github.com/biobakery/biobakery/wiki/humann2).
+[HUMAnN](http://huttenhower.sph.harvard.edu/humann3) is used for
+functional profiling. For more information on HUMAnN, see the [HUMANn
+user manual](http://github.com/biobakery/humann) or the [HUMAnN
+tutorial](https://github.com/biobakery/biobakery/wiki/humann3).
 
-The `humann2/main` folder contains all of the output files from running
-the core HUMAnN2 software. Each input file will generate a file of gene
+The `humann/main` folder contains all of the output files from running
+the core HUMAnN software. Each input file will generate a file of gene
 family and pathway abundances, pathway coverage, a log, and a folder of
-intermediate output files. For details on each of the main HUMAnN2
-output files, see the [HUMAnN2 user manual section on output
+intermediate output files. For details on each of the main HUMAnN
+output files, see the [HUMAnN user manual section on output
 files](https://github.com/biobakery/humann#output-files).
 
-    $ ls output_data/humann2/main/
+    $ ls output_data/humann/main/
     HD42R4_subsample_genefamilies.tsv
-    HD42R4_subsample_humann2_temp
+    HD42R4_subsample_humann_temp
     HD42R4_subsample.log
     HD42R4_subsample_pathabundance.tsv
     HD42R4_subsample_pathcoverage.tsv
     HD48R4_subsample_genefamilies.tsv
-    HD48R4_subsample_humann2_temp
+    HD48R4_subsample_humann_temp
     HD48R4_subsample.log
     HD48R4_subsample_pathabundance.tsv
     HD48R4_subsample_pathcoverage.tsv
     ... ( a set of four files and a folder will be included in this folder for each input file )
 
-The `humann2/merged` folder contains the gene families, ecs, and
+The `humann/merged` folder contains the gene families, ecs, and
 pathways files for all samples merged into a single file. The data sets
 normalized to relative abundance (relab) are included in this folder.
 The files for each individual sample are located in the
-`humann2/regrouped` and `humann2/relab` folders.
+`humann/regrouped` and `humann/relab` folders.
 
-    $ ls output_data/humann2/merged/
+    $ ls output_data/humann/merged/
     ecs_relab.tsv
     ecs.tsv
     genefamilies_relab.tsv
@@ -495,7 +495,7 @@ The files for each individual sample are located in the
     pathabundance_relab.tsv
     pathabundance.tsv
 
-The `humann2/counts` folder contains feature counts of gene families,
+The `humann/counts` folder contains feature counts of gene families,
 ecs, and pathways for all samples. It also contains a file of total
 species identified after filtering and total reads aligning (for
 nucleotide and translated search) for each sample.
@@ -504,11 +504,11 @@ nucleotide and translated search) for each sample.
 
 [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/) is
 used for strain profiling. For more information on StrainPhlAn, see the
-[StrainPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan1).
+[StrainPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan3).
 
 The `strainphlan` folder contains all of the core outputs from running
 the StrainPhlAn software. For more information on the core output files,
-see the [StrainPhlAn user manual](https://github.com/biobakery/MetaPhlAn).
+see the [StrainPhlAn user manual](https://github.com/biobakery/MetaPhlAn/wiki/StrainPhlAn-3.0).
 By default, at most ten species identified in the set of samples are
 profiled. The `RAxML` files contain the trees generated for each
 species. If the markers are not present in sufficient quantities for
