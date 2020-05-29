@@ -38,114 +38,20 @@
 
 ------------------------------------------------------------------------
 
-## Complete Option List ##
+## Important Options List ##
 
-All options can be accessed with `$ kneaddata --help`.
+To view all options, use `$ kneaddata --help`.
 
 ```
-usage: kneaddata [-h] [--version] [-v] -i INPUT -o OUTPUT_DIR
-                 [-db REFERENCE_DB] [--bypass-trim]
-                 [--output-prefix OUTPUT_PREFIX] [-t <1>] [-p <1>]
-                 [-q {phred33,phred64}] [--run-bmtagger] [--run-trf]
-                 [--run-fastqc-start] [--run-fastqc-end] [--store-temp-output]
-                 [--cat-final-output]
-                 [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [--log LOG]
+usage: kneaddata  -i INPUT -o OUTPUT_DIR
+                 [-db REFERENCE_DB] 
+                 [--output-prefix OUTPUT_PREFIX] 
+                 [--run-fastqc-start] [--run-fastqc-end]
                  [--trimmomatic TRIMMOMATIC_PATH] [--max-memory MAX_MEMORY]
                  [--trimmomatic-options TRIMMOMATIC_OPTIONS]
                  [--bowtie2 BOWTIE2_PATH] [--bowtie2-options BOWTIE2_OPTIONS]
-                 [--bmtagger BMTAGGER_PATH] [--trf TRF_PATH] [--match MATCH]
-                 [--mismatch MISMATCH] [--delta DELTA] [--pm PM] [--pi PI]
-                 [--minscore MINSCORE] [--maxperiod MAXPERIOD]
+                 [--trf TRF_PATH] [--match MATCH]
                  [--fastqc FASTQC_PATH]
-
-KneadData
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -v, --verbose         additional output is printed
-
-global options:
-  --version             show program's version number and exit
-  -i INPUT, --input INPUT
-                        input FASTQ file (add a second argument instance to run with paired input files)
-  -o OUTPUT_DIR, --output OUTPUT_DIR
-                        directory to write output files
-  -db REFERENCE_DB, --reference-db REFERENCE_DB
-                        location of reference database (additional arguments add databases)
-  --bypass-trim         bypass the trim step
-  --output-prefix OUTPUT_PREFIX
-                        prefix for all output files
-                        [ DEFAULT : $SAMPLE_kneaddata ]
-  -t <1>, --threads <1>
-                        number of threads
-                        [ Default : 1 ]
-  -p <1>, --processes <1>
-                        number of processes
-                        [ Default : 1 ]
-  -q {phred33,phred64}, --quality-scores {phred33,phred64}
-                        quality scores
-                        [ DEFAULT : phred33 ]
-  --run-bmtagger        run BMTagger instead of Bowtie2 to identify contaminant reads
-  --run-trf             run TRF to remove tandem repeats
-  --run-fastqc-start    run fastqc at the beginning of the workflow
-  --run-fastqc-end      run fastqc at the end of the workflow
-  --store-temp-output   store temp output files
-                        [ DEFAULT : temp output files are removed ]
-  --cat-final-output    concatenate all final output files
-                        [ DEFAULT : final output is not concatenated ]
-  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}
-                        level of log messages
-                        [ DEFAULT : DEBUG ]
-  --log LOG             log file
-                        [ DEFAULT : $OUTPUT_DIR/$SAMPLE_kneaddata.log ]
-
-trimmomatic arguments:
-  --trimmomatic TRIMMOMATIC_PATH
-                        path to trimmomatic
-                        [ DEFAULT : $PATH ]
-  --max-memory MAX_MEMORY
-                        max amount of memory
-                        [ DEFAULT : 500m ]
-  --trimmomatic-options TRIMMOMATIC_OPTIONS
-                        options for trimmomatic
-                        [ DEFAULT : SLIDINGWINDOW:4:20 MINLEN:50 ]
-                        MINLEN is set to 50 percent of total input read length
-
-bowtie2 arguments:
-  --bowtie2 BOWTIE2_PATH
-                        path to bowtie2
-                        [ DEFAULT : $PATH ]
-  --bowtie2-options BOWTIE2_OPTIONS
-                        options for bowtie2
-                        [ DEFAULT : --very-sensitive ]
-
-bmtagger arguments:
-  --bmtagger BMTAGGER_PATH
-                        path to BMTagger
-                        [ DEFAULT : $PATH ]
-
-trf arguments:
-  --trf TRF_PATH        path to TRF
-                        [ DEFAULT : $PATH ]
-  --match MATCH         matching weight
-                        [ DEFAULT : 2 ]
-  --mismatch MISMATCH   mismatching penalty
-                        [ DEFAULT : 7 ]
-  --delta DELTA         indel penalty
-                        [ DEFAULT : 7 ]
-  --pm PM               match probability
-                        [ DEFAULT : 80 ]
-  --pi PI               indel probability
-                        [ DEFAULT : 10 ]
-  --minscore MINSCORE   minimum alignment score to report
-                        [ DEFAULT : 50 ]
-  --maxperiod MAXPERIOD
-                        maximum period size to report
-                        [ DEFAULT : 500 ]
-
-fastqc arguments:
-  --fastqc FASTQC_PATH  path to fastqc
-                        [ DEFAULT : $PATH ]
 ```
 
 **1. Install**
