@@ -352,7 +352,7 @@ create a single tab-delimited table from these files:
 
     $ merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
 
--   [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt)
+-   [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
 
 The resulting table can be opened in Excel, any gene expression analysis
 program, `less` (example below), or visualized graphically as per
@@ -423,7 +423,7 @@ scipy, and matplotlib).
 
 Run the following command to create a species only abundance table,
 providing the abundance table (
-[merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan2/output/merged_abundance_table.txt)
+[merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
 ) created in prior tutorial steps: :
 
     $  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g' | cut -f1,3-8 | sed -e 's/clade_name/body_site/g' > merged_abundance_table_species.txt
