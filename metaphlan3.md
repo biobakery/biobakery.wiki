@@ -535,9 +535,10 @@ graphical annotation options for the tree.
 
 Run the following command to generate the two input files for GraPhlAn
 (the tree and annotation files) providing the abundance table
-([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps.
+([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps reformatted to remove the NCBI taxon id in the second column.
 
-    $ export2graphlan.py --skip_rows 1,2 -i merged_abundance_table.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
+    $ cut -f1,3- merged_abundance_table.txt > merged_abundance_table_reformatted.txt
+    $ export2graphlan.py --skip_rows 1,2 -i merged_abundance_table_reformatted.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
 
 
 The command above has options to skip rows 1 and 2 (headers), select the top 100
