@@ -337,7 +337,7 @@ bowtie2 arguments:
 ```
 You may change these using the `--bowtie2-options="<parameter-new value>"` flag. For example: 
 ```
-$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputBowtie2 --reference-db demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
+$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputBowtie2 --reference-db input/demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
 ```
 The full list and description of BowTie2 parameters is given in the [BowTie2 Manual](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml).
 
