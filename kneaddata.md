@@ -136,7 +136,7 @@ Use `ls` to check if `input.zip` is present in the working directory.
 
 **Step 2: Unzip the folder and list its contents** 
 ```
-$ unzip input.zip command
+$ unzip input.zip
 $ ls input
 ```
 You should see
