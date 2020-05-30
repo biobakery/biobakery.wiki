@@ -31,3 +31,4 @@
   - [bioBakery: Basic Usage](https://github.com/biobakery/biobakery/wiki/biobakery_basic)
   - [bioBakery: Advanced configuration](https://github.com/biobakery/biobakery/wiki/biobakery_advanced)
   - [bioBakery: Internal documentation](https://github.com/biobakery/biobakery/wiki/biobakery_internal)
+-[Metagenomic Visualizations](https://github.com/biobakery/biobakery/wiki/Metagenomic-Visualizations)
