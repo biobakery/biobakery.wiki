@@ -146,7 +146,7 @@ the command below to generate the marker files in your current working
 directory:
 
     $ mkdir consensus_markers
-    $ sample2markers.py -i sams/*.sam.bz2 -o consensus_markers
+    $ sample2markers.py -i sams_simpified/*.sam.bz2 -o consensus_markers --nproc 4
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
@@ -173,7 +173,7 @@ which can be downloaded
     $ mkdir clade_markers
     $ mkdir output
     $ extract_markers.py -c s__Eubacterium_rectale -o clade_markers
-    $ strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna.bz2 -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode accurate
+    $ strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna -o output -n 8 -c s__Eubacterium_rectale --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna). 
 
