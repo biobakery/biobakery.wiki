@@ -118,7 +118,6 @@ Open a new terminal and type:
 ```
 $ cd Desktop
 $ mkdir kneaddata_analysis
-$ cd kneaddata_analysis
 ```
  
 **Step 2: Downloading demo input files** 
@@ -210,7 +209,7 @@ The input file contained `16902 raw reads` of which 355 were removed post-trimmi
 It is a good idea to take a look at the QC scores for reads before and after clean-up i.e. trimming. In general, this practice informs us of the quality of our sequences, how much data we may stand to lose, and how to proceed with downstream analyses. We will use FastQC for this. You can follow the steps below to download and install this software.
 
 **Downloading FastQC**
-- Please click on the [link here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip) to get the command line compatible FastQC tool for your. 
+- Please click on the [link here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip) to get the command line compatible FastQC tool. 
 
 **Installing FastQC**
 - Unzip the downloaded **fastqc_v0.11.9.zip** using `unzip fastqc_v0.11.9.zip`
@@ -227,7 +226,7 @@ It is a good idea to take a look at the QC scores for reads before and after cle
 ```
 
 **Output**
-- The results are at `kneaddataOutputFastQC > fastqc`. There are 2 `.xml` files. One for the raw:`SE_extra_fastqc.html` and another for the processed `SE_extra_kneaddata_fastqc.html` reads. We can open these files with the browser. You will see that there is a significant difference in the quality of reads before and after trimming.
+- The results are at `kneaddataOutputFastQC/fastqc`. There are 2 `.html` files. One for the raw:`SE_extra_fastqc.html` and another for the processed `SE_extra_kneaddata_fastqc.html` reads. We can open these files with the browser. You will see that there is a significant difference in the quality of reads before and after trimming.
 
 **Before:**
 
@@ -355,7 +354,7 @@ By default, this will create the same four files as when running with Bowtie2. T
 
 **Paired end with BMTagger example:** 
 ```
-$ kneaddata --input input/seq1.fastq --input intput/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
+$ kneaddata --input input/seq1.fastq --input input/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
 ```
 
 Full list and description of BMTagger parameters can be found on the [BMTagger website](https://www.westgrid.ca/support/software/bmtagger).
@@ -442,7 +441,7 @@ Full list and description of TRF parameters can be found in the [TRF Manual](htt
 Example:
 
 ``` 
-  kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores {phred64}
+  kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores phred64
 ```
 
 - **Threads and Processes:** 
@@ -451,7 +450,7 @@ Example:
 Example: 
 
 ``` 
-kneaddata --input input/demo.fastq --reference-db input/demo_db --output kneaddataOutput --threads 4 --processes 4}
+kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --threads 4 --processes 4
 ```
 
 ---
