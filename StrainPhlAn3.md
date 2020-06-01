@@ -146,7 +146,7 @@ the command below to generate the marker files in your current working
 directory:
 
     $ mkdir consensus_markers
-    $ sample2markers.py -i sams_simpified/*.sam.bz2 -o consensus_markers --nproc 4
+    $ sample2markers.py -i sams_simplified/*.sam.bz2 -o consensus_markers --nproc 4
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
