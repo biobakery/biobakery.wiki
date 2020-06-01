@@ -256,7 +256,7 @@ First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata metadata.txt
+    $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
 
@@ -286,7 +286,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
+    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
@@ -346,7 +346,7 @@ between a given pair of samples.
 Now run the following command to generate an ordination plot from the
 distance matrix: :
 
-    $ strainphlan_ordination.R strainphlan3_concatenated.distmat metadata.txt strainphlan_ordination.png
+    $ strainphlan_ordination.R strainphlan3_concatenated.distmat ../metadata.txt strainphlan_ordination.png
 
 The plot created will look like that below:
 
