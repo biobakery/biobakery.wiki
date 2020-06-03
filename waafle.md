@@ -283,7 +283,7 @@ In the workflow above, we used `waafle_genecaller` to identify potential coding 
 Run prodigal on the input contigs to produce an alternate GFF file:
 
 ```
-$ ./prodigal.linux \
+$ prodigal.linux \
 	-i input/demo_contigs.fna \
 	-f gff \
 	-o demo_contigs.prodigal.gff
