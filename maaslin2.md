@@ -168,7 +168,7 @@ example, character strings:
 ```
 circle = cake
 ```
-Does it run succesfully? What is the problem?
+Does it run successfully? What is the problem?
 
 ### 1.3 R Functions
 
@@ -247,7 +247,7 @@ for the function `t.test`.
 #### (Optional) writing your own functions
 
 The functions we used so far are built-in. Just like variables, we can also
-create our own functions, by involking the `function` keyword.
+create our own functions, by invoking the `function` keyword.
 
 ```
 > area_circle = function(r) {
@@ -279,7 +279,7 @@ mean of samples collected by two separate researchers.
   * If the first researcher collected a lot more samples than the second one,
   which way is better?
   * If the first researcher collected a lot more samples than the second one,
-  but their experimetal protocal is flawed, leading to overestimation of 
+  but their experimental protocol is flawed, leading to overestimation of 
   measurements, which way is better?
 
 ## 2. Installing MaAsLin2
@@ -332,6 +332,23 @@ This is a place holder right now.
 
 ### 3.1 MaAsLin2 Input
 
+**Set up**
+
+Launch RStudio and in the R script window:
+
+```
+rm(list=ls())
+getwd()
+setwd("~/Desktop")
+dir.create("R_Maaslin_tutorial") # Create a new directory
+setwd("R_Maaslin_tutorial") # Change the current working directory 
+getwd() #check if directory has been successfully changed
+
+#Load MaAsLin2 package into the R environment
+library(Maaslin2)
+?Maaslin2
+```
+
 MaAsLin2 requires two input files, one for taxonomic or functional feature 
 abundances, and one for sample metadata.
 
@@ -339,7 +356,7 @@ abundances, and one for sample metadata.
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
     * The transpose of this format is also okay.
-    * Possible features in this file include taxonomy or genes.
+    * Possible features in this file include microbes, genes, pathways, etc.
 2. Metadata file
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
@@ -371,29 +388,8 @@ species abundances for all samples.
 as columns. It is a subset of the metadata file so that it just includes some of 
 the fields.
 
-### 3.2 Running MaAsLin2
 
-The following command runs MaAsLin2 on the HMP2 data, running a multivariable
-regression model to test for the association between microbial species abundance 
-versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
-(`fixed_effects = c("diagnosis", "dysbiosis")`). Output are generated in a 
-folder called `demo_output` under my home directory (`output = "~/demo_output"`).
-
-```
-library(Maaslin2) ## This loads MaAsLin2 into your R environment
-fit_data = Maaslin2(
-    input_data = input_data, 
-    input_metadata = input_metadata, 
-    output = "~/demo_output", 
-    fixed_effects = c("diagnosis", "dysbiosis"))
-```
-
-#### Providing data frames as input
-
-If you are familiar with the data frame class in R, you can also provide data 
-frames for `input_data` and `input_metadata` for MaAsLin2, instead of 
-file names. One potential benefit of this approach is that it allows you to 
-easily manipulate these input data within the R enviroment.
+**Saving inputs as data frames**
 
 ```
 df_input_data = read.table(file = input_data, header = TRUE, sep = "\t",
@@ -404,10 +400,34 @@ df_input_metadata = read.table(file = input_metadata, header = TRUE, sep = "\t",
                                 row.names = 1,
                                 stringsAsFactors = FALSE)
 df_input_metadata[1:5, ]
+```
+
+### 3.2 Running MaAsLin2
+The following command runs MaAsLin2 on the HMP2 data, running a multivariable
+regression model to test for the association between microbial species abundance 
+versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
+(`fixed_effects = c("diagnosis", "dysbiosis")`). Output are generated in a 
+folder called `demo_output` under the current working directory (`output = "demo_output"`).
+
+```
+fit_data = Maaslin2(
+    input_data = input_data, 
+    input_metadata = input_metadata, 
+    output = "demo_output", 
+    fixed_effects = c("diagnosis", "dysbiosis"))
+```
+
+#### Providing data frames as input
+If you are familiar with the data frame class in R, you can also provide data 
+frames for `input_data` and `input_metadata` for MaAsLin2, instead of 
+file names. One potential benefit of this approach is that it allows you to 
+easily manipulate these input data within the R environment.
+
+```
 fit_data2 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output2", 
+    output = "demo_output2", 
     fixed_effects = c("diagnosis", "dysbiosis"))
 ```
 
@@ -496,7 +516,7 @@ df_input_metadata$diagnosis_modified[df_input_metadata$diagnosis_modified == "no
 fit_data3 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output3", 
+    output = "demo_output3", 
     fixed_effects = c("diagnosis_modified", "dysbiosis"))
 ```
 
@@ -509,7 +529,7 @@ df_input_metadata$diagnosis_modified = factor(df_input_metadata$diagnosis,
 fit_data4 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output4", 
+    output = "demo_output4", 
     fixed_effects = c("diagnosis_modified", "dysbiosis"))
 ```
 
@@ -531,7 +551,7 @@ df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis_modified == "UC") 
 fit_data5 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output5", 
+    output = "demo_output5", 
     fixed_effects = c("diagnosis_modified", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"))
 ```
 
@@ -551,7 +571,7 @@ subject as its random effect grouping variable:
 fit_data6 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output6", 
+    output = "demo_output6", 
     fixed_effects = c("diagnosis_modified", "dysbiosis"),
     random_effects = c("subject"))
 ```
@@ -620,7 +640,7 @@ Putting these arguments together, we can run MaAsLin2 (and it'll go even faster!
 fit_data7 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "~/demo_output7", 
+    output = "demo_output7", 
     fixed_effects = c("diagnosis_modified", "dysbiosis"),
     random_effects = c("subject"),
     min_prevalence = 0.1,
