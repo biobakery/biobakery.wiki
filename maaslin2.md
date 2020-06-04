@@ -564,7 +564,7 @@ belonging to the same group MaAsLin2 provides a simple interface for this
 through the parameter `random_effects`, where the user can specify the grouping
 variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html) instead. For
 example, we note that HMP2 is a longitudinal design where the same subject 
-(column `subject`) can have multiple samples. We thus aski MaAsLin2 to use
+(column `subject`) can have multiple samples. We thus ask MaAsLin2 to use
 subject as its random effect grouping variable:
 
 ```
