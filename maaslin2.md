@@ -509,8 +509,8 @@ the reference, the first way of setting reference levels is by prefixing the
 desired reference category with strings such as `"a_"`:
 
 ```
-df_input_metadata$diagnosis_modified = df_input_metadata$diagnosis 
 unique(df_input_metadata$diagnosis)
+df_input_metadata$diagnosis_modified = df_input_metadata$diagnosis 
 df_input_metadata$diagnosis_modified[df_input_metadata$diagnosis_modified == "nonIBD"] =
   "a_nonIBD"
 fit_data3 = Maaslin2(
