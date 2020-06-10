@@ -52,8 +52,8 @@ images](https://github.com/biobakery/biobakery/wiki/biobakery_advanced#rst-heade
 ------------
 
 The biobakery tool suite is available pre-installed on a Google Cloud
-image (Ubuntu 16.04 plus miniconda) from the bucket:
-`biobakery_bucket/biobakery_image_v1.6.tar.gz`. For more information see
+image (Ubuntu 18.04) from the bucket:
+`biobakery_bucket/biobakery_image_v1.7.tar.gz`. For more information see
 the section on [bioBakery in Google
 Cloud](https://github.com/biobakery/biobakery/wiki/biobakery_basic#rst-header-biobakery-in-google-cloud).
 
