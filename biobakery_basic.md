@@ -235,7 +235,7 @@ Calculator](https://cloud.google.com/products/calculator).
         i.  Name: `image-biobakery`
         ii. Source: `Cloud Storage file`
         iii. Cloud Storage file:
-            `biobakery_bucket/biobakery_image_v1.6.tar.gz`
+            `biobakery_bucket/biobakery_image_v1.7.tar.gz`
 2.  Create your own bioBakery instance
     a.  From the left-hand menu select `Compute Engine -> VM Instances`
     b.  From the VM Instances page, select `Create Instance`
