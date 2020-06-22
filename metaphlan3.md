@@ -518,12 +518,13 @@ GraPhlAn and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/):
 
     $ conda install -c biobakery graphlan
+    $ conda install -b bioconda export2graphlan
 
-This will install GraPhlAn and all of its dependencies.
+This will install GraPhlAn, export2graphlan, and all of its dependencies.
 
-Alternatively, you can manually install GraPhlAn from source by
+Alternatively, you can manually install them from source by
 [downloading
-GraPhlAn](https://github.com/biobakery/graphlan/archive/1.1.3.zip)
+GraPhlAn](https://github.com/biobakery/graphlan/archive/1.1.3.zip) and [downloading export2graphlan](https://github.com/SegataLab/export2graphlan/archive/0.22.zip)
 and then install the GraPhlAn dependencies (numpy, pandas, biopython,
 scipy, and matplotlib).
 
