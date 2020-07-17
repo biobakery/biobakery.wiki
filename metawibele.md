@@ -1,6 +1,6 @@
 <h1>Welcome to the MetaWIBELE tutorial</h1>
 
-**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a computational pipeline that identifies novel bioactive microbial gene products from metagenomes and finds new immunomodulatory gene families, especially targeting secreted/extracellular proteins to enrich for likely host interactors. The prioritized list of gene products can be further used for downstream experimental validation. MetaWIBELE is available as a module of bioBakery [bioBakery repository](https://github.com/biobakery).
+**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify uncharacterized microbial community gene products with potential bioactivity. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and phenotypic population statistics to target candidate bioactives linked to phenotypes such as IBD. MetaWIBELE is available as module of bioBakery [bioBakery repository](https://github.com/biobakery).
 
 
 **For additional information, read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)
@@ -63,7 +63,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 
 ### 1.1 Requirements
 
-1. [Python](https://www.python.org/) (version >= 3.7)
+1. [Python](https://www.python.org/) (version >= 3.7, required pandas,scipy packages)
 2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.7.4-devel)
 3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7)
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.5)
@@ -263,12 +263,12 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 A canonical MetaWIBELE run uses gene catalogs to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene catalogs and sample metadata information above) execute the following:
 
 
-`$ metawibele characterize --input examples/input/ --output $OUTPUT_DIR --local-jobs 4`
+`$ metawibele characterize --output output/ --local-jobs 4 --bypass-psortb`
 
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replaces $INPUT with the path to the folder containing your gene catalogs input files and $OUTPUT with the path to the folder to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
+* In the command replaces `output/` with the path to the folder to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
 
@@ -312,19 +312,19 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 Four main output subfolder including main outputs of each step will be created:
 
 ```
-$OUTPUT_DIR/clustering
-$OUTPUT_DIR/global_homology_annotation
-$OUTPUT_DIR/domain_motif_annotation
-$OUTPUT_DIR/abundance_annotation
+output/characterization/clustering
+output/characterization/global_homology_annotation
+output/characterization/domain_motif_annotation
+output/characterization/abundance_annotation
 ```
 
 These are the main finalized characterization output files:
 
 ```
-$OUTPUT_DIR/characterization/demo_proteinfamilies_annotation.tsv
-$OUTPUT_DIR/characterization/demo_proteinfamilies_annotation.attribute.tsv
-$OUTPUT_DIR/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
-$OUTPUT_DIR/characterization/demo_proteinfamilies_relab.tsv
+output/characterization/characterization/demo_proteinfamilies_annotation.tsv
+output/characterization/characterization/demo_proteinfamilies_annotation.attribute.tsv
+output/characterization/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
+output/characterization/characterization/demo_proteinfamilies_relab.tsv
 ```
 
 Let's inspect the contents of the individual subfolder for each annotation step:
@@ -438,7 +438,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 
 After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization to identify important proteins.
 
-* anntation file produced by MetaWIBELE-characterize workflow:$OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.tsv
+* anntation file produced by MetaWIBELE-characterize workflow: $OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.tsv
 * attribute file produced by MetaWIBELE-characterize workflow: $OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.attribute.tsv
 	 
 
@@ -448,7 +448,7 @@ A canonical MetaWIBELE run will prioritize protein families using unsupervised a
 
 From the working directory where you executed MetaWIBELE-characterize module execute the following:
 
-`$ metawibele prioritize --input $OUTPUT_DIR/characterization/ --output $OUTPUT\_DIR/ --local-jobs 4`
+`$ metawibele prioritize --input output/characterization/ --output output/ --local-jobs 4`
 
 **Note:**
 
@@ -491,9 +491,9 @@ Run Finished
 Three main output subfolder including main outputs will be created:
 
 ```
-$OUTPUT_DIR/prioritization/demo_unsupervised_prioritization.rank.table.tsv
-$OUTPUT_DIR/prioritization/demo_supervised_prioritization.rank.table.tsv
-$OUTPUT_DIR/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
+output/prioritization/demo_unsupervised_prioritization.rank.table.tsv
+output/prioritization/demo_supervised_prioritization.rank.table.tsv
+output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 ```
 
 #### demo\_unsupervised\_prioritization.rank.table.tsv
@@ -579,7 +579,7 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 ### 4.2 Running MetaWIBELE utility: preprocessing module
 A utility workflow in MetaWIBELE package for preprocessing metagenomes reads, used for (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalogs construction and (iv) gene abundance estimation.
 
-`$ metawibele preprocess --input examples/raw_reads/ --output preprocessing/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
+`$ metawibele preprocess --input demo_data/input/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
 
 **Note:**
 
@@ -610,8 +610,8 @@ This command yields:
 Two main output files used for MetaWIBELE:
 
 ```
-preprocessing/demo_genecatalogs.centroid.faa
-preprocessing/demo_genecatalogs_counts.all.tsv
+output/preprocess/demo_genecatalogs.centroid.faa
+output/preprocess/demo_genecatalogs_counts.all.tsv
 
 ```
 
@@ -619,26 +619,26 @@ preprocessing/demo_genecatalogs_counts.all.tsv
 
 1. assembly results
 	
-	* `preprocessing/assembly/demo_contig_sequence.fasta`: contig sequences
-	* The assembly outputs for each of sample are in `$OUTPUT_DIR/assembly/` folder.
+	* `output/preprocess/assembly/demo_contig_sequence.fasta`: contig sequences
+	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
 
 2. gene-calling results
 	
-	* `preprocessing/demo_gene_info.tsv`: all gene calls information
-	* `preprocessing/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
-	* `preprocessing/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length.
-	* `preprocessing/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length.
-	* `preprocessing/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length.
-	* The gene-calling outputs from prodigal are in `preprocessing/gene_calls` folder. 
-	* The gene-annotation outputs from prokka are in `preprocessing/gene_annotation` folder.
+	* `output/preprocess/demo_gene_info.tsv`: all gene calls information
+	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
+	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length.
+	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length.
+	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length.
+	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
+	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
 	
 3. gene catalogs
 	
-	* `preprocessing/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
-	* `preprocessing/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
-	* `preprocessing/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene catalogs.
-	* `preprocessing/demo_genecatalogs_counts.all.tsv`: reads counts of gene catalogs across samples.
-	* All mapping outputs for each sample are in `preprocessing/mapping` folder. 
+	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
+	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
+	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene catalogs.
+	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene catalogs across samples.
+	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
 
 
 ---
@@ -695,7 +695,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --output $OUTPUT\_DIR/`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --output $OUTPUT_DIR/`
 * Output file name: $OUTPUT_DIR/prioritization demo_prioritized.selected.tsv
 * This file is the results of supervised filtering of protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
@@ -745,7 +745,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --output $OUTPUT\_DIR/`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --output $OUTPUT_DIR/`
 * Provide your own vignette function file for filtering specific functions.
 * Output file name: $OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv
 * This file is the result of supervised filtering of protein families based on pilin related functions.
