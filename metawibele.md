@@ -32,10 +32,10 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
         - [3.3.3 domain-motif annotations](#333-domain-motif-annotations)
         - [3.3.4 abundance annotations](#334-abundance-annotations)
         - [3.3.5 finalized annotations](#335-finalized-annotations)
-        	- [demo\_proteinfamilies\_annotation.tsv](#demo_proteinfamilies_annotation.tsv)
-        	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo_proteinfamilies_annotationattribute.tsv)
-        	- [demo\_proteinfamilies\_annotation.MSPminer\_taxonomy.tsv](#demo_proteinfamilies_annotation.MSPminer_taxonomy.tsv)
-        	- [demo\_proteinfamilies\_relab.tsv](#demo_proteinfamilies_relab.tsv)
+        	- [demo\_proteinfamilies\_annotation.tsv](#demo\_proteinfamilies\_annotation.tsv)
+        	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo\_proteinfamilies\_annotation.attribute.tsv)
+        	- [demo\_proteinfamilies\_annotation.MSPminer\_taxonomy.tsv](#demo\_proteinfamilies\_annotation.MSPminer_taxonomy.tsv)
+        	- [demo\_proteinfamilies\_relab.tsv](#demo\_proteinfamilies\_relab.tsv)
 - [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
     - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
     - [4.2 Running MetaWIBELE: prioritization module](#42-running-metawibele-prioritization-module)
@@ -432,7 +432,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 
 #### 3.3.5 finalized annotations
 
-#####demo\_proteinfamilies\_annotation.tsv
+##### demo\_proteinfamilies\_annotation.tsv
 		
 ```
 	familyID    annotation  feature category    method  AID
@@ -452,7 +452,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 * The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with host phenotypes, etc.
 			
 
-#####demo\_proteinfamilies\_annotation.attribute.tsv
+##### demo\_proteinfamilies\_annotation.attribute.tsv
 	
 ```
 	TID AID key value
@@ -476,7 +476,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 * Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `$BASENAME_proteinfamilies_annotation.tsv` with `$BASENAME_proteinfamilies_annotation.attribute.tsv`.
 	
 	
-#####demo\_proteinfamilies\_annotation.taxonomy.tsv
+##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 	
 ```
 	familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   organism    UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage
@@ -492,7 +492,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 * `$BASENAME_proteinfamilies_annotation.MSPminer_taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
 	
 	
-#####demo\_proteinfamilies\_relab.tsv
+##### demo\_proteinfamilies\_relab.tsv
 
 ```
 	ID      CSM5FZ3N_P      CSM5FZ3R_P      CSM5FZ3T_P      CSM5FZ3V_P      CSM5FZ3X_P      CSM5FZ3Z_P      CSM5FZ42_P      CSM5F
