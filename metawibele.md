@@ -1,6 +1,6 @@
 <h1>Welcome to the MetaWIBELE tutorial</h1>
 
-**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify uncharacterized microbial community gene products with potential bioactivity. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and phenotypic population statistics to target candidate bioactives linked to phenotypes such as IBD. MetaWIBELE is available as module of bioBakery [bioBakery repository](https://github.com/biobakery).
+**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify uncharacterized microbial community gene products with potential bioactivity. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and phenotypic population statistics to target candidate bioactives linked to phenotypes such as IBD. MetaWIBELE is available as a module of bioBakery [bioBakery repository](https://github.com/biobakery).
 
 
 **For additional information, read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)
@@ -19,36 +19,35 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
         - [1.2.1 Download MetaWIBELE](#121-download-metawibele)
         - [1.2.2 Install MetaWIBELE](#122-install-metawibele)
         - [1.2.3 Download dependent databases](#123-download-dependent-databases)
-- [2. Characterizing assembled metagenomic genes](#2-characterizing-assembled-metagenomic-genes)
-    - [2.1 MetaWIBELE-characterize input files](#21-metawibele-characterize-input-files)
-    - [2.2 Running MetaWIBELE: characterization module](#22-running-metawibele-characterization-module)
-    - [2.3 MetaWIBELE characterization outputs](#23-metawibele-characterization-outputs)
-        - [2.3.1 protein families](#231-protein-families)
-        - [2.3.2 global-homology based annotations](#232-global-homology-based-annotations)
-        - [2.3.3 domain-motif annotations](#233-domain-motif-annotations)
-        - [2.3.4 abundance annotations](#234-abundance-annotations)
-        - [2.3.5 finalized annotations](#235-finalized-annotations)
+- [2. MetaWIBELE utility: preprocessing metagenomic sequencing reads](#2-metawibele-utility-preprocessing-metagenomic-sequencing-reads)
+    - [2.1 MetaWIBELE-preprocess input files](#21-metawibele-preprocess-input-files)
+    - [2.2 Running MetaWIBELE utility: preprocessing module](#22-running-metawibele-utility-preprocessing-module)
+    - [2.3 Preprocessing outputs](#23-preprocessing-outputs)
+- [3. Characterizing assembled metagenomic genes](#3-characterizing-assembled-metagenomic-genes)
+    - [3.1 MetaWIBELE-characterize input files](#31-metawibele-characterize-input-files)
+    - [3.2 Running MetaWIBELE: characterization module](#32-running-metawibele-characterization-module)
+    - [3.3 MetaWIBELE characterization outputs](#33-metawibele-characterization-outputs)
+        - [3.3.1 protein families](#331-protein-families)
+        - [3.3.2 global-homology based annotations](#332-global-homology-based-annotations)
+        - [3.3.3 domain-motif annotations](#333-domain-motif-annotations)
+        - [3.3.4 abundance annotations](#334-abundance-annotations)
+        - [3.3.5 finalized annotations](#335-finalized-annotations)
         	- [demo\_proteinfamilies\_annotation.tsv](#demo_proteinfamilies\_annotationtsv)
         	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo\_proteinfamilies\_annotationattributetsv)
         	- [demo\_proteinfamilies\_annotation.MSPminer\_taxonomy.tsv](#demo\_proteinfamilies\_annotationMSPminer\_taxonomytsv)
         	- [demo\_proteinfamilies\_relab.tsv](#demo\_proteinfamilies\_relabtsv)
-- [3. Prioritizing metagenomic protein families](#3-prioritizing-metagenomic-protein-families)
-    - [3.1 MetaWIBELE-prioritize input files](#31-metawibele-prioritize-input-files)
-    - [3.2 Running MetaWIBELE: prioritization module](#32-running-metawibele-prioritization-module)
-    - [3.3 MetaWIBELE prioritization outputs](#33-metawibele-prioritization-outputs)
+- [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
+    - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
+    - [4.2 Running MetaWIBELE: prioritization module](#42-running-metawibele-prioritization-module)
+    - [4.3 MetaWIBELE prioritization outputs](#43-metawibele-prioritization-outputs)
         - [demo\_unsupervised\_prioritization.rank.tsv](#demo\_unsupervised\_prioritizationranktsv)
         - [demo\_supervised\_prioritization.rank.tsv](#demo\_supervised\_prioritizationranktsv)
         - [demo\_supervised\_prioritization.rank.selected.tsv](#demo\_supervised\_prioritizationrankselectedtsv)
-
-- [4. MetaWIBELE utility: preprocessing metagenomic sequencing reads](#4-metawibele-utility-preprocessing-metagenomic-sequencing-reads)
-    - [4.1 MetaWIBELE-preprocess input files](#41-metawibele-preprocess-input-files)
-    - [4.2 Running MetaWIBELE utility: preprocessing module](#42-running-metawibele-utility-preprocessing-module)
-    - [4.3 Preprocessing outputs](#43-preprocessing-outputs)
 - [5. Advanced MetaWIBELE topics](#5-advanced-metawibele-topics)
     - [5.1 MetaWIBELE supervised prioritization with binary filtering](#51-metawibele-supervised-prioritization-with-binary-filtering)
     - [5.2 Building dependent databases](#52-building-dependent-databases)
 		- [5.2.1 create local uniref databases](#521-create-local-uniref-databases)
-		- [5.2.2 create local domain databases](#521-create-local-domain-databases)
+		- [5.2.2 create local domain databases](#522-create-local-domain-databases)
 <!-- /TOC -->
 
 -----
@@ -153,6 +152,16 @@ Option 2: Development Version
 		output_dir =
 		``` 
 
+		* Specify the path of uniref databases:
+	
+		```
+		[database]
+		# The absolute path of uniref databases folder.
+		uniref_db = 
+		# The domain databases used by MetaWIBELE. [data_path] provide the absolute path of the domain databases folder; [none] use the dedault domain databases installed in the metawibele package [ Default: none ]
+		domain_db = none 
+		```
+
 		* Specify applied computational resources:
 
 		```
@@ -163,16 +172,6 @@ Option 2: Development Version
 		memory = 20000
 		# The amount of time (in minute) that you will be using for your job [ Default: 60 ]
 		time = 60
-		```
-	
-		* Specify the path of uniref databases:
-	
-		```
-		[database]
-		# The absolute path of uniref databases folder.
-		uniref_db = 
-		# The domain databases used by MetaWIBELE. [data_path] provide the absolute path of the domain databases folder; [none] use the dedault domain databases installed in the metawibele package [ Default: none ]
-		domain_db = none 
 		```
 
 		* Specify parameter settings for annotations
@@ -188,13 +187,13 @@ Option 2: Development Version
 
 		[interproscan]
 		# The appls used by interroiscan: [appls] comma separated list of analyses, [ Choices: CDD,COILS,Gene3D,HAMAP,MobiDBLite,PANTHER,Pfam,PIRSF,PRINTS,ProDom,PROSITEPATTERNS,PROSITEPROFILES,SFLD,SMART,SUPERFAMILY,TIGRFAM,Phobius,SignalP,TMHMM ]; [none] use all all analyses for running [ Default: Pfam,Phobius,SignalP,TMHMM ]
-		interproscan_appl = "Pfam,Phobius,SignalP,TMHMM"
+		interproscan_appl = "Pfam,SignalP,TMHMM"
 		# The number of spliting files which can be annotated in parallel 	[ Default: 1 ]
 		split_number = 1
 	
 		[maaslin2]
-		# The absolute path of Maaslin2 executable file, e.g. /my/path/Maaslin2/R/Maaslin2.R
-		maaslin2_cmmd =
+		# The absolute path of Maaslin2 executable file, e.g. /my/path/Maaslin2/R/Maaslin2.R [ Default: Maaslin2.R ]
+		maaslin2_cmmd = Maaslin2.R
 		# The minimum abundance for each feature [ Default: 0 ]  
 		min_abundance = 0 
 		# The minimum percent of samples for which a feature is detected at minimum abundance [ Default: 0.1 ]
@@ -229,18 +228,102 @@ Option 2: Development Version
 		tshld_qvalue = 0.05
 		# The statistic used as effect size [ Choices: coef, mean(log) ]. [coef] represents the coefficient from the model; [mean(log)] represents the difference of mean values between case and control conditions. [  Default: mean(log) ]
 		effect_size = mean(log)
-		# The main phenotype metadata used for prioritization, e.g. metadata1
-		phenotype = 
+		# The main phenotype metadata used for prioritization, e.g. metadata1. [ Default: none ]: skip the association with environmental/phenotypic parameters
+		phenotype = none
 		# Case and control metadata pairs for phenotype metadata variables; use semicolon to seperate variables, e.g. "metadata1:case_status1|control_status1;metadata2:case_status2|control_status2,case_status3|control_status2". [Default: none] where metadata values for the main phenotype will be sorted based on alphabet order and the value with the smallest alphabet order will be treated as control status.
 		case_control_status = none
 		```
 
 ---
 
-## 2. Characterizing assembled metagenomic genes
+## 2. MetaWIBELE utility: preprocessing metagenomic sequencing reads
+
+### 2.1 MetaWIBELE-preprocess input files
+MetaWIBELE provides utilities to build gene catalogs by starting with QC'ed shotgun sequencing reads.
+
+This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
-### 2.1 MetaWIBELE-characterize input files
+- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R1.fastq.gz)
+- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R2.fastq.gz)
+- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R1.fastq.gz)
+- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R2.fastq.gz)
+
+
+### 2.2 Running MetaWIBELE utility: preprocessing module
+A utility workflow in MetaWIBELE package for preprocessing metagenomes reads, used for (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalogs construction and (iv) gene abundance estimation.
+
+`$ metawibele preprocess --input demo_data/input/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
+
+**Note:**
+
+* QC'ed shotgun sequencing metagenome file (fastq, fastq.gz, fasta, or fasta.gz format)
+* See the section on parallelization options to optimize the workflow run based on your computing resources. 
+* The workflow runs with the default settings for all main tool subtasks. If you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting, you can change the parameter settings.
+* For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
+
+
+This command yields:
+
+```
+(Jun 20 12:51:22) [ 0/36 -   0.00%] **Started  ** Task  0: demo_MSM5LLDA__megahit
+(Jun 20 12:51:33) [ 4/36 -  11.11%] **Started  ** Task  7: ln__demo_MSM5LLDA.contigs.fa
+(Jun 20 12:51:33) [ 5/36 -  13.89%] **Started  ** Task  9: format_contig_table
+(Jun 20 12:51:38) [14/36 -  38.89%] **Started  ** Task 28: ln__demo_MSM79HEY.ffn
+(Jun 20 12:51:39) [18/36 -  50.00%] **Started  ** Task 25: ln__demo_MSM5LLDA.ffn
+(Jun 20 12:51:40) [24/36 -  66.67%] **Started  ** Task 39: extract_complete_ORF_seq
+(Jun 20 12:51:43) [28/36 -  77.78%] **Started  ** Task 44: extract_non_redundance_seq
+(Jun 20 12:51:46) [32/36 -  88.89%] **Started  ** Task 51: ln__demo_MSM5LLDA.sort.bed
+```
+
+
+### 2.3 Preprocessing outputs
+
+**Main output files**
+
+Two main output files used for MetaWIBELE:
+
+```
+output/preprocess/demo_genecatalogs.centroid.faa
+output/preprocess/demo_genecatalogs_counts.all.tsv
+
+```
+
+**Intermediate files** 
+
+1. assembly results
+	
+	* `output/preprocess/assembly/demo_contig_sequence.fasta`: contig sequences
+	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
+
+2. gene-calling results
+	
+	* `output/preprocess/demo_gene_info.tsv`: all gene calls information
+	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
+	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length.
+	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length.
+	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length.
+	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
+	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
+	
+3. gene catalogs
+	
+	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
+	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
+	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene catalogs.
+	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene catalogs across samples.
+	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
+
+
+---
+- **Questions**
+---
+
+
+## 3. Characterizing assembled metagenomic genes
+
+
+### 3.1 MetaWIBELE-characterize input files
 MetaWIBELE can start with gene catalogs with protein sequences and reads counts inforamtion:
 
 	
@@ -258,7 +341,7 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 - [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
 
 
-### 2.2 Running MetaWIBELE: characterization module
+### 3.2 Running MetaWIBELE: characterization module
 
 A canonical MetaWIBELE run uses gene catalogs to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene catalogs and sample metadata information above) execute the following:
 
@@ -307,7 +390,7 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 ---
 
 
-### 2.3 MetaWIBELE characterization outputs
+### 3.3 MetaWIBELE characterization outputs
 
 Four main output subfolder including main outputs of each step will be created:
 
@@ -329,25 +412,25 @@ output/characterization/characterization/demo_proteinfamilies_relab.tsv
 
 Let's inspect the contents of the individual subfolder for each annotation step:
 
-#### 2.3.1 protein families
+#### 3.3.1 protein families
 
 This folder contains the outputs by clustering proteins into **proteins family** by using the same criteria for building UniRef90 clusters.
 
 
-#### 2.3.2 global-homology based annotations
+#### 3.3.2 global-homology based annotations
 
 This folder contains the outputs by querying each sequence in protein families against the UniRef90 database by performing a protein-level search
 
 
-#### 2.3.3 domain-motif annotations
+#### 3.3.3 domain-motif annotations
 This folder contains the outputs by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
 
 
-#### 2.3.4 abundance annotations
+#### 3.3.4 abundance annotations
 This folder contains the outputs by implementing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with host phenotypes based on differential abundance. 
 
 
-#### 2.3.5 finalized annotations
+#### 3.3.5 finalized annotations
 
 #####demo\_proteinfamilies\_annotation.tsv
 		
@@ -431,10 +514,9 @@ This folder contains the outputs by implementing a non-homology based strategy c
 ---
 
 
+## 4. Prioritizing metagenomic protein families
 
-## 3. Prioritizing metagenomic protein families
-
-### 3.1 MetaWIBELE-prioritize input files
+### 4.1 MetaWIBELE-prioritize input files
 
 After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization to identify important proteins.
 
@@ -442,7 +524,7 @@ After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization
 * attribute file produced by MetaWIBELE-characterize workflow: $OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.attribute.tsv
 	 
 
-### 3.2 Running MetaWIBELE: prioritization module
+### 4.2 Running MetaWIBELE: prioritization module
 
 A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranking based on ecological properties (abundance and prevalence) and/or associations with phenotypes (q-value and effect size), 2) prioritizing based on specific interested functions by binary filtering.
 
@@ -486,7 +568,7 @@ Run Finished
 ---
 
 
-### 3.3 MetaWIBELE prioritization outputs
+### 4.3 MetaWIBELE prioritization outputs
 
 Three main output subfolder including main outputs will be created:
 
@@ -561,89 +643,6 @@ TID familyID    evidence    value   rank    description note
 - **Question?**
 ---
 
-
-## 4. MetaWIBELE utility: preprocessing metagenomic sequencing reads
-
-### 4.1 MetaWIBELE-preprocess input files
-MetaWIBELE provides utilities to build gene catalogs by starting with QC'ed shotgun sequencing reads.
-
-This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
-
-
-- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R1.fastq.gz)
-- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R2.fastq.gz)
-- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R1.fastq.gz)
-- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R2.fastq.gz)
-
-
-### 4.2 Running MetaWIBELE utility: preprocessing module
-A utility workflow in MetaWIBELE package for preprocessing metagenomes reads, used for (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalogs construction and (iv) gene abundance estimation.
-
-`$ metawibele preprocess --input demo_data/input/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
-
-**Note:**
-
-* QC'ed shotgun sequencing metagenome file (fastq, fastq.gz, fasta, or fasta.gz format)
-* See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings for all main tool subtasks. If you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting, you can change the parameter settings.
-* For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
-
-
-This command yields:
-
-```
-(Jun 20 12:51:22) [ 0/36 -   0.00%] **Started  ** Task  0: demo_MSM5LLDA__megahit
-(Jun 20 12:51:33) [ 4/36 -  11.11%] **Started  ** Task  7: ln__demo_MSM5LLDA.contigs.fa
-(Jun 20 12:51:33) [ 5/36 -  13.89%] **Started  ** Task  9: format_contig_table
-(Jun 20 12:51:38) [14/36 -  38.89%] **Started  ** Task 28: ln__demo_MSM79HEY.ffn
-(Jun 20 12:51:39) [18/36 -  50.00%] **Started  ** Task 25: ln__demo_MSM5LLDA.ffn
-(Jun 20 12:51:40) [24/36 -  66.67%] **Started  ** Task 39: extract_complete_ORF_seq
-(Jun 20 12:51:43) [28/36 -  77.78%] **Started  ** Task 44: extract_non_redundance_seq
-(Jun 20 12:51:46) [32/36 -  88.89%] **Started  ** Task 51: ln__demo_MSM5LLDA.sort.bed
-```
-
-
-### 4.3 Preprocessing outputs
-
-**Main output files**
-
-Two main output files used for MetaWIBELE:
-
-```
-output/preprocess/demo_genecatalogs.centroid.faa
-output/preprocess/demo_genecatalogs_counts.all.tsv
-
-```
-
-**Intermediate files** 
-
-1. assembly results
-	
-	* `output/preprocess/assembly/demo_contig_sequence.fasta`: contig sequences
-	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
-
-2. gene-calling results
-	
-	* `output/preprocess/demo_gene_info.tsv`: all gene calls information
-	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
-	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length.
-	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length.
-	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length.
-	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
-	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
-	
-3. gene catalogs
-	
-	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
-	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
-	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene catalogs.
-	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene catalogs across samples.
-	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
-
-
----
-- **Questions**
----
 
 ## 5. Advanced MetaWIBELE topics
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
@@ -759,7 +758,7 @@ Setting `$PRIORITIZE_CONF` as following:
 
 #### 5.2.1: create local uniref databases
 
-You can also create these databases locally by using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provid `$DATABASE_LOCATION` as the location to install the database.
+You can also create these databases locally by using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$DATABASE_LOCATION` as the location to install the database.
 
 * Download and obtain UniProt annotations:
 
