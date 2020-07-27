@@ -146,8 +146,8 @@ Option 2: Development Version
 		gene_catalog_count = 
 
 		[output]
-		# The prefix name for output results
-		basename = 
+		# The prefix name for output results [ Default: metawibele ]
+		basename = metawibele
 		# The output directory
 		output_dir =
 		``` 
