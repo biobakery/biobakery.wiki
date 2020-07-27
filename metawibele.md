@@ -32,10 +32,10 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
         - [3.3.3 domain-motif annotations](#333-domain-motif-annotations)
         - [3.3.4 abundance annotations](#334-abundance-annotations)
         - [3.3.5 finalized annotations](#335-finalized-annotations)
-        	- [demo\_proteinfamilies\_annotation.tsv](#demo\_proteinfamilies\_annotation.tsv)
-        	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo\_proteinfamilies\_annotation.attribute.tsv)
-        	- [demo\_proteinfamilies\_annotation.taxonomy.tsv](#demo\_proteinfamilies\_annotation.taxonomy.tsv)
-        	- [demo\_proteinfamilies\_relab.tsv](#demo\_proteinfamilies\_relab.tsv)
+        	- [demo\_proteinfamilies\_annotation.tsv](#demo_proteinfamilies_annotationtsv)
+        	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo_proteinfamilies_annotationattributetsv)
+        	- [demo\_proteinfamilies\_annotation.taxonomy.tsv](#demo_proteinfamilies_annotationtaxonomytsv)
+        	- [demo\_proteinfamilies\_relab.tsv](#demo_proteinfamilies_relabtsv)
 - [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
     - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
     - [4.2 Running MetaWIBELE: prioritization module](#42-running-metawibele-prioritization-module)
@@ -67,7 +67,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7)
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.5)
 5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2)
-6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.1.2) (only required if using MaAsLin2 to associate with host phenotypes)
+6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.1.2) (only required if using MaAsLin2 to associate with environmental parameters or phenotypes)
 7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (only required if using Interproscan to annotate domains and motifs)
 8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (only required if using Signalp to annotate signal peptides integrated in interproscan)
 9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (only required if using TMHMM to annotate transmembrane proteins integrated in interproscan)
@@ -151,7 +151,7 @@ Option 2: Development Version
 		# The output directory
 		output_dir =
 		``` 
-
+		
 		* Specify the path of uniref databases:
 	
 		```
@@ -161,7 +161,7 @@ Option 2: Development Version
 		# The domain databases used by MetaWIBELE. [data_path] provide the absolute path of the domain databases folder; [none] use the dedault domain databases installed in the metawibele package [ Default: none ]
 		domain_db = none 
 		```
-
+		
 		* Specify applied computational resources:
 
 		```
@@ -383,7 +383,7 @@ This command yields:
 (Jun 20 12:53:43) [ 9/84 -  10.71%] **Completed** Task  8: ln__clustering-proteins
 ```
 
-Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to uniref (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundance gene catalogs and propagating taxa to unclassified genes, building abundance table for protein families and associating with the host phenotypes.
+Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to uniref (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundance gene catalogs and propagating taxa to unclassified genes, building abundance table for protein families and associating with the environmental parameters or phenotypes.
 
 ---
 - **Question?**
@@ -427,7 +427,7 @@ This folder contains the outputs by using the local-homology approach (domain/mo
 
 
 #### 3.3.4 abundance annotations
-This folder contains the outputs by implementing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with host phenotypes based on differential abundance. 
+This folder contains the outputs by implementing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
 
 
 #### 3.3.5 finalized annotations
@@ -449,7 +449,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 	
 * This file details the annotation of each protein family in the community. Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
 * MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
-* The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with host phenotypes, etc.
+* The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
 			
 
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
@@ -526,7 +526,7 @@ After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization
 
 ### 4.2 Running MetaWIBELE: prioritization module
 
-A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranking based on ecological properties (abundance and prevalence) and/or associations with phenotypes (q-value and effect size), 2) prioritizing based on specific interested functions by binary filtering.
+A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranking based on ecological properties (abundance and prevalence) and/or associations with environmental parameters or phenotypes (q-value and effect size), 2) prioritizing based on specific interested functions by binary filtering.
 
 From the working directory where you executed MetaWIBELE-characterize module execute the following:
 
@@ -591,7 +591,7 @@ TID familyID    evidence    value   rank    description note
 ...
 ```
 	
-* These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score.
+* These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score based on meta ranking.
 * `$BASENAME_unsupervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 	
@@ -614,7 +614,7 @@ TID familyID    evidence    value   rank    description note
 ```
 	
 
-* These are the results of supervised prioritization by combing ecological properties and associations with host phenotypes. Each protein family has a numeric priority score.
+* These are the results of supervised prioritization by combing ecological properties and environmental/phenotypic properties. Each protein family has a numeric priority score based on meta ranking.
 * `$BASENAME_supervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 
