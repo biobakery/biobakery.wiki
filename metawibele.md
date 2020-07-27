@@ -34,7 +34,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
         - [3.3.5 finalized annotations](#335-finalized-annotations)
         	- [demo\_proteinfamilies\_annotation.tsv](#demo\_proteinfamilies\_annotation.tsv)
         	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo\_proteinfamilies\_annotation.attribute.tsv)
-        	- [demo\_proteinfamilies\_annotation.MSPminer\_taxonomy.tsv](#demo\_proteinfamilies\_annotation.MSPminer_taxonomy.tsv)
+        	- [demo\_proteinfamilies\_annotation.taxonomy.tsv](#demo\_proteinfamilies\_annotation.taxonomy.tsv)
         	- [demo\_proteinfamilies\_relab.tsv](#demo\_proteinfamilies\_relab.tsv)
 - [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
     - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
@@ -489,7 +489,7 @@ This folder contains the outputs by implementing a non-homology based strategy c
 ```
 	
 * These files report the detailed information about taxonomic annotation.
-* `$BASENAME_proteinfamilies_annotation.MSPminer_taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
+* `$BASENAME_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
 	
 	
 ##### demo\_proteinfamilies\_relab.tsv
