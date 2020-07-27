@@ -35,7 +35,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
         	- [demo\_proteinfamilies\_annotation.tsv](#demo_proteinfamilies_annotationtsv)
         	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo_proteinfamilies_annotationattributetsv)
         	- [demo\_proteinfamilies\_annotation.taxonomy.tsv](#demo_proteinfamilies_annotationtaxonomytsv)
-        	- [demo\_proteinfamilies\_relab.tsv](#demo_proteinfamilies_relabtsv)
+        	- [demo\_proteinfamilies\_nrm.tsv](#demo_proteinfamilies_nrmtsv)
 - [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
     - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
     - [4.2 Running MetaWIBELE: prioritization module](#42-running-metawibele-prioritization-module)
