@@ -120,9 +120,9 @@ Option 2: Development Version
 #### 1.2.3 Download dependent databases
 1. **Download UniRef databases**
 	We have built these dependent uniref databases based on UniProt/UniRef 2019_01 sequences and annotations which have also been host by [HUMAnN](https://github.com/biobakery/humann). You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
-	
-	* full UniRef90 database (11.0GB): [uniref90_annotated.tar.gz](http://huttenhower.sph.harvard.edu/humann2_data/uniprot/uniref_annotated/uniref90_annotated_v201901.tar.gz)
-	* additional UniRef90 mapping files (3.0 GB): [full_mapping.tar.gz](http://huttenhower.sph.harvard.edu/humann2_data/full_mapping_v201901.tar.gz)
+
+	* UniRef90 sequences indexed by Diamond v0.9.5 (20 GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz.gz)
+	* UniRef90 annotation files (2.7 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
 		
 2. **Download global configuration template**
 
