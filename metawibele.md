@@ -745,7 +745,7 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 ---
 
-* **MetaWIBELE uses an non-homolgy based approach to do taxonomic classification. What might be some pros/cons of this approach in real data with different levels of characterization (Hint: well-characterized microbiome community vs. less-characterized community)**
+* **MetaWIBELE uses an non-homolgy based approach to do taxonomic classification. What might be some pros/cons of this approach in real data with different levels of characterization? (Hint: well-characterized microbiome community vs. less-characterized community)**
 
 ---
 
@@ -964,7 +964,7 @@ TID familyID    evidence    value   rank    description note
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
 By default, MetaWIBELE will perform by using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration file and provide them with optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file includes characterization configurations.
 
-####5.1.1 Select interested subset annotated with multiple specific biochemical annotations simultaneously**
+#### 5.1.1 Select interested subset annotated with multiple specific biochemical annotations simultaneously
 	 
 Setting `$PRIORITIZE_CONF` as following:
 	
@@ -1015,7 +1015,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * This file is the results of supervised filtering of protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
 	
-####3.3 Select interested subset based on specific functions
+####5.1.2 Select interested subset based on specific functions
 	
 Setting `$PRIORITIZE_CONF` as following:
 	
@@ -1092,7 +1092,7 @@ You can also create these databases locally by using MetaWIBELE utility scripts 
 	`diamond makedb --in uniref90.fasta -d uniref90.fasta`
 
 
-#### 5.2.1: create local domain databases
+#### 5.2.2: create local domain databases
 Protein domain databases are required if you will use MetaWIBELE to do domain-based annotations. De default, these databases have already been installed when you install MetaWIBELE package. Alternatively, you can also create these domain databases locally and proved `$DATABASE_LOCATION` as the location to install the database.
 
 * Download and obtain dependent protein domains information:
