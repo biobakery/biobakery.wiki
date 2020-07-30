@@ -5,7 +5,7 @@
 
 **For additional information, read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)
 
-Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/MetaWIBELE) of the bioBakery Support Forum.
+Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/metawibele) of the bioBakery Support Forum.
 
 ---
 
@@ -66,23 +66,23 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.7.4-devel)
 3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7)
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.5)
-5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2)
+5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2; licensed software)
 6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.1.2) (only required if using MaAsLin2 to associate with environmental parameters or phenotypes)
 7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (only required if using Interproscan to annotate domains and motifs)
-8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (only required if using Signalp to annotate signal peptides integrated in interproscan)
-9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (only required if using TMHMM to annotate transmembrane proteins integrated in interproscan)
-10. [Phobius](http://phobius.sbc.su.se/) (version >= 1.01) (only required if using Phobius to annotate both signal peptides and transmembrane proteins integrated in interproscan)
-11. [PSORTb](https://psort.org/documentation/index.html) (version >= 3.0) (only required if using PSORTb to predict subcellular localization)
-12. **Optional**: only required if using MetaWIBELE utitlity to preprocess metagenomic sequencing reads
+8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (only required if using Signalp to annotate signal peptides integrated in interproscan; licensed software)
+9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (only required if using TMHMM to annotate transmembrane proteins integrated by interproscan; licensed software)
+10. [Phobius](http://phobius.sbc.su.se/) (version >= 1.01) (only required if using Phobius to annotate both signal peptides and transmembrane proteins integrated by interproscan; licensed software)
+11. [PSORTb](https://psort.org/documentation/index.html) (version >= 3.0) (only required if using PSORTb to predict subcellular localization; licensed software)
+12. **Optional**: only required if using MetaWIBELE utility to preprocess metagenomic sequencing reads
 	* [MEGAHIT](https://github.com/voutcn/megahit) (version >= 1.1.3) 
 	* [Prokka](https://github.com/tseemann/prokka) (version >= 1.14-dev; recommend to not set '-c' parameter when running prodigal with metagenome mode)
 	* [Prodigal](https://github.com/hyattpd/Prodigal) (version >= 2.6)
-	* [USEARCH](http://www.drive5.com/usearch/) (version >= 9.0.2132_i86linux64)
+	* [USEARCH](http://www.drive5.com/usearch/) (version >= 9.0.2132_i86linux64; licensed software)
 	* [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) (version >= 2.3.2)
 	* [SAMtools](https://github.com/samtools/) (version >= 1.9)
 	* [featureCounts](http://bioinf.wehi.edu.au/featureCounts/) (version >= 1.6.2)
 
-**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene catalogs, the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode), the software required for the steps you bypass does not need to be installed.
+**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode), the software required for the steps you bypass does not need to be installed.
 
 				
 ### 1.2 Installation
@@ -107,22 +107,31 @@ Option 2: Development Version
 
 #### 1.2.2 Install MetaWIBELE
 
-* Installing from source
-	* Move to the MetaWIBELE directory
-		* `$ cd $MetaWIBELE_PATH`
+##### Installing from pypi
+* `$ pip install metawibele`
+* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option.
 
-	* Install MetaWIBELE package
-		* `$ python setup.py install`
-		* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it may not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
-		* Similarly, you can also specify the installation directory using the --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it may not be included by default.
+##### Installing with conda
+* `$ conda install -c biobakery metawibele`
+	
+##### Installing from dockerhub
+* `$ docker pull biobakery/metawibele`
+* This docker image includes most of the dependent software packages.
+* Large software packages and those with licenses are not included in this image:
+	* Softwares with the license : mspimer, signalp, TMHMM, phobius, psortb
+	* Softwares with large size: interproscan
+	* Users should review the license terms and install these packages manually. 
 		
 		
 #### 1.2.3 Download dependent databases
 1. **Download UniRef databases**
+	
 	We have built these dependent UniRef databases based on UniProt/UniRef 2019_01 sequences and annotations. You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
 
-	* UniRef90 sequences indexed by Diamond v0.9.5 (20 GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz.gz)
+	* UniRef90 sequences indexed by Diamond v0.9.5 (20 GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
 	* UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
+	
+	**Note:** For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)
 		
 2. **Download global configuration template**
 
@@ -233,13 +242,12 @@ Option 2: Development Version
 		# Case and control metadata pairs for phenotype metadata variables; use semicolon to seperate variables, e.g. "metadata1:case_status1|control_status1;metadata2:case_status2|control_status2,case_status3|control_status2". [Default: none] where metadata values for the main phenotype will be sorted based on alphabet order and the value with the smallest alphabet order will be treated as control status.
 		case_control_status = none
 		```
-
 ---
 
 ## 2. MetaWIBELE utility: preprocessing metagenomic sequencing reads
 
 ### 2.1 MetaWIBELE-preprocess input files
-MetaWIBELE provides utilities to build gene catalogs starting from quality-controlled shotgun sequencing reads.
+MetaWIBELE provides utilities to build gene families starting from quality-controlled shotgun sequencing reads.
 
 This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
@@ -253,16 +261,16 @@ These two demo samples are from the PRISM (Prospective Registry in IBD Study at 
 
 
 ### 2.2 Running MetaWIBELE utility: preprocessing module
-The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalog construction and (iv) gene abundance estimation.
+The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene families (non-redundant gene catalogs) construction and (iv) gene abundance estimation.
 
-`$ metawibele preprocess --input demo_data/input/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
+`$ metawibele preprocess --input demo_data/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
 
 **Note:**
 
 * The input directory should contain quality-controlled shotgun sequencing metagenome files (fastq, fastq.gz, fasta, or fasta.gz format)
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings for all main tool subtasks. If you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting, you can change the parameter settings.
-* For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
+* The workflow runs with the default settings for all subtasks. If you need to customize your workflow settings for the preprocessing workflow, you can change the parameter settings.
+	* For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
 
 
 This command yields:
@@ -348,29 +356,32 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
 	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
 	
-3. Gene catalogs:
+3. Gene families:
 	
-	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
-	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
-	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene catalogs.
-	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene catalogs across samples.
+	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families
+	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene families.
+	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene families.
+	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene families across samples.
 	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
 
 
 ---
-- **Questions**
+
+* **Single-sample assembly allows us to estimate the genomes per metagenomic sample using countable computation resources. What might be some pros/cons of this approach in real data? How about co-assembly by assembling metagenomes across samples?**
+
 ---
+
 
 
 ## 3. Characterizing assembled metagenomic genes
 
 
 ### 3.1 MetaWIBELE-characterize input files
-The MetaWIBELE-characterize module is run using gene catalogs with protein sequence and read count information:
+The MetaWIBELE-characterize module is run using gene families with protein sequence and read count information:
 
 	
-* protein seqeuences for non-redudant gene catalogs, e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
-* read count table for non-redudant gene catalogs, e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
+* protein seqeuences for gene families (non-redudant gene catalogs), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
+* read count table for gene families, e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
 * metadata file, e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
 * all the above information can be specified in the `metawibele.cfg` file.
 
@@ -385,7 +396,7 @@ This tutorial will use the demo input files distributed with the MetaWIBELE inst
 
 ### 3.2 Running MetaWIBELE: characterization module
 
-A canonical MetaWIBELE run uses gene catalogs to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene catalogs and sample metadata information above) execute the following:
+A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene families and sample metadata information above) execute the following:
 
 
 `$ metawibele characterize --output output/ --local-jobs 4 --bypass-psortb`
@@ -395,7 +406,7 @@ A canonical MetaWIBELE run uses gene catalogs to build protein families and anno
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
 * In the command replace `output/` with the path to the folder to write output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
+* The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the characterization workflow to modify the default settings. For example, you can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
 
 This command yields:
@@ -426,10 +437,12 @@ This command yields:
 (Jun 20 12:53:43) [ 9/84 -  10.71%] **Completed** Task  8: ln__clustering-proteins
 ```
 
-Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to uniref (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundance gene catalogs and propagating taxa to unclassified genes, building abundance table for protein families and associating with the environmental parameters or phenotypes.
+Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to uniref (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundance gene families and propagating taxa to unclassified genes, building abundance table for protein families and associating with the environmental parameters or phenotypes.
 
 ---
-- **Question?**
+
+* **How to customize the workflow settings if we want to skip the domain-motif based annotation for saving computation consumption?**
+
 ---
 
 
@@ -684,6 +697,13 @@ Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0
 
 * This file contains similar data to the demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv file above; however, it only includes results for protein families that were significantly (q<0.05) differentially abundant. 
 
+---
+
+* **Under what circumstances would skipping the association analysis?** 
+
+---
+
+
 ##### demo\_MSPminer\_proteinfamilies.detail.tsv
 
 ```
@@ -702,6 +722,7 @@ Cluster_1068	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_uncla
 
 * MetaWIBELE uses MSPminer to construct Metagenomic Species Pan-genomes (MSPs) by binning co-abundant genes across samples. 
 * For each protein family, the detail column lists the MSP that protein family has been assigned to. For example, protein family Cluster\_1 belongs to the first MSP (msp\_1). 
+* 
 
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 
@@ -721,6 +742,13 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 * In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations. 
 * For example, in row 8 protein family Cluster\_1068 had only weak homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Ruminococcus gnavus*. 
+
+---
+
+* **MetaWIBELE uses an non-homolgy based approach to do taxonomic classification. What might be some pros/cons of this approach in real data with different levels of characterization (Hint: well-characterized microbiome community vs. less-characterized community)**
+
+---
+
 
 #### 3.3.5 finalized annotations
 
@@ -742,6 +770,7 @@ Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02
 * This file details the annotation of each protein family in the community. Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
 * MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
 * The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
+
 
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
 	
@@ -798,11 +827,7 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 		
 * This is the relative abundance per protein family across samples.
 * Protein family abundance is reported in copies per million (CPM) units, which is "total sum scaling (TSS)"-style normalization: each sample is constrained to sum to 1 million. First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy number in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. Further information can refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann). 
-	
 
----
-- **Question?**
----
 
 
 ## 4. Prioritizing metagenomic protein families
@@ -931,7 +956,9 @@ TID familyID    evidence    value   rank    description note
 
 
 ---
-- **Question?**
+
+* **Under what circumstances would skipping supervised prioritization be reasonable? Under what circumstances would skipping upervised prioritization be a terrible idea?**
+
 ---
 
 
@@ -1041,7 +1068,10 @@ Setting `$PRIORITIZE_CONF` as following:
 * This file is the result of supervised filtering of protein families based on pilin related functions.
 
 ---
-- **Question?**
+
+* **How to customize your local configuration for prioritization to select a subset annotated with domain-domain interactions?**
+* **How to customize your local configuration for prioritization to select a subset which are 1) significantly associated with the phenotype or environmental parameter, 2) annotated to domain-domain interactions, 3) predicted as signal peptides?**
+
 ---
 
 
@@ -1074,8 +1104,3 @@ Protein domain databases are required if you will use MetaWIBELE to do domain-ba
 	* Pfam domains from the specified version of [Pfam](https://pfam.xfam.org/) database will be downloaded.
 	* PDB information from the latest version of [SIFT](https://www.ebi.ac.uk/pdbe/docs/sifts/) database will be downloaded.
 	* Domain-domain interactions from version 2.0 of [DOMINE](https://manticore.niehs.nih.gov/cgi-bin/Domine?page=start) database will be downloaded.
-
-
----
-- **Question?**
----
