@@ -829,6 +829,8 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 * Protein family abundance is reported in copies per million (CPM) units, which is "total sum scaling (TSS)"-style normalization: each sample is constrained to sum to 1 million. First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy number in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. Further information can refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann). 
 
 
+---
+
 
 ## 4. Prioritizing metagenomic protein families
 
@@ -878,10 +880,6 @@ This command yields:
 (Jun 20 13:06:07) [6/6 - 100.00%] **Completed** Task 8: finalize_prioritization__unsupervised_rank
 Run Finished
 ```
-
----
-- **Question?**
----
 
 
 ### 4.3 MetaWIBELE prioritization outputs
