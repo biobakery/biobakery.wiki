@@ -722,7 +722,7 @@ Cluster_1068	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_uncla
 
 * MetaWIBELE uses MSPminer to construct Metagenomic Species Pan-genomes (MSPs) by binning co-abundant genes across samples. 
 * For each protein family, the detail column lists the MSP that protein family has been assigned to. For example, protein family Cluster\_1 belongs to the first MSP (msp\_1). 
-* 
+
 
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 
@@ -1015,7 +1015,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * This file is the results of supervised filtering of protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
 	
-####5.1.2 Select interested subset based on specific functions
+#### 5.1.2 Select interested subset based on specific functions
 	
 Setting `$PRIORITIZE_CONF` as following:
 	
