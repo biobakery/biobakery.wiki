@@ -82,9 +82,9 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 	* [SAMtools](https://github.com/samtools/) (version >= 1.9)
 	* [featureCounts](http://bioinf.wehi.edu.au/featureCounts/) (version >= 1.6.2)
 
-**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene catalogs, the optional softwares are not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode), the software required for the steps you bypass does not need to be installed.
+**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene catalogs, the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode), the software required for the steps you bypass does not need to be installed.
 
-
+				
 ### 1.2 Installation
 
 Please note, if you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install MetaWIBELE because the tool and its dependencies are already installed.
@@ -113,24 +113,24 @@ Option 2: Development Version
 
 	* Install MetaWIBELE package
 		* `$ python setup.py install`
-		* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
-		* Similarly, you can also specify the installation directory using --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it might not be included by default.
+		* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it may not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
+		* Similarly, you can also specify the installation directory using the --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it may not be included by default.
 		
 		
 #### 1.2.3 Download dependent databases
 1. **Download UniRef databases**
-	We have built these dependent uniref databases based on UniProt/UniRef 2019_01 sequences and annotations. You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
+	We have built these dependent UniRef databases based on UniProt/UniRef 2019_01 sequences and annotations. You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
 
 	* UniRef90 sequences indexed by Diamond v0.9.5 (20 GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz.gz)
 	* UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
 		
 2. **Download global configuration template**
 
-	To run MetaWIBELE, one global configuration file `metawibele.cfg` is required to make basic settings. 
+	To run MetaWIBELE, the global configuration file `metawibele.cfg` is required to configure basic settings. 
 
 	* Download `metawibele.cfg` into  your working directory:
 		* `$ metawibele_download_config --config-type global`
-	* Make required configurations in `metawibele.cfg` to run MetaWIBELE:
+	* Configure settings in `metawibele.cfg` to run MetaWIBELE:
 	
 		* Specify your input files and output folder:
 
@@ -152,17 +152,17 @@ Option 2: Development Version
 		output_dir =
 		``` 
 		
-		* Specify the path of uniref databases:
+		* Specify the path for UniRef databases:
 	
 		```
 		[database]
-		# The absolute path of uniref databases folder.
+		# The absolute path of UniRef databases folder.
 		uniref_db = 
 		# The domain databases used by MetaWIBELE. [data_path] provide the absolute path of the domain databases folder; [none] use the dedault domain databases installed in the metawibele package [ Default: none ]
 		domain_db = none 
 		```
 		
-		* Specify applied computational resources:
+		* Specify the applied computational resources:
 
 		```
 		[computation]
@@ -174,7 +174,7 @@ Option 2: Development Version
 		time = 60
 		```
 
-		* Specify parameter settings for annotations
+		* Specify the parameter settings for annotations:
 
 		```
 		[abundance]
@@ -239,7 +239,7 @@ Option 2: Development Version
 ## 2. MetaWIBELE utility: preprocessing metagenomic sequencing reads
 
 ### 2.1 MetaWIBELE-preprocess input files
-MetaWIBELE provides utilities to build gene catalogs by starting with QC'ed shotgun sequencing reads.
+MetaWIBELE provides utilities to build gene catalogs starting from quality-controlled shotgun sequencing reads.
 
 This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
@@ -249,15 +249,17 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 - [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R1.fastq.gz)
 - [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R2.fastq.gz)
 
+These two demo samples are from the PRISM (Prospective Registry in IBD Study at MGH) cohort. One sample is from a subject with Crohn’s disease (CD) and the other is from a non-IBD control. 
+
 
 ### 2.2 Running MetaWIBELE utility: preprocessing module
-A utility workflow in MetaWIBELE package for preprocessing metagenomes reads, used for (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalogs construction and (iv) gene abundance estimation.
+The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) non-redundant gene catalog construction and (iv) gene abundance estimation.
 
 `$ metawibele preprocess --input demo_data/input/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
 
 **Note:**
 
-* QC'ed shotgun sequencing metagenome file (fastq, fastq.gz, fasta, or fasta.gz format)
+* The input directory should contain quality-controlled shotgun sequencing metagenome files (fastq, fastq.gz, fasta, or fasta.gz format)
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings for all main tool subtasks. If you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting, you can change the parameter settings.
 * For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
@@ -281,7 +283,7 @@ This command yields:
 
 **Main output files**
 
-Two main output files used for MetaWIBELE:
+The following are the two main output files of the preprocessing utility that are used for MetaWIBELE:
 
 ```
 output/preprocess/demo_genecatalogs.centroid.faa
@@ -289,14 +291,54 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 
 ```
 
+##### demo\_genecatalogs.centroid.faa
+		
+```
+>PRISM_7938_21108
+MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQ
+TERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGYYLSYGN
+MYLDFKDISDKDVENYERTLDLNTAIAGVEYDNGDTHYTRENFVSYPDNVLVTRLTAEGGDKLNLDVRVEPDNKKGNGSN
+NPQPQSYEREWTTNVEDALISIDGQLKDNQMKFSSQTKVLTEGGTTEDGDEKVTVKDAKAVTIITSIGTDYKNDYPVYRT
+GESQEQVASRVRAYVDKAADTVEKDSYDTLRQTHVDDYSSIFGRVNLDLGQVPSEKTTDKLLKAYNDGSASDQERRYLEV
+...
+>PRISM_8496_61239
+MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGP
+ANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGTIAETAD
+GASTDITFEPVDASDVKVTVVKSYDNPEGKYASAGEINVYSATKEVTLVNPIKILPEEGKTTTMKEGETQQFRYELTQEA
+EEAGGTVKWRVQDSSILKVDENGFVTAVSAGKGKVSANYKLGNTTYNTYIDVTVEKVETECTISLNGTQYKGMSLQEVVE
+QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
+...
+```
+	
+* This file provides the amino acid sequences for each gene identified as the representative of its gene family.
+* Each gene is given a MetaWIBELE-specific ID (i.e. PRISM\_7938\_21108 and PRISM\_8496\_61239) based on the sample and order in which it was identified.
+
+##### demo\_genecatalogs\_counts.all.tsv
+
+```
+ID	PRISM_7122	PRISM_7147	PRISM_7150	PRISM_7153	PRISM_7184	PRISM_7238	PRISM_7406	PRISM_7408	PRISM_7421
+PRISM_7122_03545	42	2	0	4	2	22	1098	117	16
+PRISM_7122_03875	197	16	2	15	87	0	0	80	92
+PRISM_7122_12067	216	20	6	28	2	12	2006	258	17
+PRISM_7122_131770	36	6	6	2	0	70	2274	24	22
+PRISM_7122_19039	6	0	0	0	0	14	750	57	5
+PRISM_7122_26201	17	6	3	8	2	59	2584	199	20
+PRISM_7122_32823	10	0	1	2	0	0	136	19	2
+PRISM_7122_38863	16	3	2	8	2	34	905	62	12
+PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
+...
+```
+
+* This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns). 
+
 **Intermediate files** 
 
-1. assembly results
+1. Assembly results:
 	
 	* `output/preprocess/assembly/demo_contig_sequence.fasta`: contig sequences
 	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
 
-2. gene-calling results
+2. Gene-calling results:
 	
 	* `output/preprocess/demo_gene_info.tsv`: all gene calls information
 	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
@@ -306,7 +348,7 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
 	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
 	
-3. gene catalogs
+3. Gene catalogs:
 	
 	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene catalogs
 	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene catalogs.
@@ -324,16 +366,16 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 
 
 ### 3.1 MetaWIBELE-characterize input files
-MetaWIBELE can start with gene catalogs with protein sequences and reads counts inforamtion:
+The MetaWIBELE-characterize module is run using gene catalogs with protein sequence and read count information:
 
 	
 * protein seqeuences for non-redudant gene catalogs, e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
-* reads counts table for non-redudant gene catalogs, e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
+* read count table for non-redudant gene catalogs, e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
 * metadata file, e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
 * all the above information can be specified in the `metawibele.cfg` file.
 
 
-This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
+This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
 - [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
@@ -343,7 +385,7 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 
 ### 3.2 Running MetaWIBELE: characterization module
 
-A canonical MetaWIBELE run uses gene catalogs to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene catalogs and sample metadata information above) execute the following:
+A canonical MetaWIBELE run uses gene catalogs to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene catalogs and sample metadata information above) execute the following:
 
 
 `$ metawibele characterize --output output/ --local-jobs 4 --bypass-psortb`
@@ -351,7 +393,8 @@ A canonical MetaWIBELE run uses gene catalogs to build protein families and anno
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replaces `output/` with the path to the folder to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
+* In the command replace `output/` with the path to the folder to write output files. 
+* See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
 
@@ -414,21 +457,270 @@ Let's inspect the contents of the individual subfolder for each annotation step:
 
 #### 3.3.1 protein families
 
-This folder contains the outputs by clustering proteins into **proteins family** by using the same criteria for building UniRef90 clusters.
+This folder contains the outputs of clustering proteins into **protein families** using the same criteria for building UniRef90 clusters.
 
+##### demo\_proteinfamilies.clstr
+
+```
+>PRISM_7861_211956;Cluster_1;length=85;size=24;cluster=1
+PRISM_7861_211956
+PRISM_7791_142577
+PRISM_8794_132719
+PRISM_7910_97769
+PRISM_8774_132255
+PRISM_8496_12696
+PRISM_7847_96543
+PRISM_9126_111168
+...
+>PRISM_7855_54982;Cluster_2;length=559;size=12;cluster=2
+PRISM_7855_54982
+PRISM_8776_12844
+PRISM_8467_139927
+PRISM_9148_54414
+PRISM_8475_22744
+PRISM_7122_03875
+PRISM_8589_39036
+PRISM_8776_341235
+...
+```
+
+* This file shows the clustered proteins. The top ID (ex. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
+* Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_211956) based on the sample and order in which it was identified.
+
+##### demo\_proteinfamilies.centroid.faa
+
+```
+>PRISM_7938_21108
+MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQ
+TERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGYYLSYGN
+MYLDFKDISDKDVENYERTLDLNTAIAGVEYDNGDTHYTRENFVSYPDNVLVTRLTAEGGDKLNLDVRVEPDNKKGNGSN
+NPQPQSYEREWTTNVEDALISIDGQLKDNQMKFSSQTKVLTEGGTTEDGDEKVTVKDAKAVTIITSIGTDYKNDYPVYRT
+GESQEQVASRVRAYVDKAADTVEKDSYDTLRQTHVDDYSSIFGRVNLDLGQVPSEKTTDKLLKAYNDGSASDQERRYLEV
+...
+>PRISM_8496_61239
+MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGP
+ANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGTIAETAD
+GASTDITFEPVDASDVKVTVVKSYDNPEGKYASAGEINVYSATKEVTLVNPIKILPEEGKTTTMKEGETQQFRYELTQEA
+EEAGGTVKWRVQDSSILKVDENGFVTAVSAGKGKVSANYKLGNTTYNTYIDVTVEKVETECTISLNGTQYKGMSLQEVVE
+QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
+...
+```
+
+* This file provides the amino acid sequences for each protein identified as the representative of its protein family.
 
 #### 3.3.2 global-homology based annotations
 
-This folder contains the outputs by querying each sequence in protein families against the UniRef90 database by performing a protein-level search
+This folder contains the outputs from querying each sequence in the protein families against the UniRef90 database via a protein-level search.
+
+##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
+
+```
+familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
+Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100.0	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)	good
+Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	97.2	0.8294573643410853	0.8294573643410853	Uncharacterized protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_100	demo	UniRef90_characterized	high_confidence	high_confidence	99.7	1.0	1.0	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1000	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	1.0	1.0	Domain of uncharacterized function (DUF1836)	Clostridiales	186802	[Eubacterium] rectale	39491	A0A174GTW6	UniRef90_A0A174GTW6	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.0	1.0	DUF624 domain-containing protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A173U990	UniRef90_A0A173U990	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+...
+```
+
+* Each row in this file corresponds to a protein family (i.e. Cluster\_1, Cluster\_10). Based on the sequence identity to and coverage of the UniRef90 sequence, each protein family is labeled as:
+    * **UniRef90\_characterized**: proteins with strong homology to known characterized proteins
+    * **UniRef90\_uncharacterized**: proteins with strong homology to proteins of uncharacterized function (i.e. lacking a GO term assignment)
+    * **UniRef90\_weak\_homology**: potentially novel proteins that only had weak homology to any UniRef90 family
+    * **UniRef90\_worse\_homology**: completely novel proteins without any significant homology 
+
+##### demo\_UniRef90\_proteinfamilies.detail.tsv
+
+```
+familyID	type	detail	Protein_names	Gene_names	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID
+Cluster_1	UniRef90_GO	GO:0003743;GO:0005737;GO:0019843;GO:0043022	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_PfamDomain	PF01176	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_eggNOG	COG0361;ENOG4105K9U	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_10	UniRef90_uncharacterized	UniRef90_uncharacterized	Uncharacterized protein	T1815_02191{ECO:0000313|EMBL:CRL31850.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5
+Cluster_100	UniRef90_GO	GO:0005737;GO:0008616;GO:0016740;GO:0016853	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+Cluster_100	UniRef90_Level4EC	2.4.99.17	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+...
+```
+
+* This file details the annotations of the UniRef90s to other groupings, including GO terms, ECs, and Pfams.
+* Protein families may also be labeled as:
+    * **UniRef90\_unknown**: These are potentially novel proteins that had low confidence at the sequence level to any UniRef90s. 
+    * **UniRef90\_uncharacterized**: These proteins had high confidence at the sequence level to a UniRef90, but the UniRef90 did not have a characterized function (i.e. no GO term was assigned to the UniRef90 cluster).
 
 
 #### 3.3.3 domain-motif annotations
-This folder contains the outputs by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
+This folder contains the outputs created by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
+
+##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
+
+```
+familyID	type	detail	consistency
+Cluster_1012	Denovo_signaling	signaling	1.0;1.0
+Cluster_1021	Denovo_signaling	signaling	1.0;1.0
+Cluster_1051	Denovo_signaling	signaling	1.0;1.0
+Cluster_1089	Denovo_signaling	signaling	1.0;1.0
+Cluster_1153	Denovo_signaling	signaling	1.0;1.0
+Cluster_1205	Denovo_signaling	signaling	1.0;1.0
+Cluster_1259	Denovo_signaling	signaling	1.0;1.0
+Cluster_1279	Denovo_signaling	signaling	1.0;1.0
+...
+```
+
+* This file lists potential signaling proteins based on on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
+
+##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
+
+```
+familyID	type	detail	consistency
+Cluster_1001	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1002	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1005	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1008	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1011	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1015	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1018	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_1020	Denovo_transmembrane	transmembrane	1.0;1.0
+...
+```
+
+* Similar to the above, this file lists potential transmembrane proteins based on on de novo prediction of function. 
+
+##### demo\_InterProScan\_proteinfamilies.detail.tsv
+
+```
+familyID	type	detail	description	InterPro_accession	consistency
+Cluster_860	InterProScan_PfamDomain	PF01226	Formate/nitrite transporter	IPR000292	1.0
+Cluster_328	InterProScan_PfamDomain	PF01293	Phosphoenolpyruvate carboxykinase, ATP-utilising	IPR001272	1.0
+Cluster_1523	InterProScan_PfamDomain	PF00301	Rubredoxin domain	IPR024935	1.0
+Cluster_1201	InterProScan_PfamDomain	PF00583	GNAT domain	IPR000182	1.0
+Cluster_1068	InterProScan_PfamDomain	PF00005;PF02518	ABC transporter-like;Histidine kinase/HSP90-like ATPase	IPR003439;IPR003594	1.0;1.0
+Cluster_1249	InterProScan_PfamDomain	PF13782	Stage V sporulation protein AB	IPR020144	1.0
+Cluster_784	InterProScan_PfamDomain	PF00005	ABC transporter-like	IPR003439	1.0
+Cluster_200	InterProScan_PfamDomain	PF01797	Transposase IS200-like	IPR002686	1.0
+...
+```
+
+* This file lists the results of using InterProScan to predict Pfam IDs for each protein family. 
+* The consistency score is calculated as the proportion of members within the cluster that receive the same predicted Pfam ID as the protein family representative.
+
+##### demo\_DOMINE\_proteinfamilies.detail.tsv
+
+```
+familyID	type	detail	description	consistency
+Cluster_328	DOMINE_interaction	PF01293:PF00342	Phosphoenolpyruvate carboxykinase:Phosphoglucose isomerase	1.0
+Cluster_1523	DOMINE_interaction	PF00301:PF07992	Rubredoxin:Pyridine nucleotide-disulphide oxidoreductase	1.0
+Cluster_1201	DOMINE_interaction	PF00583:PF00439;PF00583:PF00514;PF00583:PF00696;PF00583:PF02629;PF00583:PF04055;PF00583:PF04112;PF00583:PF07479;PF00583:PF00244	Acetyltransferase (GNAT) family:Bromodomain;Acetyltransferase (GNAT) family:Armadillo/beta-catenin-like repeat;Acetyltransferase (GNAT) family:Amino acid kinase family;Acetyltransferase (GNAT) family:CoA binding domain;Acetyltransferase (GNAT) family:Radical SAM superfamily;Acetyltransferase (GNAT) family:Mak10 subunit, NatC N(alpha)-terminal acetyltransferase;Acetyltransferase (GNAT) family:NAD-dependent glycerol-3-phosphate dehydrogenase C-terminus;Acetyltransferase (GNAT) family:14-3-3 protein	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
+Cluster_1068	DOMINE_interaction	PF00005:PF00009;PF00005:PF00037;PF00005:PF00571;PF00005:PF00664;PF02518:PF00012;PF02518:PF00072;PF02518:PF00183;PF02518:PF00204;PF02518:PF00240;PF02518:PF00515;PF02518:PF00989;PF02518:PF01119;PF02518:PF01590;PF02518:PF01624;PF02518:PF01740;PF02518:PF01751;PF02518:PF00512;PF02518:PF04968;PF02518:PF04969;PF02518:PF08565;PF02518:PF10436	ABC transporter:Elongation factor Tu GTP binding domain;ABC transporter:4Fe-4S binding domain;ABC transporter:CBS domain;ABC transporter:ABC transporter transmembrane region;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp70 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Response regulator receiver domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp90 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA gyrase B;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Ubiquitin family;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Tetratricopeptide repeat;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:PAS fold;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA mismatch repair protein, C-terminal domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:GAF domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:MutS domain I;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:STAS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Toprim domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:His Kinase A (phospho-acceptor) domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CHORD;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Cdc37 Hsp90 binding domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Mitochondrial branched-chain alpha-ketoacid dehydrogenase kinase	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
+Cluster_784	DOMINE_interaction	PF00005:PF00009;PF00005:PF00037;PF00005:PF00571;PF00005:PF00664	ABC transporter:Elongation factor Tu GTP binding domain;ABC transporter:4Fe-4S binding domain;ABC transporter:CBS domain;ABC transporter:ABC transporter transmembrane region	1.0;1.0;1.0;1.0
+Cluster_533	DOMINE_interaction	PF00589:PF02022	Phage integrase family:Integrase Zinc binding domain	1.0
+Cluster_908	DOMINE_interaction	PF00528:PF00005	Binding-protein-dependent transport system inner membrane component:ABC transporter	1.0
+Cluster_1067	DOMINE_interaction	PF00293:PF00300;PF00293:PF05026;PF00293:PF09296	NUDIX domain:Histidine phosphatase superfamily (branch 1);NUDIX domain:Dcp2, box A domain;NUDIX domain:NADH pyrophosphatase-like rudimentary NUDIX domain	1.0;1.0;1.0
+...
+```
+
+* In this step, MetaWIBELE searches the DOMINE database of known and predicted protein domain (domain-domain) interactions in order to identify microbial proteins that interact with other microbial proteins or host proteins.
+* Looking at the first row for protein family Cluster\_328, the details column contains "PF01293:PF00342". The first value is the Pfam ID for this protein family, and the second value is the Pfam ID of the protein it is known or predicted to interact with.
+* Protein families can interact with multiple other proteins and multiple interactions are separated by ";" in the details column. For example, the third row for protein family Cluster\_1201 has Pfam ID PF00583 and interacts with multiple other proteins including PF00439, PF00514, PF00696, and many others. 
 
 
 #### 3.3.4 abundance annotations
-This folder contains the outputs by implementing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
+This folder contains the outputs created from utilizing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
 
+##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
+
+```
+familyID	type	detail	mean_abundance	mean_prevalent_abundance	prevalence	total_abundance	total_samples
+Cluster_1	DNA-CD_abundance	5139.606527941177	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
+Cluster_1	DNA-CD_prevalence	0.9264705882352942	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
+Cluster_1	DNA_abundance	3804.56850882353	3804.56850882353	4000.6802876288666	0.9509803921568627	388065.98790000007	102
+Cluster_1	DNA_prevalence	0.9509803921568627	3804.56850882353	4000.6802876288666	0.9509803921568627	388065.98790000007	102
+Cluster_1	DNA-nonIBD_abundance	1134.4924705882354	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
+Cluster_1	DNA-nonIBD_prevalence	1.0	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
+Cluster_1	DNA-within-phenotype_abundance	5139.606527941177	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
+Cluster_1	DNA-within-phenotype_prevalence	1.0	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
+...
+
+```
+
+* In this file, the number of rows per protein family is equal to: 4+(2*the number of levels of the phenotype variable of interest). In this case, our phenotype variable of interest contains two levels (CD and non-IBD) and so there are 8 rows per protein family. 
+* We calculate the mean abundance and mean prevalence of the protein family within levels of the phenotype variable. The "within phenotype" abundance and prevalence are used later by MetaWIBELE and are equal to the largest of these values, respectively. For example, for Cluster\_1 the "within phenotype" abundance is equal to the CD abundance, as this is larger than the non-IBD abundance. 
+* Additionally, we calculate the mean abundance and prevalence of the protein family across all the samples ("DNA\_abundance", "DNA\_prevalence").
+ 
+
+##### demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv
+
+```
+familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
+Cluster_501	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-1.6866677305075	0.461401983575518	0.000429152165426368	0.000821536273841642	-1.2058056911634496	-1.9898175510844818	-4.58795778485937	1036.5701465784314	582.3852639852943	1944.9399117647063	1338.35639178481	860.9173467608698	2003.8774848484852
+Cluster_1250	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-2.16376768594862	0.422835228421407	1.71436643792749e-06	1.81595852313801e-05	-1.087420678860329	-1.771682298261677	-4.53012255514243	940.6351264901962	568.0995279705883	1685.7063235294117	1370.6397557428572	1044.074808162162	1736.7883333333334
+Cluster_1418	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.89615520145796	0.404744302647836	9.76909860132316e-06	4.90168807013759e-05	-1.0977847875118905	-1.7841888537942725	-4.367923587339115	966.1329441568628	579.8366368235293	1738.7255588235294	1449.1994162352942	1126.539751542857	1791.4142121212121
+Cluster_1463	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.98567821867595	0.39921971325762	3.07925075928469e-06	2.52225564937802e-05	-1.1536875247261986	-1.8935798428591195	-4.347362476887167	940.3737018627452	545.5275674999999	1730.0659705882351	1410.5605527941177	1059.882131142857	1782.4922121212119
+Cluster_1357	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-2.00121890454408	0.42207114855513	7.81481528078365e-06	4.34832134300413e-05	-1.1302347162969166	-1.1971879075241385	-4.326880883608513	667.8597475882352	393.00803049999985	1217.563181764706	1174.5119698965516	989.7980027407403	1335.3918767741936
+Cluster_851	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	2.0249828141438	0.412465172857406	3.99533184302755e-06	2.91496149771908e-05	3.687907930917645	1.1568934395502648	4.326250198008992	477.74769082352935	707.8800434411764	17.482985588235298	825.9366858305084	925.6892875769231	84.9173585714286
+Cluster_1252	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-1.70217667879725	0.436640171043192	0.000184980281138554	0.000415370240859483	-1.0085099051744213	-1.3019982462826991	-4.30183437120616	715.4774555294117	452.6078597647059	1241.2166470588234	1122.7492379076923	932.646498909091	1318.7926874999998
+Cluster_1143	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.5588235294117647	0.9705882352941176	-2.24389061671986	0.462634152711223	5.06792752412828e-06	3.32877172071801e-05	-0.7522965466805491	-0.9205445283786505	-4.278331397832457	1084.6377756078434	789.3764722352944	1675.1603823529413	1558.2120156619724	1412.5684240000003	1725.9228181818182
+...
+```
+
+* This file contains the results of running MaAsLin2 linear models to assess the differential abundance of the protein families across levels of the phenotype variable of interest. 
+* The detail type of "down" indicates that the abundance of the protein family was lower in CD compared to the non-IBD control, while a detail type of "up" indicates that the abundance of the protein family was higher in CD compared to the non-IBD control. 
+
+##### demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv
+
+```
+familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
+Cluster_501	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-1.6866677305075	0.461401983575518	0.000429152165426368	0.000821536273841642	-1.2058056911634496	-1.9898175510844818	-4.58795778485937	1036.5701465784314	582.3852639852943	1944.9399117647063	1338.35639178481	860.9173467608698	2003.8774848484852
+Cluster_1250	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-2.16376768594862	0.422835228421407	1.71436643792749e-06	1.81595852313801e-05	-1.087420678860329	-1.771682298261677	-4.53012255514243	940.6351264901962	568.0995279705883	1685.7063235294117	1370.6397557428572	1044.074808162162	1736.7883333333334
+Cluster_1418	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.89615520145796	0.404744302647836	9.76909860132316e-06	4.90168807013759e-05	-1.0977847875118905	-1.7841888537942725	-4.367923587339115	966.1329441568628	579.8366368235293	1738.7255588235294	1449.1994162352942	1126.539751542857	1791.4142121212121
+Cluster_1463	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.98567821867595	0.39921971325762	3.07925075928469e-06	2.52225564937802e-05	-1.1536875247261986	-1.8935798428591195	-4.347362476887167	940.3737018627452	545.5275674999999	1730.0659705882351	1410.5605527941177	1059.882131142857	1782.4922121212119
+Cluster_1357	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-2.00121890454408	0.42207114855513	7.81481528078365e-06	4.34832134300413e-05	-1.1302347162969166	-1.1971879075241385	-4.326880883608513	667.8597475882352	393.00803049999985	1217.563181764706	1174.5119698965516	989.7980027407403	1335.3918767741936
+Cluster_851	MaAsLin2_DA-sig	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	2.0249828141438	0.412465172857406	3.99533184302755e-06	2.91496149771908e-05	3.687907930917645	1.1568934395502648	4.326250198008992	477.74769082352935	707.8800434411764	17.482985588235298	825.9366858305084	925.6892875769231	84.9173585714286
+Cluster_1252	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-1.70217667879725	0.436640171043192	0.000184980281138554	0.000415370240859483	-1.0085099051744213	-1.3019982462826991	-4.30183437120616	715.4774555294117	452.6078597647059	1241.2166470588234	1122.7492379076923	932.646498909091	1318.7926874999998
+Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.5588235294117647	0.9705882352941176	-2.24389061671986	0.462634152711223	5.06792752412828e-06	3.32877172071801e-05	-0.7522965466805491	-0.9205445283786505	-4.278331397832457	1084.6377756078434	789.3764722352944	1675.1603823529413	1558.2120156619724	1412.5684240000003	1725.9228181818182
+...
+```
+
+* This file contains similar data to the demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv file above; however, it only includes results for protein families that were significantly (q<0.05) differentially abundant. 
+
+##### demo\_MSPminer\_proteinfamilies.detail.tsv
+
+```
+familyID	type	detail	gene_class	module_name	msp_description	msp_component	multi_msp	total_member	core_gene	accessory_gene	module_compoment	multi_module	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
+Cluster_1	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1;msp_unknown	2	24	0.08333333333333333	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
+Cluster_10	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2;msp_unknown	2	5	0.2	0.2	msp_2__accessory_module_062;msp_2__core	2	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_100	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2;msp_unknown	2	2	0.5	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1000	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2	1	1	1.0	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1001	MSPminer_MSP	msp_2	msp_2__accessory	msp_2__accessory_module_091	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2	1	1	0	1.0	msp_2__accessory_module_091	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1002	MSPminer_MSP	msp_unknown	NA	NA	NA	msp_unknown	1	1	0	0	NA	0	NA	NA	Unclassified	NA	good
+Cluster_1003	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1	1	1	1.0	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
+...
+Cluster_1068	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1	1	1	1.0	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
+...
+```
+
+* MetaWIBELE uses MSPminer to construct Metagenomic Species Pan-genomes (MSPs) by binning co-abundant genes across samples. 
+* For each protein family, the detail column lists the MSP that protein family has been assigned to. For example, protein family Cluster\_1 belongs to the first MSP (msp\_1). 
+
+##### demo\_proteinfamilies\_annotation.taxonomy.tsv
+
+```
+familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
+Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100.0	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	good	msp_1	Ruminococcus gnavus	33038	Lachnospiraceae	186803	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	97.2	0.8294573643410853	0.8294573643410853	Uncharacterized protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_100	demo	UniRef90_characterized	high_confidence	high_confidence	99.7	1.0	1.0	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_1000	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	1.0	1.0	Domain of uncharacterized function (DUF1836)	Clostridiales	186802	[Eubacterium] rectale	39491	A0A174GTW6	UniRef90_A0A174GTW6	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.0	1.0	DUF624 domain-containing protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A173U990	UniRef90_A0A173U990	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_1002	demo	UniRef90_characterized	high_confidence	high_confidence	93.5	1.0	0.9819004524886877	Proton-coupled thiamine transporter YuaJ	Clostridiales	186802	Ruminococcus gnavus	33038	A0A2N5PZR6	UniRef90_A0A2N5PZR6	good	msp_unknown	NA	NA	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
+Cluster_1003	demo	UniRef90_characterized	high_confidence	high_confidence	98.6	1.0	1.0	HAD hydrolase, family IA, variant 1	Clostridiales	186802	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B2S9	UniRef90_A7B2S9	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+...
+Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.7083333333333334	0.2982456140350877	Histidine kinase	Clostridiales	186802	Ruminococcus gnavus	33038	A0A396G387	UniRef90_A0A396G387	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
+...
+```
+
+* In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations. 
+* For example, in row 8 protein family Cluster\_1068 had only weak homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Ruminococcus gnavus*. 
 
 #### 3.3.5 finalized annotations
 
@@ -450,7 +742,6 @@ Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02
 * This file details the annotation of each protein family in the community. Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
 * MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
 * The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
-			
 
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
 	
