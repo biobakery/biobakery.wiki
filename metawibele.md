@@ -431,7 +431,7 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 
 ---
 
-* **How would you customize the workflow settings to skip the domain-motif based annotation step in order to reduce computation consumption?**
+* **How would you customize the workflow settings to skip the domain-motif based annotation step in order to reduce computational consumption?**
 
 ---
 
