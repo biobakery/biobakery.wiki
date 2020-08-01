@@ -827,24 +827,25 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 
 ### 4.1 MetaWIBELE-prioritize input files
 
-After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization to identify important proteins.
+MetaWIBELE can perform prioritization to identify important proteins using the following outputs of the MetaWIBELE-characterize module: 
 
-* anntation file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.tsv
+* annotation file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.tsv
 * attribute file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.attribute.tsv
 	 
 
 ### 4.2 Running MetaWIBELE: prioritization module
 
-A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranking based on ecological properties (abundance and prevalence) and/or associations with environmental parameters or phenotypes (q-value and effect size), 2) prioritizing based on specific interested functions by binary filtering.
+A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranked based on ecological properties (abundance and prevalence) and/or associations with environmental parameters or phenotypes (q-value and effect size), 2) prioritized based on specified functions of interest via binary filtering.
 
-From the working directory where you executed MetaWIBELE-characterize module execute the following:
+From the working directory where you executed the MetaWIBELE-characterize module execute the following:
 
 `$ metawibele prioritize --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --local-jobs 4`
 
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replaces `output/prioritization/` to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
+* In the command replace `output/prioritization/` with the name of the directory to write the output files to. 
+* See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
 
@@ -875,7 +876,7 @@ Run Finished
 
 ### 4.3 MetaWIBELE prioritization outputs
 
-Three main output subfolder including main outputs will be created:
+Three main output subfolders including main outputs will be created:
 
 ```
 output/prioritization/demo_unsupervised_prioritization.rank.table.tsv
@@ -896,7 +897,7 @@ TID familyID    evidence    value   rank    description note
 ...
 ```
 	
-* These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score based on meta ranking.
+* These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score based on its meta ranking.
 * `demo_unsupervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 	
@@ -919,7 +920,7 @@ TID familyID    evidence    value   rank    description note
 ```
 	
 
-* These are the results of supervised prioritization by combing ecological properties and environmental/phenotypic properties. Each protein family has a numeric priority score based on meta ranking.
+* These are the results of supervised prioritization combining ecological properties and environmental/phenotypic properties. Each protein family has a numeric priority score based on its meta ranking.
 * `demo_supervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 
@@ -941,7 +942,7 @@ TID familyID    evidence    value   rank    description note
 ```
 
 * This file is the result of supervised filtering of protein families based on biochemical annotations.
-* These settings require that each of the prioritized protein families should 1) be significantly associated with the main phenotype, and 2) have at least one of the following features: signaling, extracellular, cellWall, outerMembrane, transmembrane, domain-domain interaction annotations. 
+* The settings require that each of the prioritized protein families should 1) be significantly associated with the main phenotype, and 2) have at least one of the following features: signaling, extracellular, cellWall, outerMembrane, transmembrane, domain-domain interaction annotations. 
 
 
 ---
@@ -953,9 +954,9 @@ TID familyID    evidence    value   rank    description note
 
 ## 5. Advanced MetaWIBELE topics
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
-By default, MetaWIBELE will perform by using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration file and provide them with optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file includes characterization configurations.
+By default, MetaWIBELE will perform binary filtering using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration file and provide them with optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file includes characterization configurations.
 
-#### 5.1.1 Select interested subset annotated with multiple specific biochemical annotations simultaneously
+#### 5.1.1 Select subset of interest annotated with multiple specific biochemical annotations simultaneously
 	 
 Setting `$PRIORITIZE_CONF` as following:
 	
