@@ -736,7 +736,7 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 ---
 
-* **MetaWIBELE uses a non-homology based approach to perform taxonomic classification. What would be some pros/cons of this approach in real data with different levels of characterization? (Hint: consider well-characterized microbiome communities vs. less-characterized microbiome communities)**
+* **MetaWIBELE uses a non-homology based approach to perform taxonomic classification. What would be some pros/cons of this approach in real data with different levels of characterization? (Hint: consider well-characterized microbiome communities vs. poorly-characterized microbiome communities)**
 
 ---
 
