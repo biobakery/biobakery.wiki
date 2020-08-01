@@ -572,7 +572,7 @@ Cluster_1279	Denovo_signaling	signaling	1.0;1.0
 ```
 
 * This file lists potential signaling proteins based on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
-* The consistency score (column 4) contains the consistency scores from both SignalP and Phobius predictions. When both of SignalP and Phobius predict the same signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
+* The consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both of SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
 
