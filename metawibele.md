@@ -1007,7 +1007,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * This file is the results of supervised filtering of protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
 	
-#### 5.1.2 Select interested subset based on specific functions
+#### 5.1.2 Select subset of interest based on specific functions
 	
 Setting `$PRIORITIZE_CONF` as following:
 	
@@ -1067,7 +1067,7 @@ Setting `$PRIORITIZE_CONF` as following:
 
 ### 5.2 Building dependent databases
 
-#### 5.2.1: create local uniref databases
+#### 5.2.1: create local UniRef databases
 
 You can also create these databases locally by using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$DATABASE_LOCATION` as the location to install the database.
 
@@ -1085,7 +1085,7 @@ You can also create these databases locally by using MetaWIBELE utility scripts 
 
 
 #### 5.2.2: create local domain databases
-Protein domain databases are required if you will use MetaWIBELE to do domain-based annotations. De default, these databases have already been installed when you install MetaWIBELE package. Alternatively, you can also create these domain databases locally and proved `$DATABASE_LOCATION` as the location to install the database.
+Protein domain databases are required if you will use MetaWIBELE to perform domain-based annotation. By default, these databases have already been installed when you install the MetaWIBELE package. Alternatively, you can also create these domain databases locally and provide `$DATABASE_LOCATION` as the location to install the database.
 
 * Download and obtain dependent protein domains information:
 	
