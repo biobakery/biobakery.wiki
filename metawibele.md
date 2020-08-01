@@ -941,7 +941,7 @@ TID familyID    evidence    value   rank    description note
 10  Cluster_1152    priority_score  0.8980568683016749  0.8980568683016749  meta ranking based on multiple evidences    CD_vs_nonIBD
 ```
 
-* This file is the result of supervised filtering of protein families based on biochemical annotations.
+* This file is the result of binary filtering of the protein families based on biochemical annotations.
 * The settings require that each of the prioritized protein families should 1) be significantly associated with the main phenotype, and 2) have at least one of the following features: signaling, extracellular, cellWall, outerMembrane, transmembrane, domain-domain interaction annotations. 
 
 
@@ -1004,7 +1004,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * Re-run prioritization workflow for filtering:
 * `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
 * Output file name: $OUTPUT_DIR/prioritization demo_prioritized.selected.tsv
-* This file is the results of supervised filtering of protein families based on biochemical annotations.
+* This file is the results of binary filtering of the protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
 	
 #### 5.1.2 Select subset of interest based on specific functions
@@ -1055,7 +1055,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
 * Provide your own vignette function file for filtering specific functions.
 * Output file name: $OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv
-* This file is the result of supervised filtering of protein families based on pilin related functions.
+* This file is the result of binary filtering of the protein families based on pilin related functions.
 
 ---
 
