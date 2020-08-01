@@ -333,7 +333,7 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 
 1. Assembly results:
 	
-	* `output/preprocess/assembly/demo_contig_sequence.fasta`: contig sequences
+	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences
 	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
