@@ -54,7 +54,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 
 <h2>Workflow</h2>
 
-![workflow.png](https://www.dropbox.com/s/vsg7baww6utske1/MetaWIBELE_overview.png?raw=1)
+![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_overview.png)
 
 -----
 
@@ -141,27 +141,7 @@ Option 2: Development Version
 		* `$ metawibele_download_config --config-type global`
 	* Configure settings in `metawibele.cfg` to run MetaWIBELE:
 	
-		* Specify your input files and output folder:
-
-		```
-		[input]
-		# Study name
-		study = 
-		# The absolute path of metadata file
-		metadata = 
-		# The absolute path of protein sequences of representatives of gene catalogs
-		gene_catalog_prot = 
-		# The absolute path of reads counts table across samples of gene catalogs
-		gene_catalog_count = 
-
-		[output]
-		# The prefix name for output results [ Default: metawibele ]
-		basename = metawibele
-		# The output directory
-		output_dir =
-		``` 
-		
-		* Specify the path for UniRef databases:
+		* Customize the path for UniRef databases:
 	
 		```
 		[database]
@@ -171,7 +151,17 @@ Option 2: Development Version
 		domain_db = none 
 		```
 		
-		* Specify the applied computational resources:
+		* Customize basic information:
+
+		```
+		[basic]
+		# Study name [ Default: MGX ]
+		study = MGX
+		# The prefix name for output results [ Default: metawibele ]
+		basename = metawibele
+		```
+		
+		* Customize the applied computational resources:
 
 		```
 		[computation]
@@ -183,7 +173,7 @@ Option 2: Development Version
 		time = 60
 		```
 
-		* Specify the parameter settings for annotations:
+		* Customize the parameter settings for annotations:
 
 		```
 		[abundance]
@@ -399,12 +389,12 @@ This tutorial will use the demo input files distributed with the MetaWIBELE inst
 A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene families and sample metadata information above) execute the following:
 
 
-`$ metawibele characterize --output output/ --local-jobs 4 --bypass-psortb`
+`$ metawibele characterize --input-sequence demo_genefamilies.centroid.faa --input-count demo_genefamilies_counts.all.tsv --input-metadata demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
 
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replace `output/` with the path to the folder to write output files. 
+* In the command replaces `output/characterization/` with the path to the folder to write output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the characterization workflow to modify the default settings. For example, you can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
@@ -581,7 +571,7 @@ Cluster_1279	Denovo_signaling	signaling	1.0;1.0
 ...
 ```
 
-* This file lists potential signaling proteins based on on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
+* This file lists potential signaling proteins based on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
 
@@ -598,7 +588,7 @@ Cluster_1020	Denovo_transmembrane	transmembrane	1.0;1.0
 ...
 ```
 
-* Similar to the above, this file lists potential transmembrane proteins based on on de novo prediction of function. 
+* Similar to the above, this file lists potential transmembrane proteins based on de novo prediction of function. 
 
 ##### demo\_InterProScan\_proteinfamilies.detail.tsv
 
@@ -657,7 +647,7 @@ Cluster_1	DNA-within-phenotype_prevalence	1.0	1134.4924705882354	1134.4924705882
 
 ```
 
-* In this file, the number of rows per protein family is equal to: 4+(2*the number of levels of the phenotype variable of interest). In this case, our phenotype variable of interest contains two levels (CD and non-IBD) and so there are 8 rows per protein family. 
+* In this file, the number of rows per protein family is equal to 4+(2*the number of levels of the phenotype variable of interest). In this case, our phenotype variable of interest contains two levels (CD and non-IBD) and so there are 8 rows per protein family. 
 * We calculate the mean abundance and mean prevalence of the protein family within levels of the phenotype variable. The "within phenotype" abundance and prevalence are used later by MetaWIBELE and are equal to the largest of these values, respectively. For example, for Cluster\_1 the "within phenotype" abundance is equal to the CD abundance, as this is larger than the non-IBD abundance. 
 * Additionally, we calculate the mean abundance and prevalence of the protein family across all the samples ("DNA\_abundance", "DNA\_prevalence").
  
@@ -793,7 +783,7 @@ TID AID key value
 ```
 	
 * This is the supplementary results for characterization.
-* Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `$BASENAME_proteinfamilies_annotation.tsv` with `$BASENAME_proteinfamilies_annotation.attribute.tsv`.
+* Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `demo_proteinfamilies_annotation.tsv` with `demo_proteinfamilies_annotation.attribute.tsv`.
 	
 	
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
@@ -809,7 +799,7 @@ Cluster_10000   demo    UniRef90_characterized  high_confidence high_confidence 
 ```
 	
 * These files report the detailed information about taxonomic annotation.
-* `$BASENAME_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
+* `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
 	
 	
 ##### demo\_proteinfamilies\_nrm.tsv
@@ -838,8 +828,8 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 
 After finishing MetaWIBELE-characterize module, MetaWIBELE can do prioritization to identify important proteins.
 
-* anntation file produced by MetaWIBELE-characterize workflow: $OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.tsv
-* attribute file produced by MetaWIBELE-characterize workflow: $OUTPUT_DIR/characterization/$BASENAME\_proteinfamilies\_annotation.attribute.tsv
+* anntation file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.tsv
+* attribute file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.attribute.tsv
 	 
 
 ### 4.2 Running MetaWIBELE: prioritization module
@@ -848,12 +838,12 @@ A canonical MetaWIBELE run will prioritize protein families using unsupervised a
 
 From the working directory where you executed MetaWIBELE-characterize module execute the following:
 
-`$ metawibele prioritize --input output/characterization/ --output output/ --local-jobs 4`
+`$ metawibele prioritize --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --local-jobs 4`
 
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replaces $INPUT with the path to the folder containing your characterization input files and $OUTPUT with the path to the folder to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
+* In the command replaces `output/prioritization/` to write output files. See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
 
@@ -906,7 +896,7 @@ TID familyID    evidence    value   rank    description note
 ```
 	
 * These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score based on meta ranking.
-* `$BASENAME_unsupervised_prioritization.rank.tsv` is the overall ranking for all protein families.
+* `demo_unsupervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 	
 
@@ -929,7 +919,7 @@ TID familyID    evidence    value   rank    description note
 	
 
 * These are the results of supervised prioritization by combing ecological properties and environmental/phenotypic properties. Each protein family has a numeric priority score based on meta ranking.
-* `$BASENAME_supervised_prioritization.rank.tsv` is the overall ranking for all protein families.
+* `demo_supervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 
 
@@ -1010,7 +1000,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --output $OUTPUT_DIR/`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
 * Output file name: $OUTPUT_DIR/prioritization demo_prioritized.selected.tsv
 * This file is the results of supervised filtering of protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
@@ -1060,7 +1050,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --output $OUTPUT_DIR/`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
 * Provide your own vignette function file for filtering specific functions.
 * Output file name: $OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv
 * This file is the result of supervised filtering of protein families based on pilin related functions.
