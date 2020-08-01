@@ -357,7 +357,7 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 
 ---
 
-* **Single-sample assembly allows us to estimate the genomes per metagenomic sample using countable computation resources. What might be some pros/cons of this approach in real data? How about co-assembly by assembling metagenomes across samples?**
+* **Single-sample assembly allows us to estimate the genomes per metagenomic sample using countable computational resources. What might be some pros/cons of this approach in real data? How about co-assembly by assembling metagenomes across samples?**
 
 ---
 
@@ -431,7 +431,7 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 
 ---
 
-* **How to customize the workflow settings if we want to skip the domain-motif based annotation for saving computation consumption?**
+* **How would you customize the workflow settings to skip the domain-motif based annotation step in order to reduce computation consumption?**
 
 ---
 
@@ -572,6 +572,7 @@ Cluster_1279	Denovo_signaling	signaling	1.0;1.0
 ```
 
 * This file lists potential signaling proteins based on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
+* The consistency score (column 4) contains the consistency scores from both SignalP and Phobius predictions. When both of SignalP and Phobius predict the same signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
 
@@ -689,7 +690,7 @@ Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0
 
 ---
 
-* **Under what circumstances would skipping the association analysis?** 
+* **Under what circumstances would you want to skip the association analysis?** 
 
 ---
 
@@ -735,7 +736,7 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 ---
 
-* **MetaWIBELE uses an non-homolgy based approach to do taxonomic classification. What might be some pros/cons of this approach in real data with different levels of characterization? (Hint: well-characterized microbiome community vs. less-characterized community)**
+* **MetaWIBELE uses a non-homology based approach to perform taxonomic classification. What would be some pros/cons of this approach in real data with different levels of characterization? (Hint: consider well-characterized microbiome communities vs. less-characterized microbiome communities)**
 
 ---
 
@@ -945,7 +946,7 @@ TID familyID    evidence    value   rank    description note
 
 ---
 
-* **Under what circumstances would skipping supervised prioritization be reasonable? Under what circumstances would skipping upervised prioritization be a terrible idea?**
+* **Under what circumstances would skipping supervised prioritization be reasonable? Under what circumstances would skipping supervised prioritization be inadvisable?**
 
 ---
 
@@ -1057,8 +1058,8 @@ Setting `$PRIORITIZE_CONF` as following:
 
 ---
 
-* **How to customize your local configuration for prioritization to select a subset annotated with domain-domain interactions?**
-* **How to customize your local configuration for prioritization to select a subset which are 1) significantly associated with the phenotype or environmental parameter, 2) annotated to domain-domain interactions, 3) predicted as signal peptides?**
+* **How would you customize your local configuration file for prioritization to select the subset of protein families annotated with domain-domain interactions?**
+* **How would you customize your local configuration for prioritization to select the subset of protein families which are 1) significantly associated with the phenotype or environmental parameter, 2) annotated to domain-domain interactions, and 3) predicted as signal peptides?**
 
 ---
 
