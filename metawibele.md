@@ -1,6 +1,6 @@
 <h1>Welcome to the MetaWIBELE tutorial</h1>
 
-**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify uncharacterized microbial community gene products with potential bioactivity. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and phenotypic population statistics to target candidate bioactives linked to phenotypes such as IBD. MetaWIBELE is available as a module of bioBakery [bioBakery repository](https://github.com/biobakery).
+**MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify uncharacterized microbial community gene products with potential bioactivity. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and phenotypic population statistics to target candidate bioactives linked to phenotypes such as IBD.
 
 
 **For additional information, read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)
@@ -251,9 +251,9 @@ These two demo samples are from the PRISM (Prospective Registry in IBD Study at 
 
 
 ### 2.2 Running MetaWIBELE utility: preprocessing module
-The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene families (non-redundant gene catalogs) construction and (iv) gene abundance estimation.
+The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene families (non-redundant gene catalogs) construction, and (iv) gene abundance estimation.
 
-`$ metawibele preprocess --input demo_data/raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
+`$ metawibele preprocess --input raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
 
 **Note:**
 
