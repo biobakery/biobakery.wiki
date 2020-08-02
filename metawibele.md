@@ -128,7 +128,12 @@ Option 2: Development Version
 	
 	We have built these dependent UniRef databases based on UniProt/UniRef 2019_01 sequences and annotations. You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
 
-	* UniRef90 sequences indexed by Diamond v0.9.5 (20 GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
+	* UniRef90 sequence file (20 GB): 
+		* If you are using Diamond v0.9.5, just download and uncompress the indexed version of sequences to `$UNIREF_LOCATION`: [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
+		* If you are using different version of Diamond, 
+			* download raw sequences in fasta format: [uniref90.fasta.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.gz) 
+			* index the sequences using your local Diamond: 
+			`$ diamond makedb --in uniref90.fasta -d uniref90.fasta`
 	* UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
 	
 	**Note:** For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)
