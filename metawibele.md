@@ -3,7 +3,7 @@
 **MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify and prioritize potentially bioactive (and often uncharacterized) gene products in microbial communities. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and association with environmental parameters or phenotypes to target candidate bioactives.
 
 
-**For additional information, read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)
+**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/), 
 
 Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/metawibele) of the bioBakery Support Forum.
 
@@ -18,7 +18,8 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
     - [1.2 Installation](#12-installation)
         - [1.2.1 Download MetaWIBELE](#121-download-metawibele)
         - [1.2.2 Install MetaWIBELE](#122-install-metawibele)
-        - [1.2.3 Download dependent databases](#123-download-dependent-databases)
+        - [1.2.3 Install dependent databases](#123-install-dependent-databases)
+        - [1.2.4 Prepare configuration files](#124-prepare-configuration-files)
 - [2. MetaWIBELE utility: preprocessing metagenomic sequencing reads](#2-metawibele-utility-preprocessing-metagenomic-sequencing-reads)
     - [2.1 MetaWIBELE-preprocess input files](#21-metawibele-preprocess-input-files)
     - [2.2 Running MetaWIBELE utility: preprocessing module](#22-running-metawibele-utility-preprocessing-module)
@@ -27,22 +28,16 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
     - [3.1 MetaWIBELE-characterize input files](#31-metawibele-characterize-input-files)
     - [3.2 Running MetaWIBELE: characterization module](#32-running-metawibele-characterization-module)
     - [3.3 MetaWIBELE characterization outputs](#33-metawibele-characterization-outputs)
-        - [3.3.1 protein families](#331-protein-families)
-        - [3.3.2 global-homology based annotations](#332-global-homology-based-annotations)
-        - [3.3.3 domain-motif annotations](#333-domain-motif-annotations)
-        - [3.3.4 abundance annotations](#334-abundance-annotations)
-        - [3.3.5 finalized annotations](#335-finalized-annotations)
-        	- [demo\_proteinfamilies\_annotation.tsv](#demo_proteinfamilies_annotationtsv)
-        	- [demo\_proteinfamilies\_annotation.attribute.tsv](#demo_proteinfamilies_annotationattributetsv)
-        	- [demo\_proteinfamilies\_annotation.taxonomy.tsv](#demo_proteinfamilies_annotationtaxonomytsv)
-        	- [demo\_proteinfamilies\_nrm.tsv](#demo_proteinfamilies_nrmtsv)
+    	- [3.3.1 finalized annotations](#331-finalized-annotations)
+    	- [3.3.2 protein families](#332-protein-families)
+    	- [3.3.3 global-homology based annotations](#333-global-homology-based-annotations)
+    	- [3.3.4 domain-motif annotations](#334-domain-motif-annotations)
+    	- [3.3.5 abundance annotations](#335-abundance-annotations)
 - [4. Prioritizing metagenomic protein families](#4-prioritizing-metagenomic-protein-families)
     - [4.1 MetaWIBELE-prioritize input files](#41-metawibele-prioritize-input-files)
     - [4.2 Running MetaWIBELE: prioritization module](#42-running-metawibele-prioritization-module)
     - [4.3 MetaWIBELE prioritization outputs](#43-metawibele-prioritization-outputs)
-        - [demo\_unsupervised\_prioritization.rank.tsv](#demo_unsupervised_prioritizationranktsv)
-        - [demo\_supervised\_prioritization.rank.tsv](#demo_supervised_prioritizationranktsv)
-        - [demo\_supervised\_prioritization.rank.selected.tsv](#demo_supervised_prioritizationrankselectedtsv)
+    - [4.4 Visualization of highly prioritized protein families](#44-visualization-of-highly-prioritized-protein-families) 
 - [5. Advanced MetaWIBELE topics](#5-advanced-metawibele-topics)
     - [5.1 MetaWIBELE supervised prioritization with binary filtering](#51-metawibele-supervised-prioritization-with-binary-filtering)
     - [5.2 Building dependent databases](#52-building-dependent-databases)
@@ -52,7 +47,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 
 -----
 
-<h2>Workflow</h2>
+<h2>Overview</h2>
 
 ![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_overview.png)
 
@@ -68,7 +63,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.24)
 5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2; licensed software)
 6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.1.2) (only required if using MaAsLin2 to associate with environmental parameters or phenotypes)
-7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (only required if using Interproscan to annotate domains and motifs)
+7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (only required if using Interproscan to annotate domains and motifs; installing with activating Phobius/SignalP/TMHMM analyses)
 8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (only required if using Signalp to annotate signal peptides integrated in interproscan; licensed software)
 9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (only required if using TMHMM to annotate transmembrane proteins integrated by interproscan; licensed software)
 10. [Phobius](http://phobius.sbc.su.se/) (version >= 1.01) (only required if using Phobius to annotate both signal peptides and transmembrane proteins integrated by interproscan; licensed software)
@@ -87,7 +82,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 				
 ### 1.2 Installation
 
-Please note, if you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install MetaWIBELE because the tool and its dependencies are already installed.
+**Note:** If you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install MetaWIBELE because the tool and its dependencies are already installed.
 
 
 #### 1.2.1 Download MetaWIBELE
@@ -106,47 +101,78 @@ Option 2: Development Version
 
 
 #### 1.2.2 Install MetaWIBELE
+You can choose one of the following options to install the MetaWIBELE package.
 
-##### Installing with pip
+
+Option 1: Installing with pip
+
 * `$ pip install metawibele`
 * If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option.
 
-##### Installing with conda
-* `$ conda install -c biobakery metawibele`
-	
-##### Installing with docker
+Option 2: Installing with docker
+
 * `$ docker pull biobakery/metawibele`
 * This docker image includes most of the dependent software packages.
 * Large software packages and those with licenses are not included in this image:
 	* Softwares with the license : mspimer, signalp, TMHMM, phobius, psortb
 	* Softwares with large size: interproscan
 	* Users should review the license terms and install these packages manually. 
+	
+Option 3: Installing with conda
+
+* `$ conda install -c biobakery metawibele`
+
+
+Option 4: Installing from source
+
+* Move to the MetaWIBELE directory
+	* `$ cd $MetaWIBELE_PATH`
+
+* Install MetaWIBELE package
+	* `$ python setup.py install`
+	* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
+	* Similarly, you can also specify the installation directory using --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it might not be included by default.
+
 		
 		
 #### 1.2.3 Download dependent databases
-1. **Download UniRef databases**
-	
-	We have built these dependent UniRef databases based on UniProt/UniRef 2019_01 sequences and annotations. You can download and uncompress these databases and provide `$UNIREF_LOCATION` as the location to install the database.
+To run metawibele, you need to install the dependent UniRef databases (**both sequences and annotations**). We have built these databases based on UniProt/UniRef90 2019\_01 sequences and annotations. 
 
-	* UniRef90 sequence file (20 GB): 
-		* If you are using Diamond v0.9.24, just download and uncompress the indexed version of sequences to `$UNIREF_LOCATION`: [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
-		* If you are using different version of Diamond, 
-			* download raw sequences in fasta format: [uniref90.fasta.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.gz) 
-			* index the sequences using your local Diamond: 
-			`$ diamond makedb --in uniref90.fasta -d uniref90.fasta`
-	* UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
-	
-	**Note:** For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)
-		
-2. **Download global configuration template**
+**Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
 
-	To run MetaWIBELE, the global configuration file `metawibele.cfg` is required to configure basic settings. 
 
-	* Download `metawibele.cfg` into  your working directory:
-		* `$ metawibele_download_config --config-type global`
-	* Configure settings in `metawibele.cfg` to run MetaWIBELE:
+Otherwise, you can use **any one** of the following options to install these datases:
+
+Option 1: download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
+
+* UniRef90 sequences indexed by Diamond v0.9.5 (20.0GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
+* UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
+
+Option 2: run run the following commands to install the databases into the location `$UNIREF\_LOCATION`.
+
+* download UniRef90 sequences indexed by Diamond v0.9.5 into `$UNIREF_LOCATION`:
+`$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
+* download UniRef90 annotation files into `$UNIREF_LOCATION`:
+`$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
+
+
+#### 1.2.4 Prepare configuration file
+To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your working directory. 
+
+1. **Download global configuration template**
+
+	You can use one of the following options to get the configuration template.
+
+	* Option 1: obtain copies by right-clicking the link and selecting "save link as": [metawibele.cfg](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/configs/metawibele.cfg)		
+	* Option 2: run this command to download global configuration file:
+`$ metawibele_download_config --config-type global`
+
+
+2. **Customize the global configuration**
 	
-		* Customize the path for UniRef databases:
+	Setting the path of dependent databases is **the most important** to pay attention to and is required for customizing, and most of other sections can leave as defaults.
+	
+	* Customize the path of dependent databases (**required**):
 	
 		```
 		[database]
@@ -156,7 +182,7 @@ Option 2: Development Version
 		domain_db = none 
 		```
 		
-		* Customize basic information:
+	* Customize basic information for outputs (e.g. prefix name of output files, etc.) (**optional**):
 
 		```
 		[basic]
@@ -166,7 +192,7 @@ Option 2: Development Version
 		basename = metawibele
 		```
 		
-		* Customize the applied computational resources:
+	* Customize applied computational resources (e.g. CPU cores, memory, etc.) (**optional**):
 
 		```
 		[computation]
@@ -178,11 +204,11 @@ Option 2: Development Version
 		time = 60
 		```
 
-		* Customize the parameter settings for annotations:
+	* Customize parameter settings for abundance-based and domain/motif-based annotations (**optional**):
 
 		```
 		[abundance]
-		# The absolute path of config file used by MSPminer. [config_file] provide the mspminer config file; [none] use the dedault config files installed in the metawibele package [ Default: none ]
+		# The absolute path of the config file used by MSPminer. [config_file] provide the mspminer config file; [none] use the dedault config files installed in the metawibele package [ Default: none ]
 		mspminer = none
 		# The method for normalization [Choices: cpm, relab]. [cpm] copies per million units (sum to 1 million); [relab] relative abundance (sum to 1) [ Default: cpm ]  
 		normalize = cpm
@@ -190,11 +216,17 @@ Option 2: Development Version
 		abundance_detection_level = 0
 
 		[interproscan]
+		# Interproscan executable file, e.g. /my/path/interproscan/interproscan.sh [ Default: interproscan.sh ]
+		interproscan_cmmd = interproscan.sh
 		# The appls used by interroiscan: [appls] comma separated list of analyses, [ Choices: CDD,COILS,Gene3D,HAMAP,MobiDBLite,PANTHER,Pfam,PIRSF,PRINTS,ProDom,PROSITEPATTERNS,PROSITEPROFILES,SFLD,SMART,SUPERFAMILY,TIGRFAM,Phobius,SignalP,TMHMM ]; [none] use all all analyses for running [ Default: Pfam,Phobius,SignalP,TMHMM ]
 		interproscan_appl = "Pfam,SignalP,TMHMM"
 		# The number of spliting files which can be annotated in parallel 	[ Default: 1 ]
 		split_number = 1
-	
+		```
+		
+	* Customize parameter settings for association with environmental/host phenotypes (**optional**; but you **need** to specify your settings for maaslin2 if you run MetaWIBELE for supervised prioritization, and at least the main phenotype metadata used for prioritization is **required** to set):
+		
+		```
 		[maaslin2]
 		# The absolute path of Maaslin2 executable file, e.g. /my/path/Maaslin2/R/Maaslin2.R [ Default: Maaslin2.R ]
 		maaslin2_cmmd = Maaslin2.R
@@ -237,7 +269,9 @@ Option 2: Development Version
 		# Case and control metadata pairs for phenotype metadata variables; use semicolon to seperate variables, e.g. "metadata1:case_status1|control_status1;metadata2:case_status2|control_status2,case_status3|control_status2". [Default: none] where metadata values for the main phenotype will be sorted based on alphabet order and the value with the smallest alphabet order will be treated as control status.
 		case_control_status = none
 		```
+
 ---
+
 
 ## 2. MetaWIBELE utility: preprocessing metagenomic sequencing reads
 
@@ -257,6 +291,8 @@ These two demo samples are from the PRISM (Prospective Registry in IBD Study at 
 
 ### 2.2 Running MetaWIBELE utility: preprocessing module
 The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene families (non-redundant gene catalogs) construction, and (iv) gene abundance estimation.
+
+If you're on the VM, use these files from `metawibele/raw_reads`. If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/raw_reads`. To run the following command, change to the `metawibele/` directory and run:
 
 `$ metawibele preprocess --input raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
 
@@ -294,6 +330,12 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 
 ```
 
+Here are the pre-cooked demo examples of them for direct download:
+- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/output/preprocess/demo_genecatalogs.centroid.faa)
+- [demo_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
+
+
+
 ##### demo\_genecatalogs.centroid.faa
 		
 ```
@@ -313,7 +355,7 @@ QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
 ...
 ```
 	
-* This file provides the amino acid sequences for each gene identified as the representative of its gene family.
+* This file provides the amino acid sequences for each gene identified as the representative of its gene family (Fasta format file).
 * Each gene is given a MetaWIBELE-specific ID (i.e. PRISM\_7938\_21108 and PRISM\_8496\_61239) based on the sample and order in which it was identified.
 
 ##### demo\_genecatalogs\_counts.all.tsv
@@ -332,31 +374,32 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 ...
 ```
 
-* This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns). 
+* This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns) (TSV format file).
+
 
 **Intermediate files** 
 
 1. Assembly results:
 	
-	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences
+	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file)
 	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
 	
-	* `output/preprocess/demo_gene_info.tsv`: all gene calls information
-	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted.
-	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length.
-	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length.
-	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length.
+	* `output/preprocess/demo_gene_info.tsv`: all gene calls information (TSV format file)
+	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted (Fasta format file).
+	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length (Fasta format file).
+	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length (Fasta format file).
+	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length (Fasta format file).
 	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
 	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
 	
 3. Gene families:
 	
-	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families
-	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene families.
-	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene families.
-	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene families across samples.
+	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (extension-fasta format file).
+	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene families across samples (TSV format file).
+	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene families (Fasta format file).
+	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene families (Fasta format file).
 	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
 
 
@@ -375,13 +418,13 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 The MetaWIBELE-characterize module is run using gene families with protein sequence and read count information:
 
 	
-* protein seqeuences for gene families (non-redudant gene catalogs), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
-* read count table for gene families, e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
-* metadata file, e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
+* protein seqeuences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
+* read count table for gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
+* metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
 * all the above information can be specified in the `metawibele.cfg` file.
 
 
-This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
+This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples/input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
 - [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
@@ -394,11 +437,14 @@ This tutorial will use the demo input files distributed with the MetaWIBELE inst
 A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene families and sample metadata information above) execute the following:
 
 
-`$ metawibele characterize --input-sequence demo_genefamilies.centroid.faa --input-count demo_genefamilies_counts.all.tsv --input-metadata demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
+If you're on the VM, use these files from `metawibele/input/`. If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/input/`. To run the following command, change to the `metawibele/` directory and run:
+
+`$ metawibele characterize --input-sequence input/demo_genefamilies.centroid.faa --input-count input/demo_genefamilies_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
+
 
 **Note:**
 
-* Make sure the global configuration file `metawibele.cfg` is in your working directory.
+* Make sure the global configuration file `metawibele.cfg` is in your working directory (i.e. `metawibele/` directory).
 * In the command replaces `output/characterization/` with the path to the folder to write output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the characterization workflow to modify the default settings. For example, you can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
@@ -443,27 +489,118 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 
 ### 3.3 MetaWIBELE characterization outputs
 
-Four main output subfolder including main outputs of each step will be created:
-
-```
-output/characterization/clustering
-output/characterization/global_homology_annotation
-output/characterization/domain_motif_annotation
-output/characterization/abundance_annotation
-```
-
 These are the main finalized characterization output files:
 
 ```
-output/characterization/characterization/demo_proteinfamilies_annotation.tsv
-output/characterization/characterization/demo_proteinfamilies_annotation.attribute.tsv
-output/characterization/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
-output/characterization/characterization/demo_proteinfamilies_nrm.tsv
+output/characterization/demo_proteinfamilies_annotation.tsv
+output/characterization/demo_proteinfamilies_annotation.attribute.tsv
+output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
+output/characterization/demo_proteinfamilies_nrm.tsv
 ```
 
-Let's inspect the contents of the individual subfolder for each annotation step:
+Here are the pre-cooked demo examples of them for direct download:
 
-#### 3.3.1 protein families
+- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv)
+- [demo\_proteinfamilies_nrm.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_nrm.tsv)
+
+
+Four main output subfolder including main outputs of each step will be created:
+
+```
+output/characterization/clustering/
+output/characterization/global_homology_annotation/
+output/characterization/domain_motif_annotation/
+output/characterization/abundance_annotation/
+```
+
+
+Let's inspect the contents of the individual main finalized annotation files and the intermediate subfolder for each annotation step:
+
+
+
+#### 3.3.1 finalized annotations
+
+##### demo\_proteinfamilies\_annotation.tsv
+		
+```
+familyID    annotation  feature category    method  AID
+Cluster_1   demo    study   project Shotgun NA
+Cluster_1   Cluster_1   protein_family  Denovo_clustering   CD-hit  Cluster_1__Denovo_clustering
+Cluster_1   UniRef90_A0A3E2UKI3 strong_homology UniRef90_homology   UniRef90    Cluster_1__UniRef90_homology
+Cluster_1   Faecalibacterium prausnitzii    Species Taxonomy_characterization   Taxonomy_annotation	Cluster_1__Taxonomy_characterization
+Cluster_1   UniRef90_uncharacterized    UniRef90_uncharacterized    UniRef90_characterization   UniRef90    Cluster_1__UniRef90_uncharacterized
+Cluster_1   184.02247661692778  DNA_abundance   Denovo_characterization DNA Cluster_1__DNA_abundance
+Cluster_1   0.9410658307210031  DNA_prevalence  Denovo_characterization DNA Cluster_1__DNA_prevalence
+Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02878:PF02880;PF02879:PF02880 DOMINE_interaction  Denovo_characterization DOMINE  Cluster_1__DOMINE_interaction
+...
+```
+	
+* This file details the annotation of each protein family in the community (TSV format file). 
+* Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
+* MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
+* The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
+
+
+##### demo\_proteinfamilies\_annotation.attribute.tsv
+	
+```
+TID AID key value
+1   Cluster_1__Denovo_clustering    repID   HSMA33LJ_27125
+2   Cluster_1__Denovo_clustering    rep_length  504
+3   Cluster_1__Denovo_clustering    cluster_size    139
+4   Cluster_1__UniRef90_homology    UniProtKB   A0A3E2UKI3_9FIRM
+5   Cluster_1__UniRef90_homology    description Phosphoglucosamine mutase
+6   Cluster_1__UniRef90_homology    organism    Faecalibacterium prausnitzii
+7   Cluster_1__UniRef90_homology    query_cov_type  high_confidence
+8   Cluster_1__UniRef90_homology    mutual_cov_type high_confidence
+9   Cluster_1__UniRef90_homology    identity    95.2
+10  Cluster_1__UniRef90_homology    query_coverage  0.9146825396825397
+11  Cluster_1__UniRef90_homology    mutual_coverage 0.9146825396825397
+12  Cluster_1__UniRef90_homology    taxa_id 1239
+13  Cluster_1__UniRef90_homology    taxa_name   Firmicutes
+...
+```
+	
+* This is the supplementary results for characterization (TSV format file).
+* Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `demo_proteinfamilies_annotation.tsv` with `demo_proteinfamilies_annotation.attribute.tsv`.
+	
+	
+##### demo\_proteinfamilies\_annotation.taxonomy.tsv
+	
+```
+familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   organism    UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage
+Cluster_1   demo    UniRef90_uncharacterized    high_confidence high_confidence 95.2    0.9146825396825397  0.9146825396825397  Phosphoglucosamine mutase   Firmicutes  1239    Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A3E2UKI3_9FIRM    UniRef90_A0A3E2UKI3 good    msp_unknown NA  NA  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
+Cluster_10  demo    UniRef90_uncharacterized    high_confidence high_confidence 93.3    0.9782608695652174  0.9782608695652174  MafF    Bacteria    2   Escherichia coli    562 Escherichia coli    B8QUG6_ECOLX    UniRef90_B8QUG6 good    msp_unknown NA  NA  NA  NA  Escherichia coli    562 562 Escherichia coli    Species k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
+Cluster_100 demo    UniRef90_characterized  high_confidence high_confidence 95.8    1.0 1.0 Uncharacterized protein Clostridiales   186802  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  A8SEK6_9FIRM    UniRef90_A8SEK6 good    msp_unknown NA  NA  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  411485  411485  Faecalibacterium prausnitzii M21/2  Terminal    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii|t__Faecalibacterium_prausnitzii_M21/2
+Cluster_1000    demo    UniRef90_characterized  high_confidence high_confidence 99.8    1.0 1.0 FeS assembly protein SufD   Bacteroidaceae  815 Bacteroides fragilis HMW 615    1073387 Bacteroides fragilis HMW 615    K1GB77_BACFG    UniRef90_K1GB77 good    msp_02  Bacteroides fragilis    817 Bacteroides 816 Bacteroides fragilis HMW 615    1073387 1073387 Bacteroides fragilis HMW 615    Terminal    k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_fragilis|t__Bacteroides_fragilis_HMW_615
+Cluster_10000   demo    UniRef90_characterized  high_confidence high_confidence 90.9    0.900355871886121   0.900355871886121   Methanol dehydrogenase  Faecalibacterium    216851  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A329U1M8_9FIRM    UniRef90_A0A329U1M8 good    msp_unknown NA  NA  NA  NA  Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
+...
+```
+	
+* These files report the detailed information about taxonomic annotation (TSV format file).
+* `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
+	
+	
+##### demo\_proteinfamilies\_nrm.tsv
+
+```
+ID      CSM5FZ3N_P      CSM5FZ3R_P      CSM5FZ3T_P      CSM5FZ3V_P      CSM5FZ3X_P      CSM5FZ3Z_P      CSM5FZ42_P      CSM5F
+Cluster_1       399.304 15.8845 0       171.157 1.41663 0.275544        1.16031 0       0       8.46607 321.148 60.9853 347.5
+Cluster_10      11.1512 8.81212 9.00341 5.77603 0       3.019   4.62291 5.2878  2.12412 7.00065 8.10752 27.1621 47.862  39.04
+Cluster_100     54.6202 26.7423 0       13.5309 8.26367 0       2.21515 11.261  0       44.7264 12.0862 65.9435 284.451 165.2
+Cluster_1000    21.6101 11.235  134.379 157.494 244.854 361.196 93.9497 126.383 269.297 0       280.881 13.575  11.6934 20.65
+Cluster_10000   62.6742 4.6883  0       48.853  0       0       0       0       0       0       72.9965 2.8902  20.9542 16.77
+Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       0       0       12.5615 7.93502 2.21535 8.351
+...
+```
+		
+* This is the relative abundance per protein family across samples (TSV format file).
+* Protein family abundance is reported in copies per million (CPM) units by default, which is "total sum scaling (TSS)"-style normalization: each sample is constrained to sum to 1 million. First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy number in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. Further information can refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann).
+
+
+#### 3.3.2 protein families
 
 This folder contains the outputs of clustering proteins into **protein families** using the same criteria for building UniRef90 clusters.
 
@@ -492,7 +629,8 @@ PRISM_8776_341235
 ...
 ```
 
-* This file shows the clustered proteins. The top ID (ex. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
+* This file shows the clustered proteins (Fasta format file). 
+* The top ID (ex. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
 * Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_211956) based on the sample and order in which it was identified.
 
 ##### demo\_proteinfamilies.centroid.faa
@@ -514,9 +652,10 @@ QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
 ...
 ```
 
-* This file provides the amino acid sequences for each protein identified as the representative of its protein family.
+* This file provides the amino acid sequences for each protein identified as the representative of its protein family (Fasta format file).
 
-#### 3.3.2 global-homology based annotations
+
+#### 3.3.3 global-homology based annotations
 
 This folder contains the outputs from querying each sequence in the protein families against the UniRef90 database via a protein-level search.
 
@@ -532,11 +671,13 @@ Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.
 ...
 ```
 
+* This file shows the mapping results of protein families to UniRef90 (TSV format file). 
 * Each row in this file corresponds to a protein family (i.e. Cluster\_1, Cluster\_10). Based on the sequence identity to and coverage of the UniRef90 sequence, each protein family is labeled as:
     * **UniRef90\_characterized**: proteins with strong homology to known characterized proteins
     * **UniRef90\_uncharacterized**: proteins with strong homology to proteins of uncharacterized function (i.e. lacking a GO term assignment)
     * **UniRef90\_weak\_homology**: potentially novel proteins that only had weak homology to any UniRef90 family
     * **UniRef90\_worse\_homology**: completely novel proteins without any significant homology 
+
 
 ##### demo\_UniRef90\_proteinfamilies.detail.tsv
 
@@ -552,13 +693,15 @@ Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransfe
 ...
 ```
 
-* This file details the annotations of the UniRef90s to other groupings, including GO terms, ECs, and Pfams.
+* This file details the annotations of the UniRef90s to other groupings, including GO terms, KEGG Orthogroups, EggNOG (including COGs), and Pfams (TSV format file).
 * Protein families may also be labeled as:
-    * **UniRef90\_unknown**: These are potentially novel proteins that had low confidence at the sequence level to any UniRef90s. 
-    * **UniRef90\_uncharacterized**: These proteins had high confidence at the sequence level to a UniRef90, but the UniRef90 did not have a characterized function (i.e. no GO term was assigned to the UniRef90 cluster).
+    * **UniRef90\_characterized**: proteins with strong homology to known characterized proteins
+    * **UniRef90\_uncharacterized**: proteins with strong homology to proteins of uncharacterized function (i.e. lacking a GO term assignment)
+    * **UniRef90\_weak\_homology**: potentially novel proteins that only had weak homology to any UniRef90 family
+    * **UniRef90\_worse\_homology**: completely novel proteins without any significant homology 
 
 
-#### 3.3.3 domain-motif annotations
+#### 3.3.4 domain-motif annotations
 This folder contains the outputs created by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
 
 ##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
@@ -576,8 +719,10 @@ Cluster_1279	Denovo_signaling	signaling	1.0;1.0
 ...
 ```
 
-* This file lists potential signaling proteins based on de novo prediction of function. Proteins that are not predicted to be signaling proteins are excluded from the file.  
+* This file lists potential signaling proteins based on de novo prediction of function (TSV format file). 
+* Proteins that are not predicted to be signaling proteins are excluded from the file.  
 * The consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both of SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
+
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
 
@@ -594,7 +739,7 @@ Cluster_1020	Denovo_transmembrane	transmembrane	1.0;1.0
 ...
 ```
 
-* Similar to the above, this file lists potential transmembrane proteins based on de novo prediction of function. 
+* Similar to the above, this file lists potential transmembrane proteins based on de novo prediction of function (TSV format file). 
 
 ##### demo\_InterProScan\_proteinfamilies.detail.tsv
 
@@ -611,7 +756,7 @@ Cluster_200	InterProScan_PfamDomain	PF01797	Transposase IS200-like	IPR002686	1.0
 ...
 ```
 
-* This file lists the results of using InterProScan to predict Pfam IDs for each protein family. 
+* This file lists the results of using InterProScan to predict Pfam IDs or other domain signatures for each protein family (TSV format file). 
 * The consistency score is calculated as the proportion of members within the cluster that receive the same predicted Pfam ID as the protein family representative.
 
 ##### demo\_DOMINE\_proteinfamilies.detail.tsv
@@ -629,12 +774,13 @@ Cluster_1067	DOMINE_interaction	PF00293:PF00300;PF00293:PF05026;PF00293:PF09296	
 ...
 ```
 
+* This file lists the results of using DOMINE to predict domain-domain interactions for each protein (TSV format file). 
 * In this step, MetaWIBELE searches the DOMINE database of known and predicted protein domain (domain-domain) interactions in order to identify microbial proteins that interact with other microbial proteins or host proteins.
 * Looking at the first row for protein family Cluster\_328, the details column contains "PF01293:PF00342". The first value is the Pfam ID for this protein family, and the second value is the Pfam ID of the protein it is known or predicted to interact with.
 * Protein families can interact with multiple other proteins and multiple interactions are separated by ";" in the details column. For example, the third row for protein family Cluster\_1201 has Pfam ID PF00583 and interacts with multiple other proteins including PF00439, PF00514, PF00696, and many others. 
 
 
-#### 3.3.4 abundance annotations
+#### 3.3.5 abundance annotations
 This folder contains the outputs created from utilizing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
 
 ##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
@@ -653,6 +799,7 @@ Cluster_1	DNA-within-phenotype_prevalence	1.0	1134.4924705882354	1134.4924705882
 
 ```
 
+* This file lists the results of abundance annotations for each protein (TSV format file).
 * In this file, the number of rows per protein family is equal to 4+(2*the number of levels of the phenotype variable of interest). In this case, our phenotype variable of interest contains two levels (CD and non-IBD) and so there are 8 rows per protein family. 
 * We calculate the mean abundance and mean prevalence of the protein family within levels of the phenotype variable. The "within phenotype" abundance and prevalence are used later by MetaWIBELE and are equal to the largest of these values, respectively. For example, for Cluster\_1 the "within phenotype" abundance is equal to the CD abundance, as this is larger than the non-IBD abundance. 
 * Additionally, we calculate the mean abundance and prevalence of the protein family across all the samples ("DNA\_abundance", "DNA\_prevalence").
@@ -673,7 +820,7 @@ Cluster_1143	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.558
 ...
 ```
 
-* This file contains the results of running MaAsLin2 linear models to assess the differential abundance of the protein families across levels of the phenotype variable of interest. 
+* This file contains the results of running MaAsLin2 linear models to assess the differential abundance of the protein families across levels of the phenotype variable of interest (TSV format file). 
 * The detail type of "down" indicates that the abundance of the protein family was lower in CD compared to the non-IBD control, while a detail type of "up" indicates that the abundance of the protein family was higher in CD compared to the non-IBD control. 
 
 ##### demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv
@@ -691,7 +838,7 @@ Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0
 ...
 ```
 
-* This file contains similar data to the demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv file above; however, it only includes results for protein families that were significantly (q<0.05) differentially abundant. 
+* This file contains similar data to the demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv file above (TSV format file); however, it only includes results for protein families that were significantly (q<0.05) differentially abundant by default. 
 
 ---
 
@@ -716,7 +863,7 @@ Cluster_1068	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_uncla
 ...
 ```
 
-* MetaWIBELE uses MSPminer to construct Metagenomic Species Pan-genomes (MSPs) by binning co-abundant genes across samples. 
+* MetaWIBELE uses MSPminer to construct Metagenomic Species Pan-genomes (MSPs) by binning co-abundant genes across samples (TSV format file). 
 * For each protein family, the detail column lists the MSP that protein family has been assigned to. For example, protein family Cluster\_1 belongs to the first MSP (msp\_1). 
 
 
@@ -736,7 +883,7 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 ...
 ```
 
-* In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations. 
+* In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations (TSV format file). 
 * For example, in row 8 protein family Cluster\_1068 had only weak homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Ruminococcus gnavus*. 
 
 ---
@@ -746,87 +893,6 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 ---
 
 
-#### 3.3.5 finalized annotations
-
-##### demo\_proteinfamilies\_annotation.tsv
-		
-```
-familyID    annotation  feature category    method  AID
-Cluster_1   demo    study   project Shotgun NA
-Cluster_1   Cluster_1   protein_family  Denovo_clustering   CD-hit  Cluster_1__Denovo_clustering
-Cluster_1   UniRef90_A0A3E2UKI3 strong_homology UniRef90_homology   UniRef90    Cluster_1__UniRef90_homology
-Cluster_1   Faecalibacterium prausnitzii    Species Taxonomy_characterization   Taxonomy_annotation	Cluster_1__Taxonomy_characterization
-Cluster_1   UniRef90_uncharacterized    UniRef90_uncharacterized    UniRef90_characterization   UniRef90    Cluster_1__UniRef90_uncharacterized
-Cluster_1   184.02247661692778  DNA_abundance   Denovo_characterization DNA Cluster_1__DNA_abundance
-Cluster_1   0.9410658307210031  DNA_prevalence  Denovo_characterization DNA Cluster_1__DNA_prevalence
-Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02878:PF02880;PF02879:PF02880 DOMINE_interaction  Denovo_characterization DOMINE  Cluster_1__DOMINE_interaction
-...
-```
-	
-* This file details the annotation of each protein family in the community. Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
-* MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
-* The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
-
-
-##### demo\_proteinfamilies\_annotation.attribute.tsv
-	
-```
-TID AID key value
-1   Cluster_1__Denovo_clustering    repID   HSMA33LJ_27125
-2   Cluster_1__Denovo_clustering    rep_length  504
-3   Cluster_1__Denovo_clustering    cluster_size    139
-4   Cluster_1__UniRef90_homology    UniProtKB   A0A3E2UKI3_9FIRM
-5   Cluster_1__UniRef90_homology    description Phosphoglucosamine mutase
-6   Cluster_1__UniRef90_homology    organism    Faecalibacterium prausnitzii
-7   Cluster_1__UniRef90_homology    query_cov_type  high_confidence
-8   Cluster_1__UniRef90_homology    mutual_cov_type high_confidence
-9   Cluster_1__UniRef90_homology    identity    95.2
-10  Cluster_1__UniRef90_homology    query_coverage  0.9146825396825397
-11  Cluster_1__UniRef90_homology    mutual_coverage 0.9146825396825397
-12  Cluster_1__UniRef90_homology    taxa_id 1239
-13  Cluster_1__UniRef90_homology    taxa_name   Firmicutes
-...
-```
-	
-* This is the supplementary results for characterization.
-* Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `demo_proteinfamilies_annotation.tsv` with `demo_proteinfamilies_annotation.attribute.tsv`.
-	
-	
-##### demo\_proteinfamilies\_annotation.taxonomy.tsv
-	
-```
-familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   organism    UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage
-Cluster_1   demo    UniRef90_uncharacterized    high_confidence high_confidence 95.2    0.9146825396825397  0.9146825396825397  Phosphoglucosamine mutase   Firmicutes  1239    Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A3E2UKI3_9FIRM    UniRef90_A0A3E2UKI3 good    msp_unknown NA  NA  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
-Cluster_10  demo    UniRef90_uncharacterized    high_confidence high_confidence 93.3    0.9782608695652174  0.9782608695652174  MafF    Bacteria    2   Escherichia coli    562 Escherichia coli    B8QUG6_ECOLX    UniRef90_B8QUG6 good    msp_unknown NA  NA  NA  NA  Escherichia coli    562 562 Escherichia coli    Species k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
-Cluster_100 demo    UniRef90_characterized  high_confidence high_confidence 95.8    1.0 1.0 Uncharacterized protein Clostridiales   186802  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  A8SEK6_9FIRM    UniRef90_A8SEK6 good    msp_unknown NA  NA  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  411485  411485  Faecalibacterium prausnitzii M21/2  Terminal    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii|t__Faecalibacterium_prausnitzii_M21/2
-Cluster_1000    demo    UniRef90_characterized  high_confidence high_confidence 99.8    1.0 1.0 FeS assembly protein SufD   Bacteroidaceae  815 Bacteroides fragilis HMW 615    1073387 Bacteroides fragilis HMW 615    K1GB77_BACFG    UniRef90_K1GB77 good    msp_02  Bacteroides fragilis    817 Bacteroides 816 Bacteroides fragilis HMW 615    1073387 1073387 Bacteroides fragilis HMW 615    Terminal    k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_fragilis|t__Bacteroides_fragilis_HMW_615
-Cluster_10000   demo    UniRef90_characterized  high_confidence high_confidence 90.9    0.900355871886121   0.900355871886121   Methanol dehydrogenase  Faecalibacterium    216851  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A329U1M8_9FIRM    UniRef90_A0A329U1M8 good    msp_unknown NA  NA  NA  NA  Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
-...
-```
-	
-* These files report the detailed information about taxonomic annotation.
-* `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
-	
-	
-##### demo\_proteinfamilies\_nrm.tsv
-
-```
-ID      CSM5FZ3N_P      CSM5FZ3R_P      CSM5FZ3T_P      CSM5FZ3V_P      CSM5FZ3X_P      CSM5FZ3Z_P      CSM5FZ42_P      CSM5F
-Cluster_1       399.304 15.8845 0       171.157 1.41663 0.275544        1.16031 0       0       8.46607 321.148 60.9853 347.5
-Cluster_10      11.1512 8.81212 9.00341 5.77603 0       3.019   4.62291 5.2878  2.12412 7.00065 8.10752 27.1621 47.862  39.04
-Cluster_100     54.6202 26.7423 0       13.5309 8.26367 0       2.21515 11.261  0       44.7264 12.0862 65.9435 284.451 165.2
-Cluster_1000    21.6101 11.235  134.379 157.494 244.854 361.196 93.9497 126.383 269.297 0       280.881 13.575  11.6934 20.65
-Cluster_10000   62.6742 4.6883  0       48.853  0       0       0       0       0       0       72.9965 2.8902  20.9542 16.77
-Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       0       0       12.5615 7.93502 2.21535 8.351
-...
-```
-		
-* This is the relative abundance per protein family across samples.
-* Protein family abundance is reported in copies per million (CPM) units, which is "total sum scaling (TSS)"-style normalization: each sample is constrained to sum to 1 million. First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy number in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. Further information can refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann). 
-
-
----
-
 
 ## 4. Prioritizing metagenomic protein families
 
@@ -834,15 +900,17 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 
 MetaWIBELE can perform prioritization to identify important proteins using the following outputs of the MetaWIBELE-characterize module: 
 
-* annotation file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.tsv
-* attribute file produced by MetaWIBELE-characterize workflow, e.g. demo\_proteinfamilies\_annotation.attribute.tsv
+* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
+* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
+
 	 
 
 ### 4.2 Running MetaWIBELE: prioritization module
 
 A canonical MetaWIBELE run will prioritize protein families using unsupervised and supervised approaches. By default, protein families are 1) quantitatively ranked based on ecological properties (abundance and prevalence) and/or associations with environmental parameters or phenotypes (q-value and effect size), 2) prioritized based on specified functions of interest via binary filtering.
 
-From the working directory where you executed the MetaWIBELE-characterize module execute the following:
+
+From the working directory where you executed the MetaWIBELE-prioritize module (`metawibele/` directory), execute the following:
 
 `$ metawibele prioritize --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --local-jobs 4`
 
@@ -881,7 +949,7 @@ Run Finished
 
 ### 4.3 MetaWIBELE prioritization outputs
 
-Three main output subfolders including main outputs will be created:
+Three main output output files will be created:
 
 ```
 output/prioritization/demo_unsupervised_prioritization.rank.table.tsv
@@ -889,7 +957,14 @@ output/prioritization/demo_supervised_prioritization.rank.table.tsv
 output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 ```
 
-#### demo\_unsupervised\_prioritization.rank.table.tsv
+Here are the pre-cooked demo examples of them for direct download:
+
+- [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
+
+
+**1. demo\_unsupervised\_prioritization.rank.table.tsv**
 	
 ```
 TID familyID    evidence    value   rank    description note 
@@ -902,12 +977,13 @@ TID familyID    evidence    value   rank    description note
 ...
 ```
 	
-* These are the results of unsupervised prioritization based on ecological properties. Each protein family has a numeric priority score based on its meta ranking.
+* These are the results of unsupervised prioritization based on ecological properties (TSV format file). 
+* Each protein family has a numeric priority score based on its meta ranking.
 * `demo_unsupervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 	
 
-#### demo\_supervised\_prioritization.rank.table.tsv
+**2. demo\_supervised\_prioritization.rank.table.tsv**
 
 ```
 TID familyID    evidence    value   rank    description note 
@@ -925,12 +1001,13 @@ TID familyID    evidence    value   rank    description note
 ```
 	
 
-* These are the results of supervised prioritization combining ecological properties and environmental/phenotypic properties. Each protein family has a numeric priority score based on its meta ranking.
+* These are the results of supervised prioritization combining ecological properties and environmental/phenotypic properties (TSV format file). 
+* Each protein family has a numeric priority score based on its meta ranking.
 * `demo_supervised_prioritization.rank.tsv` is the overall ranking for all protein families.
 
 
 
-#### demo\_supervised\_prioritization.rank.selected.table.tsv
+**3. demo\_supervised\_prioritization.rank.selected.table.tsv**
 
 ```
 TID familyID    evidence    value   rank    description note 
@@ -946,8 +1023,8 @@ TID familyID    evidence    value   rank    description note
 10  Cluster_1152    priority_score  0.8980568683016749  0.8980568683016749  meta ranking based on multiple evidences    CD_vs_nonIBD
 ```
 
-* This file is the result of binary filtering of the protein families based on biochemical annotations.
-* The settings require that each of the prioritized protein families should 1) be significantly associated with the main phenotype, and 2) have at least one of the following features: signaling, extracellular, cellWall, outerMembrane, transmembrane, domain-domain interaction annotations. 
+* This file is the result of binary filtering of the protein families based on biochemical annotations (TSV format file).
+* The settings require that each of the prioritized protein families should 1) be predicted as signaling peptides, and 2) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane, Pfam domains, domain-domain interaction annotations. 
 
 
 ---
@@ -956,6 +1033,13 @@ TID familyID    evidence    value   rank    description note
 
 ---
 
+### 4.4 Visualization of highly prioritized protein families
+Unsupervised hierarchical clustering of the 40 protein families most prioritized in IBD which are potentially secreted proteins with signal peptides:
+
+![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_heatmap.png)
+
+
+---
 
 ## 5. Advanced MetaWIBELE topics
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
@@ -1060,7 +1144,7 @@ Setting `$PRIORITIZE_CONF` as following:
 * `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
 * Provide your own vignette function file for filtering specific functions.
 * Output file name: $OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv
-* This file is the result of binary filtering of the protein families based on pilin related functions.
+* This file is the result of binary filtering of the protein families based on pilin related functions (TSV format file).
 
 ---
 
