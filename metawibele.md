@@ -141,14 +141,14 @@ To run metawibele, you need to install the dependent UniRef databases (**both se
 **Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
 
 
-Otherwise, you can use **any one** of the following options to install these datases:
+Otherwise, you can use **any one** of the following options to install these datasets:
 
-Option 1: download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
+Option 1: Download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
 
 * UniRef90 sequences indexed by Diamond v0.9.5 (20.0GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
 * UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
 
-Option 2: run run the following commands to install the databases into the location `$UNIREF_LOCATION`.
+Option 2: Run the following commands to install the databases into the location `$UNIREF_LOCATION`.
 
 * download UniRef90 sequences indexed by Diamond v0.9.5 into `$UNIREF_LOCATION`:
 `$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
@@ -382,7 +382,7 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 1. Assembly results:
 	
 	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file).
-	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
+	* The assembly outputs for each sample are in `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
 	
@@ -917,7 +917,7 @@ From the working directory where you executed the MetaWIBELE-prioritize module (
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
-* In the command replace `output/prioritization/` with the name of the directory to write the output files to. 
+* In the command replaces `output/prioritization/` with the name of the directory to write the output files to. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
 	
@@ -964,7 +964,7 @@ Here are the pre-cooked demo examples of them for direct download:
 - [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
 
 
-**1. demo\_unsupervised\_prioritization.rank.table.tsv**
+**demo\_unsupervised\_prioritization.rank.table.tsv**
 	
 ```
 TID familyID    evidence    value   rank    description note 
@@ -983,7 +983,7 @@ TID familyID    evidence    value   rank    description note
 
 	
 
-**2. demo\_supervised\_prioritization.rank.table.tsv**
+**demo\_supervised\_prioritization.rank.table.tsv**
 
 ```
 TID familyID    evidence    value   rank    description note 
@@ -1007,7 +1007,7 @@ TID familyID    evidence    value   rank    description note
 
 
 
-**3. demo\_supervised\_prioritization.rank.selected.table.tsv**
+**demo\_supervised\_prioritization.rank.selected.table.tsv**
 
 ```
 TID familyID    evidence    value   rank    description note 
