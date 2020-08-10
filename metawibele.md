@@ -3,7 +3,7 @@
 **MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify and prioritize potentially bioactive (and often uncharacterized) gene products in microbial communities. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and association with environmental parameters or phenotypes to target candidate bioactives.
 
 
-**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the** [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/), 
+**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the[MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)**, 
 
 Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/metawibele) of the bioBakery Support Forum.
 
@@ -135,7 +135,7 @@ Option 4: Installing from source
 
 		
 		
-#### 1.2.3 Download dependent databases
+#### 1.2.3 Install dependent databases
 To run metawibele, you need to install the dependent UniRef databases (**both sequences and annotations**). We have built these databases based on UniProt/UniRef90 2019\_01 sequences and annotations. 
 
 **Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
@@ -148,7 +148,7 @@ Option 1: download and uncompress them and provide `$UNIREF_LOCATION` as the loc
 * UniRef90 sequences indexed by Diamond v0.9.5 (20.0GB): [uniref90.fasta.dmnd.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.gz)
 * UniRef90 annotation files (5.3 GB): [uniref_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref_annotations.tar.gz)
 
-Option 2: run run the following commands to install the databases into the location `$UNIREF\_LOCATION`.
+Option 2: run run the following commands to install the databases into the location `$UNIREF_LOCATION`.
 
 * download UniRef90 sequences indexed by Diamond v0.9.5 into `$UNIREF_LOCATION`:
 `$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
@@ -156,7 +156,7 @@ Option 2: run run the following commands to install the databases into the locat
 `$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
 
 
-#### 1.2.4 Prepare configuration file
+#### 1.2.4 Prepare configuration files
 To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your working directory. 
 
 1. **Download global configuration template**
@@ -381,12 +381,12 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 
 1. Assembly results:
 	
-	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file)
+	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file).
 	* The assembly outputs for each of sample are in `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
 	
-	* `output/preprocess/demo_gene_info.tsv`: all gene calls information (TSV format file)
+	* `output/preprocess/demo_gene_info.tsv`: all gene calls information (TSV format file).
 	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted (Fasta format file).
 	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length (Fasta format file).
 	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length (Fasta format file).
@@ -1036,7 +1036,7 @@ TID familyID    evidence    value   rank    description note
 ### 4.4 Visualization of highly prioritized protein families
 Unsupervised hierarchical clustering of the 40 protein families most prioritized in IBD which are potentially secreted proteins with signal peptides:
 
-![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_heatmap.png)
+![MetaWIBELE_demo_heatmap.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_demo_heatmap.png)
 
 
 ---
@@ -1091,8 +1091,8 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --selected-output demo_prioritized.selected.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
-* Output file name: $OUTPUT_DIR/prioritization demo_prioritized.selected.tsv
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized.selected.tsv`
+* Output file name: `$OUTPUT_DIR/prioritization demo_prioritized.selected.tsv`
 * This file is the results of binary filtering of the protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
 	
@@ -1141,9 +1141,9 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file  --selected-output demo_prioritized_pilin.tsv --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized_pilin.tsv`
 * Provide your own vignette function file for filtering specific functions.
-* Output file name: $OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv
+* Output file name: `$OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv`
 * This file is the result of binary filtering of the protein families based on pilin related functions (TSV format file).
 
 ---
