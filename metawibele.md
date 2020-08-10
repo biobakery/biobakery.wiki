@@ -1034,7 +1034,7 @@ TID familyID    evidence    value   rank    description note
 ---
 
 ### 4.4 Visualization of highly prioritized protein families
-Unsupervised hierarchical clustering of the 40 protein families most prioritized in IBD which are potentially secreted proteins with signal peptides:
+Unsupervised hierarchical clustering of the 30 protein families most prioritized in IBD which are potentially secreted proteins with signal peptides:
 
 ![MetaWIBELE_demo_heatmap.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_demo_heatmap.png)
 
