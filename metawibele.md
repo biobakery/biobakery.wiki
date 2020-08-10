@@ -141,7 +141,7 @@ To run metawibele, you need to install the dependent UniRef databases (**both se
 **Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
 
 
-Otherwise, you can use **any one** of the following options to install these datasets:
+Otherwise, you can use **any one** of the following options to install these databases:
 
 Option 1: Download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
 
@@ -281,10 +281,10 @@ MetaWIBELE provides utilities to build gene families starting from quality-contr
 This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
-- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R1.fastq.gz)
-- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample1_R2.fastq.gz)
-- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R1.fastq.gz)
-- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/examples/input/raw_reads/sample2_R2.fastq.gz)
+- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample1_R1.fastq.gz)
+- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample1_R2.fastq.gz)
+- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R1.fastq.gz)
+- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R2.fastq.gz)
 
 These two demo samples are from the PRISM (Prospective Registry in IBD Study at MGH) cohort. One sample is from a subject with Crohn’s disease (CD) and the other is from a non-IBD control. 
 
@@ -331,8 +331,8 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 ```
 
 Here are the pre-cooked demo examples of them for direct download:
-- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/output/preprocess/demo_genecatalogs.centroid.faa)
-- [demo_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
+- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa)
+- [demo_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
 
 
 
@@ -418,18 +418,18 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 The MetaWIBELE-characterize module is run using gene families with protein sequence and read count information:
 
 	
-* protein seqeuences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
-* read count table for gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
-* metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
+* protein seqeuences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
+* read count table for gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
+* metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
 * all the above information can be specified in the `metawibele.cfg` file.
 
 
 This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples/input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
-- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs.centroid.faa)
-- [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/examples/input/demo_genecatalogs_counts.all.tsv)
-- [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/examples/input/demo_mgx_metadata.tsv)
+- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
+- [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
+- [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
 
 
 ### 3.2 Running MetaWIBELE: characterization module
@@ -500,10 +500,10 @@ output/characterization/demo_proteinfamilies_nrm.tsv
 
 Here are the pre-cooked demo examples of them for direct download:
 
-- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
-- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
-- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv)
-- [demo\_proteinfamilies_nrm.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_nrm.tsv)
+- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv)
+- [demo\_proteinfamilies_nrm.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_nrm.tsv)
 
 
 Four main output subfolder including main outputs of each step will be created:
@@ -900,8 +900,8 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 MetaWIBELE can perform prioritization to identify important proteins using the following outputs of the MetaWIBELE-characterize module: 
 
-* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
-* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
+* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
+* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
 
 	 
 
@@ -959,9 +959,9 @@ output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 
 Here are the pre-cooked demo examples of them for direct download:
 
-- [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
-- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_proteinfamilies_annotation.attribute.tsv)
-- [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
+- [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
 
 
 **demo\_unsupervised\_prioritization.rank.table.tsv**
