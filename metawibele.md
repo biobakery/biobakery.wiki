@@ -960,7 +960,7 @@ output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 Here are the pre-cooked demo examples of them for direct download:
 
 - [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
-- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_supervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv)
 - [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
 
 
