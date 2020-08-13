@@ -332,8 +332,8 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_genecatalogs.centroid.faa] (https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa) 
-- [demo\_genecatalogs\_counts.all.tsv] (https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
+- [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa) 
+- [demo\_genecatalogs\_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
 
 
 
