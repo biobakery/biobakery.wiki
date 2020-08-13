@@ -77,7 +77,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 	* [SAMtools](https://github.com/samtools/) (version >= 1.9)
 	* [featureCounts](http://bioinf.wehi.edu.au/featureCounts/) (version >= 1.6.2)
 
-**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode), the software required for the steps you bypass does not need to be installed.
+**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)), the software required for the steps you bypass does not need to be installed.
 
 				
 ### 1.2 Installation
@@ -114,8 +114,8 @@ Option 2: Installing with docker
 * `$ docker pull biobakery/metawibele`
 * This docker image includes most of the dependent software packages.
 * Large software packages and those with licenses are not included in this image:
-	* Softwares with the license : mspimer, signalp, TMHMM, phobius, psortb
-	* Softwares with large size: interproscan
+	* Software with large size: interproscan
+	* Software with the licenses : mspimer, signalp, TMHMM, phobius, psortb
 	* Users should review the license terms and install these packages manually. 
 	
 Option 3: Installing with conda
@@ -131,12 +131,12 @@ Option 4: Installing from source
 * Install MetaWIBELE package
 	* `$ python setup.py install`
 	* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
-	* Similarly, you can also specify the installation directory using --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it might not be included by default.
+	* Similarly, you can also specify the installation directory using the --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it might not be included by default.
 
 		
 		
 #### 1.2.3 Install dependent databases
-To run metawibele, you need to install the dependent UniRef databases (**both sequences and annotations**). We have built these databases based on UniProt/UniRef90 2019\_01 sequences and annotations. 
+To run metawibele, you need to install the dependent UniRef databases (**for both sequences and annotations**). We have built these databases based on UniProt/UniRef90 2019\_01 sequences and annotations. 
 
 **Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
 
@@ -150,9 +150,9 @@ Option 1: Download and uncompress them and provide `$UNIREF_LOCATION` as the loc
 
 Option 2: Run the following commands to install the databases into the location `$UNIREF_LOCATION`.
 
-* download UniRef90 sequences indexed by Diamond v0.9.24 into `$UNIREF_LOCATION`:
+* download the UniRef90 sequences indexed by Diamond v0.9.24 into `$UNIREF_LOCATION`:
 `$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
-* download UniRef90 annotation files into `$UNIREF_LOCATION`:
+* download the UniRef90 annotation files into `$UNIREF_LOCATION`:
 `$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
 
 
@@ -170,7 +170,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 
 2. **Customize the global configuration**
 	
-	Setting the path of dependent databases is **the most important** to pay attention to and is required for customizing, and most of other sections can leave as defaults.
+	The path of the dependent databases is **the most important** setting to configure and is required for customization. Most of other sections can be left as defaults.
 	
 	* Customize the path of dependent databases (**required**):
 	
@@ -224,7 +224,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		split_number = 1
 		```
 		
-	* Customize parameter settings for association with environmental/host phenotypes (**optional**; but you **need** to specify your settings for maaslin2 if you run MetaWIBELE for supervised prioritization, and at least the main phenotype metadata used for prioritization is **required** to set):
+	* Customize parameter settings for association with environmental/host phenotypes (**optional**; but if you plan to run MetaWIBELE for supervised prioritization you **need** to specify your settings for MaAsLin2 and specify the main phenotype metadata used for prioritization):
 		
 		```
 		[maaslin2]
@@ -286,11 +286,11 @@ This tutorial will use demo input files distributed with the MetaWIBELE installa
 - [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R1.fastq.gz)
 - [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R2.fastq.gz)
 
-These two demo samples are from the PRISM (Prospective Registry in IBD Study at MGH) cohort. One sample is from a subject with Crohn’s disease (CD) and the other is from a non-IBD control. 
+These two demo samples were taken from the PRISM (Prospective Registry in IBD Study at MGH) cohort. One sample is from a subject with Crohn’s disease (CD) and the other is from a non-IBD control. 
 
 
 ### 2.2 Running MetaWIBELE utility: preprocessing module
-The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene families (non-redundant gene catalogs) construction, and (iv) gene abundance estimation.
+The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene family (i.e. non-redundant gene catalogs) construction, and (iv) gene abundance estimation.
 
 If you're on the VM, use these files from `metawibele/raw_reads`. If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/raw_reads`. To run the following command, change to the `metawibele/` directory and run:
 
@@ -300,8 +300,8 @@ If you're on the VM, use these files from `metawibele/raw_reads`. If you install
 
 * The input directory should contain quality-controlled shotgun sequencing metagenome files (fastq, fastq.gz, fasta, or fasta.gz format)
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings for all subtasks. If you need to customize your workflow settings for the preprocessing workflow, you can change the parameter settings.
-	* For example, `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"` (what are the following part after `$SAMPLE` in the input file names) will modify the default settings when running the assembly task.
+* The preprocessing workflow will run with the default settings for all subtasks. You can change the command line parameters to customize your settings for the preprocessing workflow. 
+	* For example, if your samples have a different file type extension or different paired-end labels you can modify the default settings when running the assembly task using the command line parameters `--extension` and `--extension-paired`. Using the text that follows after `$SAMPLE` in the input file name specify: `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"`
 
 
 This command yields:
@@ -330,9 +330,10 @@ output/preprocess/demo_genecatalogs_counts.all.tsv
 
 ```
 
-Here are the pre-cooked demo examples of them for direct download:
-- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa)
-- [demo_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
+The pre-generated demo files can be directly downloaded here:
+
+- [demo\_genecatalogs.centroid.faa] (https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa) 
+- [demo\_genecatalogs\_counts.all.tsv] (https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
 
 
 
@@ -382,25 +383,25 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 1. Assembly results:
 	
 	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file).
-	* The assembly outputs for each sample are in `output/preprocess/assembly/` folder.
+	* The assembly outputs for each sample are in the `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
 	
-	* `output/preprocess/demo_gene_info.tsv`: all gene calls information (TSV format file).
-	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted (Fasta format file).
+	* `output/preprocess/demo_gene_info.tsv`: all gene calling information (TSV format file).
+	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted by gene length (Fasta format file).
 	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length (Fasta format file).
 	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length (Fasta format file).
 	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length (Fasta format file).
-	* The gene-calling outputs from prodigal are in `output/preprocess/gene_calls` folder. 
-	* The gene-annotation outputs from prokka are in `output/preprocess/gene_annotation` folder.
+	* The gene-calling outputs from prodigal are in the `output/preprocess/gene_calls` folder. 
+	* The gene-annotation outputs from prokka are in the `output/preprocess/gene_annotation` folder.
 	
 3. Gene families:
 	
-	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (extension-fasta format file).
-	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: reads counts of gene families across samples (TSV format file).
-	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of representatives for gene families (Fasta format file).
-	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of representatives for gene families (Fasta format file).
-	* All mapping outputs for each sample are in `output/preprocess/mapping` folder. 
+	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (Fasta format file).
+	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: read counts of gene families across samples (TSV format file).
+	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of gene family representatives (Fasta format file).
+	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of gene family representatives (Fasta format file).
+	* All mapping outputs for each sample are in the `output/preprocess/mapping` folder. 
 
 
 ---
@@ -418,7 +419,7 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 The MetaWIBELE-characterize module is run using gene families with protein sequence and read count information:
 
 	
-* protein seqeuences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
+* protein sequences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
 * read count table for gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
 * metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
 * the global configuration file in your working directory, e.g. [metawibele.cfg](https://github.com/biobakery/metawibele/tree/master/examples/metawibele.cfg)
@@ -427,17 +428,17 @@ The MetaWIBELE-characterize module is run using gene families with protein seque
 This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples/input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
-- [demo_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
+- [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
 - [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
 - [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
 
 
 ### 3.2 Running MetaWIBELE: characterization module
 
-A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved gene families and sample metadata information above) execute the following:
+A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to build protein families and annotate them functionally and taxonomically. By default, protein families are annotated using global-homology-based, domain/motif-based, and abundance-based approaches. From the `examples` folder (or the location where you saved the gene families and sample metadata files above) execute the following:
 
 
-If you're on the VM, use these files from `metawibele/input/`. If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/input/`. To run the following command, change to the `metawibele/` directory and run:
+If you're on the VM, use the files from `metawibele/input/`. If you installed with `pip` or `conda`, download them here and save them to the `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to the `metawibele/input/` directory. To run the following command, change to the `metawibele/` directory and run:
 
 `$ metawibele characterize --input-sequence input/demo_genefamilies.centroid.faa --input-count input/demo_genefamilies_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
 
@@ -445,9 +446,9 @@ If you're on the VM, use these files from `metawibele/input/`. If you installed 
 **Note:**
 
 * Make sure the global configuration file `metawibele.cfg` is in your working directory (i.e. `metawibele/` directory).
-* In the command replaces `output/characterization/` with the path to the folder to write output files. 
+* In the command replaces `output/characterization/` with the path to the folder where you want to write the output files. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the characterization workflow to modify the default settings. For example, you can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
+* The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)).
 	
 
 This command yields:
@@ -478,7 +479,7 @@ This command yields:
 (Jun 20 12:53:43) [ 9/84 -  10.71%] **Completed** Task  8: ln__clustering-proteins
 ```
 
-Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to uniref (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundance gene families and propagating taxa to unclassified genes, building abundance table for protein families and associating with the environmental parameters or phenotypes.
+Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to UniRef (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundant gene families and propagating the taxa to unclassified genes, 5) building an abundance table for protein families and associating it with environmental parameters or phenotypes.
 
 ---
 
@@ -498,7 +499,7 @@ output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
 output/characterization/demo_proteinfamilies_nrm.tsv
 ```
 
-Here are the pre-cooked demo examples of them for direct download:
+The pre-generated demo files can be directly downloaded here:
 
 - [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
 - [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
@@ -506,7 +507,7 @@ Here are the pre-cooked demo examples of them for direct download:
 - [demo\_proteinfamilies_nrm.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_nrm.tsv)
 
 
-Four main output subfolder including main outputs of each step will be created:
+MetaWIBELE-characterize creates four main output subfolders that contain the main outputs of each step:
 
 ```
 output/characterization/clustering/
@@ -516,7 +517,7 @@ output/characterization/abundance_annotation/
 ```
 
 
-Let's inspect the contents of the individual main finalized annotation files and the intermediate subfolder for each annotation step:
+Let's inspect the contents of the finalized annotation files (not in a subfolder) and the intermediate subfolders for each annotation step:
 
 
 
@@ -539,8 +540,8 @@ Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02
 	
 * This file details the annotation of each protein family in the community (TSV format file). 
 * Protein families are groups of evolutionarily-related protein-coding sequences that often perform similar functions.
-* MetaWIBELE annotate protein family by combining global-homology similarity, local-homology similarity, and non-homology based methods.
-* The annotations for each protein family coming from multiple information sources, e.g. biochemical annotation, taxonomical annotation, ecological properties and association with environmental parameters or phenotypes, etc.
+* MetaWIBELE annotates protein families by combining global-homology similarity, local-homology similarity, and non-homology based methods.
+* The annotations for each protein family come from multiple information sources, e.g. biochemical annotation, taxonomic annotation, ecological properties and association with environmental parameters or phenotypes, etc.
 
 
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
@@ -564,7 +565,7 @@ TID AID key value
 ```
 	
 * This is the supplementary results for characterization (TSV format file).
-* Each of item is the supplemental information about the corresponding results. `AID` is the key to connect `demo_proteinfamilies_annotation.tsv` with `demo_proteinfamilies_annotation.attribute.tsv`.
+* Each line in the file provides supplemental information about the corresponding annotation results. `AID` is the key to connect `demo_proteinfamilies_annotation.tsv` with `demo_proteinfamilies_annotation.attribute.tsv`.
 	
 	
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
@@ -579,8 +580,8 @@ Cluster_10000   demo    UniRef90_characterized  high_confidence high_confidence 
 ...
 ```
 	
-* These files report the detailed information about taxonomic annotation (TSV format file).
-* `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each of taxonomic level.
+* This file provides detailed information about taxonomic annotation (TSV format file).
+* `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each taxonomic level.
 	
 	
 ##### demo\_proteinfamilies\_nrm.tsv
@@ -596,13 +597,18 @@ Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       
 ...
 ```
 		
-* This is the relative abundance per protein family across samples (TSV format file).
-* Protein family abundance is reported in copies per million (CPM) units by default, which is "total sum scaling (TSS)"-style normalization: each sample is constrained to sum to 1 million. First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy number in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. Further information can refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann).
+* This file contains the relative abundance per protein family across samples (TSV format file).
+* Protein family abundance is reported in copies per million (CPM) units by default, which is "total sum scaling (TSS)"-style normalization (i.e. each sample is constrained to sum to 1 million). First, each protein family is normalized to RPK (reads per kilobase) units for gene length normalization; RPK units reflect relative gene (or transcript) copy numbers in the community. Then, RPK values are further sum-normalized (CPM) to adjust for differences in sequencing depth across samples. For further information, refer to the normalization approach in [HUMAnN](https://github.com/biobakery/humann).
 
 
 #### 3.3.2 protein families
 
-This folder contains the outputs of clustering proteins into **protein families** using the same criteria for building UniRef90 clusters.
+The `clustering` folder contains the outputs of clustering proteins into **protein families** using the same criteria for building UniRef90 clusters.
+
+The pre-generated demo files can be directly downloaded here:
+
+- [demo\_proteinfamilies.clstr](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/clustering/demo_proteinfamilies.clstr)
+- [demo\_proteinfamilies.centroid.faa](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa)
 
 ##### demo\_proteinfamilies.clstr
 
@@ -657,7 +663,12 @@ QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
 
 #### 3.3.3 global-homology based annotations
 
-This folder contains the outputs from querying each sequence in the protein families against the UniRef90 database via a protein-level search.
+The `global_homology_annotation` folder contains the outputs from querying each sequence in the protein families against the UniRef90 database via a protein-level search.
+
+The pre-generated demo files can be directly downloaded here:
+
+- [demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv)
+- [demo\_UniRef90\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv)
 
 ##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
 
@@ -702,7 +713,14 @@ Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransfe
 
 
 #### 3.3.4 domain-motif annotations
-This folder contains the outputs created by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
+The `domain_motif_annotation` folder contains the outputs created by using the local-homology approach (domain/motif search) to characterize the secondary structures of protein families.
+
+The pre-generated demo files can be directly downloaded here:
+
+- [demo\_Denovo\_proteinfamilies.signaling.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv)
+- [demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv)
+- [demo\_InterProScan\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv)
+- [demo\_DOMINE\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv)
 
 ##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
 
@@ -781,7 +799,15 @@ Cluster_1067	DOMINE_interaction	PF00293:PF00300;PF00293:PF05026;PF00293:PF09296	
 
 
 #### 3.3.5 abundance annotations
-This folder contains the outputs created from utilizing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
+The `abundance_annotation` folder contains the outputs created from utilizing a non-homology based strategy compromising (i) taxonomic annotation with phylogenetic binning, (ii) abundance profiling for protein families, and (iii) association with environmental parameters or phenotypes based on differential abundance. 
+
+The pre-generated demo files can be directly downloaded here:
+
+- [demo\_DNA\_proteinfamilies.abundance.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv)
+- [demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv)
+- [demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv)
+- [demo\_MSPminer\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv)
+- [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv)
 
 ##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
 
@@ -919,7 +945,7 @@ From the working directory where you executed the MetaWIBELE-prioritize module (
 * Make sure the global configuration file `metawibele.cfg` is in your working directory.
 * In the command replaces `output/prioritization/` with the name of the directory to write the output files to. 
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
-* The workflow runs with the default settings to run all modules. These settings will work for most data sets. However, if you need to customize your workflow settings for the preprocessing workflow to determine the optimum setting. You can run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode).
+* The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)).
 	
 
 This command yields:
@@ -957,7 +983,7 @@ output/prioritization/demo_supervised_prioritization.rank.table.tsv
 output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 ```
 
-Here are the pre-cooked demo examples of them for direct download:
+The pre-generated demo files can be directly downloaded here:
 
 - [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
 - [demo\_supervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv)
@@ -1034,7 +1060,7 @@ TID familyID    evidence    value   rank    description note
 ---
 
 ### 4.4 Visualization of highly prioritized protein families
-Unsupervised hierarchical clustering of the 30 protein families most prioritized in IBD which are potentially secreted proteins with signal peptides:
+Unsupervised hierarchical clustering of the 30 protein families most prioritized in IBD which are potentially secreted proteins with signaling functions:
 
 ![MetaWIBELE_demo_heatmap.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_demo_heatmap.png)
 
@@ -1043,7 +1069,7 @@ Unsupervised hierarchical clustering of the 30 protein families most prioritized
 
 ## 5. Advanced MetaWIBELE topics
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
-By default, MetaWIBELE will perform binary filtering using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration file and provide them with optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file includes characterization configurations.
+By default, MetaWIBELE will perform binary filtering using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration files and provide them as optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file with characterization configurations.
 
 #### 5.1.1 Select subset of interest annotated with multiple specific biochemical annotations simultaneously
 	 
@@ -1158,7 +1184,7 @@ Setting `$PRIORITIZE_CONF` as following:
 
 #### 5.2.1: create local UniRef databases
 
-You can also create these databases locally by using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$DATABASE_LOCATION` as the location to install the database.
+You can also create these databases locally using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$DATABASE_LOCATION` as the location to install the database.
 
 * Download and obtain UniProt annotations:
 
@@ -1176,7 +1202,7 @@ You can also create these databases locally by using MetaWIBELE utility scripts 
 #### 5.2.2: create local domain databases
 Protein domain databases are required if you will use MetaWIBELE to perform domain-based annotation. By default, these databases have already been installed when you install the MetaWIBELE package. Alternatively, you can also create these domain databases locally and provide `$DATABASE_LOCATION` as the location to install the database.
 
-* Download and obtain dependent protein domains information:
+* Download and obtain dependent protein domain information:
 	
 	`$ metawibele_prepare_domain_databases -t Pfam33.0 --output $DATABASE_LOCATION`
 	
