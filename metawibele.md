@@ -1069,7 +1069,7 @@ Unsupervised hierarchical clustering of the 30 protein families most prioritized
 
 ## 5. Advanced MetaWIBELE topics
 ### 5.1 MetaWIBELE supervised prioritization with binary filtering
-By default, MetaWIBELE will perform binary filtering using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration files and provide them as optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file with characterization configurations.
+By default, MetaWIBELE will perform binary filtering using the prioritization configuration file installed in the package. **Optionally**, you can also make your own configuration files and provide them as optional arguments to MetaWIBELE. For example, the local prioritization configuration file can be provided with `--prioritization-config $PRIORITIZE_CONF` where `$PRIORITIZE_CONF` is the file with prioritization configurations.
 
 #### 5.1.1 Select subset of interest annotated with multiple specific biochemical annotations simultaneously
 	 
