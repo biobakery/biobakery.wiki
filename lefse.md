@@ -12,12 +12,7 @@ a Conda formula, a Docker image, and included in bioBakery (VM and
 cloud). For additional information, please refer to the [LEfSe
 paper](http://www.ncbi.nlm.nih.gov/pubmed/21702898).
 
-We provide support for LEfSe users. Please join our [Google
-group](https://groups.google.com/forum/#!forum/lefse-users) designated
-specifically for LEfSe users. Feel free to post any questions on the
-google group by posting directly or emailing
-[<lefse-users@googlegroups.com>](mailto:%20lefse-users@googlegroups.com).
-
+We provide support for LEfSe users. Please join our [bioBakery Support Forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/LEfSe) designated specifically for LEfSe users. 
 ------------------------------------------------------------------------
 
 Table of contents
