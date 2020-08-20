@@ -13,6 +13,7 @@ cloud). For additional information, please refer to the [LEfSe
 paper](http://www.ncbi.nlm.nih.gov/pubmed/21702898).
 
 We provide support for LEfSe users. Please join our [bioBakery Support Forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/LEfSe) designated specifically for LEfSe users. 
+
 ------------------------------------------------------------------------
 
 Table of contents
