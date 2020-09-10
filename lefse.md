@@ -102,7 +102,7 @@ Install with Conda: `$ conda install -c biobakery lefse`
 Install with Docker: `$ docker run -it biobakery/lefse bash`
 
 For the purpose of this tutorial we will be using a [sample input file:
-hmp\_small\_aerobiosis.txt](http://huttenhower.sph.harvard.edu/webfm_send/129)
+hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt)
 depicting the general format of the input file (two rows of metadata,
 one row of sample names and the corresponding microbial abundance
 table).
