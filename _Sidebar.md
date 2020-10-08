@@ -12,6 +12,7 @@
 - [MelonnPan](https://github.com/biobakery/biobakery/wiki/melonnpan)
 - [WAAFLE](https://github.com/biobakery/biobakery/wiki/WAAFLE)
 - [MetaWIBELE](https://github.com/biobakery/biobakery/wiki/metawibele)
+- [MACARRoN](https://github.com/biobakery/biobakery/wiki/macarron)
 
 ##### Downstream analysis and statistics
 - [HAllA](https://github.com/biobakery/biobakery/wiki/halla)
