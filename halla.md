@@ -132,8 +132,8 @@ HAllA uses [Spearman's rank correlation](https://en.wikipedia.org/wiki/Rank_corr
 
 The command above creates two primary output files:
 
-- `all_associations.txt`
 - `sig_clusters.txt`
+- `all_associations.txt`
 
 Let's examine these files individually, starting with `sig_clusters.txt`, which reports block associations between the two datasets' features:
 
