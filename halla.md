@@ -453,7 +453,7 @@ $ halla \
     
 $ hallagram \
     -i halla_output_f32_n50_line_nmi \
-    --cbar_label 'Pairwise Spearman' \
+    --cbar_label 'Pairwise NMI' \
     --x_dataset_label X \
     --y_dataset_label Y \
     --block_border_width 2
