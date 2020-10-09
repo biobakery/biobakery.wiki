@@ -125,7 +125,7 @@ These two files each contain 16 normally-distributed features measured from 100 
 Next, run HAllA on the two demo input files, placing the output files in your current working directory under `synthetic_output`:
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt -o synthetic_output 
+$ halla -x X_16_100.txt -y Y_16_100.txt -m spearman -o synthetic_output 
 ```
 
 HAllA uses [Spearman's rank correlation](https://en.wikipedia.org/wiki/Rank_correlation) as a default similarity measure for continuous data. If there is at least one categorical variable in either dataset, HAllA will shift to [Normalized Mutual Information (NMI)](https://en.wikipedia.org/wiki/Mutual_information#Normalized_variants) as an alternative similarity measure. In either case, HAllA will then apply [Benjamini-Hochberg FDR correction](https://en.wikipedia.org/wiki/False_discovery_rate#Benjamini.E2.80.93Hochberg_procedure) to the similarity measures' nominal _p_-values. Learn more about changing HAllA's default options [in the exercises below](#changing-hallas-default-behaviors).
@@ -214,7 +214,7 @@ Download the paired, subsampled OTU and gene expression datasets:
 Run HAllA on these datasets: :
 
 ```
-$ halla -x otu_299.txt -y gene_200.txt -o pouchitis_output --fdr_alpha 0.05
+$ halla -x otu_299.txt -y gene_200.txt -o pouchitis_output -m spearman --fdr_alpha 0.05
 ```
 
 Note the addition of the `--fdr_alpha` flag: this defines the target FDR, here 0.05, i.e. the expected fraction of false positive reports among returned significant associations. 
@@ -299,7 +299,7 @@ Let's try a HAllA run on the synthetic data after increasing the FNR threshold t
 ```
 $ halla -x X_16_100.txt -y Y_16_100.txt \
     -o synthetic_output_fnr_thresh_30_percent \
-    --fnr_thresh 0.3
+    -m spearman --fnr_thresh 0.3
 ```
 
 Then rebuild the HAllAgram for the modified run:
@@ -346,6 +346,7 @@ Let's try a HAllA run on the synthetic data using the Bonferroni method for fami
 ```
 $ halla -x X_16_100.txt -y Y_16_100.txt \
     -o synthetic_output_bonferroni \
+    -m spearman \
     --fdr_method bonferroni
 ```
 
@@ -360,6 +361,7 @@ HAllA uses a hierarchical approach for block association discovery on top of an 
 ```
 $ halla -x X_16_100.txt -y Y_16_100.txt \
     -o synthetic_output_alla \
+    -m spearman \
     --alla
 ```
 
@@ -417,7 +419,8 @@ Run HAllA with the default similarity metric (Spearman as all data are continuou
 $ halla \
     -x halla_data_f32_n50_line/X_line_32_50.txt \
     -y halla_data_f32_n50_line/Y_line_32_50.txt \
-    -o halla_output_f32_n50_line_spearman
+    -o halla_output_f32_n50_line_spearman \
+    -m spearman
 ```
 
 Then build a HAllAgram:
