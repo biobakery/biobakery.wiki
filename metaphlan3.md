@@ -267,8 +267,8 @@ Similarly, the families must sum to 100%. In this example, let us also display t
 
 Output:
 
-    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales	65.25681
-    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales	34.74319
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales|f__Corynebacteriaceae	65.25681
+    k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales|f__Micrococcaceae	34.74319
 
 
 
