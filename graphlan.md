@@ -48,7 +48,7 @@ GraPhlAn requires an input tree and an annotation file. Download the
 following demo files for this tutorial:
 
 -   Tree file:
-    [guide.txt](https://bitbucket.org/nsegata/graphlan/wiki/guide.txt)
+    [guide.txt](https://github.com/biobakery/graphlan/blob/master/examples/guide/guide.txt)
 -   Annotation file:
     [guide\_rings.txt](https://bitbucket.org/nsegata/graphlan/wiki/guide_rings.txt)
 
