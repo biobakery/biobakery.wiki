@@ -50,7 +50,7 @@ following demo files for this tutorial:
 -   Tree file:
     [guide.txt](https://github.com/biobakery/graphlan/blob/master/examples/guide/guide.txt)
 -   Annotation file:
-    [guide\_rings.txt](https://bitbucket.org/nsegata/graphlan/wiki/guide_rings.txt)
+    [guide\_rings.txt](https://github.com/biobakery/graphlan/releases/download/1.1.3/guide_rings.txt)
 
 Follow these steps to use GraPhlAn Galaxy to visualize results.
 
