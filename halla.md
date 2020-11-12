@@ -324,7 +324,7 @@ $ hallagram \
 
 Which looks like:
 
-![hallagram_synthdataFNR30.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/4.png)
+![hallagram_synthdataFNR30.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/4labels.png)
 
 ----
 - **Compare this hallagram to the one generated using the default FNR threshold of 0.2 (`synthetic_output/hallagram.png`). What has changed?**
