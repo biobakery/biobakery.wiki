@@ -245,7 +245,7 @@ $ hallagram \
 
 Open the file `hallagram.png` in the `synthetic_output` directory, which should look like this:
 
-![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/hallagram_synthdata.png)
+![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/1.png)
 
 ----
 - **How many features are involved in the largest association in the figure? How many pairwise associations does this cluster association represent? Does it appear as though the pairwise associations are reasonably homogeneous in terms of their strength?**
@@ -274,7 +274,7 @@ What are these new options doing?
 
 And here is the resulting figure:
 
-![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/hallagram_pouchitis.png)
+![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/2.png)
 
 ----
 - **How would you interpret association number 10?**
@@ -324,7 +324,7 @@ $ hallagram \
 
 Which looks like:
 
-![hallagram_synthdataFNR30.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/hallagram_synthdataFNR30.png)
+![hallagram_synthdataFNR30.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/4.png)
 
 ----
 - **Compare this hallagram to the one generated using the default FNR threshold of 0.2 (`synthetic_output/hallagram.png`). What has changed?**
