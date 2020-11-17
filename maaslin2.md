@@ -408,7 +408,7 @@ df_input_metadata[1:5, ]
 The following command runs MaAsLin2 on the HMP2 data, running a multivariable
 regression model to test for the association between microbial species abundance 
 versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
-(`fixed_effects = c("diagnosis", "dysbiosis")`). Output are generated in a 
+(`fixed_effects = c("diagnosis", "dysbiosis")`). For any categorical variable with more than 2 levels, you will also have to specify which variable should be the reference level by using (`reference = c("diagnosis,nonIBD")`). Output are generated in a 
 folder called `demo_output` under the current working directory (`output = "demo_output"`).
 
 ```
