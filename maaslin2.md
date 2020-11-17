@@ -28,11 +28,10 @@ If you have questions, please direct it to :
   * [3.2 Running MaAsLin2](#32-running-maaslin2)
   * [3.3 MaAsLin2 Output](#33-maaslin2-output)
 * [4. Advanced Topics](#4-advanced-topics)
-  * [4.1 Setting Reference Levels](#41-setting-reference-levels)
-  * [4.2 Interactions](#42-interactions)
-  * [4.3 Random Effects](#43-random-effects)
-  * [4.4 Additional Options](#44-additional-options)
-     * [4.4.1 Prevalence and abundance filtering in MaAsLin2](#441-prevalence-and-abundance-filtering-in-maaslin2)
+  * [4.1 Interactions](#42-interactions)
+  * [4.2 Random Effects](#43-random-effects)
+  * [4.3 Additional Options](#44-additional-options)
+     * [4.3.1 Prevalence and abundance filtering in MaAsLin2](#441-prevalence-and-abundance-filtering-in-maaslin2)
 * [5. Command Line Interface](#5-command-line-interface)
 
 ## 1. Introduction to R
@@ -417,7 +416,8 @@ fit_data = Maaslin2(
     input_data = input_data, 
     input_metadata = input_metadata, 
     output = "demo_output", 
-    fixed_effects = c("diagnosis", "dysbiosis"))
+    fixed_effects = c("diagnosis", "dysbiosis"),
+    reference = c("diagnosis,nonIBD"))
 ```
 
 #### Providing data frames as input
@@ -431,7 +431,8 @@ fit_data2 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
     output = "demo_output2", 
-    fixed_effects = c("diagnosis", "dysbiosis"))
+    fixed_effects = c("diagnosis", "dysbiosis"),
+    reference = c("diagnosis,nonIBD"))
 ```
 
 * Question: how would I run the same analysis, but only on CD and nonIBD 
@@ -505,38 +506,7 @@ MaAsLin2 generates two types of output files: data and visualization.
 
 ## 4. Advanced Topics
 
-### 4.1 Setting Reference Levels
-
-Since MaAsLin2 by default treats the first category in alphabetical order as
-the reference, the first way of setting reference levels is by prefixing the 
-desired reference category with strings such as `"a_"`:
-
-```
-unique(df_input_metadata$diagnosis)
-df_input_metadata$diagnosis_modified = df_input_metadata$diagnosis 
-df_input_metadata$diagnosis_modified[df_input_metadata$diagnosis_modified == "nonIBD"] =
-  "a_nonIBD"
-fit_data3 = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    output = "demo_output3", 
-    fixed_effects = c("diagnosis_modified", "dysbiosis"))
-```
-
-Alternatively, we can set the reference level by changing the categorical into
-a factor (see `?factor`), with its first level being the desired reference:
-
-```
-df_input_metadata$diagnosis_modified = factor(df_input_metadata$diagnosis,
-                                              levels = c("nonIBD", "CD", "UC"))
-fit_data4 = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    output = "demo_output4", 
-    fixed_effects = c("diagnosis_modified", "dysbiosis"))
-```
-
-### 4.2 Interactions
+### 4.1 Interactions
 
 Many statistical analysis are interested in testing for [interaction](https://en.wikipedia.org/wiki/Interaction_(statistics)#In_regression) 
 between certain variables. Unfortunately, MaAsLin2 does not provide a direct 
@@ -558,7 +528,7 @@ fit_data5 = Maaslin2(
     fixed_effects = c("diagnosis_modified", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"))
 ```
 
-### 4.3 Random Effects
+### 4.2 Random Effects
 
 Certain studies have a natural "grouping" of sample observations, such
 as by subject in longitudinal designs or by family in family designs. It is 
@@ -590,7 +560,7 @@ MaAsLin2 call.
   * What is the effective sample size, when samples of the same subject are 
     highly independent, versus when they are highly correlated?
 
-### 4.4 Additional Options
+### 4.3 Additional Options
 
 MaAsLin2 provide many parameter options for different data pre-processing (normalization,
 filtering, transfomation) and other tasks. The full list of these options are:
@@ -631,7 +601,7 @@ filtering, transfomation) and other tasks. The full list of these options are:
         [ Default: `1` ]
 
 
-#### 4.4.1 Prevalence and abundance filtering in MaAsLin2
+#### 4.3.1 Prevalence and abundance filtering in MaAsLin2
 
 Typically, it only makes sense to test for feature-metadata associations if a feature is non-zero "enough" of the time. "Enough" can vary between studies, but a 10-50% minimum prevalence threshold is not unusual (and up to 70-90% can be reasonable). Since we're already using a small, selected subset of demo data, we'll use `min_prevalence = 0.1` to test only features with at least 10% non-zero values. **Note:** this is the default parameter setting in MaAsLin2. 
 
