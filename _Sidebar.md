@@ -23,6 +23,7 @@
 - [MMUPHin](https://bioconductor.org/packages/release/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
 - [microPITA](https://github.com/biobakery/biobakery/wiki/micropita)
 - [SparseDOSSA](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
+- [SparseDOSSA2](https://github.com/biobakery/biobakery/wiki/SparseDOSSA2)
 - [BAnOCC](https://github.com/biobakery/biobakery/wiki/banocc)
 
 ##### Infrastructure and utilities
