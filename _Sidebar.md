@@ -16,6 +16,7 @@
 
 ##### Downstream analysis and statistics
 - [HAllA](https://github.com/biobakery/biobakery/wiki/halla)
+- [HAllA Legacy](https://github.com/biobakery/biobakery/wiki/halla_legacy)
 - [ARepA](http://huttenhower.sph.harvard.edu/arepa/tutorial)
 - [CCREPE](https://github.com/biobakery/biobakery/wiki/ccrepe)
 - [LEfSe](https://github.com/biobakery/biobakery/wiki/lefse)
