@@ -42,7 +42,8 @@ done
 Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* species:
 
 ~~~Bash
-phylophlan_setup_database -g s__Staphylococcus_aureus \
+phylophlan_setup_database \
+    -g s__Staphylococcus_aureus \
     -o examples/01_saureus/ \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
@@ -52,7 +53,26 @@ During the download, some UniRef90 might fail. PhyloPhlAn 3.0 will automatically
 **Note**: if there are UniRef90 proteins that were not downloaded, they are reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
 
 
-# Step 3. Build the phylogeny of the 135 *S. aureus* isolate genomes
+# Step 3. Generating the configuration file
+
+The configuration file for this tutorial can be generated using the following command:
+
+~~~Bash
+phylophlan_write_config_file \
+    -o isolates_config.cfg \
+    -d a \
+    --force_nucleotides \
+    --db_aa diamond \
+    --map_aa diamond \
+    --map_dna diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml
+~~~
+
+
+# Step 4. Build the phylogeny of the 135 *S. aureus* isolate genomes
 
 The phylogenetic tree of the 135 *S. aureus* isolate genomes can be reconstructed with the following command:
 
@@ -81,28 +101,14 @@ The output phylogeny is `RAxML_bestTree.output_isolates_refined.tre` and can be 
 **Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the [User Manual](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
 Using 4 CPUs, the process should take approximately 24 hours.
 
-The configuration file is provided in the example folder and can be generated with:
 
-~~~Bash
-phylophlan_write_config_file -o isolates_config.cfg \
-    -d a \
-    --force_nucleotides \
-    --db_aa diamond \
-    --map_aa diamond \
-    --map_dna diamond \
-    --msa mafft \
-    --trim trimal \
-    --tree1 fasttree \
-    --tree2 raxml
-~~~
-
-
-# Step 4. Add *S. aureus* reference genomes
+# Step 5. Add *S. aureus* reference genomes
 
 If we want to add public available *S. aureus* reference genomes, we can use PhyloPhlAn 3.0 to download them:
 
 ~~~Bash
-phylophlan_get_reference -g s__Staphylococcus_aureus \
+phylophlan_get_reference \
+    -g s__Staphylococcus_aureus \
     -o input_references/ \
     -n 1000 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -121,7 +127,8 @@ phylophlan \
     -i input_references \
     -o output_references \
     -d s__Staphylococcus_aureus \
-    -t a -f references_config.cfg \
+    -t a \
+    -f isolates_config.cfg \
     --nproc 4 \
     --subsample twentyfivepercent \
     --diversity low \
@@ -131,24 +138,10 @@ phylophlan \
 
 The output phylogeny is `RAxML_bestTree.output_references_refined.tre` and can be found inside the `output_references` folder.
 
-The configuration file provided as `references_config.cfg` can be generated with:
 
-~~~Bash
-phylophlan_write_config_file -o references_config.cfg \
-    -d a \
-    --db_aa diamond \
-    --map_aa diamond \
-    --map_dna diamond \
-    --msa mafft \
-    --trim trimal \
-    --tree1 fasttree \
-    --tree2 raxml
-~~~
+# Step 6. Visualize the phylogenetic tree with GraPhlAn
 
-
-# Step 5. Visualize the phylogenetic tree with GraPhlAn
-
-The phylogeny obtined at the [**Step 3**](#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
+The phylogeny obtained at the [**Step 3**](#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
 
 For this example, we provide the annotations file (`isolates_annotation.txt` inside the `graphlan` directory) to visualize the phylogenetic tree using [GraPhlAn](https://github.com/biobakery/graphlan).
 
@@ -157,7 +150,8 @@ For this example, we provide the annotations file (`isolates_annotation.txt` ins
 We first annotate the phylogenetic tree:
 
 ~~~Bash
-graphlan_annotate.py --annot graphlan/isolates_annotation.txt \
+graphlan_annotate.py \
+    --annot graphlan/isolates_annotation.txt \
     output_isolates/RAxML_bestTree.input_isolates.tre \
     graphlan/isolates_annotated.xml
 ~~~
@@ -165,7 +159,8 @@ graphlan_annotate.py --annot graphlan/isolates_annotation.txt \
 And then generate the output image in png format with a resolution of 300 dpi (other formats available: svg, pdf, ps, eps):
 
 ~~~Bash
-graphlan.py --dpi 300 \
+graphlan.py \
+    --dpi 300 \
     graphlan/isolates_annotated.xml \
     graphlan/saureus_isolates.png
 ~~~
