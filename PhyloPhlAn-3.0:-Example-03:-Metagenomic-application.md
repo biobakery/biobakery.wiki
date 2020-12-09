@@ -33,7 +33,8 @@ tar -xjf ethiopian_mags.tar.bz2 -C input_metagenomic/
 With the following command, we will use the SGB release of January 2019 (MetaRefSGB, *[Pasolli E, et al. Cell 176.3 (2019)](https://www.cell.com/cell/fulltext/S0092-8674(19)30001-7?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867419300017%3Fshowall%3Dtrue)*) to assign to each genome bin its closest SGB.
 
 ~~~Bash
-phylophlan_metagenomic -i input_metagenomic \
+phylophlan_metagenomic \
+    -i input_metagenomic \
     -o output_metagenomic \
     --nproc 4 \
     -n 1 \
@@ -54,7 +55,8 @@ The mapping file should be a tab-separated text file where the genome bins are l
 For this example, we are providing the mapping file `bin2meta.tsv` present inside the example folder.
 
 ~~~Bash
-phylophlan_draw_metagenomic -i output_metagenomic.tsv \
+phylophlan_draw_metagenomic \
+    -i output_metagenomic.tsv \
     -o output_heatmap \
     --map bin2meta.tsv \
     --top 20 \
