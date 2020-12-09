@@ -54,7 +54,8 @@ You'll find these two files in the example folder. To automatically download the
 Now we are going to download up to one reference genome for each species in the Epsilonproteobacteria class with:
 
 ~~~Bash
-phylophlan_get_reference -g c__Epsilonproteobacteria\
+phylophlan_get_reference \
+    -g c__Epsilonproteobacteria\
     -n -1 \
     -o input_bins \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -63,11 +64,12 @@ phylophlan_get_reference -g c__Epsilonproteobacteria\
 
 # Step 4. Download reference genomes from close phyla
 
-To expand the phylogenetic context of our phylogeny reconstructyion, we are going to download up to one reference genome for the following phyla: Spirochaetes, Chlamydiae, Planctomycetes, *Candidatus* Omintrophica, Lentisphaerae, and Verrucomicrobia, which are phylogenetically close to the Epsilonproteobacteria class.
+To expand the phylogenetic context of our phylogeny reconstruction, we are going to download up to one reference genome for the following phyla: Spirochaetes, Chlamydiae, Planctomycetes, *Candidatus* Omintrophica, Lentisphaerae, and Verrucomicrobia, which are phylogenetically close to the Epsilonproteobacteria class.
 
 ~~~Bash
 for i in Spirochaetes Chlamydiae Planctomycetes Candidatus_Omintrophica Lentisphaerae Verrucomicrobia; do
-    phylophlan_get_reference -g p__${i} \
+    phylophlan_get_reference \
+        -g p__${i} \
         -n 1 \
         -o input_bins \
         --verbose 2>&1 | tee logs/phylophlan_get_reference_${i}.log
@@ -75,28 +77,9 @@ done;
 ~~~
 
 
-# Step 5. Build the phylogeny
+# Step 5. Generating the configuration file
 
-Build the phylogenetic tree with:
-
-~~~Bash
-phylophlan -i examples/05_proteobacteria/input_bins \
-    -d phylophlan \
-    --diversity medium \
-    --accurate \
-    -f examples/05_proteobacteria/proteobacteria_config.cfg \
-    -o output_proteobacteria \
-    --output_folder examples/05_proteobacteria/ \
-    --nproc 4 \
-    -t a \
-    --verbose 2>&1 | tee examples/05_proteobacteria/logs/phylophlan_proteobacteria.log
-~~~
-
-The output tree is `RaxML_bestTree.input_bins_refined.tre`.
-
-**Note**: given that the taxonomic label assigned to uSGB 19436 is at the phylum level, in this phylogenetic analysis we used the set of universal markers from PhyloPhlAn *[Segata, N et al. NatComm 4:2304 (2013)](https://www.nature.com/articles/ncomms3304)*, using the `-d phylophlan` param.
-
-The configuration file is provided in `examples/05_proteobacteria/proteobacteria.cfg` and can be easily generated with:
+The configuration file for this analysis can be easily generated with:
 
 ~~~Bash
 phylophlan_write_config_file  \
@@ -111,6 +94,29 @@ phylophlan_write_config_file  \
     --tree2 raxml \
     --verbose 2>&1 | tee examples/05_proteobacteria/logs/phylophlan_write_config_file.log
 ~~~
+
+
+# Step 6. Build the phylogeny
+
+Build the phylogenetic tree with:
+
+~~~Bash
+phylophlan \
+    -i examples/05_proteobacteria/input_bins \
+    -d phylophlan \
+    --diversity medium \
+    --accurate \
+    -f examples/05_proteobacteria/proteobacteria_config.cfg \
+    -o output_proteobacteria \
+    --output_folder examples/05_proteobacteria/ \
+    --nproc 4 \
+    -t a \
+    --verbose 2>&1 | tee examples/05_proteobacteria/logs/phylophlan_proteobacteria.log
+~~~
+
+The output tree is `RaxML_bestTree.input_bins_refined.tre`.
+
+**Note**: given that the taxonomic label assigned to uSGB 19436 is at the phylum level, in this phylogenetic analysis we used the set of universal markers from PhyloPhlAn *[Segata, N et al. NatComm 4:2304 (2013)](https://www.nature.com/articles/ncomms3304)*, using the `-d phylophlan` param.
 
 
 ![PhyloPhlAn 3.0: Example 05: Proteobacteria](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex5.png)
