@@ -33,7 +33,8 @@ done
 We will use `phylophlan_setup_database` to automatically retrieve the core set of UniRef90 proteins for the *E. coli* species.
 
 ~~~Bash
-phylophlan_setup_database -g s__Escherichia_coli \
+phylophlan_setup_database \
+    -g s__Escherichia_coli \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
@@ -43,19 +44,39 @@ phylophlan_setup_database -g s__Escherichia_coli \
 To insert our *E. coli* Ethiopian MAGs with other *E. coli* genomes deposited in public databases, we will use `phylophlan_get_reference` to automatically download 200 reference genomes from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
 
 ~~~Bash
-phylophlan_get_reference -g s__Escherichia_coli \
+phylophlan_get_reference \
+    -g s__Escherichia_coli \
     -o input_bins/ \
     -n 200 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
 
-# Step 4. Build the phylogeny
+# Step 4. Generating the configuration file
+
+The configuration file for this analysis can be easily generated with:
+
+~~~Bash
+phylophlan_write_config_file \
+    -o references_config.cfg \
+    -d a \
+    --db_aa diamond \
+    --map_aa diamond \
+    --map_dna diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml
+~~~
+
+
+# Step 5. Build the phylogeny
 
 Build the phylogenetic tree with:
 
 ~~~Bash
-phylophlan -i input_references \
+phylophlan \
+    -i input_references \
     -o output_references \
     -d s__Escherichia_coli \
     -t a \
@@ -69,20 +90,6 @@ phylophlan -i input_references \
 The output files will be available in the `output_references` folder, and the output phylogeny is: `RAxML_bestTree.output_isolates_refined.tre`.
 
 **Note**: we use the `--diversity low` option because we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn 3.0 with a different number of CPUs, modify the option `--nproc` as explained in the [Parallel computations](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations) section.
-
-The configuration file provided can be easily generated with:
-
-~~~Bash
-phylophlan_write_config_file -o references_config.cfg \
-    -d a \
-    --db_aa diamond \
-    --map_aa diamond \
-    --map_dna diamond \
-    --msa mafft \
-    --trim trimal \
-    --tree1 fasttree \
-    --tree2 raxml
-~~~
 
 
 The output phylogeny will look like this:
