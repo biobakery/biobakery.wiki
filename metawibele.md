@@ -146,14 +146,14 @@ Otherwise, you can use **any one** of the following options to install these dat
 Option 1: Download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
 
 * UniRef90 sequences indexed by Diamond v0.9.24 (20.0GB): [uniref90.fasta.dmnd.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.tar.gz)
-* UniRef90 annotation files (5.3 GB): [uniref90_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90_annotations.tar.gz)
+* UniRef90 annotation files (2.8 GB): [uniref90_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90_annotations.tar.gz)
 
 Option 2: Run the following commands to install the databases into the location `$UNIREF_LOCATION`.
 
 * download the UniRef90 sequences indexed by Diamond v0.9.24 into `$UNIREF_LOCATION`:
-`$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
+ `$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
 * download the UniRef90 annotation files into `$UNIREF_LOCATION`:
-`$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
+ `$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
 
 
 #### 1.2.4 Prepare configuration files
