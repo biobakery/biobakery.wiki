@@ -1,4 +1,4 @@
-# bioBakery User Frequently Asked Questions
+## bioBakery User FAQs
 
 Thank you for your use of the bioBakery tool suite. This is a collection of FAQs covering general questions about tool use.
 
