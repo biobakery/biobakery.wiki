@@ -1,0 +1,11 @@
+# bioBakery User Frequently Asked Questions
+
+Thank you for your use of the bioBakery tool suite. This is a collection of FAQs covering general questions about tool use.
+
+1. I am new to metagenomic data processing and analysis. Where do I begin?
+
+We suggest checking out the documentation available in the bioBakery wiki. This provides detailed tutorials for all of the tools. If you have specific questions about a tool feel free to contact us through our Discourse site. More specifically check out the bioBakery workflows which is a collection of workflows and tasks for executing common microbial community analyses using standardized, validated tools and parameters.
+
+2. I am having issues installing a tool. Where can I go for help?
+
+Sorry to hear you are having issues with installing a tool. Most commonly install issues are related to the install of dependencies of a bioBakery tool which can be difficult based on the environment. The good news is most likely another user has run across this install issue and there is a post and resolution on our Discourse site. Please check it out and if you can't find the solution to your issue please feel free to post and we will be happy to help you with your install issue.
