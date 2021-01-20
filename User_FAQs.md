@@ -4,7 +4,7 @@ Thank you for your use of the bioBakery tool suite. This is a collection of FAQs
 
 1. I am new to metagenomic data processing and analysis. Where do I begin?
 
-We suggest checking out the documentation available in the bioBakery wiki. This provides detailed tutorials for all of the tools. If you have specific questions about a tool feel free to contact us through our [Discourse](https://forum.biobakery.org/) site. More specifically check out the [bioBakery workflows](https://github.com/biobakery/biobakery/wiki/biobakery_workflows) which is a collection of workflows and tasks for executing common microbial community analyses using standardized, validated tools and parameters.
+We suggest checking out the documentation available in the [bioBakery wiki](https://github.com/biobakery/biobakery/wiki). This provides detailed tutorials for all of the tools. If you have specific questions about a tool feel free to contact us through our [Discourse](https://forum.biobakery.org/) site. More specifically check out the [bioBakery workflows](https://github.com/biobakery/biobakery/wiki/biobakery_workflows) which is a collection of workflows and tasks for executing common microbial community analyses using standardized, validated tools and parameters.
 
 2. I am having issues installing a tool. Where can I go for help?
 
