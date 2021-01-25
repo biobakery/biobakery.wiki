@@ -34,7 +34,3 @@ If you would like to you can fork our tools and modify them. We just request tha
 
 We are happy to have the help of users to make our tools better through posting issues and feedback and suggestions. We are also happy to review small PRs (10 lines or less with changes not affecting the core computations or functionality) for known issues that are well documented and reproducible. However, we do not encourage new feature PRs from users due to the amount of time spent benchmarking and evaluating each tool for any changes we make before each release.
 
-
-Test
-
-<object data="https://www.bioconductor.org/packages/release/bioc/manuals/Maaslin2/man/Maaslin2.pdf"></object>
