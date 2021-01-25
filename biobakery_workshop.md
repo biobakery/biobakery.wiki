@@ -179,6 +179,8 @@ The menu with the clipboard section is shown below:
 
 ![image](https://github.com/biobakery/biobakery/blob/master/images/3105651311-Screenshot%20from%202016-08-10%2018-01-03.png)
 
+Please note, if you experience issues with copying to the clipboard and pasting in the terminal, please close the terminal and reopen. This action will synchronize the terminal clipboards and allow you to copy and paste again.
+
 ### **How to Disconnect**
 ---------------------
 
