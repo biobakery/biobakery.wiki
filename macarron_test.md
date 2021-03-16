@@ -16,7 +16,7 @@
 
 <h2>Overview</h2>
 
-![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_overview.png)
+![workflow.png]()
 
 -----
 
