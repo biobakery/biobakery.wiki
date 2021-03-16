@@ -10,3 +10,16 @@
 
 <!-- TOC -->
 - [1. Setup](#1-setup)
+
+
+-----
+
+<h2>Overview</h2>
+
+![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MetaWIBELE_overview.png)
+
+-----
+
+## 1. Setup
+
+### 1.1 
