@@ -22,4 +22,13 @@
 
 ## 1. Setup
 
-### 1.1 
+### 1.1 Requirements
+
+### 1.2 Installation
+
+## 2. Motivation 
+
+## 3. Running MACARRoN
+
+### 3.1 Input data
+<-- this will beed subsections
