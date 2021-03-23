@@ -10,6 +10,8 @@
 
 <!-- TOC -->
 - [1. Setup](#1-setup)
+- [2. Motivation](#2-motivation)
+- [3. Running MACARRoN](#3-runningmac)
 
 
 -----
