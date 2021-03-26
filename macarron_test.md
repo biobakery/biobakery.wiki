@@ -1,63 +1,60 @@
-<h1>Welcome to the MACARRoN tutorial</h1>
+<h1>MACARRoN Tutorial</h1>
 
-**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks for p**R**ediction of **N**ovel bioactives) is a tool for systematic analysis of microbiome-associated metabolomes for identification of novel, potentially bioactive small molecules. It leverages guilt-by-association i.e. covariance with a known metabolite to ecologically and biochemically annotate several thousand unknown features in metabolomes. To prioritize metabolites, it integrates ranks from multiple environmental or phenotypic indicators of bioactivity i.e. abundance and significant association with a condition (effect size and q-value). MACARRoN is currently being developed as an open source R package.
+**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks for p**R**ediction of **N**ovel bioactives) is a tool for systematic analysis of microbiome-associated metabolomes for identification of novel, potentially bioactive small molecules. It leverages guilt-by-association i.e. covariance with an annotated metabolite to transfer biological or functional annotations to several thousand unknown metabolic features in untargeted metabolomics datasets. Additionally, quantitative annotations such as relative abundance (with respect to a covarying standard) and differential abundance (effect size and q-value estimated using a linear model) in a phenotype or environment are also evaluated and assigned. Here, abundance and strength of association with a phenotype or an environment are considered as indicators of bioactivity. To prioritize metabolites, MACARRoN integrates ranks from multiple indicators of bioactivity and prioritizes metabolic features as potential bioactives. 
 
-**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/macarron/) and read the [MACARRoN User Manual](https://github.com/biobakery/MACARRoN).** 
+* **For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/macarron/) and read the [MACARRoN User Manual](https://github.com/biobakery/MACARRoN).** 
 
-**If you use** this tool please cite our manuscript: Bhosle A, Bae S, Zhang Y, Chun E, Avila-Pacheco J, Geistlinger L, Waldron L, Clish C, Xavier R, Vlamakis H, Franzosa EA, Garrett WS*, Huttenhower C*. **Identifying Novel Bioactive Metabolites in Inflammatory Bowel Disease**. _Under construction_. (2021)
+* **If you use this tool please cite**: Bhosle A, Bae S, Zhang Y, Chun E, Avila-Pacheco J, Geistlinger L, Waldron L, Clish C, Xavier R, Vlamakis H, Franzosa EA, Garrett WS*, Huttenhower C*. **Identifying Novel Bioactive Metabolites in Inflammatory Bowel Disease**. _In preparation_ (2021)
 
-**If you have questions** about this tool please use our forum: [**MACARRoN** forum](https://forum.biobakery.org/c/microbial-community-profiling/macarron/37)
+* **If you have questions about this tool please use our forum**: [**MACARRoN** forum](https://forum.biobakery.org/c/microbial-community-profiling/macarron/37)
 
 ---
 
 <h2>Contents</h2>
 
 <!-- TOC -->
-- [1. Setup](#1-setup)  
-  - [1.1 Requirements](#11-requirements)  
-  - [1.2 Installation](#12-installation)  
-- [2. Motivation](#2-motivation)  
-- [3. Running MACARRoN](#3-running-macarron)  
-  - [3.1 Input data](#31-input-data)  
-  - [3.2 Clustering and prioritizing metabolites](#32-clustering-and-prioritizing-metabolites)  
-    - [3.2.1 Clustering](#321-clustering)  
-    - [3.2.2 Prioritizing](#322-prioritizing)  
-  - [3.3  Data products](#33-data-products)
-- [4. Next Steps](#4-next-steps)
+- [Overview](overview)
+- [Setup](setup)  
+  - [Requirements](requirements)  
+  - [Installation](installation)  
+- [Motivation](motivation)  
+- [Running MACARRoN](running macarron)  
+  - [Inputs](inputs)  
+  - [Bioactive prioritization with MACARRoN](bioactive prioritization with macarron)
+    - [4.2.1 Clustering](#421-clustering)  
+    - [4.2.2 Prioritizing](#422-prioritizing)  
+  - [4.3  Data products](#43-data-products)
+- [5. Next Steps](#5-next-steps)
 
 -----
 
 <h2>Overview</h2>
+The basic steps in MACARRoN are:
 
-![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_workflow.png)
+![workflow.png]
 
 -----
 
-## 1. Setup
+## Setup
 
-### 1.1 Requirements 
+### Requirements 
+**MACARRoN** is an R package that can be run as a set of R functions or via the command line. It depends on multiple libraries:
+* Required CRAN libraries include: `optparse` ,`logging` , `data.table` , `WGCNA`, `ff` , `ffbase` , `dynamicTreeCut` , `plyr` , `psych` , `ggplot2`, `circlize` and `grDevices`. 
+* Required BioConductor libraries include: `SummarizedExperiment`, `BiocParallel`, `DelayedArray`, `Maaslin2` and `ComplexHeatmap`.
 
-**MACARRoN** is an R package that can be run as a set of R functions or via a command line wrapper.
-Required R libraries include: `optparse` ,`logging` , `data.table` , `ff` , `ffbase` , `dynamicTreeCut` , `plyr` , `psych` , `ggplot2` . Install instructions are listed below. 
+### Installation
+If only running from the command line, you do not need to install the **MACARRoN** package but you will need to install the **MACARRoN** dependencies. **Note:** If you are running this tutorial as part of a short course, **MACARRoN** is pre-installed on the VM.
 
-### 1.2 Installation
-
-If only running from the command line, you do not need to install the **MACARRoN** package but you will need to install the **MACARRoN** dependencies.   
-
-
-**Note:** If you are running this tutorial as part of a short course **MACARRoN** is already preinstalled on the VM.
-
-### From the command line ###
+#### From the command line ####
 
 1. Download the source: [MACARRoN.master.zip] (https://github.com/biobakery/MACARRoN/archive/master.zip)
 2. Decompress the download:
     * ``$ tar xzvf MACARRoN-master.zip``
-3. Install the Bioconductor dependencies: SummarizedExperiment, BiocParallel, DelayedArray, WGCNA, Maaslin2 and ComplexHeatmap.
+3. Install the Bioconductor dependencies: [SummarizedExperiment](https://bioconductor.org/packages/release/bioc/html/SummarizedExperiment.html), [BiocParallel](http://bioconductor.org/packages/release/bioc/html/BiocParallel.html), [DelayedArray](https://bioconductor.org/packages/release/bioc/html/DelayedArray.html), [Maaslin2](https://www.bioconductor.org/packages/release/bioc/html/Maaslin2.html) and [ComplexHeatmap](https://www.bioconductor.org/packages/release/bioc/html/ComplexHeatmap.html).
 4. Install the CRAN dependencies:
-    * ``$ R -q -e "install.packages(c('optparse','logging','data.table','ff','ffbase','dynamicTreeCut','plyr','psych', 'ggplot2'), repos='http://cran.r-project.org')"``
-5. Install the MACARRoN package (only required if running as an R function).
+    * ``$ R -q -e "install.packages(c('optparse','logging','data.table','WGCNA','ff','ffbase','dynamicTreeCut','plyr','psych','ggplot2'), repos='http://cran.r-project.org')"``
 
-### From R ###
+#### From R ####
 
 To install the latest version of **MACARRoN**:
 
@@ -74,60 +71,97 @@ library("devtools")
 install_github("biobakery/MACARRoN")
 ```
 
-## 2. Motivation 
+## Motivation 
+High throughput untargeted approaches applied to quantify microbial community metabolomes such as LC-MS and NMR spectroscopy provide spectral data for several tens of thousands of features (e.g. metabolites). However, putative chemical annotations can be assigned to a very small subset of clusters via mass-matching with internal references (standards) or public databases such as [PubChem](https://pubchem.ncbi.nlm.nih.gov/), and for human-related investigations, [Human Metabolome Database](https://hmdb.ca/) and [Metlin](https://metlin.scripps.edu/landing_page.php?pgcontent=mainPage). Typically, spectral features can be clustered based on chromatographic retention time, mass to charge ratio (m/z) to _de-orphanize_ unknown metabolites. Despite such efforts, 50% of the features that have been detected in typical gut metabolomes are unknown compounds, which collectively comprise the chemical _dark matter_ of metabolomes.
 
-Untargeted approaches (e.g.LS-MS) applied to quantify microbial community metabolomes provide spectral data for several tens of thousands of features (e.g. small molecule metabolites). Typically, spectral features can be clustered based on chromatographic retention time and mass of the given compound (m/z), and then putative chemical annotations can be assigned to a small subset of clusters via mass-matching with internal references (standards) or public databases such as the [Human Metabolome Database (HMDB)](https://hmdb.ca/) and [Metlin](https://metlin.scripps.edu/landing_page.php?pgcontent=mainPage). However, More than 50% of the features that have been detected in a typical gut metabolome are unknown compounds, which comprises the chemical _dark matter_ of metabolomes.
+------------------------------------------------------------------------
+* **What kind of annotations can one assign to the _dark matter_ of a metabolome? Why?**
+------------------------------------------------------------------------
 
-**Discussion questions:**
-```
-1. What mechanisms would you use to assign annotations to the `dark matter` of a metabolome? Why?
-```
+## Running **MACARRoN**
 
-```
-2. Why is does much of a metabolome fall into the `dark matter`? 
-```
+When running via the command line, **MACARRoN** is a systematic single function workflow which performs the following steps serially:
+- **Filtering:** Selects features that are prevalent in at least one of the phenotypes or environmental conditions of interest.
+- **Clustering:** Assigns features to modules (clusters) based on pairwise correlation estimate from covariation in abundances across samples. This is the guilt-by-association step which aims to maximize association between standard or known metabolites and unannotated features in untargeted metabolomes.
+- **Annotation:** Evaluates quantitative indicators of bioactivity which include relative abundance (ecological relevance) and effect-size and q-value of differential abundance (association with an epidemiological or environmental metadata of interest e.g. association with inflammation in the gut).
+- **Prioritization:** Ranks features based on strength of quantitative annotations, integrates the three ranks into a meta-rank and prioritizes features as potential bioactive metabolites based on the meta-rank. 
 
-```
-3. How many metabolites in our demo data are annotated?
-```
+### Inputs
 
-_Hint_ use `grep` to find the annotated metabolites in the XXX file
+**MACARRoN** needs the following inputs:
 
-## 3. Running **MACARRoN**
-
-**MACARRoN** is a systematic single function workflow which:
-**1.** Selects features that are prevalent in at least one of the specified phenotypes/environmental conditions (Filtering)
-**2.** Transfers putative biological annotation to unknown features based on guilt-by-association (Clustering)
-**3.** Quantitatively evaluates indicators of bioactivity. This includes each metabolites abundance and prevalence (ecological), associations with the question of interest (e.g. disease activity)(epidemiological) and the delta m/z (biochemical) (Step 1: Prioritization)
-**4.** Prioritizes features as potential bioactive metabolites by integrating ranks from all properties and creating a feature meta-rank (Step 2: Prioritization)  
-
-### 3.1 Input data
-
-For input to **MACARRoN** you will need the following files:
-
-- [Chemical classifications](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/chemical_classification.csv)    
-  * This file includes XYZ <-- Amrisha  
-- [Metabolite abundances](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/hmp2_feature_abundances.csv)  
-  * This is a feature by sample table with the count data for each metabolite. (@Amrisha does this need to be in a certain orientation?)  
-- [Metabolite annotations](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/hmp2_feature_annotations.csv)  
-  * The metabolite annotations file contains XYZ information    
-- [Metadata](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/hmp2_metadata.csv)
-  * Sample by metadatum of interest feature table to establish the epidemiology priority of each metabolite and allow for filterting.   
+| Input | Description | Demo file|
+|-------|--------------|---------|
+|Feature abundance table| A comma-delimited **features x samples** file containing median-normalized abundance values | [feature_abundances.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/prism_abundances.csv) |
+|Feature annotation table| A comma-delimited **features x annotations** file containing annotations such as m/z, RT, metabolite name, public database ID | [feature_annotations.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/prism_annotations.csv) |
+|Sample metadata table| A comma-delimited **samples x metadata** file (sample names should match with column headers in feature abundance table) | [sample_metadata.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/prism_metadata.csv) |
+|Chemical information| A 3 column comma-delimited file with columns **ID; Sub_Class; Class** respectively. ID must match with an annotation column in the feature annotation table | [chemical_information.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/chemical_information.csv) |
 
 **Note:** If you are running this as part of a short course these are already loaded into VM at `~/Tutorials/macarron/input/` and pre-run output is stored in `~/Tutorials/macarron/demo_output/`
 
-### 3.2 Clustering and prioritizing metabolites
-
-Running **MACARRoN** requires only one command either in `R` or on the `command line`.   
-
-The optional flags are default settings for **MACARRoN** include:
+To view all options, type `MACARRoN.R --help`. 
 ```
-List of any optional flags
+$ MACARRoN.R --help
+Usage: MACARRoN.R [Inputs]
+ <feature_abundances.csv>
+ <feature_annotations.csv>
+ <sample_metadata.csv>
+ <chemical_classification.csv> 
+
+Options:
+	-h, --help
+		Show this help message and exit
+
+	-o OUTPUT, --output=OUTPUT
+		Output folder name [Default: MACARRoN_output]
+
+	-c METADATA_VARIABLE, --metadata_variable=METADATA_VARIABLE
+		Metadata column with bioactivity-relevant epidemiological or 
+                environmental conditions (factors) [Default: First metadata column]
+
+	-a CONTROL_CONDITION, --control_condition=CONTROL_CONDITION
+		Condition within <metadata variable> to be used as the reference (control) 
+                for differential abundance analysis and prioritization 
+                [Default: Alphabetically first category in <metadata variable>]
+
+	-p MIN_PREVALENCE, --min_prevalence=MIN_PREVALENCE
+		Minimum percent of samples of each condition in <metadata variable> 
+                in which metabolic feature is recorded [Default: 0.7]
+
+	-e EXECUTION_MODE, --execution_mode=EXECUTION_MODE
+		BiocParallel Class for execution [Default: serial] [Choices:serial, multi]
+
+	-k STANDARD_IDENTIFIER, --standard_identifier=STANDARD_IDENTIFIER
+		Annotation such as HMDB/METLIN/MoNA accession or metabolite name 
+                for an annotated metabolite feature [Default: First column in annotation table]
+
+	-m MIN_MODULE_SIZE, --min_module_size=MIN_MODULE_SIZE
+		Minimum module size for module generation 
+                [Default: NULL (will be calculated by analyzing measures of success)]
+
+	-f FIXED_EFFECTS, --fixed_effects=FIXED_EFFECTS
+		Maaslin2 parameter; Fixed effects for differential abundance linear model, 
+                comma-delimited for multiple effects [Default: all]
+
+	-r RANDOM_EFFECTS, --random_effects=RANDOM_EFFECTS
+		Maaslin2 parameter; Random effects for differential abundance linear model, 
+                comma-delimited for multiple effects [Default: none]
+
+	-d REFERENCE, --reference=REFERENCE
+		Maaslin2 parameter; The factor to use as a reference for a variable with more 
+                than two levels provided as a string of 'variable,reference' 
+                semi-colon delimited for multiple variables [Default: NA]
+
+	-n CORES, --cores=CORES
+		Maaslin2 parameter; The number of R processes to run in parallel [Default: 1]
 ```
 
-Command Line:
+### Bioactive prioritization with MACARRoN ###
+The following command runs **MACARRoN** on a small chunk of the PRISM metabolomics data of Crohn's Disease patients (CD) and non-IBD controls (Control) to **prioritize bioactives linked to CD**. In addition to the inputs, we will specify the `--metadata_variable/-c` (i.e. **diagnosis**) which contains the phenotype of interest (i.e. **CD**), the `--control_condition/-a` which is the reference condition for differential abundance analysis (i.e. **Control**), the `--standard_identifier/-k` (i.e. **HMDB.ID**) which is a column header in the feature annotation table and contains HMDB IDs for the small set of annotated metabolites and finally the `--fixed_effects/-f` for the linear model for differential abundance analysis (i.e. **diagnosis, age, antibiotics**). Output files will be stored in folder called `MACARRoN_output` (default) under the current working directory.
+
+In the command prompt, enter:
 ```
-<Enter command>
+$ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv -c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
 ```
 
 When **MACARRoN** is running sucessfully you will see:
