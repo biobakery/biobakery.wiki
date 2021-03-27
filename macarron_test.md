@@ -13,18 +13,19 @@
 <h2>Contents</h2>
 
 <!-- TOC -->
-- [Overview](overview)
-- [Setup](setup)  
-  - [Requirements](requirements)  
-  - [Installation](installation)  
-- [Motivation](motivation)  
-- [Running MACARRoN](running macarron)  
-  - [Inputs](inputs)  
-  - [Bioactive prioritization with MACARRoN](bioactive prioritization with macarron)
-    - [4.2.1 Clustering](#421-clustering)  
-    - [4.2.2 Prioritizing](#422-prioritizing)  
-  - [4.3  Data products](#43-data-products)
-- [5. Next Steps](#5-next-steps)
+- [1. Overview](#1-overview)
+- [2. Setup](#2-setup)  
+  - [2.1 Requirements](#21-requirements)  
+  - [2.2 Installation](#22-installation)  
+- [3. Motivation](#3-motivation)  
+- [4. Bioactive prioritization with MACARRoN](#4-bioactive-prioritization-with-macarron)
+  - [4.1 Inputs](#41-inputs)  
+  - [4.2 Running MACARRoN](#42-running-macarron)
+  - [4.3 Outputs](#43-outputs)
+    - [4.3.1 Modules](#431-modules)  
+    - [4.3.2 Prioritized bioactives](#432-prioritized-bioactives)  
+- [5. Visualizing bioactives](#5-visualizing-bioactives)
+- [6. Advanced topics](#6-advanced-topics)
 
 -----
 
@@ -75,10 +76,11 @@ install_github("biobakery/MACARRoN")
 High throughput untargeted approaches applied to quantify microbial community metabolomes such as LC-MS and NMR spectroscopy provide spectral data for several tens of thousands of features (e.g. metabolites). However, putative chemical annotations can be assigned to a very small subset of clusters via mass-matching with internal references (standards) or public databases such as [PubChem](https://pubchem.ncbi.nlm.nih.gov/), and for human-related investigations, [Human Metabolome Database](https://hmdb.ca/) and [Metlin](https://metlin.scripps.edu/landing_page.php?pgcontent=mainPage). Typically, spectral features can be clustered based on chromatographic retention time, mass to charge ratio (m/z) to _de-orphanize_ unknown metabolites. Despite such efforts, 50% of the features that have been detected in typical gut metabolomes are unknown compounds, which collectively comprise the chemical _dark matter_ of metabolomes.
 
 ------------------------------------------------------------------------
-* **What kind of annotations can one assign to the _dark matter_ of a metabolome? Why?**
+* **What kind of annotations can one assign to the _dark matter_ of a metabolome?**
 ------------------------------------------------------------------------
 
-## Running **MACARRoN**
+
+## Bioactive prioritization with MACARRoN
 
 When running via the command line, **MACARRoN** is a systematic single function workflow which performs the following steps serially:
 - **Filtering:** Selects features that are prevalent in at least one of the phenotypes or environmental conditions of interest.
@@ -156,7 +158,7 @@ Options:
 		Maaslin2 parameter; The number of R processes to run in parallel [Default: 1]
 ```
 
-### Bioactive prioritization with MACARRoN ###
+### Running MACARRoN ###
 The following command runs **MACARRoN** on a small chunk of the PRISM metabolomics data of Crohn's Disease patients (CD) and non-IBD controls (Control) to **prioritize bioactives linked to CD**. In addition to the inputs, we will specify the `--metadata_variable/-c` (i.e. **diagnosis**) which contains the phenotype of interest (i.e. **CD**), the `--control_condition/-a` which is the reference condition for differential abundance analysis (i.e. **Control**), the `--standard_identifier/-k` (i.e. **HMDB.ID**) which is a column header in the feature annotation table and contains HMDB IDs for the small set of annotated metabolites and finally the `--fixed_effects/-f` for the linear model for differential abundance analysis (i.e. **diagnosis, age, antibiotics**). Output files will be stored in folder called `MACARRoN_output` (default) under the current working directory.
 
 In the command prompt, enter:
@@ -164,20 +166,31 @@ In the command prompt, enter:
 $ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv -c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
 ```
 
-When **MACARRoN** is running sucessfully you will see:
+When **MACARRoN** is running sucessfully, you will see:
 ```
-<Enter verbose output of MAC>
+2021-03-26 19:53:57 INFO::Creating output folder.
+2021-03-26 19:53:57 INFO::Writing function arguments to log file
+2021-03-26 19:53:57 INFO::Samples with both metabolic features and metadata: 102
+2021-03-26 19:53:57 INFO::Total number of metabolic features: 900
+2021-03-26 19:53:57 INFO::Summarized Experiment created.
+2021-03-26 19:53:58 INFO::Metabolic features that passed prevalence threshold: 869
+[1] "Initiating module assignments"
+```
+The `MACARRoN.log` file present in the output folder will list all the parameters used for the analysis: 
+```
+2021-03-26 19:53:57 DEBUG::Output folder: MACARRoN_output
+2021-03-26 19:53:57 DEBUG::Epidemiological/Environmental metadata: diagnosis
+2021-03-26 19:53:57 DEBUG::Control category in chosen metadata: Control
+2021-03-26 19:53:57 DEBUG::Minimum prevalence: 0.700000
+2021-03-26 19:53:57 DEBUG::Execution mode: serial
+2021-03-26 19:53:57 DEBUG::Public database ID or metabolite name: HMDB.ID
+2021-03-26 19:53:57 DEBUG::Minimum module size:
+2021-03-26 19:53:57 DEBUG::Fixed effects: diagnosis,age,antibiotics
+2021-03-26 19:53:57 DEBUG::Random effects:
+2021-03-26 19:53:57 DEBUG::Reference condition/level:
+2021-03-26 19:53:57 DEBUG::Cores: 1
 ```
 
-R:
-```
-<Enter command>
-```
-
-When **MACARRoN** is running sucessfully you will see:
-```
-<Enter verbose output of MAC>
-```
 
 
 #### 3.2.1 Clustering
