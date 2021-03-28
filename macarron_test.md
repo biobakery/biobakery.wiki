@@ -176,7 +176,7 @@ When **MACARRoN** is running sucessfully, you will see:
 2021-03-26 19:53:58 INFO::Metabolic features that passed prevalence threshold: 869
 [1] "Initiating module assignments"
 ```
-The `MACARRoN.log` file present in the output folder will list all the parameters used for the analysis: 
+The `MACARRoN.log` file present in the output folder will list all the parameters used for the analysis. To view the log file type `less MACARRoN_output/MACARRoN.log`. Shown below are the first few lines of the log file.
 ```
 2021-03-26 19:53:57 DEBUG::Output folder: MACARRoN_output
 2021-03-26 19:53:57 DEBUG::Epidemiological/Environmental metadata: diagnosis
@@ -218,76 +218,109 @@ To transfer biologically and functionally meaningful annotations to unannotated 
 |25|13|29|38.46|21.86|100|1|1|1|1|
 |30|13|29|38.46|21.86|100|1|1|1|1|
 
-Here, we can see how measures of success vary at different MMS. Columns 2 and 3 show the **total number of modules** and unassigned features (**singletons**) respectively, at each MMS. Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable feature**), how many features these annotated modules contain. Column 6 (**% successful classifications**) is a _sanity-check_ measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. Finally, the last 4 columns control for functional heterogeneity of the modules. In the absence of a user-provided MMS, **MACARRoN** picks the first MMS at which >= 25 % modules are annotated with >= 15% characterizable features and >= 80% successfully classified annotation features. Our analyses have shown that at these parameters we can also ensure optimal functional composition of the module. The final module assignments are written to `MACARRoN_module_assignments.csv`.
-
-
+Here, we can see how measures of success vary at different MMS. Columns 2 and 3 show the **total number of modules** and unassigned features (**singletons**) respectively, at each MMS. Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable feature**), how many features these annotated modules contain. Column 6 (**% successful classifications**) is a _sanity-check_ measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. Finally, the last 4 columns control for functional heterogeneity of the modules. In the absence of a user-provided MMS, **MACARRoN** picks the first MMS at which >= 25 % modules are annotated with >= 15% characterizable features and >= 80% successfully classified annotation features. Our analyses have shown that at these parameters we can also ensure optimal functional composition of the module. The final module assignments are written to `MACARRoN_module_assignments.csv`. Within each module, the feature (annotated metabolite wherever present) with the maximum mean abundance in any of the conditions in the metadata of interest is chosen as the 'anchor metabolite'.
 
 ------------------------------------------------------------------------
 *  **What other measures of success can you think of for module evaluation?**
 *  **How big are these modules? How can we rationalize the observed size distribution?**
 ------------------------------------------------------------------------
 
-#### 3.2.2 Prioritizing 
-
-Next, metabolites are piroritize for potential bioactivity based on the additive score of three biological concepts. (i) The metabolites ecological importance.  This boils down to a metabolite is more likely to be important to the question at hand if it is both prevalent (i.e. present) and abundant in a given dataset. This is especially true if a metabolite is also (ii) exhbiting epidemiological importance. Here we are incorporating [MaAsLin 2](https://github.com/biobakery/Maaslin2) to calculate the q-value and effect size of each metabolite to the given question. Finally, (iii) we consider each metabolites biochemical importance, which is simiply asking if within a given module are there signs of known biochemical modification to the chemical backbone (e.g. delta m/z that indicate the loss or gain of a known chemical group)? If yes, then that could indicate microbial metabolism acting on a given chemical class. 
-
-Here are some examples of these types of prioritizing:
+#### 4.3.2 Prioritized bioactives
+Next, metabolic features are prioritized for potential bioactivity based on the combined score of the following two biological concepts: (i) _ecological relevance_ which suggests that metabolite is more likely to be important to the question at hand if it is both prevalent (i.e. present) and abundant in a given dataset. This is especially true if a metabolite also exhibits (ii) _epidemiological or environmental importance_ i.e. differentially abundant in a particular phenotype or condition. For ecological relevance, we consider the **relative abundance** w.r.t the anchor metabolite as aforementioned and for condition-specific relevance,  we use MaAsLin2 to calculate the **q-value** of differential abundance. We also calculate the unadjusted **effect-size** as difference in the means of log-transformed abundances in the test condition and the control condition. Finally, we calculate ranks for each of these properties and integrate them into a meta-rank that is used to prioritize metabolic features as potential bioactives. To the user, MACARRoN provides the full list of prioritized bioactives in the `prioritized_bioactives_[condition].csv` and another file `characterizable_bioactives_[condition].csv` which contains the subset of features which are co-clustered with an annotated metabolite. Let us see the top 20 potentially bioactive metabolites.
 
 ```
-<command>
+$head -20 MACARRoN_output/prioritized_bioactives_CD.csv
+```
+Output: 
+```
+"","relative_abundance","effect_size","q_value","perturbation","module","standard_identifier","associated_with_standard","relative_abundance_rank","effect_size_rank","q_value_rank","meta_rank","priority_percentage","Method","RT","m.z","HMDB.ID","Metabolite","Cor.QI.Genedata","Compound","gd_RT","gd_m.z"
+"F72",40.4381555864674,12.4851989143377,3.47689090224283e-07,"depleted in CD",6,"",1,867,869,863,866.326143158327,0.115074798619102,"C8-pos",7.49,795.699,"","",0.979,"C8-pos_Cluster_1909",7.499071826,795.6986541
+"F74",19.4628526074018,11.2964562043978,8.7755193308939e-07,"depleted in CD",6,"",1,863,867,853.5,861.129331896784,0.230149597238205,"C8-pos",8.02,851.7614,"","",0.986,"C8-pos_Cluster_2071",8.022329298,851.7610384
+"F71",15.7131790990415,11.5195862040363,8.79853106959839e-07,"depleted in CD",6,"",1,862,868,848,859.251257642458,0.345224395857307,"C8-pos",7.5,773.7169,"","",0.988,"C8-pos_Cluster_1857",7.500425459,773.7120474
+"F29",2.90283162773291,10.3463949949427,3.47689090224283e-07,"depleted in CD",6,"",1,845,866,863,857.899054639115,0.46029919447641,"C8-pos",7.5,401.378,"","",0.942,"C8-pos_Cluster_0537",7.49429244,401.3812563
+"F44",1.06104157434174,9.84342875527872,2.83262692137445e-07,"depleted in CD",6,"",1,828,865,865,852.30464101547,0.575373993095512,"C8-pos",8.02,455.3862,"","",0.977,"C8-pos_Cluster_0772",8.020194738,455.3858544
+"F43",1.22673939245251,9.35099689326765,3.47689090224283e-07,"depleted in CD",6,"",1,832,858,863,850.780768632332,0.690448791714614,"C8-pos",7.5,441.3705,"","",0.949,"C8-pos_Cluster_0701",7.495781509,441.3698146
+"F27",1.1977019719361,9.52865948845431,4.32789652942172e-07,"depleted in CD",6,"",1,831,861,860,850.436480788128,0.805523590333717,"C8-pos",8.58,401.3779,"","",0.99,"C8-pos_Cluster_0539",8.590563541,401.3775941
+"F38",2.49314891476987,9.0980509061122,8.7755193308939e-07,"depleted in CD",6,"",1,843,851,853.5,849.142980470798,0.920598388952819,"C8-pos",7.5,427.3549,"","",0.979,"C8-pos_Cluster_0643",7.501693113,427.3542368
+"F39",3.51917966216416,9.16996073668915,1.61039404246193e-06,"depleted in CD",6,"",1,847,854,840,846.961431628796,1.03567318757192,"C8-pos",8.01,432.4203,"","",0.988,"C8-pos_Cluster_0664",8.017561329,432.41862
+"F73",7.5750524422065,9.24358572085188,1.35295570831301e-05,"depleted in CD",6,"",1,856,856,821.5,844.182472989196,1.15074798619102,"C8-pos",7.51,821.7145,"","",0.992,"C8-pos_Cluster_1981",7.521373607,821.7139879
+"F21",1.59063282676457,8.92822973998392,8.79853106959839e-07,"depleted in CD",6,"",1,836,848,848,843.961904761905,1.26582278481013,"C8-pos",7.74,383.3674,"","",0.986,"C8-pos_Cluster_0472",7.757448197,383.3666941
+"F137",1.12133875450428,9.14812529883077,8.79853106959839e-07,"depleted in CD",6,"",1,829,853,848,843.205668878866,1.38089758342923,"C8-pos",8.02,429.4093,"","",NA,"",NA,NA
+"F592",1.68470081994535,9.34489076122973,6.47966453206923e-06,"enriched in CD",13,"",1,837,857,830,841.17883286104,1.49597238204833,"HILIC-neg",6.87,287.6116,"","",NA,"",NA,NA
+"F115",0.977538163178854,9.35717617457275,5.0047257375422e-07,"depleted in CD",6,"",1,800,859,859,838.389589263928,1.61104718066743,"C8-pos",7.5,371.3583,"","",NA,"",NA,NA
+"F25",6.07742319319111,8.63934636708361,1.85532040260925e-05,"depleted in CD",6,"",1,853,845,812.5,836.462137154175,1.72612197928654,"C8-pos",8.02,397.383,"","",0.988,"C8-pos_Cluster_0516",8.019979484,397.3823498
+"F216",0.790730208276122,9.17219460658444,8.7755193308939e-07,"depleted in CD",6,"",1,789,855,853.5,831.332609232395,1.84119677790564,"C8-pos",7.76,636.4423,"","",NA,"",NA,NA
+"F148",0.585001801440993,9.56059780637721,1.68895536659327e-07,"depleted in CD",6,"",1,769,863,866.5,830.287387469769,1.95627157652474,"C8-pos",8.02,469.4021,"","",NA,"",NA,NA
+"F35",0.823926879673582,8.97767037864623,8.7755193308939e-07,"depleted in CD",6,"",1,791,849,853.5,830.168324080686,2.07134637514384,"C8-pos",7.75,418.4046,"","",0.985,"C8-pos_Cluster_0603",7.75545006,418.4038655
+"F721",1,8.37678060772201,3.09981456651594e-06,"depleted in CD",6,"HMDB00908",1,810,844,836,829.743706881199,2.18642117376295,"HILIC-pos",1.69,371.3656,"HMDB00908","5alpha-Cholestanol",0.961,"HILIC-pos_Cluster_1370",1.7,371.3657927
 ```
 
+Let us see which annotated metabolites and modules are found in the top 100 prioritized bioactives. For annotated metabolites, enter:
 ```
-<output>
+$head -100 MACARRoN_output/prioritized_bioactives_CD.csv | grep "HMDB" | awk -F',' '{print $1, $13, $17, $18}'
 ```
-
-All of these types of piroritziation scores added together to make each metabolites **meta-rank**:
-
+Output:
 ```
-<command>
+"" "priority_percentage" "HMDB.ID" "Metabolite"
+"F721" 2.18642117376295 "HMDB00908" "5alpha-Cholestanol"
+"F812" 3.68239355581128 "HMDB13325" "C10:2 carnitine"
+"F7" 4.14269275028769 "HMDB00921" "cholestenone"
+"F298" 4.7180667433832 "HMDB00874" "taurohyodeoxycholic acid/tauroursodeoxycholic acid"
+"F6" 4.8331415420023 "HMDB00921" "cholestenone"
+"F318" 6.32911392405063 "HMDB02121" "carnosol"
+"F553" 7.94016110471807 "HMDB00251" "taurine"
+"F767" 9.89643268124281 "HMDB00251" "taurine"
+"F2" 11.0471806674338 "HMDB00921" "cholestenone"
 ```
-
+For modules, enter:
 ```
-<output>
+head -100 MACARRoN_output/prioritized_bioactives_CD.csv | awk -F',' '{print $6}' | sort -u
 ```
-
-*** Note here if anything in the demo data looks biologically interesting and link in manuscripts that show the interesting assocaitions. DO NOT steal from novel manuscript findings. 
-
-Discussion questions:
-
+Output:
 ```
-1.
-```
-
-```
-2.
-```
-
-### 3.3 Data products
-
-** Here we can throw any current visualizations that users can do.
-
-General discussion questions:
-
-```
-1. What are some good questions that could be answered by using **MACARRoN**?
-```
-
-```
-2. Would you expect more or less unannotated features in a metabolome from a non-mammlian host? What about from a soil sample? Why?
+"module"
+0
+1
+11
+12
+13
+16
+5
+6
+8
+9
 ```
 
+------------------------------------------------------------------------
+* **What are some good questions that could be answered with **MACARRoN**?**
+* **Would you expect more or less unannotated features in a metabolome from a non-mammlian host? What about from a soil sample? Why?**
+* **What prevalence will you use for less rich metabolomes such as the soil metabolome?**
+------------------------------------------------------------------------
+
+## 5. Visualizing bioactives
+The **MACARRoN** utility `macaHeatMap.R` can be used to generate a heatmap of abundances of prioritized features. Annotations such as perturbation status, module ID and priority percentage are added. 
 ```
-3. Technical question...
+$macaHeatMap.R --help
+Usage: macaHeatMap.R [Inputs]  <summarized_input.csv>  <prioritized_features.csv>
+
+
+Options:
+	-h, --help
+		Show this help message and exit
+
+	-p TOP_PERCENT, --top_percent=TOP_PERCENT
+		Top-ranked p percent features to be shown [Default: 10]
+
+	-a FEATURE_ANNOTATION, --feature_annotation=FEATURE_ANNOTATION
+		Annotation to be added to features [Default: NULL]
 ```
 
+Let us run this for the set of _characterizable bioactives_ prioritized for Crohn's Disease. We will add an extra annotation which is the name of the metabolite present in a column titled "Metabolite" in the `characterizable_bioactives_CD.csv`. The output will be stored in `prioritized_features_heatmap.pdf` in the current directory.
+
 ```
-4. SOMETHING ELSE
+macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizable_bioactives_CD.csv -a "Metabolite"
 ```
 
-## 4. Next Steps
-This tutorial is **still in development** but we will periodically update the tutorial to include other use of **MACARRoN**. Some specific next steps include:
+Output:
 
-* Visualization of prediction results
-
-**Check back soon for more updates!**
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_prioritized_features_heatmap.png" height="900" width="900">
