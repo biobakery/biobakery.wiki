@@ -198,7 +198,7 @@ The `MACARRoN.log` file present in the output folder will list all the parameter
 |MACARRoN.log| File recording parameters and progress of MACARRoN.|
 |measures_of_success_by_MMS.csv | Contains values of measures of success at each minimum module size (MMS) for user to peruse and choose the optimal MMS for their analysis. By default, MACARRoN will pick an optimal MMS as described below.|
 |MACARRoN_module_assignments.csv | Module assignments for features at the chosen MMS.|
-|Maaslin2_results|Folder containing results of differential abundance analysis with [Maaslin2](https://github.com/biobakery/biobakery/wiki/maaslin2)|.
+|Maaslin2_results|Folder containing results of differential abundance analysis with [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2)|.
 |prioritized_bioactives_[condition].csv|Full list of metabolic features prioritized for [condition] listed by priority score. Contains values for relative abundance, effect size and q-value for each feature and respective ranks + meta-rank. Annotations of these features are appended in the last few columns.|
 |characterizable_bioactives_[condition].csv|The subset of metabolic features that co-clustered with a known metabolite listed by priority score.|
 |summarized_input.csv|File containing relevant abundances and metadata to be used as the input for heatmap generation with `macaHeatMap.R`.
