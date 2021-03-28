@@ -208,35 +208,24 @@ Let us now look at some of these files closely.
 #### 4.3.1 Modules ###
 To transfer biologically and functionally meaningful annotations to unannotated features, **MACARRoN** clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. Thus, covariation likely indicates a similar source and trajectory through the ecosystem. We use the "minimal module size" as a tunable parameter to optimize modules based on 9 measures of success. Let's take a look at the `measures_of_success_by_MMS.csv` file. 
 
-|MMS|Total modules|Singletons|% Annotated modules|% Characterizable features|% successful classifications|Max classes/module|90p classes/module|Max subclasses/module|90p subclasses/module|
+
+|MMS|total modules|singletons|% annotated modules|% characterizable features|% successful classifications|Max classes/module|90p classes/module|Max subclasses/module|90p subclasses/module|
 |--|--|--|--|--|--|--|--|--|--|
-|5|74|2|8.10810810810811|8.28538550057537|50|1|0|1|0|
-|10|33|7|18.1818181818182|11.1622554660529|50|1|1|1|1|
-|15|19|7|26.3157894736842|19.4476409666283|100|1|1|1|1|
-|20|15|9|33.3333333333333|19.4476409666283|100|1|1|1|1|
-|25|13|29|38.4615384615385|21.8642117376295|100|1|1|1|1|
-|30|13|29|38.4615384615385|21.8642117376295|100|1|1|1|1|
+|5|74|2|8.11|8.29|50|1|0|1|0|
+|10|33|7|18.18|11.16|50|1|1|1|1|
+|15|19|7|26.32|19.45|100|1|1|1|1|
+|20|15|9|33.33|19.45|100|1|1|1|1|
+|25|13|29|38.46|21.86|100|1|1|1|1|
+|30|13|29|38.46|21.86|100|1|1|1|1|
+
+Here, we can see how measures of success vary at different MMS. Columns 2 and 3 show the **total number of modules** and unassigned features (**singletons**) respectively, at each MMS. Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable feature**), how many features these annotated modules contain. Column 6 (**% successful classifications**) is a _sanity-check_ measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. Finally, the last 4 columns control for functional heterogeneity of the modules. In the absence of a user-provided MMS, **MACARRoN** picks the first MMS at which >= 25 % modules are annotated with >= 15% characterizable features and >= 80% successfully classified annotation features. Our analyses have shown that at these parameters we can also ensure optimal functional composition of the module. The final module assignments are written to `MACARRoN_module_assignments.csv`.
 
 
 
-
-
-
-Now let's run you through the output of clustering from **MACARRoN**:
-```
-<Command to check out the output>
-```
-
-```
-<Insert demo output>
-```
-
-Here you see XYZ. The demo data clustered into XXX modules of which XXX included a annotated metabolite.
-
-Discussion questions:
-```
-1.
-```
+------------------------------------------------------------------------
+*  **What other measures of success can you think of for module evaluation?**
+*  **How big are these modules? How can we rationalize the observed size distribution?**
+------------------------------------------------------------------------
 
 #### 3.2.2 Prioritizing 
 
