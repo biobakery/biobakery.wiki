@@ -48,7 +48,7 @@ If only running from the command line, you do not need to install the **MACARRoN
 
 #### From the command line ####
 
-1. Download the source: [MACARRoN.master.zip] (https://github.com/biobakery/MACARRoN/archive/master.zip)
+1. Download the source: [MACARRoN.master.zip](https://github.com/biobakery/MACARRoN/archive/master.zip)
 2. Decompress the download:
     * ``$ tar xzvf MACARRoN-master.zip``
 3. Install the Bioconductor dependencies: [SummarizedExperiment](https://bioconductor.org/packages/release/bioc/html/SummarizedExperiment.html), [BiocParallel](http://bioconductor.org/packages/release/bioc/html/BiocParallel.html), [DelayedArray](https://bioconductor.org/packages/release/bioc/html/DelayedArray.html), [Maaslin2](https://www.bioconductor.org/packages/release/bioc/html/Maaslin2.html) and [ComplexHeatmap](https://www.bioconductor.org/packages/release/bioc/html/ComplexHeatmap.html).
