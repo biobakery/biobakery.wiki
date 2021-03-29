@@ -161,6 +161,8 @@ Options:
 ### 4.2 Running MACARRoN ###
 The following command runs **MACARRoN** on a small chunk of the PRISM metabolomics data of Crohn's Disease patients (CD) and non-IBD controls (Control) to **prioritize bioactives linked to CD**. In addition to the inputs, we will specify the `--metadata_variable/-c` (i.e. **diagnosis**) which contains the phenotype of interest (i.e. **CD**), the `--control_condition/-a` which is the reference condition for differential abundance analysis (i.e. **Control**), the `--standard_identifier/-k` (i.e. **HMDB.ID**) which is a column header in the feature annotation table and contains HMDB IDs for the small set of annotated metabolites and finally the `--fixed_effects/-f` for the linear model for differential abundance analysis (i.e. **diagnosis, age, antibiotics**). Output files will be stored in folder called `MACARRoN_output` (default) under the current working directory.
 
+**Before** you run this command check which directory you are currently in by running `pwd`. If you doing this tutorial as part of a short course you should be in the directory `~/Tutorials/macarron/`. If you are doing this on your local computer you should be able to view the downloaded `input` directory using `ls` from your current location before running. 
+
 In the command prompt, enter:
 ```
 $ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv -c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
@@ -208,6 +210,12 @@ Let us now look at some of these files closely.
 #### 4.3.1 Modules ###
 To transfer biologically and functionally meaningful annotations to unannotated features, **MACARRoN** clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. Thus, covariation likely indicates a similar source and trajectory through the ecosystem. We use the "minimal module size" as a tunable parameter to optimize modules based on 9 measures of success. Let's take a look at the `measures_of_success_by_MMS.csv` file. 
 
+To view this file use:
+```
+less -S MACARRoN_output/measures_of_success_by_MMS.csv
+```
+
+Or find the file in a Finder window and open it in a viewer like excel. Below is the data included in this file. 
 
 |MMS|total modules|singletons|% annotated modules|% characterizable features|% successful classifications|Max classes/module|90p classes/module|Max subclasses/module|90p subclasses/module|
 |--|--|--|--|--|--|--|--|--|--|
@@ -316,6 +324,8 @@ Options:
 ```
 
 Let us run this for the set of _characterizable bioactives_ prioritized for Crohn's Disease. We will add an extra annotation which is the name of the metabolite present in a column titled "Metabolite" in the `characterizable_bioactives_CD.csv`. The output will be stored in `prioritized_features_heatmap.pdf` in the current directory.
+
+**Before** you run this command check which directory you are currently in by running `pwd`. If you doing this tutorial as part of a short course you should be in the directory `~/Tutorials/macarron/`. If you are doing this on your local computer you should run this command from the directory you ran the main **MACARRoN** command from. 
 
 ```
 macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizable_bioactives_CD.csv -a "Metabolite"
