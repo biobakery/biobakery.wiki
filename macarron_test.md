@@ -228,6 +228,8 @@ Or find the file in a Finder window and open it in a viewer like excel. Below is
 
 Here, we can see how measures of success vary at different MMS. Columns 2 and 3 show the **total number of modules** and unassigned features (**singletons**) respectively, at each MMS. Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable feature**), how many features these annotated modules contain. Column 6 (**% successful classifications**) is a _sanity-check_ measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. Finally, the last 4 columns control for functional heterogeneity of the modules. In the absence of a user-provided MMS, **MACARRoN** picks the first MMS at which >= 25 % modules are annotated with >= 15% characterizable features and >= 80% successfully classified annotation features. Our analyses have shown that at these parameters we can also ensure optimal functional composition of the module. The final module assignments are written to `MACARRoN_module_assignments.csv`. Within each module, the feature (annotated metabolite wherever present) with the maximum mean abundance in any of the conditions in the metadata of interest is chosen as the 'anchor metabolite'.
 
+_If you used the `less` command type `q` to quit_
+
 ------------------------------------------------------------------------
 *  **What other measures of success can you think of for module evaluation?**
 *  **How big are these modules? How can we rationalize the observed size distribution?**
