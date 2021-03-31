@@ -33,7 +33,7 @@
 <h2>1. Overview</h2>
 The basic steps in MACARRoN are:
 
-![workflow.png]
+![workflow.png](https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_workflow.png)
 
 -----
 
