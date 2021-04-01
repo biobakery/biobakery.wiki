@@ -74,10 +74,10 @@ install_github("biobakery/MACARRoN")
 ```
 
 ## 3. Motivation 
-High throughput untargeted approaches applied to quantify microbial community metabolomes such as LC-MS and NMR spectroscopy provide spectral data for several tens of thousands of features (e.g. metabolites). However, putative chemical annotations can be assigned to a very small subset of clusters via mass-matching with internal references (standards) or public databases such as [PubChem](https://pubchem.ncbi.nlm.nih.gov/), and for human-related investigations, [Human Metabolome Database](https://hmdb.ca/) and [Metlin](https://metlin.scripps.edu/landing_page.php?pgcontent=mainPage). Typically, spectral features can be clustered based on chromatographic retention time, mass to charge ratio (m/z) to _de-orphanize_ unknown metabolites. Despite characterization efforts such as these, 50% of the features that have been detected in typical gut metabolomes are unknown compounds, which collectively comprise the chemical _dark matter_ of metabolomes.
+High throughput untargeted approaches applied to quantify microbial community metabolomes such as LC-MS and NMR spectroscopy provide spectral data for several tens of thousands of features (e.g. metabolites). However, putative chemical annotations can be assigned to a very small subset of clusters via mass-matching with internal references (standards) or public databases such as [PubChem](https://pubchem.ncbi.nlm.nih.gov/), and for human-related investigations, [Human Metabolome Database](https://hmdb.ca/) and [Metlin](https://metlin.scripps.edu/landing_page.php?pgcontent=mainPage). Typically, spectral features can be clustered based on chromatographic retention time, mass to charge ratio (m/z) to _de-orphanize_ unknown metabolites. Despite characterization efforts such as these, 50% of the features that have been detected in typical gut metabolomes are unknown compounds.
 
 ------------------------------------------------------------------------
-* **What kind of annotations can one assign to the _dark matter_ of a metabolome?**
+* **What is an example of an annotation that can be assigned to the unknown features in a metabolome?**
 ------------------------------------------------------------------------
 
 
@@ -85,7 +85,7 @@ High throughput untargeted approaches applied to quantify microbial community me
 
 When running via the command line, **MACARRoN** is a systematic single function workflow which performs the following steps serially:
 - **Filtering:** Selects features that are prevalent in at least one of the phenotypes or environmental conditions of interest.
-- **Clustering:** Assigns features to modules (clusters) based on pairwise correlation estimate from covariation in abundances across samples. This is the guilt-by-association step which aims to maximize association between standard or known metabolites and unannotated features in untargeted metabolomes.
+- **Clustering:** Assigns features to modules (clusters) based on pairwise correlation in abundances (i.e. covariation) across samples. This is the guilt-by-association step which aims to maximize association between standard or known metabolites and unannotated features in untargeted metabolomes.
 - **Annotation:** Evaluates quantitative indicators of bioactivity which include relative abundance (ecological relevance) and effect-size and q-value of differential abundance (association with an epidemiological or environmental metadata of interest e.g. association with inflammation in the gut).
 - **Prioritization:** Ranks features based on strength of quantitative annotations, integrates the three ranks into a meta-rank and prioritizes features as potential bioactive metabolites based on the meta-rank. 
 
@@ -100,7 +100,7 @@ When running via the command line, **MACARRoN** is a systematic single function 
 |Sample metadata table| A comma-delimited **samples x metadata** file (sample names should match with column headers in feature abundance table) | [sample_metadata.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/prism_metadata.csv) |
 |Chemical information| A 3 column comma-delimited file with columns **ID; Sub_Class; Class** respectively. ID must match with an annotation column in the feature annotation table | [chemical_information.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/chemical_information.csv) |
 
-**Note:** If you are running this as part of a short course these are already loaded into VM at `~/Tutorials/macarron/input/` and pre-run output is stored in `~/Tutorials/macarron/demo_output/`
+**Note:** If you are running this as part of a short course these are already loaded into VM at `~/Tutorials/macarron/input/` and pre-run output is stored in `~/Tutorials/macarron/demo_output/`. You can view the input CSV files with Excel or Libre Office Calc (in VM).
 
 To view all options, type `MACARRoN.R --help`. 
 ```
@@ -177,7 +177,8 @@ Output files will be stored in folder called `MACARRoN_output` (default) under t
 
 In the command prompt, enter:
 ```
-$ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv -c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
+$ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv \
+-c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
 ```
 
 When **MACARRoN** is running sucessfully, you will see:
@@ -220,7 +221,7 @@ The `MACARRoN.log` file present in the output folder will list all the parameter
 Let us now look at some of these files closely.
 
 #### 4.3.1 Modules ###
-To transfer biologically and functionally meaningful annotations to unannotated features, **MACARRoN** clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. Thus, covariation likely indicates a similar source and trajectory in the ecosystem. **MACARRoN uses the "Minimal Module Size" as a tunable parameter to optimize modules based on 9 measures of success**. Typically, MMS >= 20 are ideal for larger datasets whereas MMS < 20 are ideal for smaller datasets. You will be able to follow the module assignments of the 869 metabolic features which passed the prevalence threshold in the terminal output as well as in the log file.
+To transfer biologically and functionally meaningful annotations to unannotated features, **MACARRoN** clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. Thus, covariation likely indicates a similar source and trajectory in the ecosystem. **MACARRoN uses the **"Minimal Module Size" (MMS)** as a tunable parameter to optimize modules based on 9 measures of success**. Typically, MMS >= 20 are ideal for larger datasets whereas MMS < 20 are ideal for smaller datasets. You will be able to follow the module assignments of the 869 metabolic features which passed the prevalence threshold in the terminal output as well as in the log file.
 ```
 [1] "Initiating module assignments"
 2021-03-30 14:11:39 INFO::Distance matrix with 869 metabolic features created.
@@ -258,7 +259,7 @@ Or find the file in a Finder window and open it in a viewer like Excel. Below is
 
 Here, we can see how measures of success vary at different MMS:
 - Columns 2 and 3 show the **total number of modules** and unassigned features (**singletons**) respectively, at each MMS. 
-- Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable feature**), how many features these annotated modules contain. 
+- Column 4 (**% annotated modules**) shows how many modules had at least one annotated metabolite and column 5 (**% characterizable features**), how many features these annotated modules contain. 
 - Column 6 (**% successful classifications**) is a _sanity-check_ measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. 
 - Columns 7-10 show the **maximum and 90th percentile chemical classes and subclasses per module**, which collectively control for functional heterogeneity of the modules. 
 
@@ -271,14 +272,14 @@ Our analyses on the [PRISM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6342642
 _Note: If you used the `less` command, type `q` to quit._
 
 ------------------------------------------------------------------------
-*  **What other measures of success can you think of for module evaluation?**
+*  **Why is "number of singletons" a measure of success for module evaluation?**
 *  **How big are these modules? How can we rationalize the observed size distribution?**
 ------------------------------------------------------------------------
 
 #### 4.3.2 Quantitative annotations
 
 - **Relative abundance** (_for ecological relevance of a feature_)
-  - First, for each module, the feature (annotated metabolite wherever present) with the maximum mean abundance in any of the conditions in the metadata of interest is chosen as the 'anchor metabolite'.
+  - First, for each module, the feature (annotated metabolite wherever present) with the maximum mean abundance in any of the conditions in the metadata of interest is chosen as the 'anchor metabolite'. The anchor is therefore the most ecologically relevant member of a module.
   - Second, the maximum mean abundances of all features in a module are divided by the maximum mean abundance of the anchor to calculate the respective relative abundances.
   - Relative abundance of singletons is set to 1.
 
@@ -298,10 +299,13 @@ Given below is an example of the progress recorded in `MACARRoN.log`.
 2021-03-30 14:11:40 DEBUG::Calculating relative abundance for feature F727
 ```
 
-- **q-value of differential abundance** (_for strength of association with a phenotype or condition_)
+***
+
+
+- **q-value of differential abundance** (_for strength of association with a phenotype (epidemiology) or environmental condition_)
   - Abundance values of metabolic features are log2 transformed.  
-  - Transformed abundances and metadata variables of interest (fixed and random effects) are used as inputs for MaAsLin2 which implements a linear model for q-value determination. 
-  - q-value is determined for all prevalent features in all conditions except the reference which is specified using the option `--control_condition`
+  - Transformed abundances and metadata variables of interest (fixed and random effects) are used as inputs for [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) which implements a linear model for q-value determination. 
+  - q-value is determined for all prevalent features in all conditions except the reference which is specified using the option `--control_condition`.
 
 Given below is an example of the progress:
 ```
@@ -335,7 +339,10 @@ Given below is an example of the progress:
 2021-03-30 14:11:49 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.250000 ) to file (ordered by increasing q-values): MACARRoN_output/Maaslin2_results/significant_results.tsv
 ```
 
-- **effect-size of differential abundance** (_for strength of association with a phenotype or condition_)
+***
+
+
+- **effect-size of differential abundance** (_for strength of association with a phenotype (epidemiology) or environmental condition_)
   - Abundance values of metabolic features are log2 transformed.  
   - Effect size for all prevalent features is determined as the difference in mean abundances in test and reference condition which is specified using the option `--control_condition`. 
 
@@ -348,7 +355,7 @@ Given below is an example of the progress:
 ```
 
 #### 4.3.3 Prioritized bioactives
-Next, metabolic features are prioritized for potential bioactivity based on the combined score of (i) _ecological relevance_ and (ii) _epidemiological or environmental importance_. Towards this, ranks are calculated for each of the aforementioned properties i.e. relative abundance, q-value and effect size and integrated into a **meta-rank** that is used to prioritize metabolic features as potential bioactives. To the user, MACARRoN provides the full list of prioritized bioactives in the `prioritized_bioactives_[condition].csv` and another file `characterizable_bioactives_[condition].csv` which contains the subset of features which are co-clustered with an annotated metabolite. Let us see the top 20 potentially bioactive metabolites. Open this file with Excel for ease of viewing.
+Next, metabolic features are prioritized for potential bioactivity based on the combined score of (i) _ecological relevance_ and (ii) _epidemiological or environmental importance_. Towards this, ranks are calculated for each of the aforementioned properties i.e. relative abundance, q-value and effect size and integrated into a **meta-rank** that is used to prioritize metabolic features as potential bioactives. To the user, MACARRoN provides the full list of prioritized bioactives in the `prioritized_bioactives_[condition].csv` and another file `characterizable_bioactives_[condition].csv` which contains the subset of features which are co-clustered with an annotated metabolite. Let us see the top 20 potentially bioactive metabolites. Open this file with Excel/Libre Office Calc (in VM) for ease of viewing.
 
 ```
 $head -20 MACARRoN_output/prioritized_bioactives_CD.csv
@@ -381,6 +388,8 @@ Let us see which annotated metabolites and modules are found in the top 100 prio
 ```
 $head -100 MACARRoN_output/prioritized_bioactives_CD.csv | grep "HMDB" | awk -F',' '{print $1, $13, $17, $18}'
 ```
+Here, we are accessing the first 100 lines with `head -100` and then printing only those lines which contain the pattern "HMDB.ID" with `grep`. Further, we use `awk` to print out specific columns of interest i.e. 1 (feature name), 13 (priority percentage), 17 (HMDB.ID) and 18 (Metabolite). `-F','` tells `awk` that the file is comma-separated.
+
 Output:
 ```
 "" "priority_percentage" "HMDB.ID" "Metabolite"
@@ -414,7 +423,6 @@ Output:
 ```
 
 ------------------------------------------------------------------------
-* **What are some good questions that could be answered with **MACARRoN**?**
 * **Would you expect more or less unannotated features in a metabolome from a non-mammlian host? What about from a soil sample? Why?**
 * **What prevalence will you use for less rich metabolomes such as a soil metabolome?**
 ------------------------------------------------------------------------
@@ -448,3 +456,6 @@ macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizab
 Output:
 
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_prioritized_features_heatmap.png" height="850" width="850">
+
+## 6. Advanced Topics
+Please check back for more updates.
