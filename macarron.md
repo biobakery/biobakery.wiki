@@ -103,7 +103,10 @@ When running via the command line, **MACARRoN** is a systematic single function 
 
 To view all options, type `MACARRoN.R --help`. 
 ```
-$ MACARRoN.R --help
+MACARRoN.R --help
+```
+Output:
+```
 Usage: MACARRoN.R [Inputs]
  <feature_abundances.csv>
  <feature_annotations.csv>
@@ -176,7 +179,7 @@ Output files will be stored in folder called `MACARRoN_output` (default) under t
 
 In the command prompt, enter:
 ```
-$ MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv \
+MACARRoN.R input/prism_abundances.csv input/prism_annotations.csv input/prism_metadata.csv input/chemical_information.csv \
 -c "diagnosis" -a "Control" -k "HMDB.ID" -f "diagnosis,age,antibiotics"
 ```
 
