@@ -289,7 +289,7 @@ Let's explore diagnostic plots for the pouchitis data:
 $  hallagnostic -i pouchitis_output/
 ```
 
-A directory called `diagnostic` will be generated in the `pouchitis_output/` containing the diagnostic plots. The plot for the first cluster is called `association_1.png` and should look like this:
+A directory called `diagnostic` will be generated in the `pouchitis_output/` containing the diagnostic plots. The plot for the first cluster is called `association_1.png` (shown below). The diagonal entries show empirical cumulative density plots for each feature in the cluster. The off-diagonal plots show pairwise feature plots for each pair of features in the cluster. This can be helpful for distinguishing between real associations driven by consistent trends and spurious associations driven by outliers.
 
 ![association_1.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/association_1.png)
 
