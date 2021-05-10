@@ -3,7 +3,7 @@
 **MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify and prioritize potentially bioactive (and often uncharacterized) gene products in microbial communities. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and association with environmental parameters or phenotypes to target candidate bioactives.
 
 
-**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/).** 
+**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)** 
 
 Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/metawibele) of the bioBakery Support Forum.
 
@@ -91,7 +91,7 @@ You can choose one of the following options to install the MetaWIBELE package.
 
 * `$ docker pull biobakery/metawibele`
 * This docker image includes most of the dependent software packages.
-* Large software packages and those with licenses are **NOT** included in this image and needed installed additionally:
+* Large software packages and those with licenses are **NOT** included in this image and needed to be installed additionally:
 	* Users should review the license terms and install these packages manually. 
 	* Softwares with large size: [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki)
 	* Softwares with the license : [MSPminer](https://www.enterome.com/downloads/), [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/), [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/), [Phobius](http://phobius.sbc.su.se/), [PSORTb](https://psort.org/documentation/index.html)
