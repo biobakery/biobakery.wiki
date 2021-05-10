@@ -3,7 +3,7 @@
 **MetaWIBELE** (**W**orkflow to **I**dentify novel **B**ioactive **Ele**ments in the microbiome) is a workflow to efficiently and systematically identify and prioritize potentially bioactive (and often uncharacterized) gene products in microbial communities. It prioritizes candidate gene products from assembled metagenomes using a combination of sequence homology, secondary-structure-based functional annotations, phylogenetic binning, ecological distribution, and association with environmental parameters or phenotypes to target candidate bioactives.
 
 
-**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/)** 
+**For more information about the method and its associated publication, visit [our summary page](https://huttenhower.sph.harvard.edu/metawibele/) and read the [MetaWIBELE User Manual](https://github.com/biobakery/metawibele/).** 
 
 Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.biobakery.org/c/Microbial-community-profiling/metawibele) of the bioBakery Support Forum.
 
@@ -154,7 +154,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 
 2. **Customize the global configuration**
 	
-	The path of the dependent databases is **the most important** setting to configure and is required for customization. Most of other sections can be left as defaults.
+	The path of the dependent databases is **required** for customization. Most of other sections can be left as defaults.
 	
 	* Customize the path of dependent databases (**required**):
 	
@@ -225,7 +225,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		# The minimum percent of samples for which a feature is detected at minimum abundance [ Default: 0.1 ]
 		min_prevalence = 0.1
 		# Keep features with variance greater than [Default: 0.0]
-	min_variance = 0
+		min_variance = 0
 		# The q-value threshold for significance [ Default: 0.25 ]
 		max_significance = 0.25
 		# The normalization method to apply [ Choices: TSS, CLR, CSS, NONE, TMM ], [ Default: TSS ]
