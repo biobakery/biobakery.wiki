@@ -16,10 +16,9 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 - [1. Setup](#1-setup)
     - [1.1 Requirements](#11-requirements)
     - [1.2 Installation](#12-installation)
-        - [1.2.1 Download MetaWIBELE](#121-download-metawibele)
-        - [1.2.2 Install MetaWIBELE](#122-install-metawibele)
-        - [1.2.3 Install dependent databases](#123-install-dependent-databases)
-        - [1.2.4 Prepare configuration files](#124-prepare-configuration-files)
+        - [1.2.1 Install MetaWIBELE](#121-install-metawibele)
+        - [1.2.2 Install dependent databases](#122-install-dependent-databases)
+        - [1.2.3 Prepare configuration files](#123-prepare-configuration-files)
 - [2. MetaWIBELE utility: preprocessing metagenomic sequencing reads](#2-metawibele-utility-preprocessing-metagenomic-sequencing-reads)
     - [2.1 MetaWIBELE-preprocess input files](#21-metawibele-preprocess-input-files)
     - [2.2 Running MetaWIBELE utility: preprocessing module](#22-running-metawibele-utility-preprocessing-module)
@@ -57,18 +56,18 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 
 ### 1.1 Requirements
 
-1. [Python](https://www.python.org/) (version >= 3.6, required numpy, pandas,scipy packages)
-2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.7.4-devel)
+1. [Python](https://www.python.org/) (version >= 3.6, required numpy, pandas, scipy packages)
+2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.7.4)
 3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7)
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.24)
 5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2; licensed software)
-6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.1.2) (only required if using MaAsLin2 to associate with environmental parameters or phenotypes)
-7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (only required if using Interproscan to annotate domains and motifs; installing with activating Phobius/SignalP/TMHMM analyses)
-8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (only required if using Signalp to annotate signal peptides integrated in interproscan; licensed software)
-9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (only required if using TMHMM to annotate transmembrane proteins integrated by interproscan; licensed software)
-10. [Phobius](http://phobius.sbc.su.se/) (version >= 1.01) (only required if using Phobius to annotate both signal peptides and transmembrane proteins integrated by interproscan; licensed software)
-11. [PSORTb](https://psort.org/documentation/index.html) (version >= 3.0) (only required if using PSORTb to predict subcellular localization; licensed software)
-12. **Optional**: only required if using MetaWIBELE utility to preprocess metagenomic sequencing reads
+6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.5.1)
+7. [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki) (version >= 5.31-70) (installing with activating Phobius/SignalP/TMHMM analyses; used for domain/motif annotation)
+8. [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/) (version >= 4.1) (licensed software; installing with integrating in interproscan; used for domain/motif annotation)
+9. [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/) (version >= 2.0) (licensed software; installing with integrating in interproscan; used for domain/motif annotation)
+10. [Phobius](http://phobius.sbc.su.se/) (version >= 1.01) (licensed software; installing with integrating in interproscan; used for domain/motif annotation)
+11. [PSORTb](https://psort.org/documentation/index.html) (version >= 3.0) (licensed software; used for domain/motif annotation)
+12. **Optional**: only required if using MetaWIBELE utilities to prepare inputs for MetaWIBELE using metagenomic sequencing reads
 	* [MEGAHIT](https://github.com/voutcn/megahit) (version >= 1.1.3) 
 	* [Prokka](https://github.com/tseemann/prokka) (version >= 1.14-dev; recommend to not set '-c' parameter when running prodigal with metagenome mode)
 	* [Prodigal](https://github.com/hyattpd/Prodigal) (version >= 2.6)
@@ -77,87 +76,72 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 	* [SAMtools](https://github.com/samtools/) (version >= 1.9)
 	* [featureCounts](http://bioinf.wehi.edu.au/featureCounts/) (version >= 1.6.2)
 
-**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional software is not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)), the software required for the steps you bypass does not need to be installed.
+**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional softwares are not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](#workflow-by-bypass-mode)), the software required for the steps you bypass does not need to be installed.
+
 
 				
 ### 1.2 Installation
 
-**Note:** If you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install MetaWIBELE because the tool and its dependencies are already installed.
+**Note: If you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install MetaWIBELE because the tool and its dependencies are already installed.**
 
-
-#### 1.2.1 Download MetaWIBELE
-You can download the latest MetaWIBELE release or the development version. The source contains example files.
-
-Option 1: Latest Release (Recommended)
-
-* download [metawibele-master.zip](https://github.com/biobakery/metawibele/archive/master.zip) and unpack the latest release of MetaWIBELE
-
-Option 2: Development Version
-
-* Create a clone of the Git repository 
-	* `$ git clone https://github.com/biobakery/metawibele.git`
-* You can always update to the latest version of the repository with:
-	* `$ git pull --update`
-
-
-#### 1.2.2 Install MetaWIBELE
+#### 1.2.1 Install MetaWIBELE
 You can choose one of the following options to install the MetaWIBELE package.
 
-
-Option 1: Installing with pip
-
-* `$ pip install metawibele`
-* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option.
-
-Option 2: Installing with docker
+**Option 1: Installing with docker**
 
 * `$ docker pull biobakery/metawibele`
 * This docker image includes most of the dependent software packages.
-* Large software packages and those with licenses are not included in this image:
-	* Software with large size: interproscan
-	* Software with the licenses : mspimer, signalp, TMHMM, phobius, psortb
+* Large software packages and those with licenses are **NOT** included in this image and needed installed additionally:
 	* Users should review the license terms and install these packages manually. 
+	* Softwares with large size: [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki)
+	* Softwares with the license : [MSPminer](https://www.enterome.com/downloads/), [Signalp](http://www.cbs.dtu.dk/services/SignalP-4.1/), [TMHMM](http://www.cbs.dtu.dk/services/TMHMM/), [Phobius](http://phobius.sbc.su.se/), [PSORTb](https://psort.org/documentation/index.html)
 	
-Option 3: Installing with conda
+
+**Option 2: Installing with pip**
+
+* `$ pip install metawibele`
+* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option.
+	
+**Option 3: Installing with conda**
 
 * `$ conda install -c biobakery metawibele`
 
-
-Option 4: Installing from source
-
-* Move to the MetaWIBELE directory
-	* `$ cd $MetaWIBELE_PATH`
-
-* Install MetaWIBELE package
-	* `$ python setup.py install`
-	* If you do not have write permissions to `/usr/lib/`, then add the option --user to the install command. This will install the python package into subdirectories of `~/.local/`. Please note when using the --user install option on some platforms, you might need to add `~/.local/bin/` to your $PATH as it might not be included by default. You will know if it needs to be added if you see the following message `metawibele: command not found` when trying to run MetaWIBELE after installing with the --user option. 
-	* Similarly, you can also specify the installation directory using the --prefix option which will install the python package into the directory `$YOUR_INSTALL_DIR` that is a directory on PYTHONPATH and which Python reads ".pth" files from. You might need to add `$YOUR_INSTALL_DIR/bin` to your `$PATH` as it might not be included by default.
-
 		
 		
-#### 1.2.3 Install dependent databases
-To run metawibele, you need to install the dependent UniRef databases (**for both sequences and annotations**). We have built these databases based on UniProt/UniRef90 2019\_01 sequences and annotations. 
+#### 1.2.2 Install dependent databases
 
-**Note: For the purposes of this tutorial alone, you will download demo databases to reduce run time: [demo\_uniref_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz)**
+##### 1.2.2.1 Demo database for the purposes of running demo data
+**Note: If you are using a bioBakery machine image (e.g. in Google Cloud) you do not need to install dependent databases that are already installed**
+
+If not installed in the bioBakery machine image, for the purposes of this tutorial alone, please download demo databases to reduce run time:
+
+* Download the annotation files and uncompress into `demo_uniref_database` folder: [demo\_uniref\_database.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/demo_uniref_database.tar.gz) 
+* Alternatively, run the following command to download the annotation files into `demo_uniref_database`:
+`$ metawibele_download_database --database DEMO --build demo_uniref --install-location $UNIREF_LOCATION`
+	
+##### 1.2.2.2 Whole database for general use
+UniRef database is **required** if you will use MetaWIBELE to do global-homology based annotation and taxonomic annotation. We have built the database based on UniProt/UniRef90 2019\_01 sequences and annotations. You can use **any one** of the following options to install the database with providing `$UNIREF_LOCATION` as the location for installation.
+
+**NOTE:** Please point to this location for the default uniref database in the global config file (`metawibele.cfg`, see details in the section [1.2.3 Prepare configuration files](#123-prepare-configuration-files)). Alternatively, you can either set the location with the environment variable `$UNIREF_LOCATION`, or move the downloaded database to the folder named `uniref_database` in the current working directory.
 
 
-Otherwise, you can use **any one** of the following options to install these databases:
-
-Option 1: Download and uncompress them and provide `$UNIREF_LOCATION` as the location to install the databases.
+Option 1: Download and uncompress them into location `$UNIREF_LOCATION`
 
 * UniRef90 sequences indexed by Diamond v0.9.24 (20.0GB): [uniref90.fasta.dmnd.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90.fasta.dmnd.tar.gz)
 * UniRef90 annotation files (2.8 GB): [uniref90_annotations.tar.gz](http://huttenhower.sph.harvard.edu/MetaWIBELE_data/uniref90_annotations.tar.gz)
 
-Option 2: Run the following commands to install the databases into the location `$UNIREF_LOCATION`.
+Option 2: Run the following commands to install the databases into the location `$UNIREF_LOCATION`
 
 * download the UniRef90 sequences indexed by Diamond v0.9.24 into `$UNIREF_LOCATION`:
- ` $ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
+`$ metawibele_download_database --database uniref --build uniref90_diamond --install-location $UNIREF_LOCATION`
 * download the UniRef90 annotation files into `$UNIREF_LOCATION`:
- ` $ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
+`$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
 
 
-#### 1.2.4 Prepare configuration files
-To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your working directory. 
+#### 1.2.3 Prepare configuration files
+To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your current working directory. 
+
+**NOTE:** De default, MetaWIBELE will use the global configurations from `metawibele.cfg` in the current working directory. Alternatively you can always provide the location of the global configuration file you would like to use with the "--global-config " option to metawibele (see more in the section [How to run](https://github.com/biobakery/metawibele#how-to-run)).
 
 1. **Download global configuration template**
 
@@ -215,6 +199,12 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		# The minimum abundance for each feature [ Default: 0 ]   
 		abundance_detection_level = 0
 
+		[msp]
+		# The minimum fraction of taxonomy classified genes in each MSP [0-1]. [Default: 0.10]
+		tshld_classified = 0.10 
+		# The minimum percent differences between the most and second dominant taxon for each MSP [0-1]. [Default: 0.50] 
+		tshld_diff = 0.50 
+	
 		[interproscan]
 		# Interproscan executable file, e.g. /my/path/interproscan/interproscan.sh [ Default: interproscan.sh ]
 		interproscan_cmmd = interproscan.sh
@@ -224,16 +214,18 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		split_number = 1
 		```
 		
-	* Customize parameter settings for association with environmental/host phenotypes (**optional**; but if you plan to run MetaWIBELE for supervised prioritization you **need** to specify your settings for MaAsLin2 and specify the main phenotype metadata used for prioritization):
+	* Customize parameter settings for association with environmental/host phenotypes (**optional**; but if you plan to run MetaWIBELE for supervised prioritization you are **required** to specify your settings for MaAsLin2 and specify the main phenotype metadata used for prioritization):
 		
 		```
 		[maaslin2]
 		# The absolute path of Maaslin2 executable file, e.g. /my/path/Maaslin2/R/Maaslin2.R [ Default: Maaslin2.R ]
 		maaslin2_cmmd = Maaslin2.R
 		# The minimum abundance for each feature [ Default: 0 ]  
-		min_abundance = 0 
+		min_abundance = 0
 		# The minimum percent of samples for which a feature is detected at minimum abundance [ Default: 0.1 ]
-		min_prevalence = 0.1  
+		min_prevalence = 0.1
+		# Keep features with variance greater than [Default: 0.0]
+	min_variance = 0
 		# The q-value threshold for significance [ Default: 0.25 ]
 		max_significance = 0.25
 		# The normalization method to apply [ Choices: TSS, CLR, CSS, NONE, TMM ], [ Default: TSS ]
@@ -258,6 +250,8 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		plot_scatter = FALSE
 		# The number of R processes to run in parallel [ Default: 1 ]
 		maaslin2_cores = 1
+		# The factor to use as a reference for a variable with more than two levels provided as a string of 'variable,reference' semi-colon delimited for multiple variables [ Default: NA ] NOTE: A space between the variable and reference will not error but will cause an inaccurate result.
+		reference = NA
 		# The minimum percent of case-control samples used for comparision in which a feature is detected [ Default: 0.1 ]
 		tshld_prevalence = 0.10
 		# The q-value threshold for significance used as DA annotations [ Default: 0.05 ]
@@ -266,8 +260,6 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		effect_size = mean(log)
 		# The main phenotype metadata used for prioritization, e.g. metadata1. [ Default: none ]: skip the association with environmental/phenotypic parameters
 		phenotype = none
-		# Case and control metadata pairs for phenotype metadata variables; use semicolon to seperate variables, e.g. "metadata1:case_status1|control_status1;metadata2:case_status2|control_status2,case_status3|control_status2". [Default: none] where metadata values for the main phenotype will be sorted based on alphabet order and the value with the smallest alphabet order will be treated as control status.
-		case_control_status = none
 		```
 
 ---
@@ -280,11 +272,10 @@ MetaWIBELE provides utilities to build gene families starting from quality-contr
 
 This tutorial will use demo input files distributed with the MetaWIBELE installation under the `examples/raw_reads/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
-
-- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample1_R1.fastq.gz)
-- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample1_R2.fastq.gz)
-- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R1.fastq.gz)
-- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/tree/master/examples/raw_reads/sample2_R2.fastq.gz)
+- [sample1_R1.fastq.gz](https://github.com/biobakery/metawibele/raw/master/examples/raw_reads/sample1_R1.fastq.gz)
+- [sample1_R2.fastq.gz](https://github.com/biobakery/metawibele/raw/master/examples/raw_reads/sample1_R2.fastq.gz)
+- [sample2_R1.fastq.gz](https://github.com/biobakery/metawibele/raw/master/examples/raw_reads/sample2_R1.fastq.gz)
+- [sample2_R2.fastq.gz](https://github.com/biobakery/metawibele/raw/master/examples/raw_reads/sample2_R2.fastq.gz)
 
 These two demo samples were taken from the PRISM (Prospective Registry in IBD Study at MGH) cohort. One sample is from a subject with Crohn’s disease (CD) and the other is from a non-IBD control. 
 
@@ -307,14 +298,16 @@ If you're on the VM, use these files from `metawibele/raw_reads`. If you install
 This command yields:
 
 ```
-(Jun 20 12:51:22) [ 0/36 -   0.00%] **Started  ** Task  0: demo_MSM5LLDA__megahit
-(Jun 20 12:51:33) [ 4/36 -  11.11%] **Started  ** Task  7: ln__demo_MSM5LLDA.contigs.fa
-(Jun 20 12:51:33) [ 5/36 -  13.89%] **Started  ** Task  9: format_contig_table
-(Jun 20 12:51:38) [14/36 -  38.89%] **Started  ** Task 28: ln__demo_MSM79HEY.ffn
-(Jun 20 12:51:39) [18/36 -  50.00%] **Started  ** Task 25: ln__demo_MSM5LLDA.ffn
-(Jun 20 12:51:40) [24/36 -  66.67%] **Started  ** Task 39: extract_complete_ORF_seq
-(Jun 20 12:51:43) [28/36 -  77.78%] **Started  ** Task 44: extract_non_redundance_seq
-(Jun 20 12:51:46) [32/36 -  88.89%] **Started  ** Task 51: ln__demo_MSM5LLDA.sort.bed
+(May 09 15:48:31) [ 1/28 -   3.57%] **Started  ** Task 13: sample1__prodigal
+(May 09 15:48:31) [ 3/28 -  10.71%] **Started  ** Task 19: ln__sample1.faa
+(May 09 15:48:32) [ 8/28 -  28.57%] **Started  ** Task  9: format_contig_table
+(May 09 15:48:33) [16/28 -  57.14%] **Started  ** Task 30: extract_complete_ORF_seq
+(May 09 15:48:37) [20/28 -  71.43%] **Started  ** Task 33: extract_cluster_CD-hit
+(May 09 15:48:38) [23/28 -  82.14%] **Started  ** Task 41: sample1__gene_abundance
+(May 09 15:48:25) [ 0/28 -   0.00%] **Started  ** Task  4: sample1__megahit
+(May 09 15:48:31) [ 3/28 -  10.71%] **Started  ** Task 17: ln__sample1.faa
+(May 09 15:48:32) [ 7/28 -  25.00%] **Started  ** Task  7: ln__sample2.contigs.fa
+...
 ```
 
 
@@ -325,54 +318,33 @@ This command yields:
 The following are the two main output files of the preprocessing utility that are used for MetaWIBELE:
 
 ```
-output/preprocess/demo_genecatalogs.centroid.faa
-output/preprocess/demo_genecatalogs_counts.all.tsv
+output/preprocess/finalized/demo_genecatalogs.centroid.faa
+output/preprocess/finalized/demo_genecatalogs_counts.all.tsv
 
 ```
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs.centroid.faa) 
-- [demo\_genecatalogs\_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/preprocess/demo_genecatalogs_counts.all.tsv)
+- [demo\_genecatalogs.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs.centroid.faa) 
+- [demo\_genecatalogs\_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs_counts.all.tsv)
 
 
 
 ##### demo\_genecatalogs.centroid.faa
 		
 ```
->PRISM_7938_21108
-MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQ
-TERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGYYLSYGN
-MYLDFKDISDKDVENYERTLDLNTAIAGVEYDNGDTHYTRENFVSYPDNVLVTRLTAEGGDKLNLDVRVEPDNKKGNGSN
-NPQPQSYEREWTTNVEDALISIDGQLKDNQMKFSSQTKVLTEGGTTEDGDEKVTVKDAKAVTIITSIGTDYKNDYPVYRT
-GESQEQVASRVRAYVDKAADTVEKDSYDTLRQTHVDDYSSIFGRVNLDLGQVPSEKTTDKLLKAYNDGSASDQERRYLEV
-...
->PRISM_8496_61239
-MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGP
-ANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGTIAETAD
-GASTDITFEPVDASDVKVTVVKSYDNPEGKYASAGEINVYSATKEVTLVNPIKILPEEGKTTTMKEGETQQFRYELTQEA
-EEAGGTVKWRVQDSSILKVDENGFVTAVSAGKGKVSANYKLGNTTYNTYIDVTVEKVETECTISLNGTQYKGMSLQEVVE
-QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
-...
+>sample1_11-1
+MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVSKSSLARANQDRDYHIFEEYAYYLVSEAREKRVTHIFKLGGNVYAFDSTTIDLCLSVFWWAKFRKKKGGIKVHTLYDIETQIPAFFHITEASVHDSKVMNEIPYEPGSYYIFDRGYNNFKMLYKIHQIEAYFVVRAKKNLQYKSIKWKRRLPKNVFSDASILLTGFYPKQYYPEPLRLVKYWDEEQEREFTFITNAMHISALQVAELYKNRWQVELFFKWLKQHLKIKRFWGTTENAVRIQIYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFNF
 ```
 	
 * This file provides the amino acid sequences for each gene identified as the representative of its gene family (Fasta format file).
-* Each gene is given a MetaWIBELE-specific ID (i.e. PRISM\_7938\_21108 and PRISM\_8496\_61239) based on the sample and order in which it was identified.
+* Each gene is given a MetaWIBELE-specific ID (i.e. sample1_11-1) based on the sample and order in which it was identified.
 
 ##### demo\_genecatalogs\_counts.all.tsv
 
 ```
-ID	PRISM_7122	PRISM_7147	PRISM_7150	PRISM_7153	PRISM_7184	PRISM_7238	PRISM_7406	PRISM_7408	PRISM_7421
-PRISM_7122_03545	42	2	0	4	2	22	1098	117	16
-PRISM_7122_03875	197	16	2	15	87	0	0	80	92
-PRISM_7122_12067	216	20	6	28	2	12	2006	258	17
-PRISM_7122_131770	36	6	6	2	0	70	2274	24	22
-PRISM_7122_19039	6	0	0	0	0	14	750	57	5
-PRISM_7122_26201	17	6	3	8	2	59	2584	199	20
-PRISM_7122_32823	10	0	1	2	0	0	136	19	2
-PRISM_7122_38863	16	3	2	8	2	34	905	62	12
-PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
-...
+ID	sample1	sample2
+sample1_11-1	67	5
 ```
 
 * This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns) (TSV format file).
@@ -382,26 +354,26 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 
 1. Assembly results:
 	
-	* `output/preprocess/demo_contig_sequence.fasta`: contig sequences (Fasta format file).
+	* `output/preprocess/finalized/demo_contig_sequence.fasta`: contig sequences (Fasta format file).
 	* The assembly outputs for each sample are in the `output/preprocess/assembly/` folder.
 
 2. Gene-calling results:
 	
-	* `output/preprocess/demo_gene_info.tsv`: all gene calling information (TSV format file).
-	* `output/preprocess/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted by gene length (Fasta format file).
-	* `output/preprocess/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length (Fasta format file).
-	* `output/preprocess/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length (Fasta format file).
-	* `output/preprocess/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length (Fasta format file).
-	* The gene-calling outputs from prodigal are in the `output/preprocess/gene_calls` folder. 
-	* The gene-annotation outputs from prokka are in the `output/preprocess/gene_annotation` folder.
+	* `output/preprocess/finalized/demo_gene_info.tsv`: all gene calling information (TSV format file).
+	* `output/preprocess/finalized/demo_combined_gene_protein_coding.sorted.fna`: nucleotide sequences for all ORFs sorted by gene length (Fasta format file).
+	* `output/preprocess/finalized/demo_combined_protein.sorted.faa`: protein sequences for all ORFs sorted by gene length (Fasta format file).
+	* `output/preprocess/finalized/demo_combined_gene_protein_coding.complete.sorted.fna`: nucleotide sequences for all complete ORFs sorted by gene length (Fasta format file).
+	* `output/preprocess/finalized/demo_combined_protein.complete.sorted.faa`: protein sequences for all complete ORFs sorted by gene length (Fasta format file).
+	* The gene-calling outputs from prodigal are in the `output/preprocess/gene_calls/` folder. 
+	* The gene-annotation outputs from prokka are in the `output/preprocess/gene_annotation/` folder.
 	
 3. Gene families:
 	
-	* `output/preprocess/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (Fasta format file).
-	* `output/preprocess/demo_genecatalogs_counts.all.tsv`: read counts of gene families across samples (TSV format file).
-	* `output/preprocess/demo_genecatalogs.centroid.fna`: nucleotide sequences of gene family representatives (Fasta format file).
-	* `output/preprocess/demo_genecatalogs.centroid.faa`: protein sequences of gene family representatives (Fasta format file).
-	* All mapping outputs for each sample are in the `output/preprocess/mapping` folder. 
+	* `output/preprocess/finalized/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (Fasta format file).
+	* `output/preprocess/finalized/demo_genecatalogs_counts.all.tsv`: read counts of gene families across samples (TSV format file).
+	* `output/preprocess/finalized/demo_genecatalogs.centroid.fna`: nucleotide sequences of gene family representatives (Fasta format file).
+	* `output/preprocess/finalized/demo_genecatalogs.centroid.faa`: protein sequences of gene family representatives (Fasta format file).
+	* All mapping outputs for each sample are in the `output/preprocess/mapping/` folder. 
 
 
 ---
@@ -418,19 +390,19 @@ PRISM_7122_50124	26	3	3	16	6	35	2139	191	22
 ### 3.1 MetaWIBELE-characterize input files
 The MetaWIBELE-characterize module is run using gene families with protein sequence and read count information:
 
-	
-* protein sequences for gene families (non-redudant gene catalogs) (Fasta format file), e.g. [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
-* read count table for gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
-* metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
-* the global configuration file in your working directory, e.g. [metawibele.cfg](https://github.com/biobakery/metawibele/tree/master/examples/metawibele.cfg)
+
+* protein sequences for non-redundant gene families (Fasta format file), e.g. [demo_genecatalogs.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_genecatalogs.centroid.faa)
+* reads counts table for non-redundant gene families (TSV format file), e.g. [demo\_genecatalogs_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_genecatalogs_counts.all.tsv)
+* metadata file (TSV format file), e.g. [demo\_mgx_metadata.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_mgx_metadata.tsv)
+* the global configuration file in the current working directory, e.g. [metawibele.cfg](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/metawibele.cfg)
 
 
 This tutorial will use the demo input files distributed with the MetaWIBELE installation under the `examples/input/` directory. If you installed with `pip` or `conda` and don't have these handy, you can obtain copies by right-clicking these links and selecting "save link as":
 
 
-- [demo\_genecatalogs.centroid.faa](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs.centroid.faa)
-- [demo\_genecatalogs_counts.all.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_genecatalogs_counts.all.tsv)
-- [demo\_mgx_metadata.tsv](https://github.com/biobakery/metawibele/tree/master/examples/input/demo_mgx_metadata.tsv)
+- [demo\_genecatalogs.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_genecatalogs.centroid.faa)
+- [demo\_genecatalogs_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_genecatalogs_counts.all.tsv)
+- [demo\_mgx_metadata.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_mgx_metadata.tsv)
 
 
 ### 3.2 Running MetaWIBELE: characterization module
@@ -440,7 +412,7 @@ A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to b
 
 If you're on the VM, use the files from `metawibele/input/`. If you installed with `pip` or `conda`, download them here and save them to the `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to the `metawibele/input/` directory. To run the following command, change to the `metawibele/` directory and run:
 
-`$ metawibele characterize --input-sequence input/demo_genefamilies.centroid.faa --input-count input/demo_genefamilies_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
+`$ metawibele characterize --input-sequence input/demo_genecatalogs.centroid.faa --input-count input/demo_genecatalogs_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
 
 
 **Note:**
@@ -454,29 +426,23 @@ If you're on the VM, use the files from `metawibele/input/`. If you installed wi
 This command yields:
 
 ```
-(Jun 20 12:53:29) [ 0/84 -   0.00%] **Ready    ** Task 115: metadata_format
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task 30: interproscan____split2
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task 32: interproscan____split3
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task 34: interproscan____split4
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task 27: interproscan____split1
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task  0: clustering-proteins
-(Jun 20 12:53:31) [ 0/84 -   0.00%] **Ready    ** Task  9: uniref_annotator
-(Jun 20 12:53:31) [ 1/84 -   1.19%] **Completed** Task 115: metadata_format
-(Jun 20 12:53:38) [ 2/84 -   2.38%] **Completed** Task  0: clustering-proteins
-(Jun 20 12:53:38) [ 2/84 -   2.38%] **Ready    ** Task  3: clustering-proteins
-(Jun 20 12:53:38) [ 2/84 -   2.38%] **Ready    ** Task  4: ln__clustering-proteins
-(Jun 20 12:53:38) [ 2/84 -   2.38%] **Ready    ** Task  5: extract_cluster_CD-hit
-(Jun 20 12:53:40) [ 3/84 -   3.57%] **Completed** Task  9: uniref_annotator
-(Jun 20 12:53:40) [ 3/84 -   3.57%] **Ready    ** Task 13: uniref_annotator_stat
-(Jun 20 12:53:40) [ 4/84 -   4.76%] **Completed** Task  3: clustering-proteins
-(Jun 20 12:53:40) [ 5/84 -   5.95%] **Completed** Task  4: ln__clustering-proteins
-(Jun 20 12:53:41) [ 6/84 -   7.14%] **Completed** Task  5: extract_cluster_CD-hit
-(Jun 20 12:53:41) [ 6/84 -   7.14%] **Ready    ** Task  7: ln__clustering-proteins
-(Jun 20 12:53:41) [ 6/84 -   7.14%] **Ready    ** Task  8: ln__clustering-proteins
-(Jun 20 12:53:43) [ 7/84 -   8.33%] **Completed** Task 13: uniref_annotator_stat
-(Jun 20 12:53:43) [ 7/84 -   8.33%] **Ready    ** Task 15: uniref_protein
-(Jun 20 12:53:43) [ 8/84 -   9.52%] **Completed** Task  7: ln__clustering-proteins
-(Jun 20 12:53:43) [ 9/84 -  10.71%] **Completed** Task  8: ln__clustering-proteins
+(May 09 14:18:39) [ 0/86 -   0.00%] **Ready    ** Task 118: metadata_format
+(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 30: interproscan____split2
+(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 32: interproscan____split3
+(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 34: interproscan____split4
+(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 27: interproscan____split1
+(May 09 14:18:42) [ 0/86 -   0.00%] **Ready    ** Task  0: clustering-proteins
+(May 09 14:18:42) [ 0/86 -   0.00%] **Ready    ** Task  9: uniref_annotator
+(May 09 14:18:42) [ 1/86 -   1.16%] **Completed** Task 118: metadata_format
+(May 09 14:20:16) [ 2/86 -   2.33%] **Completed** Task 34: interproscan____split4
+(May 09 14:20:16) [ 2/86 -   2.33%] **Ready    ** Task 39: ln____split4.interproscan.txt
+(May 09 14:20:20) [ 3/86 -   3.49%] **Completed** Task  0: clustering-proteins
+(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  3: store__clustering-proteins
+(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  4: ln__clustering-proteins
+(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  5: extract_cluster_CD-hit
+(May 09 14:20:22) [ 4/86 -   4.65%] **Completed** Task  9: uniref_annotator
+(May 09 14:20:22) [ 4/86 -   4.65%] **Ready    ** Task 13: uniref_annotator_stat
+...
 ```
 
 Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to UniRef (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundant gene families and propagating the taxa to unclassified genes, 5) building an abundance table for protein families and associating it with environmental parameters or phenotypes.
@@ -493,18 +459,18 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 These are the main finalized characterization output files:
 
 ```
-output/characterization/demo_proteinfamilies_annotation.tsv
-output/characterization/demo_proteinfamilies_annotation.attribute.tsv
-output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv
-output/characterization/demo_proteinfamilies_nrm.tsv
+output/characterization/finalized/demo_proteinfamilies_annotation.tsv
+output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv
+output/characterization/finalized/demo_proteinfamilies_annotation.taxonomy.tsv
+output/characterization/finalized/demo_proteinfamilies_nrm.tsv
 ```
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
-- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
-- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.taxonomy.tsv)
-- [demo\_proteinfamilies_nrm.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_nrm.tsv)
+- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv)
+- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.taxonomy.tsv)
+- [demo\_proteinfamilies_nrm.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_nrm.tsv)
 
 
 MetaWIBELE-characterize creates four main output subfolders that contain the main outputs of each step:
@@ -527,14 +493,18 @@ Let's inspect the contents of the finalized annotation files (not in a subfolder
 		
 ```
 familyID    annotation  feature category    method  AID
+Cluster_1   good    quality note    Quality_control NA
 Cluster_1   demo    study   project Shotgun NA
 Cluster_1   Cluster_1   protein_family  Denovo_clustering   CD-hit  Cluster_1__Denovo_clustering
-Cluster_1   UniRef90_A0A3E2UKI3 strong_homology UniRef90_homology   UniRef90    Cluster_1__UniRef90_homology
-Cluster_1   Faecalibacterium prausnitzii    Species Taxonomy_characterization   Taxonomy_annotation	Cluster_1__Taxonomy_characterization
-Cluster_1   UniRef90_uncharacterized    UniRef90_uncharacterized    UniRef90_characterization   UniRef90    Cluster_1__UniRef90_uncharacterized
-Cluster_1   184.02247661692778  DNA_abundance   Denovo_characterization DNA Cluster_1__DNA_abundance
-Cluster_1   0.9410658307210031  DNA_prevalence  Denovo_characterization DNA Cluster_1__DNA_prevalence
-Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02878:PF02880;PF02879:PF02880 DOMINE_interaction  Denovo_characterization DOMINE  Cluster_1__DOMINE_interaction
+Cluster_1   UniRef90_A7B522 strong_homology UniRef90_homology   UniRef90    Cluster_1__UniRef90_homology
+Cluster_1   Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  Terminal    Taxonomy_characterization   Taxonomy_annotation Cluster_1__Taxonomy_characterization
+Cluster_1   3505.6086774509786  DNA_abundance   Denovo_characterization DNA Cluster_1__DNA_abundance
+Cluster_1   0.9509803921568627  DNA_prevalence  Denovo_characterization DNA Cluster_1__DNA_prevalence
+Cluster_1   PF01176:PF00164;PF01176:PF11987 DOMINE_interaction  Denovo_characterization DOMINE  Cluster_1__DOMINE_interaction
+Cluster_1   PF01176:PF00164;PF01176:PF11987 ExpAtlas_interaction    Denovo_characterization ExpAtlas    Cluster_1__ExpAtlas_interaction
+Cluster_1   PF01176 InterProScan_PfamDomain Denovo_characterization InterProScan    Cluster_1__InterProScan_PfamDomain
+Cluster_1   msp_1   MSPminer_MSP    Denovo_characterization MSPminer    Cluster_1__MSPminer_MSP
+Cluster_1   up(CD_vs_nonIBD)    MaAsLin2_DA Denovo_characterization MaAsLin2    Cluster_1__MaAsLin2_DA
 ...
 ```
 	
@@ -548,19 +518,22 @@ Cluster_1   PF00408:PF02878;PF00408:PF02879;PF00408:PF02880;PF02878:PF02879;PF02
 	
 ```
 TID AID key value
-1   Cluster_1__Denovo_clustering    repID   HSMA33LJ_27125
-2   Cluster_1__Denovo_clustering    rep_length  504
-3   Cluster_1__Denovo_clustering    cluster_size    139
-4   Cluster_1__UniRef90_homology    UniProtKB   A0A3E2UKI3_9FIRM
-5   Cluster_1__UniRef90_homology    description Phosphoglucosamine mutase
-6   Cluster_1__UniRef90_homology    organism    Faecalibacterium prausnitzii
-7   Cluster_1__UniRef90_homology    query_cov_type  high_confidence
-8   Cluster_1__UniRef90_homology    mutual_cov_type high_confidence
-9   Cluster_1__UniRef90_homology    identity    95.2
-10  Cluster_1__UniRef90_homology    query_coverage  0.9146825396825397
-11  Cluster_1__UniRef90_homology    mutual_coverage 0.9146825396825397
-12  Cluster_1__UniRef90_homology    taxa_id 1239
-13  Cluster_1__UniRef90_homology    taxa_name   Firmicutes
+1   Cluster_1__Denovo_clustering    repID   PRISM_7861_211956
+2   Cluster_1__Denovo_clustering    rep_length  85
+3   Cluster_1__Denovo_clustering    cluster_size    24
+4   Cluster_1__UniRef90_homology    UniProtKB   A7B522 
+5   Cluster_1__UniRef90_homology    Protein_names   Translation initiation factor IF-1
+6   Cluster_1__UniRef90_homology    query_cov_type  high_confidence
+7   Cluster_1__UniRef90_homology    mutual_cov_type high_confidence
+8   Cluster_1__UniRef90_homology    identity    100.0  
+9   Cluster_1__UniRef90_homology    query_coverage  1.0
+10  Cluster_1__UniRef90_homology    mutual_coverage 1.0
+11  Cluster_1__UniRef90_homology    taxa_id 1
+12  Cluster_1__UniRef90_homology    taxa_name   Unclassified
+13  Cluster_1__Taxonomy_characterization    taxa_id 411470 
+14  Cluster_1__Taxonomy_characterization    taxa_lineage    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+15  Cluster_1__Taxonomy_characterization    LCA_Tax Lachnospiraceae
+16  Cluster_1__Taxonomy_characterization    LCA_TaxID   186803
 ...
 ```
 	
@@ -571,12 +544,12 @@ TID AID key value
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 	
 ```
-familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   organism    UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage
-Cluster_1   demo    UniRef90_uncharacterized    high_confidence high_confidence 95.2    0.9146825396825397  0.9146825396825397  Phosphoglucosamine mutase   Firmicutes  1239    Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A3E2UKI3_9FIRM    UniRef90_A0A3E2UKI3 good    msp_unknown NA  NA  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
-Cluster_10  demo    UniRef90_uncharacterized    high_confidence high_confidence 93.3    0.9782608695652174  0.9782608695652174  MafF    Bacteria    2   Escherichia coli    562 Escherichia coli    B8QUG6_ECOLX    UniRef90_B8QUG6 good    msp_unknown NA  NA  NA  NA  Escherichia coli    562 562 Escherichia coli    Species k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacterales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
-Cluster_100 demo    UniRef90_characterized  high_confidence high_confidence 95.8    1.0 1.0 Uncharacterized protein Clostridiales   186802  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  A8SEK6_9FIRM    UniRef90_A8SEK6 good    msp_unknown NA  NA  Faecalibacterium prausnitzii M21/2  411485  Faecalibacterium prausnitzii M21/2  411485  411485  Faecalibacterium prausnitzii M21/2  Terminal    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii|t__Faecalibacterium_prausnitzii_M21/2
-Cluster_1000    demo    UniRef90_characterized  high_confidence high_confidence 99.8    1.0 1.0 FeS assembly protein SufD   Bacteroidaceae  815 Bacteroides fragilis HMW 615    1073387 Bacteroides fragilis HMW 615    K1GB77_BACFG    UniRef90_K1GB77 good    msp_02  Bacteroides fragilis    817 Bacteroides 816 Bacteroides fragilis HMW 615    1073387 1073387 Bacteroides fragilis HMW 615    Terminal    k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_fragilis|t__Bacteroides_fragilis_HMW_615
-Cluster_10000   demo    UniRef90_characterized  high_confidence high_confidence 90.9    0.900355871886121   0.900355871886121   Methanol dehydrogenase  Faecalibacterium    216851  Faecalibacterium prausnitzii    853 Faecalibacterium prausnitzii    A0A329U1M8_9FIRM    UniRef90_A0A329U1M8 good    msp_unknown NA  NA  NA  NA  Faecalibacterium prausnitzii    853 853 Faecalibacterium prausnitzii    Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
+familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage   
+Cluster_1   demo    UniRef90_characterized  high_confidence high_confidence 100.0   1.0 1.0 Translation initiation factor IF-1  root    1   Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  411470  A7B522  UniRef90_A7B522 good    msp_1   Ruminococcus gnavus 33038   Lachnospiraceae 186803  Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  411470  411470  Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  Terminal    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+Cluster_10  demo    UniRef90_uncharacterized    high_confidence high_confidence 97.2    0.8294573643410853  0.8294573643410853  Uncharacterized protein Clostridiales   186802  [Eubacterium] rectale   39491   A0A0M6W8Q5  UniRef90_A0A0M6W8Q5 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_100 demo    UniRef90_characterized  high_confidence high_confidence 99.7    1.0 1.0 S-adenosylmethionine:tRNA ribosyltransferase-isomerase  Clostridiales   186802  [Eubacterium] rectale   39491   A0A0M6WLI9  UniRef90_A0A0M6WLI9 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_1000    demo    UniRef90_uncharacterized    high_confidence high_confidence 99.5    1.0 1.0 Domain of uncharacterized function (DUF1836)    Clostridiales   186802  [Eubacterium] rectale   39491   A0A174GTW6  UniRef90_A0A174GTW6 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_1001    demo    UniRef90_characterized  high_confidence high_confidence 97.7    1.0 1.0 DUF624 domain-containing protein    Clostridiales   186802  [Eubacterium] rectale   39491   A0A173U990  UniRef90_A0A173U990 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
 ...
 ```
 	
@@ -607,8 +580,8 @@ The `clustering` folder contains the outputs of clustering proteins into **prote
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_proteinfamilies.clstr](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/clustering/demo_proteinfamilies.clstr)
-- [demo\_proteinfamilies.centroid.faa](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa)
+- [demo\_proteinfamilies.clstr](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.clstr)
+- [demo\_proteinfamilies.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa)
 
 ##### demo\_proteinfamilies.clstr
 
@@ -637,24 +610,16 @@ PRISM_8776_341235
 
 * This file shows the clustered proteins (Fasta format file). 
 * The top ID (ex. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
-* Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_211956) based on the sample and order in which it was identified.
+* Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_54982) based on the sample and order in which it was identified.
 
 ##### demo\_proteinfamilies.centroid.faa
 
 ```
 >PRISM_7938_21108
-MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQ
-TERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGYYLSYGN
-MYLDFKDISDKDVENYERTLDLNTAIAGVEYDNGDTHYTRENFVSYPDNVLVTRLTAEGGDKLNLDVRVEPDNKKGNGSN
-NPQPQSYEREWTTNVEDALISIDGQLKDNQMKFSSQTKVLTEGGTTEDGDEKVTVKDAKAVTIITSIGTDYKNDYPVYRT
-GESQEQVASRVRAYVDKAADTVEKDSYDTLRQTHVDDYSSIFGRVNLDLGQVPSEKTTDKLLKAYNDGSASDQERRYLEV
+MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQTERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGY
 ...
 >PRISM_8496_61239
-MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGP
-ANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGTIAETAD
-GASTDITFEPVDASDVKVTVVKSYDNPEGKYASAGEINVYSATKEVTLVNPIKILPEEGKTTTMKEGETQQFRYELTQEA
-EEAGGTVKWRVQDSSILKVDENGFVTAVSAGKGKVSANYKLGNTTYNTYIDVTVEKVETECTISLNGTQYKGMSLQEVVE
-QSKLTELTSVKFESGVIRDADFDYLKKFNRLQWTLKEFSIGDDVKLRGLSGDAIPLNAFYASYPGYNIEKVYLGKNVKGM
+MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGPANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGT
 ...
 ```
 
@@ -667,8 +632,8 @@ The `global_homology_annotation` folder contains the outputs from querying each 
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv)
-- [demo\_UniRef90\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv)
+- [demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv)
+- [demo\_UniRef90\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv)
 
 ##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
 
@@ -694,13 +659,12 @@ Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.
 
 ```
 familyID	type	detail	Protein_names	Gene_names	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID
-Cluster_1	UniRef90_GO	GO:0003743;GO:0005737;GO:0019843;GO:0043022	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
-Cluster_1	UniRef90_PfamDomain	PF01176	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
-Cluster_1	UniRef90_eggNOG	COG0361;ENOG4105K9U	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_GO	GO:0003743;GO:0005737;GO:0019843;GO:0043022	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_PfamDomain	PF01176	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_eggNOG	COG0361;ENOG4105K9U	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
 Cluster_10	UniRef90_uncharacterized	UniRef90_uncharacterized	Uncharacterized protein	T1815_02191{ECO:0000313|EMBL:CRL31850.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5
-Cluster_100	UniRef90_GO	GO:0005737;GO:0008616;GO:0016740;GO:0016853	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
-Cluster_100	UniRef90_Level4EC	2.4.99.17	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
-Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+Cluster_100	UniRef90_GO	GO:0005737;GO:0008616;GO:0016740;GO:0016853	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	queA{ECO:0000256|HAMAP-Rule:MF_00113,;T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	queA{ECO:0000256|HAMAP-Rule:MF_00113,;T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
 ...
 ```
 
@@ -717,10 +681,10 @@ The `domain_motif_annotation` folder contains the outputs created by using the l
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_Denovo\_proteinfamilies.signaling.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv)
-- [demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv)
-- [demo\_InterProScan\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv)
-- [demo\_DOMINE\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv)
+- [demo\_Denovo\_proteinfamilies.signaling.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv)
+- [demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv)
+- [demo\_InterProScan\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv)
+- [demo\_DOMINE\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv)
 
 ##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
 
@@ -739,7 +703,7 @@ Cluster_1279	Denovo_signaling	signaling	1.0;1.0
 
 * This file lists potential signaling proteins based on de novo prediction of function (TSV format file). 
 * Proteins that are not predicted to be signaling proteins are excluded from the file.  
-* The consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both of SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
+* The consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
 
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
@@ -803,24 +767,24 @@ The `abundance_annotation` folder contains the outputs created from utilizing a 
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_DNA\_proteinfamilies.abundance.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv)
-- [demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv)
-- [demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv)
-- [demo\_MSPminer\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv)
-- [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/blob/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv)
+- [demo\_DNA\_proteinfamilies.abundance.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv)
+- [demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv)
+- [demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv)
+- [demo\_MSPminer\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv)
+- [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv)
 
 ##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
 
 ```
 familyID	type	detail	mean_abundance	mean_prevalent_abundance	prevalence	total_abundance	total_samples
-Cluster_1	DNA-CD_abundance	5139.606527941177	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
-Cluster_1	DNA-CD_prevalence	0.9264705882352942	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
-Cluster_1	DNA_abundance	3804.56850882353	3804.56850882353	4000.6802876288666	0.9509803921568627	388065.98790000007	102
-Cluster_1	DNA_prevalence	0.9509803921568627	3804.56850882353	4000.6802876288666	0.9509803921568627	388065.98790000007	102
-Cluster_1	DNA-nonIBD_abundance	1134.4924705882354	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
-Cluster_1	DNA-nonIBD_prevalence	1.0	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
-Cluster_1	DNA-within-phenotype_abundance	5139.606527941177	5139.606527941177	5547.511807936508	0.9264705882352942	349493.2439	68
-Cluster_1	DNA-within-phenotype_prevalence	1.0	1134.4924705882354	1134.4924705882354	1.0	38572.744000000006	34
+Cluster_1	DNA-CD_abundance	4734.313442647057	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
+Cluster_1	DNA-CD_prevalence	0.9264705882352942	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
+Cluster_1	DNA_abundance	3505.6086774509786	3505.6086774509786	3686.310155670101	0.9509803921568627	357572.0850999998	102
+Cluster_1	DNA_prevalence	0.9509803921568627	3505.6086774509786	3686.310155670101	0.9509803921568627	357572.0850999998	102
+Cluster_1	DNA-nonIBD_abundance	1048.1991470588237	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
+Cluster_1	DNA-nonIBD_prevalence	1.0	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
+Cluster_1	DNA-within-phenotype_abundance	4734.313442647057	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
+Cluster_1	DNA-within-phenotype_prevalence	1.0	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
 ...
 
 ```
@@ -835,14 +799,15 @@ Cluster_1	DNA-within-phenotype_prevalence	1.0	1134.4924705882354	1134.4924705882
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
-Cluster_501	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-1.6866677305075	0.461401983575518	0.000429152165426368	0.000821536273841642	-1.2058056911634496	-1.9898175510844818	-4.58795778485937	1036.5701465784314	582.3852639852943	1944.9399117647063	1338.35639178481	860.9173467608698	2003.8774848484852
-Cluster_1250	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-2.16376768594862	0.422835228421407	1.71436643792749e-06	1.81595852313801e-05	-1.087420678860329	-1.771682298261677	-4.53012255514243	940.6351264901962	568.0995279705883	1685.7063235294117	1370.6397557428572	1044.074808162162	1736.7883333333334
-Cluster_1418	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.89615520145796	0.404744302647836	9.76909860132316e-06	4.90168807013759e-05	-1.0977847875118905	-1.7841888537942725	-4.367923587339115	966.1329441568628	579.8366368235293	1738.7255588235294	1449.1994162352942	1126.539751542857	1791.4142121212121
-Cluster_1463	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.98567821867595	0.39921971325762	3.07925075928469e-06	2.52225564937802e-05	-1.1536875247261986	-1.8935798428591195	-4.347362476887167	940.3737018627452	545.5275674999999	1730.0659705882351	1410.5605527941177	1059.882131142857	1782.4922121212119
-Cluster_1357	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-2.00121890454408	0.42207114855513	7.81481528078365e-06	4.34832134300413e-05	-1.1302347162969166	-1.1971879075241385	-4.326880883608513	667.8597475882352	393.00803049999985	1217.563181764706	1174.5119698965516	989.7980027407403	1335.3918767741936
-Cluster_851	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	2.0249828141438	0.412465172857406	3.99533184302755e-06	2.91496149771908e-05	3.687907930917645	1.1568934395502648	4.326250198008992	477.74769082352935	707.8800434411764	17.482985588235298	825.9366858305084	925.6892875769231	84.9173585714286
-Cluster_1252	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-1.70217667879725	0.436640171043192	0.000184980281138554	0.000415370240859483	-1.0085099051744213	-1.3019982462826991	-4.30183437120616	715.4774555294117	452.6078597647059	1241.2166470588234	1122.7492379076923	932.646498909091	1318.7926874999998
-Cluster_1143	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.5588235294117647	0.9705882352941176	-2.24389061671986	0.462634152711223	5.06792752412828e-06	3.32877172071801e-05	-0.7522965466805491	-0.9205445283786505	-4.278331397832457	1084.6377756078434	789.3764722352944	1675.1603823529413	1558.2120156619724	1412.5684240000003	1725.9228181818182
+Cluster_501	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-5.58372315590506	1.5310181090399	0.000441653383784318	0.000831504617354514	-1.204565604476706	-1.9886542663994446	-4.5777634174796376	959.4644850392153	539.4822569705882	1799.428941176471	1238.8022465063286	797.4955103043478	1853.9570909090912
+Cluster_1250	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-7.1718818072073	1.40264174413871	1.74393840488004e-06	1.87992698862794e-05	-1.0859781754829547	-1.7675293091074744	-4.52091979609633	870.8175474705881	526.3853064999998	1559.6820294117651	1268.9055691714284	967.4108335675674	1606.9451212121216
+Cluster_1320	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6274509803921569	0.4411764705882353	1.0	-6.20349834654513	1.15147197796565	5.56499760870556e-07	9.83186205942098e-06	-1.0694276667956981	-1.3164688998078924	-4.430593814114001	283.20678581372556	172.8054846029412	504.0093882352942	451.3608148906251	391.69243176666674	504.0093882352942
+Cluster_1418	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.28435889075268	1.34243910968233	9.90530740415313e-06	5.13580581611423e-05	-1.0969135855462964	-1.781512985703419	-4.3588123134077055	894.3034949607845	537.0061542058824	1608.8981764705882	1341.4552424411768	1043.3262424571428	1657.6526666666666
+Cluster_1463	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.58191770300358	1.32440076206318	3.13169816154589e-06	2.62153442877793e-05	-1.1512547063916818	-1.8899914209991773	-4.337871755508877	870.681370784314	505.8497326470589	1600.344647058824	1306.0220561764709	982.7937662857144	1648.8399393939399
+Cluster_1109	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7156862745098039	0.5882352941176471	0.9705882352941176	-6.68871156016538	1.47548693289107	1.76343110261956e-05	7.66082133675763e-05	-0.9897351577021917	-1.610820456043556	-4.3292683292822165	1023.5636736960785	654.6116723088236	1761.4676764705882	1430.1848591369865	1112.839842925	1814.8454848484848
+Cluster_851	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	6.72808441059811	1.36985906524513	3.96243685449574e-06	2.95192066145927e-05	3.7032921337370386	1.1561240497664915	4.325883574007152	448.4572443137256	664.6057397058825	16.16025352941177	775.2989647457629	869.0998134615386	78.49266000000001
+Cluster_1357	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-6.63240896014994	1.3998488401409	7.92308869232625e-06	4.45867408129641e-05	-1.1277371583077196	-1.1938428944361867	-4.317084302332613	617.8856939019607	364.1507633529411	1125.355555	1086.626565137931	917.1204410370368	1234.2609312903226
+Cluster_1252	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-5.64000231000308	1.44856135617507	0.000188164992197779	0.000419131463307499	-1.0050544474555525	-1.2973343785212454	-4.292311085975335	662.4116687058823	419.8753118823529	1147.484382352941	1039.4767724307692	865.1976123636363	1219.20215625
 ...
 ```
 
@@ -853,14 +818,12 @@ Cluster_1143	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.558
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
-Cluster_501	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-1.6866677305075	0.461401983575518	0.000429152165426368	0.000821536273841642	-1.2058056911634496	-1.9898175510844818	-4.58795778485937	1036.5701465784314	582.3852639852943	1944.9399117647063	1338.35639178481	860.9173467608698	2003.8774848484852
-Cluster_1250	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-2.16376768594862	0.422835228421407	1.71436643792749e-06	1.81595852313801e-05	-1.087420678860329	-1.771682298261677	-4.53012255514243	940.6351264901962	568.0995279705883	1685.7063235294117	1370.6397557428572	1044.074808162162	1736.7883333333334
-Cluster_1418	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.89615520145796	0.404744302647836	9.76909860132316e-06	4.90168807013759e-05	-1.0977847875118905	-1.7841888537942725	-4.367923587339115	966.1329441568628	579.8366368235293	1738.7255588235294	1449.1994162352942	1126.539751542857	1791.4142121212121
-Cluster_1463	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-1.98567821867595	0.39921971325762	3.07925075928469e-06	2.52225564937802e-05	-1.1536875247261986	-1.8935798428591195	-4.347362476887167	940.3737018627452	545.5275674999999	1730.0659705882351	1410.5605527941177	1059.882131142857	1782.4922121212119
-Cluster_1357	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-2.00121890454408	0.42207114855513	7.81481528078365e-06	4.34832134300413e-05	-1.1302347162969166	-1.1971879075241385	-4.326880883608513	667.8597475882352	393.00803049999985	1217.563181764706	1174.5119698965516	989.7980027407403	1335.3918767741936
-Cluster_851	MaAsLin2_DA-sig	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	2.0249828141438	0.412465172857406	3.99533184302755e-06	2.91496149771908e-05	3.687907930917645	1.1568934395502648	4.326250198008992	477.74769082352935	707.8800434411764	17.482985588235298	825.9366858305084	925.6892875769231	84.9173585714286
-Cluster_1252	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-1.70217667879725	0.436640171043192	0.000184980281138554	0.000415370240859483	-1.0085099051744213	-1.3019982462826991	-4.30183437120616	715.4774555294117	452.6078597647059	1241.2166470588234	1122.7492379076923	932.646498909091	1318.7926874999998
-Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0.5588235294117647	0.9705882352941176	-2.24389061671986	0.462634152711223	5.06792752412828e-06	3.32877172071801e-05	-0.7522965466805491	-0.9205445283786505	-4.278331397832457	1084.6377756078434	789.3764722352944	1675.1603823529413	1558.2120156619724	1412.5684240000003	1725.9228181818182
+Cluster_501	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-5.58372315590506	1.5310181090399	0.000441653383784318	0.000831504617354514	-1.204565604476706	-1.9886542663994446	-4.5777634174796376	959.4644850392153	539.4822569705882	1799.428941176471	1238.8022465063286	797.4955103043478	1853.9570909090912
+Cluster_1250	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-7.1718818072073	1.40264174413871	1.74393840488004e-06	1.87992698862794e-05	-1.0859781754829547	-1.7675293091074744	-4.52091979609633	870.8175474705881	526.3853064999998	1559.6820294117651	1268.9055691714284	967.4108335675674	1606.9451212121216
+Cluster_1320	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6274509803921569	0.4411764705882353	1.0	-6.20349834654513	1.15147197796565	5.56499760870556e-07	9.83186205942098e-06	-1.0694276667956981	-1.3164688998078924	-4.430593814114001	283.20678581372556	172.8054846029412	504.0093882352942	451.3608148906251	391.69243176666674	504.0093882352942
+Cluster_1418	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.28435889075268	1.34243910968233	9.90530740415313e-06	5.13580581611423e-05	-1.0969135855462964	-1.781512985703419	-4.3588123134077055	894.3034949607845	537.0061542058824	1608.8981764705882	1341.4552424411768	1043.3262424571428	1657.6526666666666
+Cluster_1463	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.58191770300358	1.32440076206318	3.13169816154589e-06	2.62153442877793e-05	-1.1512547063916818	-1.8899914209991773	-4.337871755508877	870.681370784314	505.8497326470589	1600.344647058824	1306.0220561764709	982.7937662857144	1648.8399393939399
+Cluster_1109	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7156862745098039	0.5882352941176471	0.9705882352941176	-6.68871156016538	1.47548693289107	1.76343110261956e-05	7.66082133675763e-05	-0.9897351577021917	-1.610820456043556	-4.3292683292822165	1023.5636736960785	654.6116723088236	1761.4676764705882	1430.1848591369865	1112.839842925	1814.8454848484848
 ...
 ```
 
@@ -877,15 +840,11 @@ Cluster_1143	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.696078431372549	0
 
 ```
 familyID	type	detail	gene_class	module_name	msp_description	msp_component	multi_msp	total_member	core_gene	accessory_gene	module_compoment	multi_module	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
-Cluster_1	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1;msp_unknown	2	24	0.08333333333333333	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
-Cluster_10	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2;msp_unknown	2	5	0.2	0.2	msp_2__accessory_module_062;msp_2__core	2	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_100	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2;msp_unknown	2	2	0.5	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1000	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2	1	1	1.0	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1001	MSPminer_MSP	msp_2	msp_2__accessory	msp_2__accessory_module_091	num_genes(609),num_unclassified_genes(34),num_hit_genes(518)	msp_2	1	1	0	1.0	msp_2__accessory_module_091	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1002	MSPminer_MSP	msp_unknown	NA	NA	NA	msp_unknown	1	1	0	0	NA	0	NA	NA	Unclassified	NA	good
-Cluster_1003	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1	1	1	1.0	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
-...
-Cluster_1068	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(689),num_unclassified_genes(44),num_hit_genes(567)	msp_1	1	1	1.0	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
+Cluster_1	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(742),num_unclassified_genes(102),num_hit_genes(563)	msp_1;msp_unknown	2	24	0.08333333333333333	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
+Cluster_10	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2;msp_unknown	2	5	0.2	0.2	msp_2__accessory_module_067;msp_2__core	2	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_100	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2;msp_unknown	2	2	0.5	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1000	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2	1	1	1.0	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1001	MSPminer_MSP	msp_2	msp_2__accessory	msp_2__accessory_module_101	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2	1	1	0	1.0	msp_2__accessory_module_101	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
 ...
 ```
 
@@ -904,8 +863,7 @@ Cluster_1000	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	
 Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.0	1.0	DUF624 domain-containing protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A173U990	UniRef90_A0A173U990	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
 Cluster_1002	demo	UniRef90_characterized	high_confidence	high_confidence	93.5	1.0	0.9819004524886877	Proton-coupled thiamine transporter YuaJ	Clostridiales	186802	Ruminococcus gnavus	33038	A0A2N5PZR6	UniRef90_A0A2N5PZR6	good	msp_unknown	NA	NA	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
 Cluster_1003	demo	UniRef90_characterized	high_confidence	high_confidence	98.6	1.0	1.0	HAD hydrolase, family IA, variant 1	Clostridiales	186802	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B2S9	UniRef90_A7B2S9	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
-...
-Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.7083333333333334	0.2982456140350877	Histidine kinase	Clostridiales	186802	Ruminococcus gnavus	33038	A0A396G387	UniRef90_A0A396G387	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
+Cluster_1004	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	1.0	0.96	YheO-like protein	Clostridiales	186802	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B3N1	UniRef90_A7B3N1	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
 ...
 ```
 
@@ -926,8 +884,8 @@ Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.70
 
 MetaWIBELE can perform prioritization to identify important proteins using the following outputs of the MetaWIBELE-characterize module: 
 
-* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.tsv)
-* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/characterization/demo_proteinfamilies_annotation.attribute.tsv)
+* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv)
+* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv)
 
 	 
 
@@ -951,31 +909,37 @@ From the working directory where you executed the MetaWIBELE-prioritize module (
 This command yields:
 
 ```
-(Jun 20 13:05:45) [0/6 -   0.00%] **Ready    ** Task 5: quantify_prioritization__supervised
-(Jun 20 13:05:45) [0/6 -   0.00%] **Started  ** Task 5: quantify_prioritization__supervised
-(Jun 20 13:05:53) [1/6 -  16.67%] **Completed** Task 5: quantify_prioritization__supervised
-(Jun 20 13:05:53) [1/6 -  16.67%] **Ready    ** Task 10: finalize_prioritization__supervised_rank
-(Jun 20 13:05:53) [1/6 -  16.67%] **Started  ** Task 10: finalize_prioritization__supervised_rank
-(Jun 20 13:05:54) [2/6 -  33.33%] **Completed** Task 10: finalize_prioritization__supervised_rank
-(Jun 20 13:05:54) [2/6 -  33.33%] **Ready    ** Task 6: filter_prioritization
-(Jun 20 13:05:54) [2/6 -  33.33%] **Started  ** Task 6: filter_prioritization
-(Jun 20 13:05:57) [3/6 -  50.00%] **Completed** Task 6: filter_prioritization
-(Jun 20 13:05:57) [3/6 -  50.00%] **Ready    ** Task 11: finalize_prioritization__selected_priority
-(Jun 20 13:05:57) [3/6 -  50.00%] **Started  ** Task 11: finalize_prioritization__selected_priority
-(Jun 20 13:05:58) [4/6 -  66.67%] **Completed** Task 11: finalize_prioritization__selected_priority
-(Jun 20 13:05:58) [4/6 -  66.67%] **Ready    ** Task 0: quantify_prioritization__unsupervised
-(Jun 20 13:05:58) [4/6 -  66.67%] **Started  ** Task 0: quantify_prioritization__unsupervised
-(Jun 20 13:06:06) [5/6 -  83.33%] **Completed** Task 0: quantify_prioritization__unsupervised
-(Jun 20 13:06:06) [5/6 -  83.33%] **Ready    ** Task 8: finalize_prioritization__unsupervised_rank
-(Jun 20 13:06:06) [5/6 -  83.33%] **Started  ** Task 8: finalize_prioritization__unsupervised_rank
-(Jun 20 13:06:07) [6/6 - 100.00%] **Completed** Task 8: finalize_prioritization__unsupervised_rank
+(May 09 14:24:50) [0/8 -   0.00%] **Ready    ** Task 5: quantify_prioritization__supervised
+(May 09 14:24:50) [0/8 -   0.00%] **Started  ** Task 5: quantify_prioritization__supervised
+(May 09 14:24:56) [1/8 -  12.50%] **Completed** Task 5: quantify_prioritization__supervised
+(May 09 14:24:56) [1/8 -  12.50%] **Ready    ** Task 12: finalize_prioritization__supervised_rank
+(May 09 14:24:56) [1/8 -  12.50%] **Started  ** Task 12: finalize_prioritization__supervised_rank
+(May 09 14:24:57) [2/8 -  25.00%] **Completed** Task 12: finalize_prioritization__supervised_rank
+(May 09 14:24:57) [2/8 -  25.00%] **Ready    ** Task 8: filter_prioritization
+(May 09 14:24:57) [2/8 -  25.00%] **Started  ** Task 8: filter_prioritization
+(May 09 14:25:00) [3/8 -  37.50%] **Completed** Task 8: filter_prioritization
+(May 09 14:25:00) [3/8 -  37.50%] **Ready    ** Task 13: finalize_prioritization__selected_supervised_priority
+(May 09 14:25:00) [3/8 -  37.50%] **Started  ** Task 13: finalize_prioritization__selected_supervised_priority
+(May 09 14:25:01) [4/8 -  50.00%] **Completed** Task 13: finalize_prioritization__selected_supervised_priority
+(May 09 14:25:01) [4/8 -  50.00%] **Ready    ** Task 0: quantify_prioritization__unsupervised
+(May 09 14:25:01) [4/8 -  50.00%] **Started  ** Task 0: quantify_prioritization__unsupervised
+(May 09 14:25:07) [5/8 -  62.50%] **Completed** Task 0: quantify_prioritization__unsupervised
+(May 09 14:25:07) [5/8 -  62.50%] **Ready    ** Task 6: filter_prioritization
+(May 09 14:25:07) [5/8 -  62.50%] **Started  ** Task 6: filter_prioritization
+(May 09 14:25:11) [6/8 -  75.00%] **Completed** Task 6: filter_prioritization
+(May 09 14:25:11) [6/8 -  75.00%] **Ready    ** Task 11: finalize_prioritization__selected_unsupervised_priority
+(May 09 14:25:11) [6/8 -  75.00%] **Started  ** Task 11: finalize_prioritization__selected_unsupervised_priority
+(May 09 14:25:11) [7/8 -  87.50%] **Completed** Task 11: finalize_prioritization__selected_unsupervised_priority
+(May 09 14:25:11) [7/8 -  87.50%] **Ready    ** Task 9: finalize_prioritization__unsupervised_rank
+(May 09 14:25:11) [7/8 -  87.50%] **Started  ** Task 9: finalize_prioritization__unsupervised_rank
+(May 09 14:25:12) [8/8 - 100.00%] **Completed** Task 9: finalize_prioritization__unsupervised_rank
 Run Finished
 ```
 
 
 ### 4.3 MetaWIBELE prioritization outputs
 
-Three main output output files will be created:
+Three main output files will be created:
 
 ```
 output/prioritization/demo_unsupervised_prioritization.rank.table.tsv
@@ -985,21 +949,24 @@ output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_unsupervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
-- [demo\_supervised_prioritization.rank.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv)
-- [demo\_supervised_prioritization.rank.selected.table.tsv](https://github.com/biobakery/metawibele/tree/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
+- [demo\_unsupervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
+- [demo\_supervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv)
+- [demo\_supervised_prioritization.rank.selected.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
 
 
 **demo\_unsupervised\_prioritization.rank.table.tsv**
 	
 ```
 TID familyID    evidence    value   rank    description note 
-1   Cluster_2   DNA_abundance   6728.564309677419   0.9994472084024323  ranking based on single evidence    
-2   Cluster_2   DNA_prevalence  0.9741935483870968  0.9994472084024323  ranking based on single evidence    
-3   Cluster_2   priority_score  0.9994472084024324  0.9994472084024324  meta ranking based on multiple evidences    
-4   Cluster_269 DNA_abundance   4748.32714451613    0.9983416252072969  ranking based on single evidence    
-5   Cluster_269 DNA_prevalence  0.9483870967741935  0.9964068546158098  ranking based on single evidence    
-6   Cluster_269 priority_score  0.9973733016134971  0.9973733016134971  meta ranking based on multiple evidences 
+1   Cluster_2   DNA_abundance   3976.7752878431365  0.9974747474747475  ranking based on single evidence    
+2   Cluster_2   DNA_prevalence  0.9803921568627451  0.9987373737373737  ranking based on single evidence
+3   Cluster_2   priority_score  0.998105661293517   0.998105661293517   meta ranking based on multiple evidences    
+4   Cluster_1385    DNA_abundance   7579.266326862749   0.9993686868686869  ranking based on single evidence    5   Cluster_1385    DNA_prevalence  0.9607843137254902  0.9943181818181818  ranking based on single evidence
+6   Cluster_1385    priority_score  0.9968370372502734  0.9968370372502734  meta ranking based on multiple evidences  
+7   Cluster_4   DNA_abundance   3528.144675490197   0.9936868686868687  ranking based on single evidence    
+8   Cluster_4   DNA_prevalence  0.9803921568627451  0.9987373737373737  ranking based on single evidence
+9   Cluster_4   priority_score  0.9962057200650358  0.9962057200650358  meta ranking based on multiple evidences    
+10  Cluster_1175    DNA_abundance   3682.0759901960787  0.9943181818181818  ranking based on single evidence
 ...
 ```
 	
@@ -1013,16 +980,16 @@ TID familyID    evidence    value   rank    description note
 
 ```
 TID familyID    evidence    value   rank    description note 
-1   Cluster_1058    DNA_within_phenotype_abundance  1455.2607352941177  0.857379767827529   ranking based on single evidence    CD_vs_nonIBD
-2   Cluster_1058    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-3   Cluster_1058    MaAsLin2_DA__mean_log   -3.7441751012074533 0.9336650082918739  ranking based on single evidence    CD_vs_nonIBD
-4   Cluster_1058    MaAsLin2_DA__qvalue 5.01463564253508e-05    0.85437430786268    ranking based on single evidence    CD_vs_nonIBD
-5   Cluster_1058    priority_score  0.9074740723963038  0.9074740723963038  meta ranking based on multiple evidences    CD_vs_nonIBD
-6   Cluster_1152    DNA_within_phenotype_abundance  1617.4002382352937  0.9364289662797125  ranking based on single evidence    CD_vs_nonIBD
-7   Cluster_1152    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-8   Cluster_1152    MaAsLin2_DA__mean_log   -3.7580207457514616 0.9380873410724156  ranking based on single evidence    CD_vs_nonIBD
-9   Cluster_1152    MaAsLin2_DA__qvalue 0.000106062753712042    0.7574750830564784  ranking based on single evidence    CD_vs_nonIBD
-10  Cluster_1152    priority_score  0.8980568683016749  0.8980568683016749  meta ranking based on multiple evidences    CD_vs_nonIBD
+1   Cluster_459 DNA_within_phenotype_abundance  2006.0490676470586  0.9428387925497752  ranking based on single evidence    CD_vs_nonIBD
+2   Cluster_459 DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
+3   Cluster_459 MaAsLin2_DA__mean_log   -3.558855750108834  0.892742453436095   ranking based on single evidence    CD_vs_nonIBD
+4   Cluster_459 MaAsLin2_DA__qvalue 1.00258968598421e-05    0.9421221864951769  ranking based on single evidence    CD_vs_nonIBD
+5   Cluster_459 priority_score  0.9429060853766776  0.9429060853766776  meta ranking based on multiple evidences    CD_vs_nonIBD
+6   Cluster_1254    DNA_within_phenotype_abundance  1716.5679205882354  0.8464996788696211  ranking based on single evidence    CD_vs_nonIBD
+7   Cluster_1254    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
+8   Cluster_1254    MaAsLin2_DA__mean_log   -3.944110406138527  0.9743095696852923  ranking based on single evidence    CD_vs_nonIBD
+9   Cluster_1254    MaAsLin2_DA__qvalue 7.56033011277545e-06    0.9546623794212219  ranking based on single evidence    CD_vs_nonIBD
+10  Cluster_1254    priority_score  0.9400276626779672  0.9400276626779672  meta ranking based on multiple evidences    CD_vs_nonIBD
 ...
 ```
 	
@@ -1037,16 +1004,16 @@ TID familyID    evidence    value   rank    description note
 
 ```
 TID familyID    evidence    value   rank    description note 
-1   Cluster_1058    DNA_within_phenotype_abundance  1455.2607352941177  0.857379767827529   ranking based on single evidence    CD_vs_nonIBD
-2   Cluster_1058    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-3   Cluster_1058    MaAsLin2_DA__mean_log   -3.7441751012074533 0.9336650082918739  ranking based on single evidence    CD_vs_nonIBD
-4   Cluster_1058    MaAsLin2_DA__qvalue 5.01463564253508e-05    0.85437430786268    ranking based on single evidence    CD_vs_nonIBD
-5   Cluster_1058    priority_score  0.9074740723963038  0.9074740723963038  meta ranking based on multiple evidences    CD_vs_nonIBD
-6   Cluster_1152    DNA_within_phenotype_abundance  1617.4002382352937  0.9364289662797125  ranking based on single evidence    CD_vs_nonIBD
-7   Cluster_1152    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-8   Cluster_1152    MaAsLin2_DA__mean_log   -3.7580207457514616 0.9380873410724156  ranking based on single evidence    CD_vs_nonIBD
-9   Cluster_1152    MaAsLin2_DA__qvalue 0.000106062753712042    0.7574750830564784  ranking based on single evidence    CD_vs_nonIBD
-10  Cluster_1152    priority_score  0.8980568683016749  0.8980568683016749  meta ranking based on multiple evidences    CD_vs_nonIBD
+1   Cluster_459 DNA_within_phenotype_abundance  2006.0490676470586  0.9428387925497752  ranking based on single evidence    CD_vs_nonIBD
+2   Cluster_459 DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
+3   Cluster_459 MaAsLin2_DA__mean_log   -3.558855750108834  0.892742453436095   ranking based on single evidence    CD_vs_nonIBD
+4   Cluster_459 MaAsLin2_DA__qvalue 1.00258968598421e-05    0.9421221864951769  ranking based on single evidence    CD_vs_nonIBD
+5   Cluster_459 priority_score  0.9429060853766776  0.9429060853766776  meta ranking based on multiple evidences    CD_vs_nonIBD
+6   Cluster_1254    DNA_within_phenotype_abundance  1716.5679205882354  0.8464996788696211  ranking based on single evidence    CD_vs_nonIBD
+7   Cluster_1254    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
+8   Cluster_1254    MaAsLin2_DA__mean_log   -3.944110406138527  0.9743095696852923  ranking based on single evidence    CD_vs_nonIBD
+9   Cluster_1254    MaAsLin2_DA__qvalue 7.56033011277545e-06    0.9546623794212219  ranking based on single evidence    CD_vs_nonIBD
+10  Cluster_1254    priority_score  0.9400276626779672  0.9400276626779672  meta ranking based on multiple evidences    CD_vs_nonIBD
 ```
 
 * This file is the result of binary filtering of the protein families based on biochemical annotations (TSV format file).
@@ -1184,15 +1151,15 @@ Setting `$PRIORITIZE_CONF` as following:
 
 #### 5.2.1: create local UniRef databases
 
-You can also create these databases locally using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$DATABASE_LOCATION` as the location to install the database.
+You can also create these databases locally using MetaWIBELE utility scripts based on the latest release version of UniProt/UniRef, and provide `$UNIREF_LOCATION` as the location to install the database.
 
 * Download and obtain UniProt annotations:
 
-	`$ metawibele_prepare_uniprot_annotation --output $DATABASE_LOCATION`
+	`$ metawibele_prepare_uniprot_annotation --output $UNIREF_LOCATION `
 
 * Download UniRef sequences and obtain annotations:
 	
-	`$ metawibele_prepare_uniref_annotation -t uniref90 --output $DATABASE_LOCATION`
+	`$ metawibele_prepare_uniref_annotation -t uniref90 --output $UNIREF_LOCATION `
 
 * Use `diamond` to index sequences
 	
@@ -1200,11 +1167,11 @@ You can also create these databases locally using MetaWIBELE utility scripts bas
 
 
 #### 5.2.2: create local domain databases
-Protein domain databases are required if you will use MetaWIBELE to perform domain-based annotation. By default, these databases have already been installed when you install the MetaWIBELE package. Alternatively, you can also create these domain databases locally and provide `$DATABASE_LOCATION` as the location to install the database.
+Protein domain databases are required if you will use MetaWIBELE to perform domain-based annotation. By default, these databases have already been installed when you install the MetaWIBELE package. Alternatively, you can also create these domain databases locally and provide `$DOMAIN_LOCATION` as the location to install the database.
 
 * Download and obtain dependent protein domain information:
 	
-	`$ metawibele_prepare_domain_databases -t Pfam33.0 --output $DATABASE_LOCATION`
+	`$ metawibele_prepare_domain_databases -t Pfam33.0 --output $DOMAIN_LOCATION `
 	
 	* Pfam domains from the specified version of [Pfam](https://pfam.xfam.org/) database will be downloaded.
 	* PDB information from the latest version of [SIFT](https://www.ebi.ac.uk/pdbe/docs/sifts/) database will be downloaded.
