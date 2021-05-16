@@ -58,7 +58,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 
 1. [Python](https://www.python.org/) (version >= 3.6, requiring numpy, pandas, scipy packages; *tested 3.6, 3.7*)
 2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.7.4; *tested 0.7.4, 0.8.0*)
-3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7; tested 4.7)
+3. [CD-hit](http://weizhongli-lab.org/cd-hit/) (version >= 4.7; *tested 4.7*)
 4. [Diamond](http://www.diamondsearch.org/index.php) (version >= 0.9.24; *tested 0.9.24*)
 5. [MSPminer](https://www.enterome.com/downloads/) (version >= 2; licensed software; *tested version 2*)
 6. [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin2) (version >= 1.5.1; *tested 1.5.1*)
