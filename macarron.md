@@ -35,7 +35,7 @@
 
 <h2>1. Overview</h2>
 
-<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="1045" width="900">
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="987" width="850">
 
 -----
 
@@ -222,9 +222,13 @@ This file contains:
 
 2. **`characterizable_bioactives_IBD.csv`**: This file is a subset of **`prioritized_bioactives_IBD.csv`** and contains only those metabolic features which co-cluster with an annotated metabolite (compare the `module_anchor_metabolite` column in the two files) thereby making them easier to functionally characterize further. 
 
+---------------------------------------------------------------------------
+
 **Interpretation of results**
 
 Typically, based on the size of the dataset i.e. total number of features, it is recommended to consider a small percentage (5-10%) of top-ranked metabolites as candidates for further characterization. The functional or biological significance of a prioritized metabolite can be predicted using the columns in the file e.g. F829 is significantly depleted in IBD patients as compared to healthy individuals and co-clusters with 5-alpha-Cholestanol which means their abundances are correlated. The annotated compounds in module 6 are cholestane steroids indicating the F829 could be a cholestane steroid (or derivative) or a chemically-different metabolite which occurs in the same biochemical pathway as cholestane steroids or synthesized by the same enzyme or microbe as 5-alpha-Cholestanol.
+
+---------------------------------------------------------------------------
 
 #### 3.3.2 Intermediate and accessory files
 MACARRoN provides the use intermediate files to help understand the results better. Enter `ls MACARRoN_output` to view all files in the output folder. These include:
@@ -249,7 +253,7 @@ Here, we can see how measures of success vary at different MMS:
 - Columns 7-10 show the `maximum and 90th percentile chemical classes and subclasses per module`, which collectively control for functional heterogeneity of the modules. 
 
 In the absence of a user-provided MMS, MACARRoN picks the first MMS at which
-- \>= 25 % modules are annotated and contain >= 15% characterizable metabolic features (i.e. features in modules containing annotated metabolites)
+- \>= 25 % modules are annotated (i.e. contain at least one annotated metabolite) and contain >= 15% characterizable metabolic features (i.e. features in modules containing annotated metabolites)
 - \>= 80% successfully classified annotated metabolites. 
 
 However, the user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in MACARRoN. Note: You will be able to follow the module assignments of the metabolic features which passed the prevalence threshold in the terminal output as well as in the log file.
@@ -315,5 +319,28 @@ Output:
 
 ## 5. Advanced topics
 ### 5.1 Generating the taxonomy input file
+MACARRoN uses chemical taxonomy of annotated metabolites to estimate the functional heterogeneity of modules. As described above, the chemical taxonomy input file must contain the sub-class (wherever available) and the class of a metabolite for which a public database identifier such as PubChem CID or HMDB ID is present in the second column of the annotation input file. If you have either the HMDB ID or the PubChem CID in the annotation input file, you can use `decorateID.R`, a utility script to generate the taxonomy input file. `decorateID.R` requires only the annotation input file as a positional argument. To generate the taxonomy input file, enter
+```
+$ decorateID.R input/demo_annotations.csv
+```
+
+Use `ls -ltr` to see the newly created taxonomy file- `HMDB_ID_taxonomy.csv` in your current directory. The header of the second column of the annotation input file i.e. `demo_annotations.csv` which in this case is `HMDB_ID` will be used to name the output taxonomy file. 
+
+**Note**: MACARRoN currently supports only HMDB ID and PubChem CID as inputs for creating the taxonomy file. Users that do not have an HMDB ID or a PubChem CID available for the annotated metabolites in their dataset may use [ClassyFire](http://classyfire.wishartlab.com/) to obtain taxonomy information. Select `Query type` as "Chemical" or "IUPAC Name" and proceed with SMILES, InChI or IUPAC name as inputs. 
+
 ### 5.2 Choosing the prevalence threshold
+MACARRoN filters out metabolic features that are not prevalent in the dataset. The default prevalence threshold is 0.7 which means features that are observed in 70% samples of at least one phenotype or condition in the metadata variable (default: second column of the metadata input file) will be considered for further analyses. For example, in this demo, metabolic features that were "seen" in 70% IBD or 70% Control samples were retained. If you wish to use another column from the metadata input file that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it e.g `--metadata_variable "antibiotics"`.
+
+The `--min_prevalence` option allows users to choose a prevalence threshold suitable for their dataset. For _richer_ metabolomes such as the stool metabolome, a higher prevalence threshold such as 0.7 may be used. For metabolomes with lower chemical diversity and abundance i.e. soil or water, a lower threshold is recommended to ensure the retention of sufficient number of metabolic features for prioritization. It is also a good idea to examine the prevalence of the annotated metabolites in their dataset before selecting the prevalence threshold.
+
 ### 5.3 Differential abundance analysis
+MACARRoN uses differential abundance in a phenotype or condition to quantify the ecological relevance of a metabolic feature. q-value of differential abundance is calculated using [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) whereas effect-size is calculated as the difference in the means of log2 transformed abundances in case and control conditions. The default options that can be changed per user requirements are described below.
+* **Metadata variable**: By default, MACARRoN will use the second column of the metadata input file to identify the conditions in the dataset e.g. in this demo (where the goal was to find IBD-associated bioactives), the second column i.e. "diagnosis" with the conditions were "IBD" and "Control" is used. As described above, if you wish to use another column that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it. 
+* **Reference condition** (MaAsLin2 parameter): It is important to let MACARRoN know the reference or control condition in the metadata variable. In this demo, the reference was "Control" and case was "IBD". By default, MACARRoN will set the first category alphabetically as the reference, which happens to be "Control" in this case. To specify the reference category which is not alphabetically first in your dataset, use the `--reference` option followed by its name e.g `--reference "Control"`. Or, add an "A_" before your reference category so that it will picked automatically!
+* **Fixed effects** (MaAsLin2 parameter): MACARRoN runs a multi-variable regression model to test whether a metabolic feature is significantly perturbed in the case condition. By default, MACARRoN will use all columns in the metadata input file as regressors. You can see in the `maaslin2.log` file in the output folder (under Maaslin2 results) that the equation for the model for this demo was `expr ~ diagnosis + age + antibiotics`. This can be changed with the `--fixed_effects` option e.g. `--fixed_effects "diagnosis,age"`.
+* Additional MaAsLin2 options and notes:
+    * Random effects can be set with `--random_effects`.
+    * Number of cores used by MaAsLin2 can be set with `--cores`.
+    * By default, abundance data will be log2 transformed before q-value and effect size calculations.
+    * By default, the analysis method is LM. 
+    * For more information on other parameters used by MaAsLin2, see the `maaslin2.log` file.
