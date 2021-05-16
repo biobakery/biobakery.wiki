@@ -35,7 +35,7 @@
 
 <h2>1. Overview</h2>
 
-![workflow.png]
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="1045" width="900">
 
 -----
 
