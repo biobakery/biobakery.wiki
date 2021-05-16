@@ -18,7 +18,8 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
     - [1.2 Installation](#12-installation)
         - [1.2.1 Install MetaWIBELE](#121-install-metawibele)
         - [1.2.2 Install dependent databases](#122-install-dependent-databases)
-        - [1.2.3 Prepare configuration files](#123-prepare-configuration-files)
+        - [1.2.3 Check install](#123-check-install)
+        - [1.2.4 Prepare configuration files](#124-prepare-configuration-files)
 - [2. MetaWIBELE utility: preprocessing metagenomic sequencing reads](#2-metawibele-utility-preprocessing-metagenomic-sequencing-reads)
     - [2.1 MetaWIBELE-preprocess input files](#21-metawibele-preprocess-input-files)
     - [2.2 Running MetaWIBELE utility: preprocessing module](#22-running-metawibele-utility-preprocessing-module)
@@ -76,7 +77,7 @@ Support for MetaWIBELE is available via [the MetaWIBELE channel](https://forum.b
 	* [SAMtools](https://github.com/samtools/) (version >= 1.9; *tested 1.9*)
 	* [featureCounts](http://bioinf.wehi.edu.au/featureCounts/) (version >= 1.6.2; *tested 1.6.2*)
 
-**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional softwares are not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)). The software required for the steps you bypass does not need to be installed.
+**Note:** Please install the required software in a location in your `$PATH`. If you always run with gene families (non-redundant gene catalogs), the optional softwares are not required. Also if you always run with one or more bypass options (for information on bypass options, see optional arguments to the section [Workflow by bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)).The software required for the steps you bypass does not need to be installed.
 
 
 				
@@ -138,7 +139,38 @@ Option 2: Run the following commands to install the databases into the location 
 `$ metawibele_download_database --database uniref --build uniref90_annotation --install-location $UNIREF_LOCATION`
 
 
-#### 1.2.3 Prepare configuration files
+#### 1.2.3 Check install
+To check out the install of MetaWIBELE packages and all dependencies (tools and databases), run the command: 
+	
+* `$ metawibele_check_install`
+	
+	Which yields (highly abbreviated):
+	
+	```
+	#----------------- Checking the install of metawibele packages -----------------#
+	###### Checking anadama2 package install ######
+	Checking anadama2 install...........OK
+	
+	###### Checking metawibele package install ######
+	Checking metawibele install...........OK
+	
+	#----------------- Checking the install of required dependent tools -----------------#
+	###### Checking CD-hit install ######
+	...
+	
+	#----------------- Checking the install of optional dependent tools -----------------#
+	###### Checking MEGAHIT install ######
+	MEGAHIT v1.1.3
+
+	Checking MEGAHIT install...........OK
+	...
+	```
+
+* By default, it will check both MetaWIBEKE packages and all dependencies.
+* Alternatively, add the option "--types {metawibele,required,optional,all}" to check the install of specific package or dependency.
+
+
+#### 1.2.4 Prepare configuration files
 To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your current working directory. 
 
 **NOTE:** De default, MetaWIBELE will use the global configurations from `metawibele.cfg` in the current working directory. Alternatively you can always provide the location of the global configuration file you would like to use with the "--global-config " option to metawibele (see more in the section [How to run](https://github.com/biobakery/metawibele#how-to-run)).
