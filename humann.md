@@ -809,11 +809,11 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metada
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot4.png)
 
-Now sorting by total abundance is less informative. To remedy that, let's try some additional plotting options: 1) regrouping species to genera (`--as-genera`), 2) removing samples that lack the coenzyme A biosynthesis pathway (`--remove-zeroes`), 3) and sorting on ecological similarity (`--sort similarity`):
+Now sorting by total abundance is less informative. To remedy that, let's try some additional plotting options: 1) regrouping species to genera (`--as-genera`), 2) removing samples that lack the coenzyme A biosynthesis pathway (`--remove-zeroes`), 3) and sorting on ecological similarity (`--sort braycurtis`):
 
 ```
 $ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
-    --output plot5.png --focal-feature COA-PWY --sort similarity --scaling logstack --as-genera --remove-zeroes 
+    --output plot5.png --focal-feature COA-PWY --sort braycurtis --scaling logstack --as-genera --remove-zeroes 
 ```
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot5.png)
