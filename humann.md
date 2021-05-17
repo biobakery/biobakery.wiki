@@ -767,7 +767,7 @@ $ grep 'METSYN-PWY' hmp_pathabund.pcl | less -S
 HUMAnN includes a utility `humann_barplot` to assist with visualizing stratified outputs. Let's use this tool to make a plot of the differentially abundant pathway we identified above:
 
 ```
-$ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metadatum STSite \
+$ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
     --output plot1.png --focal-feature METSYN-PWY 
 ```
 
@@ -778,17 +778,17 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
 Not terribly informative... Let's try adding a "sort" on the summed stratified abundance:
 
 ```
-$ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metadatum STSite \
+$ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
     --output plot2.png --focal-feature METSYN-PWY --sort sum
 ```
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot2.png)
 
-A pattern has started to emerge: we can clearly see that the oral body sites are enriched on the left (high) end of the plot. We can continue this line of analysis by adding an additional sort on body site (metadata) and "pseudolog" scaling (i.e. scaling the tops of the stacked bars in proportion to the log of community abundance, while scaling species contributions linearly within total bar height):
+A pattern has started to emerge: we can clearly see that the oral body sites are enriched on the left (high) end of the plot. We can continue this line of analysis by adding an additional sort on body site (metadata) and "logstack" scaling (i.e. scaling the tops of the stacked bars in proportion to the log of community abundance, while scaling species contributions linearly within total bar height):
 
 ```
-$ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metadatum STSite \
-    --output plot3.png --focal-feature METSYN-PWY --sort sum metadata --scaling pseudolog
+$ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
+    --output plot3.png --focal-feature METSYN-PWY --sort sum metadata --scaling logstack
 ```
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot3.png)
@@ -803,7 +803,7 @@ We see now that the pathway is most strongly enriched in the buccal mucosa, wher
 Let's examine one additional pathway, coenzyme A biosynthesis (`COA-PWY`), which is more broadly conserved across body sites:
 
 ```
-$ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metadatum STSite \
+$ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
     --output plot4.png --focal-feature COA-PWY --sort sum
 ```
 
@@ -812,8 +812,8 @@ $ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metad
 Now sorting by total abundance is less informative. To remedy that, let's try some additional plotting options: 1) regrouping species to genera (`--as-genera`), 2) removing samples that lack the coenzyme A biosynthesis pathway (`--remove-zeroes`), 3) and sorting on ecological similarity (`--sort similarity`):
 
 ```
-$ humann_barplot --input hmp_pathabund.pcl --focal-metadatum STSite --last-metadatum STSite \
-    --output plot5.png --focal-feature COA-PWY --sort similarity --scaling pseudolog --as-genera --remove-zeroes 
+$ humann_barplot --input hmp_pathabund.pcl --focal-metadata STSite --last-metadata STSite \
+    --output plot5.png --focal-feature COA-PWY --sort similarity --scaling logstack --as-genera --remove-zeroes 
 ```
 
 ![](https://raw.githubusercontent.com/biobakery/biobakery/master/images/humann3demo-plot5.png)
