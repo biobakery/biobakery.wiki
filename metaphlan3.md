@@ -29,7 +29,8 @@ Table of contents
   * [**Output files**](#output-files)
   * [**bowtie2out file as input**](#bowtie2out-file-as-input)
   * [**Run on multiple cores**](#run-on-multiple-cores)
-  * [**Run multiple samples**](#run-multiple-samples)
+  * [**Merge outputs**](#merge-outputs)
+* [**Run multiple samples**](#run-multiple-samples)
 - [**Visualize results**](#visualize-results)
   * [**Create a heatmap with hclust2**](#create-a-heatmap-with-hclust2)
   * [**Create a cladogram with GraPhlAn**](#create-a-cladogram-with-graphlan)
@@ -106,15 +107,28 @@ input files that have been subsampled for rapid analysis:
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
 
+- **If you are running this tutorial as a part of short course** on a cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
 
--   Make a new folder in your current working directory :
+       $ cd Tutorials/metaphlan3
+       $ ls input
+
+- Copy the input files into the current working directory
+
+       $ cp input/*fasta.gz .
+
+Use the `ls` command to check if the files have been correctly copied/downloaded. 
+We are now ready to run MetaPhlAn.
+
+
+***
+
+
+-  If you're running this tutorial locally (your PC/laptop), make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analysis.
 
         $ mkdir metaphlan_analysis
--   Use this folder for all analyses:
-
         $ cd metaphlan_analysis
 
--   If you're running this tutorial locally (your PC/laptop), click on the links to download
+-   Click on the links to download
 each file. **NOTE** that if you are using the Google Chrome browser, it
 may automatically decompress (gunzip) the gzip-ed files. The files
 should download to your default `Downloads` folder location.
@@ -122,21 +136,17 @@ Copy files to this location from your Downloads folder:
 
         $ cp ~/Downloads/SRS*.fasta.gz .
 
--   If you're running this tutorial on a server or cloud instance, you can
-use the `curl` or `wget` programs to download each file directly into the folder you created. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
+-   OR, you can use the `curl` or `wget` programs to download each file directly into the folder you created. Make sure in the correct folder i.e. `metaphlan_analysis` with `pwd`. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
 type:
 
-        $ mkdir metaphlan_analysis
-        $ cd metaphlan_analysis
         $ curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
         or
 
         $ wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
-        
-Use the `ls` command to check if the files have been correctly copied/downloaded. 
-We are now ready to run MetaPhlAn.
 
+Use the `ls` command to check if the files have been correctly copied/downloaded. We are now ready to run MetaPhlAn.
+        
 
 ------------------------------------------------------------------------
 
@@ -307,45 +317,54 @@ the `nproc` flag:
 
 ### **Run multiple samples**
 
-Each MetaPhlAn execution processes exactly one sample, but the
+- Each MetaPhlAn execution processes exactly one sample, but the
 resulting single-sample analyses can easily be combined into an
 abundance table spanning multiple samples. Let's finish the last four
 samples from the input files tutorial section: 
 
+```
     $ metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
     $ metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
     $ metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
     $ metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
+```
 
-Alternatively, if you are familiar with shell syntax, you can loop over all input files:
+- Alternatively, if you are familiar with shell syntax, you can loop over all input files (make sure you have deleted previously generated output files to prevent errors):
 
-    $ for i in SRS*.fasta.gz
-    > do
-    >     metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt
-    > done
+```
+    $ for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
+```
 
 Either way, you will now have a complete set of six profile output files
 and six intermediate mapping files. If you'd like to skip this step to
 speed things up, the 12 demo file outputs can be downloaded from the
 following links (right-click on the link and pick 'Save Link as ..' or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
 
-**Profile output files**
+1. **Profile output files**
 
--   [SRS014459-Stool\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool_profile.txt)
--   [SRS014464-Anterior\_nares\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares_profile.txt)
--   [SRS014470-Tongue\_dorsum\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum_profile.txt)
--   [SRS014472-Buccal\_mucosa\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa_profile.txt)
--   [SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
--   [SRS014494-Posterior\_fornix\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix_profile.txt)
+    -   [SRS014459-Stool\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool_profile.txt)
+    -   [SRS014464-Anterior\_nares\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares_profile.txt)
+    -   [SRS014470-Tongue\_dorsum\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum_profile.txt)
+    -   [SRS014472-Buccal\_mucosa\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa_profile.txt)
+    -   [SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
+    -   [SRS014494-Posterior\_fornix\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix_profile.txt)
 
-**Intermediate mapping output files**
+2. **Intermediate mapping output files**
 
--   [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool.fasta.gz.bowtie2out.txt)
--   [SRS014464-Anterior\_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
--   [SRS014470-Tongue\_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
--   [SRS014472-Buccal\_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
--   [SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
--   [SRS014494-Posterior\_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
+   -   [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool.fasta.gz.bowtie2out.txt)
+   -   [SRS014464-Anterior\_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
+   -   [SRS014470-Tongue\_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
+   -   [SRS014472-Buccal\_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
+    -   [SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
+    -   [SRS014494-Posterior\_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
+
+
+- **If you are running this tutorial as part of a short course**, the output bowtie2out and profile files are in the `output` folder. To copy them to the current directory, enter:
+```
+    $ cp output/*_profile.txt .
+```
+
+### **Merge outputs**
 
 Finally, the MetaPhlAn distribution includes a utility script that will
 create a single tab-delimited table from these files: 
