@@ -208,7 +208,7 @@ with the [GraPhlAn](https://github.com/biobakery/graphlan)
 and the
 [ggtree](http://bioconductor.org/packages/release/bioc/html/ggtree.html)
 R package. **NOTE** that GraPhlAn and ggtree packages are already
-preinstalled in bioBakery so you don't need to install them.
+preinstalled in bioBakery so you don't need to install them. We will be working from the 'output' directory.
 
 A list of tree editors for exploring phylogenetic trees can be found
 [here](https://www.biostars.org/p/2438/).
@@ -286,7 +286,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ strainphlan_ggtree.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
+    $ strainphlan_ggtree_vis.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
@@ -346,7 +346,7 @@ between a given pair of samples.
 Now run the following command to generate an ordination plot from the
 distance matrix: :
 
-    $ strainphlan_ordination.R strainphlan3_concatenated.distmat ../metadata.txt strainphlan_ordination.png
+    $ strainphlan_ordination_vis.R strainphlan3_concatenated.distmat ../metadata.txt strainphlan_ordination.png
 
 The plot created will look like that below:
 
