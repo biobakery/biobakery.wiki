@@ -208,7 +208,7 @@ with the [GraPhlAn](https://github.com/biobakery/graphlan)
 and the
 [ggtree](http://bioconductor.org/packages/release/bioc/html/ggtree.html)
 R package. **NOTE** that GraPhlAn and ggtree packages are already
-preinstalled in bioBakery so you don't need to install them. We will be working from the 'output' directory.
+preinstalled in bioBakery so you don't need to install them. We will be working from the `output` directory.
 
 A list of tree editors for exploring phylogenetic trees can be found
 [here](https://www.biostars.org/p/2438/).
