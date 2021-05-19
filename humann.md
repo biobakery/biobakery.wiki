@@ -57,8 +57,8 @@ Support for HUMAnN is available via [the HUMAnN channel](https://forum.biobakery
 
 - [Python](http://www.python.org) (>= 3.7)
 - [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan) (version >= 3.0)
-- [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) (version >= 2.1)
-- [DIAMOND](http://ab.inf.uni-tuebingen.de/software/diamond) (>=0.9.0)
+- [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) (version >= 2.2)
+- [DIAMOND](http://ab.inf.uni-tuebingen.de/software/diamond) (=0.9.36)
 - [MinPath](http://omics.informatics.indiana.edu/MinPath)
 
 **NOTE:** Bowtie2, DIAMOND, and MinPath are automatically installed when installing HUMAnN. If these dependencies do not appear to be installed after installing HUMAnN with pip, it might be that your environment is setup to use wheels instead of installing from source. HUMAnN must be installed from source for it to also be able to install dependencies. To force pip to install HUMAnN from source, add one of the following options to your install command, `--no-use-wheel` or `--no-binary :all:`.
@@ -205,7 +205,7 @@ $OUTPUT_DIR/$SAMPLE_pathabundance.tsv
 $OUTPUT_DIR/$SAMPLE_pathcoverage.tsv
 ```
 
-For the `demo.fastq` file analyzed above, these look like:
+For the `demo.fastq.gz` file analyzed above, these look like:
 
 ```
 demo_fastq/demo_genefamilies.tsv
@@ -223,7 +223,9 @@ This file contains the abundances of each **gene family** in the community in re
 UniRef90_G1UL42|g__Bacteroides.s__Bacteroides_dorei
 ```
 
-Read mappings generated during (organism-agnostic) translated search are assigned to `unclassified`. We refer to this format as "stratified output" and the individual per-organism and unclassified contributions are referred to as "stratifications". By default, gene families are identified by their unique UniRef90 identifiers (e.g. `UniRef90_G1UL42` in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll see how to attach human-readable names to UniRef90 (and other) identifiers [in a subsequent section](#33-attaching-names-to-features). You can also learn more about a given UniRef family by looking up its representative protein on UniProt thusly (note the removal of the `UniRef90_` prefix):
+Read mappings generated during (organism-agnostic) translated search are assigned to an `unclassified` bin. We refer to this format as "stratified output" and the individual per-organism and unclassified contributions are referred to as "stratifications". By default, gene families are identified by their unique UniRef90 identifiers (e.g. `UniRef90_G1UL42` in the example above). While these are convenient for computing, they are not very easy to interpret by eye. We'll see how to attach human-readable names to UniRef90 (and other) identifiers [in a subsequent section](#33-attaching-names-to-features).
+
+You can also learn more about a given UniRef family by looking up its representative protein on UniProt thusly (note the removal of the `UniRef90_` prefix):
 
 https://www.uniprot.org/uniprot/G1UL42
 
@@ -276,7 +278,8 @@ UniRef90_Q8GT21|unclassified  11.2241858840
 ```
 
 ---
-- **HUMAnN can quantify protein families at 90 or 50% identity (via mapping to UniRef90 and UniRef50 representatives, respectively). What are the advantages of quantifying UniRef90 gene families? UniRef50 families?**
+- **HUMAnN can quantify protein families at 90 or 50% identity (via mapping to UniRef90 and UniRef50 representatives, respectively). What are the advantages of quantifying UniRef90 gene families?**
+- **UniRef50 families?**
 ---
 
 #### demo\_pathabundance.tsv
@@ -428,7 +431,7 @@ Output files created:
 
 ### 2.6 Running HUMAnN: skipping translated search
 
-Conversely, to run HUMAnN without any translated protein search (i.e. using only rapid nucleotide mapping alone), one can provide the `--bypass-translated-search` flag. This applies to `FASTA`, `FASTQ`, `SAM/BAM`, or other raw nucleotide inputs:
+Conversely, to run HUMAnN without any translated protein search (i.e. using rapid nucleotide mapping alone), one can provide the `--bypass-translated-search` flag. This applies to `FASTA`, `FASTQ`, `SAM/BAM`, or other raw nucleotide inputs:
 
 ```
 humann --input demo.fastq.gz --output demo_fastq_fast --bypass-translated-search
@@ -479,7 +482,8 @@ The resulting answer is 559 (unique gene families). The same command executed on
 In general, any HUMAnN intermediate file can be saved and used to resume processing from an intermediate point in the analysis pipeline, and several steps including taxonomic pre-screening, nucleotide search, or amino acid search can be independently skipped. For more information, see [the relevant sections of the HUMAnN User Manual](https://github.com/biobakery/humann).
 
 ---
-- Under what circumstances would skipping translated search be reasonable? Under what circumstances would skipping translated search be a bad idea?
+- **Under what circumstances would skipping translated search be reasonable?**
+- **Under what circumstances would skipping translated search be a bad idea?**
 ---
 
 ## 3. Manipulating HUMAnN output tables
@@ -489,7 +493,8 @@ In general, any HUMAnN intermediate file can be saved and used to resume process
 To facilitate comparisons between samples with different sequencing depths, it is important to normalize HUMAnN's default RPK values prior to performing statistical analyses. Sum-normalization to relative abundance or "copies per million" (CPM) units are common approaches for this; these methods are implemented in the `humann_renorm_table` script (with special considerations for HUMAnN's output formats, e.g. feature stratification). Let's normalize our gene abundances to CPM units:
 
 ```
-humann_renorm_table --input demo_fastq/demo_genefamilies.tsv --output demo_fastq/demo_genefamilies-cpm.tsv --units cpm --update-snames
+humann_renorm_table --input demo_fastq/demo_genefamilies.tsv \
+    --output demo_fastq/demo_genefamilies-cpm.tsv --units cpm --update-snames
 ```
 
 Inspect the output file `demo_fastq/demo_genefamilies-cpm.tsv` using the `less` command as we did above:
@@ -529,7 +534,7 @@ grep -v "#" demo_fastq/demo_genefamilies-cpm.tsv | grep -v "|" | cut -f2 | paste
 The final answer should be very close to 1 million (it may be slightly off due to rounding error). A small modification of the above command can be used to find the sum of the _stratified_ values (this sum will be < 1,000,000 unless you also account for the `UNMAPPED` value).
 
 ---
-- **HUMAnN natively normalizes gene family abundance by gene length. Why is this step important? (In other words, why are RPK units more interpretable than raw read counts?)**
+- **HUMAnN natively normalizes gene family abundance by gene length. Why is this step important?** (*In other words, why are RPK units more interpretable than raw read counts?*)
 ---
 
 ### 3.2 Regrouping genes to other functional categories
@@ -539,7 +544,8 @@ HUMAnN's default "units" of microbial function are UniRef gene families (which w
 Let's regroup our CPM-normalized gene family abundance values to MetaCyc reaction (RXN) abundances, which are bundled with the default HUMAnN installation:
 
 ```
-humann_regroup_table --input demo_fastq/demo_genefamilies-cpm.tsv --output demo_fastq/rxn-cpm.tsv --groups uniref90_rxn
+humann_regroup_table --input demo_fastq/demo_genefamilies-cpm.tsv \
+    --output demo_fastq/rxn-cpm.tsv --groups uniref90_rxn
 ```
 
 We are given the output message:
@@ -548,7 +554,7 @@ We are given the output message:
 Original Feature Count: 560; Grouped 1+ times: 60 (10.7%); Grouped 2+ times: 13 (2.3%)
 ```
 
-Indicating that the original file contained 560 features (UniRef90 gene families + UNMAPPED). Of these, 60 were annotated to a RXN, and 13 were annotated to more than one RXN. Inspect the output file `demo_fastq/rxn-cpm.tsv` using the `less` command:
+Indicating that the original file contained 560 features (UniRef90 gene families and `UNMAPPED`). Of these, 60 were annotated to a RXN, and 13 were annotated to more than one RXN. Inspect the output file `demo_fastq/rxn-cpm.tsv` using the `less` command:
 
 ```
 # Gene Family                                        demo_Abundance-CPM
@@ -579,7 +585,7 @@ grep -v "#" demo_fastq/rxn-cpm.tsv | grep -v "|" | cut -f2 | paste -s -d+ - | bc
 You could force the RXN abundances themselves to sum to 1 million by running `humann_renorm_table` on the above table, or by regrouping UniRef90s to RXNs before renormalizing their abundances (and then normalizing at the RXN stage). The results will be the same! (That said, in practice, we typically normalize only once at the gene family level to adjust for initial differences in sample sequencing depth.)
 
 ---
-- **When regrouping genes to RXNs (or ECs or KOs), we sum over the gene sequences belonging to a particular group. Under what circumstance would it make sense to average over the members of a group rather than sum?** (Hint: the answer is related to the difference between the "is\_a" and "part\_of" relationships used in the Gene Ontology.)
+- **When regrouping genes to RXNs (or ECs or KOs), we sum over the gene sequences belonging to a particular group. Under what circumstance would it make sense to average over the members of a group rather than sum?** (*Hint: the answer is related to the difference between the "is\_a" and "part\_of" relationships used in the Gene Ontology.*)
 ---
 
 ### 3.3 Attaching names to features
@@ -587,7 +593,8 @@ You could force the RXN abundances themselves to sum to 1 million by running `hu
 So far we've been looking at a bunch of UniRef90 codes and RXN codes. While HUMAnN is happy to work with these all day, it's typically helpful to attach some human-readable descriptions of these IDs to facilitate biological interpretation. This can be accomplished with the `humann_rename_table` script. Let's attach names to the RXN table we generated above:
 
 ```
-humann_rename_table --input demo_fastq/rxn-cpm.tsv --output demo_fastq/rxn-cpm-named.tsv --names metacyc-rxn
+humann_rename_table --input demo_fastq/rxn-cpm.tsv \
+    --output demo_fastq/rxn-cpm-named.tsv --names metacyc-rxn
 ```
 
 We are told that the script `Renamed 116 of 118 entries (98.31%)`, suggesting that most features were successfully renamed (indeed, the two features that did not receive new names were the special `UNMAPPED` and `UNGROUPED` features). Let's confirm this by inspecting the new output table with `less`:
