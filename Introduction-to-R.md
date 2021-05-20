@@ -70,19 +70,24 @@ q()
 
 ### 1.1 R Basics
 
-* Execute commands.
-* Try tab completion. 
+Let's start by getting comfortable in the R environment: 
 
-Add three plus three. 
+The user interacts with R by inputting commands at the prompt (`>`). We did so above
+by using the `sessionInf()` command. We can also, for example, ask R to do basic
+calculations for us:
 
 ```R
-3 + 3
+> 1 + 1
+[1] 2
 ```
 
-Calculate the square root of 7.
+Additional operators include `-`, `*`, `/`, and `^` (exponentiation). As an 
+example, the following command calculates the (approximate) area of a circle with
+a radius of 2:
 
 ```R
-sqrt(7)
+> 3.14 * 2^2
+[1] 12.56
 ```
 
 #### 1.1.1 Installing and Loading Libraries   
@@ -106,20 +111,182 @@ help(sqrt)
 ?sqrt
 ```
 
+#### 1.2 Variables
 
-### 1.2 Assigning variables 
-
-Values can be assigned names and used in subsequent operations.
-
-The ```<-``` (less than followed by a dash) or ```=``` operator is used to save values. The name on the left gets the value on the right.
+You can create variables in R - individual units with names to store values in. 
+These units can then be called on later on, to examine or use their stored values:
 
 ```R
-sqrt(7) #calculate the square root of 7; the result is not stored anywhere
-
-x <- sqrt(7) #assign result to a variable named x
+> r = 2
 ```
 
-### 1.3 Calling R functions and inspecting data
+In the above command, I created a variable named `r`, and assigned the value `2`
+to it (using the `=` operator). Note that the above command didn't prompt R to 
+generate any output messages; the operation here is implicit. However, I can now 
+call on `r` to check its stored value:
+
+```R
+> r
+[1] 2
+```
+
+I can use stored variables for future operations:
+
+```R
+> 3.14 * r^2
+[1] 12.56
+```
+
+R has some built-in variables that we can directly make use of. For example, the
+`pi` variable stores a more accurate version of the constant $\pi$ than our 
+`3.14`:
+
+```R
+> pi
+[1] 3.141593
+```
+
+Now, can you make sense of the following operations (notice how I can change the
+value stored in `r` with a new assignment operation):
+
+```R
+> r = 3
+> area = pi * r^2
+> area
+[1] 28.27433
+```
+
+Lastly, R can use and handle other "classes" of values than just numbers. For
+example, character strings:
+
+```R
+> circle = "cake"
+> circle
+[1] "cake"
+```
+
+* Question: try the following command in R:
+
+```R
+circle = cake
+```
+
+Does it run successfully? What is the problem?
+
+### 1.3 R Functions
+
+Functions are conveniently enclosed operations, that take zero or more input
+and generate the desired outcome. We use a couple of examples to illustrate the
+concept of R functions. The first one, the very basic `c()` function, combines 
+values into a vector:
+
+```R
+> c(1, 2, 3)
+[1] 1 2 3
+```
+
+Notice that you call functions by providing parameters (values in the the 
+parentheses) as input. They then (most times) return values as input. 
+You can, of course, use variables as input, or assign the returned value to 
+new variables. Imagine two researchers individually collected sample 
+measurements of the same population, and now would like to combine their data.
+They can do so with:
+
+```R
+> samples1 = c(3, 4, 2, 4, 7, 5, 5, 6, 3, 2)
+> samples2 = c(2, 3)
+> samples_all = c(samples1, samples2)
+> samples_all
+ [1] 3 4 2 4 7 5 5 6 3 2 2 3
+```
+
+The second example, `t.test()`, does exactly what its name suggests: it performs
+a [t-test](https://en.wikipedia.org/wiki/Student%27s_t-test) between two vectors, 
+to see if the difference in their means is statistically significant:
+
+```R
+> t.test(samples1, samples2)
+
+	Welch Two Sample t-test
+
+data:  samples1 and samples2
+t = 2.2047, df = 3.9065, p-value = 0.09379
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -0.4340879  3.6340879
+sample estimates:
+mean of x mean of y 
+      4.1       2.5 
+```
+
+Certain function parameters have names, and you can explicitly invoke them during 
+function calls. For example, here you will notice that the test performed 
+is a [two-sided test](https://en.wikipedia.org/wiki/One-_and_two-tailed_tests).
+What if we wanted to perform a one-sided test, to see if the average of `samples1` is
+significantly higher than that of `samples2`? For this, we can invoke the 
+`alternative` parameter in `t.test()`, which lets us select one of the options 
+(`"two.sided"`, `"less"`, or `"greater"`), depending on the alternative hypothesis
+we are interested in. 
+
+```R
+> t.test(x = samples1, y = samples2, alternative = "greater")
+
+	Welch Two Sample t-test
+
+data:  samples1 and samples2
+t = 2.2047, df = 3.9065, p-value = 0.04689
+alternative hypothesis: true difference in means is greater than 0
+95 percent confidence interval:
+ 0.04217443        Inf
+sample estimates:
+mean of x mean of y 
+      4.1       2.5 
+```
+
+You can check the full list of parameters for functions in R with the command
+`?` + function name. For example `?t.test` gives you the full documentation 
+for the function `t.test`.
+
+### 1.4 Writing R functions
+
+The functions we used so far are built-in. Just like variables, we can also
+create our own functions, by invoking the `function` keyword.
+
+```R
+> area_circle = function(r) {
+     return(pi * r^2)
+  }
+> area_circle(r = 3)
+[1] 28.27433
+```
+
+* Question: study the following two functions, aimed at calculating the overall
+mean of samples collected by two separate researchers. 
+  * What happened in each function?
+  * What are their differences?
+  * Which one is better?
+
+```R
+> overall_mean1 = function(samples1, samples2) {
+      samples_all = c(samples1, samples2)
+      return(mean(samples_all))
+  }
+> overall_mean2 = function(samples1, samples2) {
+      mean1 = mean(samples1)
+      mean2 = mean(samples2)
+      return((mean1 + mean2) / 2)
+  }
+```
+
+* Hint: imagine the following scenarios:
+  * If the first researcher collected a lot more samples than the second one,
+  which way is better?
+  * If the first researcher collected a lot more samples than the second one,
+  but their experimental protocol is flawed, leading to overestimation of 
+  measurements, which way is better?
+
+
+### 1.5 Inspecting data
 
 We will use an example project of the most popular baby names in the United States and the United Kingdom. A cleaned and merged version of the data file is available at ***http://tutorials.iq.harvard.edu/R/Rintro/dataSets/babyNames.csv***.
 
@@ -170,8 +337,6 @@ Usually, data read into R will be stored as a **data.frame**.
 
 A data.frame has two dimensions corresponding to the number of rows and the number of columns (in that order).
 
-
-
 Check the dimensions of the data.frame then extract the first three rows of the data.frame.
 ```R
 dim(baby.names)
@@ -206,17 +371,18 @@ subset(baby.names, Name == "jill")
 	
 #### Relational and logical operators
 
-Operator | Meaning
---- | --- | ---
-`==` | equal to
-`!=` | not equal to
-`>` | greater than
-`>=` | greater than or equal to
-`<` | less than
-`<=` | less than or equal to
-`%in%` | contained in
-`&` | and
-`|` | or
+| Operator | Meaning |
+|-------|--------------|
+| `==` | equal to |
+| `!=` | not equal to |
+| `>` | greater than |
+| `>=` | greater than or equal to |
+| `<` | less than |
+| `<=` | less than or equal to |
+| `%in%` | contained in |
+| `&` | and |
+| `\|` | or |
+
 
 ------
 
