@@ -511,20 +511,21 @@ Many statistical analysis are interested in testing for [interaction](https://en
 between certain variables. Unfortunately, MaAsLin2 does not provide a direct 
 interface for this. Instead, the user needs to create artificial interaction
 columns as additional `fixed_effects` terms. Using the above fit as an example,
-to test for the interaction between `diagnosis_modified` and `dysbiosis`, I
+to test for the interaction between `diagnosis` and `dysbiosis`, I
 can create two additional columns: `CD_dysbiosis` and `UC_dysbiosis` (since the 
-reference for `diagnosis_modified` is `nonIBD`):
+reference for `diagnosis` is `nonIBD`):
 
 ```
-df_input_metadata$CD_dysbiosis = (df_input_metadata$diagnosis_modified == "CD") *
+df_input_metadata$CD_dysbiosis = (df_input_metadata$diagnosis == "CD") *
                                  df_input_metadata$dysbiosis
-df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis_modified == "UC") *
+df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis == "UC") *
                                  df_input_metadata$dysbiosis
 fit_data5 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
     output = "demo_output5", 
-    fixed_effects = c("diagnosis_modified", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"))
+    fixed_effects = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
+    reference = c("diagnosis,nonIBD"))
 ```
 
 ### 4.2 Random Effects
@@ -544,8 +545,9 @@ fit_data6 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
     output = "demo_output6", 
-    fixed_effects = c("diagnosis_modified", "dysbiosis"),
-    random_effects = c("subject"))
+    fixed_effects = c("diagnosis", "dysbiosis"),
+    random_effects = c("subject"),
+    reference = c("diagnosis,nonIBD"))
 ```
 
 If you are interested in testing the effect of time in a longitudinal study,
@@ -613,7 +615,8 @@ fit_data7 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
     output = "demo_output7", 
-    fixed_effects = c("diagnosis_modified", "dysbiosis"),
+    fixed_effects = c("diagnosis", "dysbiosis"),
+    reference = c("diagnosis,nonIBD")
     random_effects = c("subject"),
     min_prevalence = 0.1,
     min_abundance = 0.0001)
