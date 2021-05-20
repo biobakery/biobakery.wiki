@@ -237,7 +237,7 @@ If you are running this tutorial on the VM, pre-run output is stored in `~/Tutor
 Two main output files are provided to the user.
 1. **`prioritized_bioactives_IBD.csv`**: This file contains the complete list of potential bioactive metabolites associated with IBD ordered  by rank i.e. priority. This file will be created for each "case" condition in the metadata and will be named as `prioritized_bioactives_xxx.csv` where xxx specifies the name of the case condition. 
 ```
-column -t -s "," demo_output/prioritized_bioactives_IBD.csv | less -S
+column -t -s "," MACARRoN_output/prioritized_bioactives_IBD.csv | less -S
 ```
 Output:
 ```
@@ -304,7 +304,7 @@ Typically, based on the size of the dataset i.e. total number of features, it is
 MACARRoN provides the use intermediate files to help understand the results better. Enter `ls MACARRoN_output` to view all files in the output folder. These include:
 1. **`measures_of_success_by_MMS`**: Covariation (of metabolites) likely indicates a similar source and trajectory in the ecosystem. To transfer biologically and functionally meaningful annotations to unannotated features, MACARRoN clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. MACARRoN uses the `Minimal Module Size (MMS)` as a tunable parameter to optimize modules based on 9 `measures of success`. To view this file, enter:
 ```
-$ column -t -s "," MACARRoN_output/measures_of_success_by_MMS.csv | less -S
+column -t -s "," MACARRoN_output/measures_of_success_by_MMS.csv | less -S
 ```
 Output:
 ```
