@@ -83,12 +83,13 @@ pcoa$diagnosis = factor(pcoa$diagnosis, levels= c("CD", "UC", "non-IBD"))
 pcoa$cohort = metadata$Cohort
 pcoa$time_point = gsub("C","",metadata$Time_point)
 pcoa$age = metadata$Age
-head(pcoa) # check the data.frame
+
+head(pcoa) 
 ```
  
 **Color by diagnosis**
 
-Which metadata would be the most interesting to plot?
+Which metadata would be the most interesting to plot? Let's try mapping the color of each point to the diagnosis value.
 ```
 p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) 
 p
@@ -96,15 +97,17 @@ p
 
 **Color by age**
 
+Here we try mapping age (a _continuous_ variable) onto the color of each point. 
 ```
-p2 = ggplot(pcoa, aes(x=PC1, y=PC2, color=age)) + geom_point(size=3) 
+p2 = ggplot(pcoa, aes(x=PC1, y=PC2, color=age)) + geom_point(size=3)
+p2
 ```
 
 **Plot customization**
 
 There are many ways to customize ggplots. Themes change the overall style of the non-data elements of the plot. Different color scales change the color values that are used. 
 
-Here we add a few tweaks to our plot. Make sure to print the plot `p` after each step to see what each new component changed.
+Here we add a few tweaks to our first plot. Make sure to print the plot `p` after each step to see what each new component changed.
 
 ```
 p = p + theme_light()
@@ -119,13 +122,14 @@ p = p + labs(color = "Diagnosis", title = "Principal coordinates by diagnosis")
 
 **Highlight inter-individual variation: Color by subject**
 
-How many subjects are there and how many time points per subject?
+This dataset contains multiple observations for some individuals over a period of time. How many subjects are there and how many time points does each subject have?
 ```
-length(pcoa$individual)
+length(unique(pcoa$individual))
 occurrence = table(pcoa$individual)
 print(occurrence)
 ```
-There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
+There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
+
 ```
 enough_timepoints = occurrence >= 10
 pcoa$gets_a_color = enough_timepoints[pcoa$individual]
@@ -161,29 +165,31 @@ ggsave(plot = p,
        height = 7)
 ```
 
-**-> Adding time course information for some subjects**
+**Adding time course information for some subjects**
 
-Next we will connect all samples from a particular subject and add time point numbers to the plot.
+Next we will connect all samples from a particular subject and add time point numbers to the plot. We choose a subject, create a smaller data frame dedicated to their time-course, then add a path connecting their points on the principal coordinates plot.
+
 ```
-#choose a subject
 subject1="H4009"
 
-#pull out info for that subject and order
 PointsP1=pcoa[pcoa$individual==subject1,]
 PointsP1 = PointsP1[order(as.numeric(as.character(PointsP1$time_point))),]
 PointsP1$time_point = factor(PointsP1$time_point,levels=unique(PointsP1$time_point))
 
-#add path to plot
-p = p + geom_path(data=PointsP1)
-p = p + geom_text(data=PointsP1, mapping=aes(x=PC1, y=PC2, label=time_point), size=3, color='black')
 
-#Saving plot
-pdf(file="Biplot_part2.pdf", colormodel="rgb", width=10,height=7)
-p
-dev.off()
+p = p + 
+    geom_path(data = PointsP1) + 
+    geom_text(data = PointsP1, 
+              mapping = aes(x = PC1, y = PC2, label = time_point),
+               size = 3, color = 'black')
+
+ggsave(plot = p,
+       filename = "Biplot_part2.pdf",
+       width = 10,
+       height = 7)
 ```
 
-**->Biplots: Add species information to the PCoA**
+**Biplots: Add species information to the PCoA**
 
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
@@ -197,57 +203,67 @@ There are too many species to add all of them to the plot. Only add the species 
 data.wa.sub = data.wa[which(abs(data.wa$X1)>0.2 | abs(data.wa$X2)>0.2),]
 ```
 
-Plotting
+#### Plotting
+
+We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected.
+
 ```
-#We will use the plot we created previously but without the time course info
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_color)) + geom_point(aes(shape=diagnosis),size=3) 
-my_col_individual= c("H4008"="firebrick","H4009"="cadetblue","C3013"="darkslategray","C3017"="sandybrown","C3011"="coral3","P6009"="cornflowerblue","Short"="grey80")
-p = p + scale_color_manual(values=my_col_individual)
-p = p + guides(col=guide_legend(ncol=3,title="Subject"),shape=guide_legend(title="Diagnosis"))
-p = p + ggtitle("PCoA with Bray-Curtis at species level") + theme(axis.title.x=element_blank(),axis.title.y=element_blank(),plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
-p = p + geom_hline(yintercept=0,linetype="dashed", color="grey") + geom_vline(xintercept=0,linetype="dashed", color="grey")
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_color)) +
+    geom_point(aes(shape=diagnosis),size=3) + 
+    scale_color_manual(values=my_col_individual) + 
+    labs(color = "Subject", 
+         shape = "Diagnosis",
+         title = "PCoA with Bray-Curtis at species level") + 
+    theme_bw() + 
+    theme(plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
 
 p_biplot = p
-p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), color="black", size = 3)
+p_biplot = p_biplot + 
+           coord_fixed() + 
+           geom_text(data = data.wa.sub,
+                     aes(x = X1, y = X2, label = rownames(data.wa.sub)), 
+                     color = "black", size = 3)
 p_biplot
+```
 
+Let's try directly picking out a handful of species of particular interest by name.
 
-#Adding specific species
-list=c("s__Collinsella_intestinalis",                     
-       "s__Eggerthella_lenta",                
-       "s__Bacteroides_thetaiotaomicron",      
-       "s__Paraprevotella_xylaniphila",       
-       "s__Prevotella_copri",                  
-       "s__Alistipes_senegalensis",                  
-       "s__Enterococcus_faecalis",               
-       "s__Clostridium_clostridioforme",       
-       "s__Clostridium_hylemonae",             
-       "s__Clostridium_scindens",             
-       "s__Clostridiales_bacterium_1_7_47FAA", 
-       "s__Butyrivibrio_crossotus",            
-       "s__Coprococcus_catus",                              
-       "s__Ruminococcus_callidus",             
-       "s__Catenibacterium_mitsuokai",         
-       "s__Eubacterium_dolichum",                       
-       "s__Acidaminococcus_fermentans",        
-       "s__Megamonas_rupellensis",                            
-       "s__Fusobacterium_ulcerans")
+```
+species_list = c("s__Collinsella_intestinalis",                     
+                 "s__Eggerthella_lenta",                
+                 "s__Bacteroides_thetaiotaomicron",      
+                 "s__Paraprevotella_xylaniphila",       
+                 "s__Prevotella_copri",                  
+                 "s__Alistipes_senegalensis",                  
+                 "s__Enterococcus_faecalis",               
+                 "s__Clostridium_clostridioforme",       
+                 "s__Clostridium_hylemonae",             
+                 "s__Clostridium_scindens",             
+                 "s__Clostridiales_bacterium_1_7_47FAA", 
+                 "s__Butyrivibrio_crossotus",            
+                 "s__Coprococcus_catus",                              
+                 "s__Ruminococcus_callidus",             
+                 "s__Catenibacterium_mitsuokai",         
+                 "s__Eubacterium_dolichum",                       
+                 "s__Acidaminococcus_fermentans",        
+                 "s__Megamonas_rupellensis",                            
+                 "s__Fusobacterium_ulcerans")
+  
+data.wa.sub = data.wa[species_list,]
 
+rownames(data.wa.sub) = gsub("_"," ",gsub("s__","", species_list))
 
-#Subsetting
-data.wa.sub = data.wa[list,]
-
-#Formatting the species names
-rownames(data.wa.sub)=gsub("_"," ",gsub("s__","",list))
-
-#Plotting again
 p_biplot = p
-p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), color="black", size = 3)
+p_biplot = p_biplot + 
+           coord_fixed() +
+           geom_text(data = data.wa.sub,
+                     aes(x = X1, y = X2, label = rownames(data.wa.sub)),
+                     color="black", size = 3)
 
-#Saving plot
-pdf(file="Biplot_part3.pdf", colormodel="rgb", width=10,height=7)
-p_biplot
-dev.off()
+ggsave(plot = p_biplot,
+       filename = "Biplot_part3.pdf",
+       width = 10,
+       height = 7)
 ```
 
 ------
