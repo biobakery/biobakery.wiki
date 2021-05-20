@@ -9,7 +9,7 @@ Table of contents
 
 -------
 ## **Set up**
-- Start from a clean environment, set your working directory and load the data.
+- Load libraries, then create and set your working directory.
 
 ```
 library(vegan)
@@ -39,6 +39,7 @@ load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 ```
 metadata=data.frame(t(data[1:7,]))
 metadata$GID = factor(rownames(metadata),levels=unique(rownames(metadata)))
+metadata$Age = as.numeric(metadata$Age)
 metadata[1:4,] #check the output
 ```
 
@@ -48,7 +49,7 @@ metadata[1:4,] #check the output
   * How old are the subjects on average?
   * Which cohorts do they come from?
 
-2. Extract species abundance data
+2. Format species abundance data
 ```
 species=t(data[8:nrow(data),])
 species=apply(species,c(1,2),function(x) as.numeric(x))
@@ -70,8 +71,6 @@ pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
 p = ggplot(pcoa, aes(x=PC1, y=PC2)) + geom_point(size=3)
 p
 ```
-Not very informative, so ..
-
 
 - **Adding metadata to the plot**
 
@@ -81,34 +80,39 @@ pcoa$diagnosis = metadata$Diagnosis
 pcoa$diagnosis = factor(pcoa$diagnosis, levels= c("CD", "UC", "non-IBD"))
 pcoa$cohort = metadata$Cohort
 pcoa$time_point = gsub("C","",metadata$Time_point)
+pcoa$age = metadata$Age
 head(pcoa) # check the data.frame
 ```
  
-**-> Color by diagnosis**
+** Color by diagnosis**
 
 Which metadata would be the most interesting to plot?
 ```
 p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) 
 p
 ```
-**-> Use your own color scheme**
+
+** Color by age **
+
 ```
-#specify custom colors
-my_col_diagnosis = c('non-IBD'='darkseagreen3','CD'='orangered2','UC'='orange2')
+p2 = ggplot(pcoa, aes(x=PC1, y=PC2, color=age)) + geom_point(size=3) 
+```
 
-#plot
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3)
+**Plot customization**
 
-#add custom colors
-p = p + scale_colour_manual(values=my_col_diagnosis) 
-p = p + guides(col=guide_legend(title="Diagnosis"))
-p
+There are many ways to customize ggplots. Themes change the overall style of the non-data elements of the plot. Different color scales change the color values that are used. 
+
+Here we add a few tweaks to our plot. Make sure to print the plot `p` after each step to see what each new component changed.
+
+```
+p = p + theme_light()
+p = p + scale_color_brewer(palette = "Set1")
+p = p + labs(color = "Diagnosis", title = "Principal coordinates by diagnosis")
 ```
 
 ----
-**_Exercise_**
-- How will you display diagnosis as shapes
-- How can you choose what shapes to use?
+**_Question_**
+- We've already mapped the color of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
 ----
 
 **-> Highlight inter-individual variation: Color by subject**
@@ -119,46 +123,27 @@ length(pcoa$individual)
 occurrence = table(pcoa$individual)
 print(occurrence)
 ```
-There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. We can do this with a `for loop` or `sapply`.
+There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short time periods.
 ```
-longitudinal_colour=NA # set up the variable
-
-# loop through each entry in the pcoa data.frame
-for(i in 1:length(pcoa$individual)){
-  # if the individual has less than 10 time points, assign the variable the value "Short"
-  if(occurrence[pcoa$individual[i]]<10){
-    longitudinal_colour[i]="Short"
-  }
-  else{
-    # Otherwise use the participant ID
-    longitudinal_colour[i]=as.character(pcoa$individual[i])
-  }
-}
-```
-Check the output
-```
-table(longitudinal_colour)
-length(table(longitudinal_colour))
+enough_timepoints = occurrence >= 10
+pcoa$gets_a_color = enough_timepoints[pcoa$individual]
+pcoa$longitudinal_color = "Short"
+pcoa$longitudinal_color[pcoa$gets_a_color] = pcoa$individual[pcoa$gets_a_color]
 ```
 
-
-----
-**_Exercise_**
-- Use `sapply` to create the same color variable.  Check that the resulting variable is identical to the one we just created with the `for loop`.
-----
-
-Add the color variable as a new column to the data.frame and use this to color points. 
+Use the new longitudinal_color column to color points. 
 ```
-#Adding subject annotation to data.frame
-pcoa$longitudinal_colour = longitudinal_colour
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_color)) + 
+        geom_point(aes(shape=diagnosis),size=3) 
 
-pcoa$longitudinal_colour = factor(pcoa$longitudinal_colour)
+my_col_individual= c("H4008"="firebrick",
+                     "H4009"="cadetblue",
+                     "C3013"="darkslategray",
+                     "C3017"="sandybrown",
+                     "C3011"="coral3",
+                     "P6009"="cornflowerblue",
+                     "Short"="grey80")
 
-#plotting
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) 
-
-#custom colors
-my_col_individual= c("H4008"="firebrick","H4009"="cadetblue","C3013"="darkslategray","C3017"="sandybrown","C3011"="coral3","P6009"="cornflowerblue","Short"="grey80")
 p = p + scale_color_manual(values=my_col_individual)
 
 #legend
@@ -168,7 +153,7 @@ p = p + guides(col=guide_legend(ncol=3,title="Subject"),shape=guide_legend(title
 p = p + ggtitle("PCoA with Bray-Curtis at species level") + theme(axis.title.x=element_blank(),axis.title.y=element_blank(),plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
 
 #saving the plot
-p = p + geom_hline(yintercept=0,linetype="dashed", colour="grey") + geom_vline(xintercept=0,linetype="dashed", colour="grey")
+p = p + geom_hline(yintercept=0,linetype="dashed", color="grey") + geom_vline(xintercept=0,linetype="dashed", color="grey")
 pdf(file="Biplot_part1.pdf", colormodel="rgb", width=10, height=7)
 p
 dev.off()
@@ -213,15 +198,15 @@ data.wa.sub = data.wa[which(abs(data.wa$X1)>0.2 | abs(data.wa$X2)>0.2),]
 Plotting
 ```
 #We will use the plot we created previously but without the time course info
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) 
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_color)) + geom_point(aes(shape=diagnosis),size=3) 
 my_col_individual= c("H4008"="firebrick","H4009"="cadetblue","C3013"="darkslategray","C3017"="sandybrown","C3011"="coral3","P6009"="cornflowerblue","Short"="grey80")
 p = p + scale_color_manual(values=my_col_individual)
 p = p + guides(col=guide_legend(ncol=3,title="Subject"),shape=guide_legend(title="Diagnosis"))
 p = p + ggtitle("PCoA with Bray-Curtis at species level") + theme(axis.title.x=element_blank(),axis.title.y=element_blank(),plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
-p = p + geom_hline(yintercept=0,linetype="dashed", colour="grey") + geom_vline(xintercept=0,linetype="dashed", colour="grey")
+p = p + geom_hline(yintercept=0,linetype="dashed", color="grey") + geom_vline(xintercept=0,linetype="dashed", color="grey")
 
 p_biplot = p
-p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), colour="black", size = 3)
+p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), color="black", size = 3)
 p_biplot
 
 
@@ -255,7 +240,7 @@ rownames(data.wa.sub)=gsub("_"," ",gsub("s__","",list))
 
 #Plotting again
 p_biplot = p
-p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), colour="black", size = 3)
+p_biplot = p_biplot + coord_fixed() + geom_text(data=data.wa.sub, aes(x = X1, y = X2, label = rownames(data.wa.sub)), color="black", size = 3)
 
 #Saving plot
 pdf(file="Biplot_part3.pdf", colormodel="rgb", width=10,height=7)
@@ -413,13 +398,13 @@ data_all = data.frame(RNA = summary_MTX_a_div[names(summary_MTX_a_div) %in% pwy_
 Now, plot..
 ```
 #basic
-g = ggplot(data_all, aes(y=RNA, x=DNA)) + geom_point(colour="dodgerblue", size=3) + theme_bw()
+g = ggplot(data_all, aes(y=RNA, x=DNA)) + geom_point(color="dodgerblue", size=3) + theme_bw()
 
 #formatting
-g = g +  geom_abline(intercept=0, slope=1, colour="grey")
+g = g +  geom_abline(intercept=0, slope=1, color="grey")
 g = g + xlab("DNA\n") + ylab("\nRNA") + ggtitle("Alpha-diversity of pathway stratification") 
 g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust=0.5),axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15))
-g = g + guides(size=guide_legend(title="Log mean\nRNA/DNA ratio"), colour=F) 
+g = g + guides(size=guide_legend(title="Log mean\nRNA/DNA ratio"), color=F) 
 g
 
 #save plot
@@ -428,7 +413,7 @@ g
 dev.off()
 ```
 
-- **Now we want to colour the points by the (mean) log RNA/DNA ratio of each pathway**
+- **Now we want to color the points by the (mean) log RNA/DNA ratio of each pathway**
 
 ```
 #subset ratio data frame
@@ -442,13 +427,13 @@ data_all$mean_ratio = sapply(rownames(data_all), function(x) mean(t(ratio_pwys_s
 data_all$log_mean_ratio = sapply(data_all$mean_ratio, function(x) log(mean(x)))
 
 #add colors to the previous plot
-g = ggplot(data_all, aes(y=RNA, x=DNA, colour=log_mean_ratio)) + geom_point(size=3) + theme_bw()
-g = g + scale_colour_gradient(low="blue",high="red")
+g = ggplot(data_all, aes(y=RNA, x=DNA, color=log_mean_ratio)) + geom_point(size=3) + theme_bw()
+g = g + scale_color_gradient(low="blue",high="red")
 
-g = g +  geom_abline(intercept=0, slope=1, colour="grey")
+g = g +  geom_abline(intercept=0, slope=1, color="grey")
 g = g + xlab("DNA\n") + ylab("\nRNA") + ggtitle("Alpha-diversity of pathway stratification") 
-g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust=0.5),axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15), legend.position=c(0.2,0.75), legend.background=element_rect(colour="grey"), legend.title=element_text(size=12), legend.text=element_text(size=12), legend.text.align=1)
-g = g + guides(colour=guide_legend(title="Log mean\nRNA/DNA ratio")) 
+g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust=0.5),axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15), legend.position=c(0.2,0.75), legend.background=element_rect(color="grey"), legend.title=element_text(size=12), legend.text=element_text(size=12), legend.text.align=1)
+g = g + guides(color=guide_legend(title="Log mean\nRNA/DNA ratio")) 
 g
 
 #save plot
