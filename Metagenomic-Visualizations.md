@@ -55,7 +55,8 @@ species=t(data[8:nrow(data),])
 species=apply(species,c(1,2),function(x) as.numeric(x))
 species[1:4,1:4] # check the output
 ``` 
-- **Ordination: PCoA with Bray-Curtis distance**
+
+3. Ordination: PCoA with Bray-Curtis distance
 ```
 data.bray=vegdist(species) #Bray-Curtis distance
 data.b.pcoa=cmdscale(data.bray,k=(nrow(species)-1),eig=TRUE) #ordination
@@ -66,7 +67,8 @@ str(data.b.pcoa)
 ```
 pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
 ```
-- **Plotting the samples**
+
+4. Plotting the samples
 ```
 p = ggplot(pcoa, aes(x=PC1, y=PC2)) + geom_point(size=3)
 p
@@ -84,7 +86,7 @@ pcoa$age = metadata$Age
 head(pcoa) # check the data.frame
 ```
  
-** Color by diagnosis**
+**Color by diagnosis**
 
 Which metadata would be the most interesting to plot?
 ```
@@ -92,7 +94,7 @@ p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3)
 p
 ```
 
-** Color by age **
+**Color by age**
 
 ```
 p2 = ggplot(pcoa, aes(x=PC1, y=PC2, color=age)) + geom_point(size=3) 
@@ -115,7 +117,7 @@ p = p + labs(color = "Diagnosis", title = "Principal coordinates by diagnosis")
 - We've already mapped the color of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
 ----
 
-**-> Highlight inter-individual variation: Color by subject**
+**Highlight inter-individual variation: Color by subject**
 
 How many subjects are there and how many time points per subject?
 ```
@@ -123,7 +125,7 @@ length(pcoa$individual)
 occurrence = table(pcoa$individual)
 print(occurrence)
 ```
-There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short time periods.
+There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
 ```
 enough_timepoints = occurrence >= 10
 pcoa$gets_a_color = enough_timepoints[pcoa$individual]
@@ -133,30 +135,30 @@ pcoa$longitudinal_color[pcoa$gets_a_color] = pcoa$individual[pcoa$gets_a_color]
 
 Use the new longitudinal_color column to color points. 
 ```
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_color)) + 
-        geom_point(aes(shape=diagnosis),size=3) 
+p = ggplot(pcoa, aes(x = PC1, y = PC2, color = longitudinal_color)) + 
+        geom_point(aes(shape = diagnosis), size = 3) 
 
-my_col_individual= c("H4008"="firebrick",
-                     "H4009"="cadetblue",
-                     "C3013"="darkslategray",
-                     "C3017"="sandybrown",
-                     "C3011"="coral3",
-                     "P6009"="cornflowerblue",
-                     "Short"="grey80")
+my_col_individual= c("H4008" = "firebrick",
+                     "H4009" = "cadetblue",
+                     "C3013" = "darkslategray",
+                     "C3017" = "sandybrown",
+                     "C3011" = "coral3",
+                     "P6009" = "cornflowerblue",
+                     "Short" = "grey80")
 
-p = p + scale_color_manual(values=my_col_individual)
+p = p + scale_color_manual(values = my_col_individual) 
+# ^ Look at p after this step
 
-#legend
-p = p + guides(col=guide_legend(ncol=3,title="Subject"),shape=guide_legend(title="Diagnosis"))
+p = p + labs(color = "Subject", 
+             shape = "Diagnosis",
+             title = "PCoA with Bray-Curtis at species level") + 
+        theme_bw() + 
+        theme(plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
 
-#title/misc
-p = p + ggtitle("PCoA with Bray-Curtis at species level") + theme(axis.title.x=element_blank(),axis.title.y=element_blank(),plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
-
-#saving the plot
-p = p + geom_hline(yintercept=0,linetype="dashed", color="grey") + geom_vline(xintercept=0,linetype="dashed", color="grey")
-pdf(file="Biplot_part1.pdf", colormodel="rgb", width=10, height=7)
-p
-dev.off()
+ggsave(plot = p,
+       filename = "Biplot_part1.pdf",
+       width = 10,
+       height = 7)
 ```
 
 **-> Adding time course information for some subjects**
