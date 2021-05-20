@@ -254,7 +254,7 @@ GraPhlAn and its dependencies are already preinstalled.
 
 First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
-file for the steps that follow. :
+file for the steps that follow, which should be run from within the output folder. :
 
     $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
 
@@ -281,7 +281,7 @@ StrainPhlAn output files, ggtree and distmat.
 
 **Step 2:** Generate dendrogram
 
-Run the following script, to generate two dendrograms, providing the
+Run the following script from within the output folder, to generate two dendrograms, providing the
 output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
