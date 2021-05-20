@@ -30,7 +30,11 @@ setwd("R_Metagenomic_Viz")
 This is the species abundance data (from MetaPhlAn) for the subjects in the HMP cohort. Metadata and species are listed in rows and subjects in columns.
 
 ```
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_1_metaphlan_merged_MGX_species_relAb.Rdata","Data/MGX_species_relab.Rdata")
+data_url = "https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_1_metaphlan_merged_MGX_species_relAb.Rdata"
+
+download.file(data_url,
+              "Data/MGX_species_relab.Rdata")
+
 load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 ```
 
@@ -40,7 +44,8 @@ load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 metadata=data.frame(t(data[1:7,]))
 metadata$GID = factor(rownames(metadata),levels=unique(rownames(metadata)))
 metadata$Age = as.numeric(metadata$Age)
-metadata[1:4,] #check the output
+
+metadata[1:4,]
 ```
 
 - Inspect the data
