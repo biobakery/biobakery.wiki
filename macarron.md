@@ -1,6 +1,6 @@
 <h1>MACARRoN Tutorial</h1>
 
-**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks for p**R**ediction of **N**ovel bioactives) is a tool for the systematic analysis and prioritization of potentially bioactive small molecules from microbiome-associated metabolomes. It leverages guilt-by-association i.e. covariance with an annotated metabolite to transfer biological or functional annotations to several thousand unknown metabolic features in untargeted metabolomics datasets. Additionally, for each feature, indicators of bioactivity such as ecological relevance (abundance relative to a covarying annotated metabolite) and association with a phenotype or environmental condition (effect size and q-value of differential abundance) are also quantitatively evaluated. To prioritize metabolites, MACARRoN integrates scores from the aforementioned indicators of bioactivity into a meta-rank and based on it, prioritizes metabolic features as potential bioactives. 
+**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks for p**R**ediction of **N**ovel bioactives) is a method for the systematic analysis and prioritization of potentially bioactive small molecules from microbiome-associated metabolomes. It leverages guilt-by-association (covariance with an annotated metabolite) to transfer biological or functional annotations to several thousand unknown metabolic features in untargeted metabolomics datasets. Additionally, for each feature, indicators of bioactivity such as ecological relevance (abundance relative to a covarying annotated metabolite) and association with a phenotype or environmental condition (effect size and q-value of differential abundance) are also quantitatively evaluated. MACARRoN integrates scores from the aforementioned indicators of bioactivity into a meta-rank and based on the meta-rank, prioritizes metabolic features as potential bioactives. 
 
 * **For more information about the method and its associated publication, visit the [summary page](https://huttenhower.sph.harvard.edu/macarron/) and read the [MACARRoN User Manual](https://github.com/biobakery/MACARRoN).** 
 
@@ -35,7 +35,7 @@
 
 <h2>1. Overview</h2>
 
-<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="987" width="850">
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="871" width="750">
 
 -----
 
@@ -70,8 +70,8 @@ MACARRoN needs four input comma-delimited i.e. CSV files: (1) metabolic features
 1. **Metabolic features abundances file**
     * Metabolic features must be in rows and samples in columns. 
     * First column identifies features; can be indices. MACARRoN will assign feature names "F1" to "Fn" where n is the total number of features in the abundance and annotation files.
-    * Missing data i.e. NA cells, are allowed.
-2. **Metabolic features annotations and 3. Chemical taxonomy files**
+    * Missing data, (NA cells), are allowed.
+2. **Metabolic features annotations** and 3. **Chemical taxonomy files**
     * Metabolic features must be in rows and annotations in columns.
     * First column identifies features; can be indices.
     * If you do not have the chemical taxonomy file, the second column of the annotation file must contain either a PubChem Compound ID (e.g. for glucose the PubChem CID is 5793) or a Human Metabolome Database Accession ID (e.g. HMDB ID for glucose is HMDB0003345) for the identified metabolites in your study. These are necessary to generate a chemical taxonomy file specifically for your study using a MACARRoN utility script described later under Advanced Topics.
@@ -83,11 +83,24 @@ MACARRoN needs four input comma-delimited i.e. CSV files: (1) metabolic features
     * Sample names must match or overlap between sample metadata file and the feature abundance table. Samples that are not included in both files will be removed from the analysis. 
     * The second column must contain a categorical metadata variable which identifies the conditions or phenotypes of the samples. 
 
-In this tutorial, we will be using a subset of the [PRISM](https://pubmed.ncbi.nlm.nih.gov/30531976/) stool metabolomes of Crohn's disease (inflammatory bowel disorder; IBD) patients and healthy controls to identify bioactive metabolites associated with IBD. The demo input files  can be found in the `inst/extdata` folder of the MACARRoN source. If you are running this tutorial as part of a workshop, the input files are already loaded into VM at `~/Tutorials/macarron/input/`. You can view the input CSV files with Excel or Libre Office Calc (in VM). Let's take a closer look at each of these files.
+***
+
+In this tutorial, we will be using a subset of the [PRISM](https://pubmed.ncbi.nlm.nih.gov/30531976/) stool metabolomes of Crohn's disease (inflammatory bowel disorder; IBD) patients and healthy controls to identify bioactive metabolites associated with IBD. The demo input files  can be found in the `inst/extdata` folder of the MACARRoN source. The files can also be downloaded from the links given below:
+
+- Metabolic feature abundance file: [demo_abundances.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_abundances.csv)
+- Metabolic feature annotation file: [demo_annotations.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_annotations.csv)
+- Sample metadata file: [demo_metadata.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_metadata.csv)
+- Chemical taxonomy file: [demo_taxonomy.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_taxonomy.csv)
+
+If you are running this tutorial as part of a workshop, the input files are already loaded into VM at `~/Tutorials/macarron/input/`. You can view the input CSV files with Excel or Libre Office Calc (in VM). Let's take a closer look at each of these files. First, to enter the correct folder and then to view all input files, enter:
+```
+cd ~/Tutorials/macarron/
+ls input
+```
 
 1. The metabolic features abundance file contains the median-normalized mass-spectrometric abundance values for 900 metabolic features in 102 IBD (case) and healthy (control) gut metabolomes (i.e. samples). Sample names are used as column headers and the first column identifies each of the 900 features. To view this file from the terminal, enter
 ```
-$ column -t -s "," input/demo_abundances.csv | less -S
+column -t -s "," input/demo_abundances.csv | less -S
 ```
 Output:
 ```
@@ -103,9 +116,9 @@ Output:
 ```
 Note: Use arrow keys to navigate and `q` to quit
 
-2. The metabolic feature annotation file has the same number of rows  and column 1 as the abundance file. For a small subset of the features which have been identified through mass-matching against the HMDB, the HMDB ID and metabolite name are available. The LC-MS chromatographic column (Method) used to process the sample, retention time (RT) and mass-to-charge ratio (mz) are available for all features.
+2. The metabolic feature annotation file has the same number of rows  and column 1 as the abundance file. For a small subset of the features which have been identified through m/z comparisons with a library of chemical standards, the HMDB ID and metabolite name are available. The LC-MS chromatographic column (Method) used to separate the sample, retention time (RT) and mass-to-charge ratio (mz) are available for all features.
 ```
-$ column -t -s "," input/demo_annotations.csv | less -S
+column -t -s "," input/demo_annotations.csv | less -S
 ```
 Output:
 ```
@@ -119,9 +132,20 @@ Output:
 "7"        ""             ""                           "C8-pos"     9.98   651.5886
 "8"        ""             ""                           "HILIC-pos"  1.77   225.1479
 ```
+Let us see how many metabolic features have been found via the different LC-MS chromatographic columns
+```
+cut -d"," -f4 input/demo_annotations.csv | grep -v "Method" | sort | uniq -c
+```
+which yields:
+```
+ 215 "C18-neg"
+ 253 "C8-pos"
+ 184 "HILIC-neg"
+ 248 "HILIC-pos"
+```
 3. The chemical taxonomy file contains the sub class and the class for each of the unique HMDB IDs in the annotation file. 
 ```
-$ column -t -s "," input/demo_taxonomy.csv | less -S
+column -t -s "," input/demo_taxonomy.csv | less -S
 ```
 Output:
 ```
@@ -136,7 +160,7 @@ Output:
 ```
 4. The sample metadata file contains categorical metadata describing the diagnosis (i.e. phenotype) of the stool metabolome donor i.e. either "Control" (for healthy) or "IBD" (for Crohn's disease) in the second column per formatting requirements. Other relevant metadata such as age and whether they were on antibiotics or not are also provided.
 ```
-$ column -t -s "," input/demo_metadata.csv | less -S
+column -t -s "," input/demo_metadata.csv | less -S
 ```
 Output:
 ```
@@ -149,11 +173,27 @@ Output:
 "P7238"   "IBD"        67     "Yes"
 "P7406"   "IBD"        59     "No"
 ```
+Let us see how many IBD patients and heathy controls we have in this study. 
+```
+cut -d"," -f2 input/demo_metadata.csv | grep -v "diagnosis" | sort | uniq -c 
+```
+which yields:
+```
+  34 "Control"
+  68 "IBD"
+```
+
+***
+* Which is the largest metabolic feature? Which is the smallest?
+* How many of the metabolic features have been annotated?
+* What is the most common class of metabolites? 
+* How many sample donors were taking antibiotics? What's unique about them?
+*** 
 
 ### 3.2 Running MACARRoN ###
-We will now apply MACARRoN to the aforementioned PRISM metabolomes to prioritize IBD-associated bioactive metabolites using the demo input files. The order  in which the inputs have to be provided and additional options can be seen with: 
+We will now apply MACARRoN to the aforementioned PRISM metabolomes to prioritize IBD-associated bioactive metabolites using the demo input files. The order in which the inputs have to be provided and additional options can be seen with: 
 ```
-$ MACARRoN.R --help
+MACARRoN.R --help
 ```
 Output:
 ```
@@ -163,12 +203,14 @@ Usage: MACARRoN.R [Inputs]
  <sample_metadata.csv>
  <chemical_taxonomy.csv> 
 ```
-
 In the command prompt, enter:
 ```
-$ MACARRoN.R input/demo_abundances.csv input/demo_annotations.csv input/demo_metadata.csv input/demo_taxonomy.csv
+MACARRoN.R input/demo_abundances.csv \
+input/demo_annotations.csv \
+input/demo_metadata.csv \
+input/demo_taxonomy.csv
 ```
-When MACARRoN is running successfully, you will see
+- When MACARRoN is running successfully, you will see
 ```
 INFO::Creating output folder
 INFO::Writing function arguments to log file
@@ -177,6 +219,12 @@ INFO::Total number of metabolic features: 900
 INFO::Summarized Experiment created
 INFO::Metabolic features that passed prevalence threshold: 869
 ```
+- When running via the command line, MACARRoN is a systematic single function workflow which performs the following steps serially:
+   - Filtering: Selects features that are prevalent in at least one of the phenotypes or conditions of interest.
+   - Guilt-by-association: Assigns features to modules (clusters) based on pairwise correlation in abundances across samples.
+   - Evaluation of bioactivity: Evaluates quantitative indicators of bioactivity which include abundance relative to co-clustered standard metabolite, and effect-size and q-value of differential abundance.
+   - Prioritization: Integrates ranks from the aforementioned indicators of bioactivity into a meta-rank and prioritizes features as potential bioactive metabolites based on the meta-rank. 
+
 **Notes:**
 * Use `ls` to check if the input files are in the same folder as the `MACARRoN.R` executable. If not, make sure that the exact path to the input files is correctly specified.
 * By default, MACARRoN will create a folder called `MACARRoN_output` in which all files generated by MACARRoN will be stored. The name of the output folder can be changed with the `--output` option.
@@ -187,9 +235,9 @@ INFO::Metabolic features that passed prevalence threshold: 869
 If you are running this tutorial on the VM, pre-run output is stored in `~/Tutorials/macarron/demo_output/`. 
 #### 3.3.1 Prioritized bioactives
 Two main output files are provided to the user.
-1. **`prioritized_bioactives_IBD.csv`**: This file contains the complete list of potential bioactive metabolites associated with IBD listed according to rank i.e. priority. This file will be created for each "case" condition in the metadata and will be named as `prioritized_bioactives_xxx.csv` where xxx specifies the name of the case condition. 
- ```
-$ column -t -s "," demo_output/prioritized_bioactives_IBD.csv | less -S
+1. **`prioritized_bioactives_IBD.csv`**: This file contains the complete list of potential bioactive metabolites associated with IBD ordered  by rank i.e. priority. This file will be created for each "case" condition in the metadata and will be named as `prioritized_bioactives_xxx.csv` where xxx specifies the name of the case condition. 
+```
+column -t -s "," demo_output/prioritized_bioactives_IBD.csv | less -S
 ```
 Output:
 ```
@@ -211,10 +259,28 @@ Output:
 "F875"               "HMDB0000908"  "5alpha-Cholestanol"         15      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "HILIC-pos"  1.69   371.3656
 "F394"               ""             ""                           16      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    404.3889
 ```                
-This file contains:
+Let us see what information this file has about the prioritized bioactive metabolites:
+```
+head -1 MACARRoN_output/prioritized_bioactives_IBD.csv | tr ',' '\n'
+```
+which yields:
+```
+"metabolic_feature"
+"HMDB_ID"
+"Metabolite"
+"rank"
+"perturbation"
+"module"
+"module_anchor_metabolite"
+"module_composition"
+"Method"
+"RT"
+"mz"
+```
+
    * `metabolic_feature`: identifier (F#) assigned by MACARRoN and feature annotations (column 2 and column 3 of metabolic feature annotation input file).
-   * `rank`: indicates priority and potential bioactivity of the metabolite.
-   * `perturbation`: epidemiological significance of the metabolite i.e. depleted or enriched in the "case" phenotype or condition.
+   * `rank`: indicates priority (potential bioactivity) of the metabolite.
+   * `perturbation`: epidemiological significance of the metabolite - depleted or enriched in the "case" phenotype or condition.
    * `module`: ID of the module i.e. cluster to which the feature was assigned. A module ID: '0' indicates that the feature is a singleton i.e. not assigned to any module.
    * `module_anchor_metabolite`: the metabolite (an annotated compound wherever available) with the highest abundance among all metabolic features in the `module`, or in other words, the most ecologically relevant metabolite in the module e.g. the anchor metabolite in module 7 is 5-alpha-Cholestanol.
    * `module_composition`: chemical sub-classes of the annotated compounds in the module e.g. module 13 is likely to contain metabolites that are bile acids or their derivatives.
@@ -226,9 +292,13 @@ This file contains:
 
 **Interpretation of results**
 
-Typically, based on the size of the dataset i.e. total number of features, it is recommended to consider a small percentage (5-10%) of top-ranked metabolites as candidates for further characterization. The functional or biological significance of a prioritized metabolite can be predicted using the columns in the file e.g. F829 is significantly depleted in IBD patients as compared to healthy individuals and co-clusters with 5-alpha-Cholestanol which means their abundances are correlated. The annotated compounds in module 6 are cholestane steroids indicating the F829 could be a cholestane steroid (or derivative) or a chemically-different metabolite which occurs in the same biochemical pathway as cholestane steroids or synthesized by the same enzyme or microbe as 5-alpha-Cholestanol.
+Typically, based on the size of the dataset i.e. total number of features, it is recommended to consider a small percentage (5-10%) of top-ranked metabolites as candidates for further characterization. The functional or biological significance of a prioritized metabolite can be predicted using the columns in the file e.g. F829 is significantly depleted in IBD patients as compared to healthy individuals and co-clusters with 5-alpha-Cholestanol which means their abundances are correlated. 
 
+* The annotated compounds in module 6 are cholestane steroids. What does that say about F829? 
+* How will you find out if F829 is biochemically related to 5-alpha-Cholestanol?
+* Which columns in this file can be used to say that the metabolic features in a module could be chemically similar?
 ---------------------------------------------------------------------------
+
 
 #### 3.3.2 Intermediate and accessory files
 MACARRoN provides the use intermediate files to help understand the results better. Enter `ls MACARRoN_output` to view all files in the output folder. These include:
@@ -258,6 +328,11 @@ In the absence of a user-provided MMS, MACARRoN picks the first MMS at which
 
 However, the user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in MACARRoN. Note: You will be able to follow the module assignments of the metabolic features which passed the prevalence threshold in the terminal output as well as in the log file.
 
+***
+* Why must we care about functional heterogeneity of the modules?
+* Why is "number of singletons" a measure of success for module evaluation?
+***
+
 2. **`Maaslin2_results`**: A folder containing the MaAsLin2 differential abundance analysis results which include
 * `all_results.tsv`: coef, std.err, p-value and q-value of all metabolic features estimated from the linear model
 * `significant_results.tsv`: subset of `all_results.tsv` containing only the significant features
@@ -267,7 +342,7 @@ However, the user can inspect this file to provide an MMS of their choice using 
 
 3. **`metabolites_IBD_properties.csv`**: file containing the abundance relative to most abundant metabolite in the same module (relative abundance), differential abundance q-value and effect size for each metabolic feature which are used to calculate its final rank. Features are according to rank.
 ```
-$ column -t -s "," MACARRoN_output/metabolites_IBD_properties.csv | less -S
+column -t -s "," MACARRoN_output/metabolites_IBD_properties.csv | less -S
 ```
 Output:
 ```
@@ -286,15 +361,12 @@ Output:
 
 4. **`summarized_input.csv`**: accessory input; for **`macaHeatMap.R`**- the MACARRoN utility for visualizing top-ranked bioactives described below.
 
----------------------------------------------------------------------------
-*  Why is "number of singletons" a measure of success for module evaluation?
-*  How big are these modules and how can we rationalize the observed sizes?
----------------------------------------------------------------------------
+
 
 ## 4. Visualizing bioactives
 The MACARRoN utility `macaHeatMap.R` can be used to generate a heatmap of abundances of prioritized features. Annotations such as perturbation status, module ID and rank are added. To see options, enter:
 ```
-$ macaHeatMap.R --help
+macaHeatMap.R --help
 ```
 Output:
 ```
@@ -309,19 +381,24 @@ Options:
 	-a FEATURE_ANNOTATION, --feature_annotation=FEATURE_ANNOTATION
 		Annotation to be added to features [Default: NULL]
 ```
-Let us run this for the set of "characterizable bioactives" prioritized for IBD. We will add an extra annotation which is the name of the metabolite present in a column titled "Metabolite" in the `characterizable_bioactives_IBD.csv`. The output will be stored in `prioritized_features_heatmap.pdf` in the current directory. **Before** you run this command check which directory you are currently in by running `pwd`. If you doing this tutorial as part of a workshop, you should be in the directory `~/Tutorials/macarron/`. If you are doing this on your local computer you should run this command from the directory you ran the main MACARRoN command from. 
+Let us run this for the set of "characterizable bioactives" prioritized for IBD. We will add an extra annotation which is the name of the metabolite present in a column titled "Metabolite" in the `characterizable_bioactives_IBD.csv`. The output will be stored in `prioritized_features_heatmap.pdf` in the current directory. **Before** you run this command check which directory you are currently in by running `pwd`. If you doing this tutorial as part of a workshop, you should be in the directory `~/Tutorials/macarron/`. If you are doing this on your local computer you should run this command from the directory you ran the `MACARRoN.R` command from. 
 ```
-$ macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizable_bioactives_IBD.csv -a "Metabolite"
+macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizable_bioactives_IBD.csv -a "Metabolite"
 ```
 Output:
 
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_prioritized_features_heatmap.png" height="800" width="800">
 
+***
+* How will you display the mass of each metabolite feature in this heatmap?
+* Most top-ranked bioactive metabolites are depleted in IBD. What does that say about the IBD microbiome?
+***
+
 ## 5. Advanced topics
 ### 5.1 Generating the taxonomy input file
 MACARRoN uses chemical taxonomy of annotated metabolites to estimate the functional heterogeneity of modules. As described above, the chemical taxonomy input file must contain the sub-class (wherever available) and the class of a metabolite for which a public database identifier such as PubChem CID or HMDB ID is present in the second column of the annotation input file. If you have either the HMDB ID or the PubChem CID in the annotation input file, you can use `decorateID.R`, a utility script to generate the taxonomy input file. `decorateID.R` requires only the annotation input file as a positional argument. To generate the taxonomy input file, enter
 ```
-$ decorateID.R input/demo_annotations.csv
+decorateID.R input/demo_annotations.csv
 ```
 
 Use `ls -ltr` to see the newly created taxonomy file- `HMDB_ID_taxonomy.csv` in your current directory. The header of the second column of the annotation input file i.e. `demo_annotations.csv` which in this case is `HMDB_ID` will be used to name the output taxonomy file. 
@@ -336,7 +413,7 @@ The `--min_prevalence` option allows users to choose a prevalence threshold suit
 ### 5.3 Differential abundance analysis
 MACARRoN uses differential abundance in a phenotype or condition to quantify the ecological relevance of a metabolic feature. q-value of differential abundance is calculated using [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) whereas effect-size is calculated as the difference in the means of log2 transformed abundances in case and control conditions. The default options that can be changed per user requirements are described below.
 * **Metadata variable**: By default, MACARRoN will use the second column of the metadata input file to identify the conditions in the dataset e.g. in this demo (where the goal was to find IBD-associated bioactives), the second column i.e. "diagnosis" with the conditions were "IBD" and "Control" is used. As described above, if you wish to use another column that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it. 
-* **Reference condition** (MaAsLin2 parameter): It is important to let MACARRoN know the reference or control condition in the metadata variable. In this demo, the reference was "Control" and case was "IBD". By default, MACARRoN will set the first category alphabetically as the reference, which happens to be "Control" in this case. To specify the reference category which is not alphabetically first in your dataset, use the `--reference` option followed by its name e.g `--reference "Control"`. Or, add an "A_" before your reference category so that it will picked automatically!
+* **Reference condition**: It is important to let MACARRoN know the reference or control condition in the metadata variable. In this demo, the control condition was "Control" and case was "IBD". By default, MACARRoN will set the first category alphabetically as the reference, which happens to be "Control" in this case. To specify the reference category which is not alphabetically first in your dataset, use the `--control_condition` option e.g. `--control_condition "Control"`. If you need to specify additional references across metadata, use the MaAsLin2 parameter, `--reference`. See the [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) tutorial for details. Or, add an "A_" before your reference category so that it will picked automatically!
 * **Fixed effects** (MaAsLin2 parameter): MACARRoN runs a multi-variable regression model to test whether a metabolic feature is significantly perturbed in the case condition. By default, MACARRoN will use all columns in the metadata input file as regressors. You can see in the `maaslin2.log` file in the output folder (under Maaslin2 results) that the equation for the model for this demo was `expr ~ diagnosis + age + antibiotics`. This can be changed with the `--fixed_effects` option e.g. `--fixed_effects "diagnosis,age"`.
 * Additional MaAsLin2 options and notes:
     * Random effects can be set with `--random_effects`.
