@@ -12,12 +12,14 @@ Table of contents
 - Start from a clean environment, set your working directory and load the data.
 
 ```
-rm(list=ls()) #clean-up
-getwd() #Check where you are
+library(vegan)
+library(ggplot2)
+library(grid)
+
 setwd("~/Desktop")
-dir.create("R_Metagenomic_Viz") # Create a new directory
-dir.create("R_Metagenomic_Viz/Data") # Create a new directory
-setwd("R_Metagenomic_Viz") # Change the current working directory 
+dir.create("R_Metagenomic_Viz")
+dir.create("R_Metagenomic_Viz/Data") 
+setwd("R_Metagenomic_Viz") 
 
 ```
 ------------
@@ -29,17 +31,8 @@ This is the species abundance data (from MetaPhlAn) for the subjects in the HMP 
 
 ```
 download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_1_metaphlan_merged_MGX_species_relAb.Rdata","Data/MGX_species_relab.Rdata")
-load(file="Data/MGX_species_relab.Rdata")
-library(vegan)
-library(ggplot2)
-library(grid)
+load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 ```
-
-- Inspect the data
-  * How many subjects are included in this dataset?
-  * How many of them are CD, UC and non-IBD?
-  * How old are the subjects on average?
-  * Which cohorts do they come from?
 
 - **Prepare the data**
 1. Extract the metadata
@@ -48,10 +41,17 @@ metadata=data.frame(t(data[1:7,]))
 metadata$GID = factor(rownames(metadata),levels=unique(rownames(metadata)))
 metadata[1:4,] #check the output
 ```
+
+- Inspect the data
+  * How many subjects are included in this dataset?
+  * How many of them are CD, UC and non-IBD?
+  * How old are the subjects on average?
+  * Which cohorts do they come from?
+
 2. Extract species abundance data
 ```
 species=t(data[8:nrow(data),])
-species=apply(species,c(1,2),function(x) as.numeric(as.character(x)))
+species=apply(species,c(1,2),function(x) as.numeric(x))
 species[1:4,1:4] # check the output
 ``` 
 - **Ordination: PCoA with Bray-Curtis distance**
@@ -67,13 +67,13 @@ pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
 ```
 - **Plotting the samples**
 ```
-p = ggplot(pcoa, aes(x=PC1, y=PC2)) + geom_point(size=3) + theme_bw()
+p = ggplot(pcoa, aes(x=PC1, y=PC2)) + geom_point(size=3)
 p
 ```
 Not very informative, so ..
 
 
-- **Adding information to the plot**
+- **Adding metadata to the plot**
 
 ```
 pcoa$individual = metadata$Participant_ID
@@ -88,7 +88,7 @@ head(pcoa) # check the data.frame
 
 Which metadata would be the most interesting to plot?
 ```
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) + theme_bw()
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) 
 p
 ```
 **-> Use your own color scheme**
@@ -97,7 +97,7 @@ p
 my_col_diagnosis = c('non-IBD'='darkseagreen3','CD'='orangered2','UC'='orange2')
 
 #plot
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) + theme_bw()
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3)
 
 #add custom colors
 p = p + scale_colour_manual(values=my_col_diagnosis) 
@@ -155,7 +155,7 @@ pcoa$longitudinal_colour = longitudinal_colour
 pcoa$longitudinal_colour = factor(pcoa$longitudinal_colour)
 
 #plotting
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) + theme_bw()
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) 
 
 #custom colors
 my_col_individual= c("H4008"="firebrick","H4009"="cadetblue","C3013"="darkslategray","C3017"="sandybrown","C3011"="coral3","P6009"="cornflowerblue","Short"="grey80")
@@ -213,7 +213,7 @@ data.wa.sub = data.wa[which(abs(data.wa$X1)>0.2 | abs(data.wa$X2)>0.2),]
 Plotting
 ```
 #We will use the plot we created previously but without the time course info
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) + theme_bw()
+p = ggplot(pcoa, aes(x=PC1, y=PC2, color=longitudinal_colour)) + geom_point(aes(shape=diagnosis),size=3) 
 my_col_individual= c("H4008"="firebrick","H4009"="cadetblue","C3013"="darkslategray","C3017"="sandybrown","C3011"="coral3","P6009"="cornflowerblue","Short"="grey80")
 p = p + scale_color_manual(values=my_col_individual)
 p = p + guides(col=guide_legend(ncol=3,title="Subject"),shape=guide_legend(title="Diagnosis"))
