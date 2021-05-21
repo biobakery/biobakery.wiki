@@ -50,7 +50,7 @@ phylophlan_draw_metagenomic  \
 ```
 phylophlan   \
 -i tutorial_ethiopia/ecoli/               \
--d tutorial_ethiopia/s__Escherichia_coli  \
+-d tutorial_ethiopia/phylophlan_databases/s__Escherichia_coli  \
 --diversity low         \
 --fast                  \
 --force_nucleotides     \
@@ -69,7 +69,7 @@ phylophlan   \
 ```
 phylophlan     \
 -i tutorial_ethiopia/chlamydiae/            \
--d tutorial_ethiopia/phylophlan_chlamydiae  \
+-d tutorial_ethiopia/phylophlan_databases/phylophlan_chlamydiae  \
 --diversity high          \
 --fast                    \
 --force_nucleotides       \
