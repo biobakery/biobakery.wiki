@@ -56,7 +56,7 @@ Start R session:
 R
 ```
 
-<img src="{{ "/assets/img/labs/lab_7_1_R_start.png" | prepend: site.baseurl }}" alt="Terminal"/>
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/Launch_RinCL.png">
 
 
 End R session:
@@ -65,7 +65,7 @@ End R session:
 q()
 ```
 
-<img src="{{ "/assets/img/labs/lab_7_1_R_start.png" | prepend: site.baseurl }}" alt="Terminal"/>
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/quit_RinCL.png">
 
 
 ### 1.1 R Basics
