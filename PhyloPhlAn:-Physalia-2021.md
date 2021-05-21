@@ -31,7 +31,7 @@ phylophlan_metagenomic  \
 
 ## Have a look at the output file
 ```
-less -S tutorial_ethiopia/ethiopian_mags.tsv
+less -S tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv
 ```
 
 ## Draw the SGBs presence/absence heatmaps
