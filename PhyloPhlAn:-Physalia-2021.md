@@ -37,7 +37,7 @@ less -S tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv
 ## Draw the SGBs presence/absence heatmaps
 ```
 phylophlan_draw_metagenomic  \
--i tutorial_ethiopia/ethiopian_mags.tsv                       \
+-i tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv                       \
 --map tutorial_ethiopia/tutorial_ethiopia__mag2meta.tsv       \
 -f png                                      \
 --verbose 2>&1 | tee phylophlan_draw_metagenomic.log
