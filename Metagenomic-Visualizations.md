@@ -41,8 +41,9 @@ load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 - **Prepare the data**
 1. Extract the metadata
 ```
-metadata=data.frame(t(data[1:7,]))
-metadata$GID = factor(rownames(metadata),levels=unique(rownames(metadata)))
+metadata = data.frame(t(data[1:7,]))
+metadata$GID = factor(rownames(metadata), 
+                      levels=unique(rownames(metadata)))
 metadata$Age = as.numeric(metadata$Age)
 
 metadata[1:4,]
@@ -56,15 +57,16 @@ metadata[1:4,]
 
 2. Format species abundance data
 ```
-species=t(data[8:nrow(data),])
-species=apply(species,c(1,2),function(x) as.numeric(x))
-species[1:4,1:4] # check the output
+species = t(data[8:nrow(data),])
+species = apply(species,c(1,2),
+                function(x) as.numeric(x))
+species[1:4,1:4]
 ``` 
 
 3. Ordination: PCoA with Bray-Curtis distance
 ```
-data.bray=vegdist(species) #Bray-Curtis distance
-data.b.pcoa=cmdscale(data.bray,k=(nrow(species)-1),eig=TRUE) #ordination
+data.bray = vegdist(species)
+data.b.pcoa = cmdscale(data.bray, k = (nrow(species)-1), eig = TRUE)
 
 str(data.b.pcoa)
 ```
@@ -75,7 +77,8 @@ pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
 
 4. Plotting the samples
 ```
-p = ggplot(pcoa, aes(x=PC1, y=PC2)) + geom_point(size=3)
+p = ggplot(pcoa, aes(x = PC1, y = PC2)) + 
+        geom_point(size = 3)
 p
 ```
 
@@ -84,9 +87,10 @@ p
 ```
 pcoa$individual = metadata$Participant_ID
 pcoa$diagnosis = metadata$Diagnosis
-pcoa$diagnosis = factor(pcoa$diagnosis, levels= c("CD", "UC", "non-IBD"))
+pcoa$diagnosis = factor(pcoa$diagnosis, 
+                        levels = c("CD", "UC", "non-IBD"))
 pcoa$cohort = metadata$Cohort
-pcoa$time_point = gsub("C","",metadata$Time_point)
+pcoa$time_point = gsub("C", "", metadata$Time_point)
 pcoa$age = metadata$Age
 
 head(pcoa) 
@@ -96,7 +100,8 @@ head(pcoa)
 
 Which metadata would be the most interesting to plot? Let's try mapping the color of each point to the diagnosis value.
 ```
-p = ggplot(pcoa, aes(x=PC1, y=PC2, color=diagnosis)) + geom_point(size=3) 
+p = ggplot(pcoa, aes(x = PC1, y = PC2, color = diagnosis)) + 
+        geom_point(size = 3) 
 p
 ```
 
@@ -104,7 +109,8 @@ p
 
 Here we try mapping age (a _continuous_ variable) onto the color of each point. 
 ```
-p2 = ggplot(pcoa, aes(x=PC1, y=PC2, color=age)) + geom_point(size=3)
+p2 = ggplot(pcoa, aes(x = PC1, y = PC2, color = age)) +
+         geom_point(size = 3)
 p2
 ```
 
@@ -117,7 +123,8 @@ Here we add a few tweaks to our first plot. Make sure to print the plot `p` afte
 ```
 p = p + theme_light()
 p = p + scale_color_brewer(palette = "Set1")
-p = p + labs(color = "Diagnosis", title = "Principal coordinates by diagnosis")
+p = p + labs(color = "Diagnosis", 
+             title = "Principal coordinates by diagnosis")
 ```
 
 ----
@@ -133,7 +140,7 @@ length(unique(pcoa$individual))
 occurrence = table(pcoa$individual)
 print(occurrence)
 ```
-There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points. For this we will create a new color variable and add it to the data.frame. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
+There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points, and bin everything else into a separate category. To do this we will create a new color variable and add it to the data.frame. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
 
 ```
 enough_timepoints = occurrence >= 10
@@ -162,7 +169,7 @@ p = p + labs(color = "Subject",
              shape = "Diagnosis",
              title = "PCoA with Bray-Curtis at species level") + 
         theme_bw() + 
-        theme(plot.title = element_text(size = 15, hjust=0.5, face = "bold"))
+        theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
 
 ggsave(plot = p,
        filename = "Biplot_part1.pdf",
@@ -199,7 +206,7 @@ ggsave(plot = p,
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
 ?wascores
-data.wa=data.frame(wascores(data.b.pcoa$points[,1:2],species))
+data.wa = data.frame(wascores(data.b.pcoa$points[,1:2],species))
 head(data.wa)
 ```
 
@@ -256,14 +263,14 @@ species_list = c("s__Collinsella_intestinalis",
   
 data.wa.sub = data.wa[species_list,]
 
-rownames(data.wa.sub) = gsub("_"," ",gsub("s__","", species_list))
+rownames(data.wa.sub) = gsub("_", " ", gsub("s__", "", species_list))
 
 p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() +
            geom_text(data = data.wa.sub,
                      aes(x = X1, y = X2, label = rownames(data.wa.sub)),
-                     color="black", size = 3)
+                     color = "black", size = 3)
 
 ggsave(plot = p_biplot,
        filename = "Biplot_part3.pdf",
@@ -272,47 +279,42 @@ ggsave(plot = p_biplot,
 ```
 
 ------
-## **Scatterplots and alpha diversity**
+## Scatterplots and alpha diversity
 
 We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from the 78 samples that were part of the HMP2 pilot study and compare DNA versus RNA alpha diversity (Gini-Simpson index) of MetaCyc metabolic pathways. We will only consider pathways that were detected in both data types.
 
-- **Set up**
+### Set up
 
 Start from a clean environment, download and load the data
 ```
-rm(list=ls()) #clean-up (again)
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MGX_pwys.Rdata", "Data/MGX_pwys.Rdata")
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MTX_pwys.Rdata", "Data/MTX_pwys.Rdata")
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_ratio_pwys.Rdata", "Data/ratio_pwys.Rdata")
+download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MGX_pwys.Rdata", 
+              "Data/MGX_pwys.Rdata")
+download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MTX_pwys.Rdata", 
+              "Data/MTX_pwys.Rdata")
+download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_ratio_pwys.Rdata", 
+              "Data/ratio_pwys.Rdata")
 
-# MTX_pwys
 load(file="Data/MTX_pwys.Rdata")
-# MGX_pwys
 load(file="Data/MGX_pwys.Rdata")
-# DNA/RNA ratio of pathways
 load(file="Data/ratio_pwys.Rdata")
 ```
 
-- **Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data**
+### Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
 ```
-#Metagenomic
 MGX_pwy_lst_all = unique(gsub("\\|.*", "", MGX_pwys$Pathway)) #just the pathway names
-MGX_pwy_lst = MGX_pwy_lst_all[intersect(grep("UNMAPPED", MGX_pwy_lst_all, invert=T), grep("UNINTEGRATED", MGX_pwy_lst_all, invert=T))] #pathways that are not tagged unmapped or unintegrated
+MGX_pwy_lst = MGX_pwy_lst_all[intersect(grep("UNMAPPED", MGX_pwy_lst_all, invert = TRUE), grep("UNINTEGRATED", MGX_pwy_lst_all, invert = TRUE))] 
 length(MGX_pwy_lst)
 
-#Metatranscriptomic
 MTX_pwy_lst_all = unique(gsub("\\|.*", "", MTX_pwys$Pathway))
 MTX_pwy_lst = MTX_pwy_lst_all[intersect(grep("UNMAPPED", MTX_pwy_lst_all, invert=T), grep("UNINTEGRATED", MTX_pwy_lst_all, invert=T))]
 length(MTX_pwy_lst)
 ```
 
-- **Compute alpha diversity for each pathway in each sample**
+### Compute alpha diversity for each pathway in each sample
 
 We will define a function that we can apply to the metagenomic and metatranscriptomic data
 ```
 filtered_alpha_div <- function(p=1, data_pwys = MGX_pwys, data_pwy_lst = MGX_pwy_lst){
-  #p=1
-  #print(MGX_pwy_lst[p])
 
   ### extract the stratified output for this pathway
   ### take care of special characters in the pathway names
