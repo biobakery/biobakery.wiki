@@ -49,7 +49,7 @@ phylophlan_draw_metagenomic  \
 
 ```
 phylophlan   \
--i ecoli/               \
+-i tutorial_ethiopia/ecoli/               \
 -d tutorial_ethiopia/s__Escherichia_coli  \
 --diversity low         \
 --fast                  \
@@ -68,7 +68,7 @@ phylophlan   \
 
 ```
 phylophlan     \
--i chlamydiae/            \
+-i tutorial_ethiopia/chlamydiae/            \
 -d tutorial_ethiopia/phylophlan_chlamydiae  \
 --diversity high          \
 --fast                    \
