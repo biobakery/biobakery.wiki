@@ -738,7 +738,7 @@ For this section, we'll operate on a table of pathway abundances from \~400 samp
 
 - [hmp\_pathabund.pcl](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl)
 
-Download this file to your working directory and examine it using `less`:
+Download or copy (if in VM: `cp input/hmp_pathabund.pcl .`) this file to your working directory and examine it using `less`:
 
 ```
 less -S hmp_pathabund.pcl
