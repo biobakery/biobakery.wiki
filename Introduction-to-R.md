@@ -77,7 +77,7 @@ by using the `sessionInf()` command. We can also, for example, ask R to do basic
 calculations for us:
 
 ```R
-> 1 + 1
+1 + 1
 [1] 2
 ```
 
@@ -86,7 +86,7 @@ example, the following command calculates the (approximate) area of a circle wit
 a radius of 2:
 
 ```R
-> 3.14 * 2^2
+3.14 * 2^2
 [1] 12.56
 ```
 
@@ -117,7 +117,7 @@ You can create variables in R - individual units with names to store values in.
 These units can then be called on later on, to examine or use their stored values:
 
 ```R
-> r = 2
+r = 2
 ```
 
 In the above command, I created a variable named `r`, and assigned the value `2`
@@ -126,14 +126,14 @@ generate any output messages; the operation here is implicit. However, I can now
 call on `r` to check its stored value:
 
 ```R
-> r
+r
 [1] 2
 ```
 
 I can use stored variables for future operations:
 
 ```R
-> 3.14 * r^2
+3.14 * r^2
 [1] 12.56
 ```
 
@@ -142,7 +142,7 @@ R has some built-in variables that we can directly make use of. For example, the
 `3.14`:
 
 ```R
-> pi
+pi
 [1] 3.141593
 ```
 
@@ -150,9 +150,9 @@ Now, can you make sense of the following operations (notice how I can change the
 value stored in `r` with a new assignment operation):
 
 ```R
-> r = 3
-> area = pi * r^2
-> area
+r = 3
+area = pi * r^2
+area
 [1] 28.27433
 ```
 
@@ -160,8 +160,8 @@ Lastly, R can use and handle other "classes" of values than just numbers. For
 example, character strings:
 
 ```R
-> circle = "cake"
-> circle
+circle = "cake"
+circle
 [1] "cake"
 ```
 
@@ -181,7 +181,7 @@ concept of R functions. The first one, the very basic `c()` function, combines
 values into a vector:
 
 ```R
-> c(1, 2, 3)
+c(1, 2, 3)
 [1] 1 2 3
 ```
 
@@ -193,10 +193,10 @@ measurements of the same population, and now would like to combine their data.
 They can do so with:
 
 ```R
-> samples1 = c(3, 4, 2, 4, 7, 5, 5, 6, 3, 2)
-> samples2 = c(2, 3)
-> samples_all = c(samples1, samples2)
-> samples_all
+samples1 = c(3, 4, 2, 4, 7, 5, 5, 6, 3, 2)
+samples2 = c(2, 3)
+samples_all = c(samples1, samples2)
+samples_all
  [1] 3 4 2 4 7 5 5 6 3 2 2 3
 ```
 
@@ -205,7 +205,7 @@ a [t-test](https://en.wikipedia.org/wiki/Student%27s_t-test) between two vectors
 to see if the difference in their means is statistically significant:
 
 ```R
-> t.test(samples1, samples2)
+t.test(samples1, samples2)
 
 	Welch Two Sample t-test
 
@@ -229,7 +229,7 @@ significantly higher than that of `samples2`? For this, we can invoke the
 we are interested in. 
 
 ```R
-> t.test(x = samples1, y = samples2, alternative = "greater")
+t.test(x = samples1, y = samples2, alternative = "greater")
 
 	Welch Two Sample t-test
 
@@ -253,10 +253,10 @@ The functions we used so far are built-in. Just like variables, we can also
 create our own functions, by invoking the `function` keyword.
 
 ```R
-> area_circle = function(r) {
+area_circle = function(r) {
      return(pi * r^2)
   }
-> area_circle(r = 3)
+area_circle(r = 3)
 [1] 28.27433
 ```
 
@@ -267,11 +267,11 @@ mean of samples collected by two separate researchers.
   * Which one is better?
 
 ```R
-> overall_mean1 = function(samples1, samples2) {
+overall_mean1 = function(samples1, samples2) {
       samples_all = c(samples1, samples2)
       return(mean(samples_all))
   }
-> overall_mean2 = function(samples1, samples2) {
+overall_mean2 = function(samples1, samples2) {
       mean1 = mean(samples1)
       mean2 = mean(samples2)
       return((mean1 + mean2) / 2)
@@ -353,19 +353,24 @@ Output a specific columns of the data.frame.
 baby.names$Name
 ```
 
+Output only the unique values within a column.
+```R
+unique(baby.names$Name)
+```
+
 ### 2.2 Summarize data in a data.frame  
 
 Using the base function `sum()`. Have many babies were called "jill"?
 
 ```R
-sum(baby.names$Name == "jill")
+sum(baby.names$Name == "Jill")
 ```
 
-Extract rows where Name == "jill". This can also be done with the `subset` command in R. 
+Extract rows where Name == "Jill". This can also be done with the `subset` command in R. 
 
 ```R
-baby.names[baby.names$Name == "jill",]
-subset(baby.names, Name == "jill")
+baby.names[baby.names$Name == "Jill",]
+subset(baby.names, Name == "Jill")
 ```
 
 	
@@ -498,8 +503,10 @@ Now that we have made some changes to our data set, we might want to save those 
 
 ```R
 getwd() # Check current working directory. Is this where you want to save your file?
+setwd("/home/hutlab_public/Desktop") # Change the current working directory 
+getwd()
 dir.create("R_Tutorial") # Create a new directory
-setwd("/Users/melanie/R_tutorial") # Change the current working directory 
+setwd("/home/hutlab_public/Desktop/R_tutorial")
 write.csv(baby.names, file="babyNames_v2.csv")
 ```
 
