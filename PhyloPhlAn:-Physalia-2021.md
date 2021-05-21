@@ -3,7 +3,7 @@
 This tutorial will show you how to phylogenetically characterize newly assemble genomes from metagenomes in the context of the SGBs. 
 
 
-**Note:**The commands in this tutorial assume that you are inside the tutorial folder examples/03_metagenomic. All the steps below are reported in `setup.sh` script.
+**Note:**The commands in this tutorial assume that you are inside the tutorial folder `examples/03_metagenomic`. All the steps below are reported in `setup.sh` script.
 
 
 #### To do this we use 50 metagenomes of the Ethiopian cohort:
