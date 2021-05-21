@@ -144,6 +144,15 @@ This tutorial will use demo input files distributed with the HUMAnN installation
 
 ### 2.2 Running HUMAnN: the basics
 
+If you are running this tutorial as part of a short course, all input files have been pre-downloaded into the cloud instances. To run this tutorial from the correct location, enter:
+```
+cd ~/Tutorials/humann3
+```
+Check if all input files are available in the `input` directory with `ls`. We will copy files from this folder to the current working directory over the course of the tutorial. Let us start with the aforementioned 3 demo input files.
+```
+cp input/demo* .
+```
+
 A canonical HUMAnN run uses nucleotide mapping and translated search to provide organism-specific gene and pathway abundance profiles from a single metagenome. By default, gene families are annotated using [UniRef90](http://www.uniprot.org/help/uniref) definitions and pathways using [MetaCyc](http://metacyc.org/) definitions. From the `examples` folder (or the location where you saved `demo.fastq.gz` above) execute the following:
 
 ```
@@ -234,7 +243,7 @@ Reads that map to gene families that lack UniRef90 identifiers are represented a
 To inspect the `demo_genefamilies.tsv` file, use:
 
 ```
-less -S demo_fastq/demo_genefamilies.tsv
+column -t -s $'\t' demo_fastq/demo_genefamilies.tsv | less -S
 ```
 
 Which yields:
@@ -291,7 +300,7 @@ As with gene families, pathway RPKs can be normalized to copies per million or r
 To inspect the `demo_pathabundance.tsv` file, use:
 
 ```
-less -S demo_fastq/demo_pathabundance.tsv
+column -t -s $'\t' demo_fastq/demo_pathabundance.tsv | less -S
 ```
 
 Which yields:
@@ -393,6 +402,7 @@ less -S demo.m8
 Which yields:
 
 ```
+s__Bacteroides_vulgatus_read000635|100  UniRef90_X8JRH1|978     57.9    19      8       0       95      39      189     207     2.0e-01 21.6
 unclassified_read000001|100  UniRef90_W8YTG4|1614  90.6  32  3   0  98   3   382  413  9.0e-15  65.9
 unclassified_read000002|100  UniRef90_U5FT06|1224  90.9  33  3   0  100  2   127  159  2.1e-14  64.7
 unclassified_read000003|100  UniRef90_V5V2L3|2169  90.6  32  3   0  3    98  388  419  4.5e-14  63.5
