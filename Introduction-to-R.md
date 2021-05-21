@@ -305,7 +305,7 @@ Q. What would you use for other file types?
 Read in the file and assign the result to the name `baby.names`.
 
 ```R
-baby.names = read.csv(file="http://tutorials.iq.harvard.edu/R/Rintro/dataSets/babyNames.csv")
+baby.names = read.csv(file="https://www.dropbox.com/s/kr76pha2p82snj4/babyNames.csv?dl=1")
 ```
 
 Look at the first 10 lines:
