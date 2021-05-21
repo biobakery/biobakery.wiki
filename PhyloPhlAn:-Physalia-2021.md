@@ -38,7 +38,7 @@ less -S ethiopian_mags.tsv
 ```
 phylophlan_draw_metagenomic  \
 -i tutorial_ethiopia/ethiopian_mags.tsv                       \
---map tutorial_ethiopia__mag2meta.tsv       \
+--map tutorial_ethiopia/tutorial_ethiopia__mag2meta.tsv       \
 -f png                                      \
 --verbose 2>&1 | tee phylophlan_draw_metagenomic.log
 
@@ -50,11 +50,11 @@ phylophlan_draw_metagenomic  \
 ```
 phylophlan   \
 -i ecoli/               \
--d s__Escherichia_coli  \
+-d tutorial_ethiopia/s__Escherichia_coli  \
 --diversity low         \
 --fast                  \
 --force_nucleotides     \
--f d_aa__i_nt.cfg       \
+-f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg       \
 -t a                    \
 --subsample twentyfive  \
 --trim greedy           \
@@ -69,11 +69,11 @@ phylophlan   \
 ```
 phylophlan     \
 -i chlamydiae/            \
--d phylophlan_chlamydiae  \
+-d tutorial_ethiopia/phylophlan_chlamydiae  \
 --diversity high          \
 --fast                    \
 --force_nucleotides       \
--f d_aa__i_nt.cfg         \
+-f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg         \
 -t a                      \
 --subsample twentyfive    \
 --trim greedy             \
