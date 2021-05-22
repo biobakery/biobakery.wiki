@@ -506,7 +506,7 @@ getwd() # Check current working directory. Is this where you want to save your f
 setwd("/home/hutlab_public/Desktop") # Change the current working directory 
 getwd()
 dir.create("R_Tutorial") # Create a new directory
-setwd("/home/hutlab_public/Desktop/R_tutorial")
+setwd("/home/hutlab_public/Desktop/R_Tutorial")
 write.csv(baby.names, file="babyNames_v2.csv")
 ```
 
@@ -579,14 +579,32 @@ summary(baby.names)
 Compare the length of baby names for boys and girls using a boxplot.
 
 ```R
-boxplot(Name.length~Sex,data=baby.names)
-```
+png("basic_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
 
-Adding colour to the boxplot:
+ggplot(data = baby.names, aes(x = Sex, y = Name.length)) + geom_boxplot()
+
+dev.off()
+```
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/basic_box_introR.png" height="500" width="575">  
+
+
+
+Adding color to the boxplot:
 
 ```R
-boxplot(Name.length~Sex,data=baby.names, col=c("cornflowerblue", "deeppink3"))
+
+png("fill_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
+ggplot(baby.names, aes(x = Sex, y = Name.length, fill = Sex)) + geom_boxplot() + theme_bw() + ylab("Lenght of Name")
+dev.off()
+
+png("color_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
+ggplot(baby.names, aes(x = Sex, y = Name.length, color = Sex)) + geom_boxplot(lwd = 2) + theme_bw() + ylab("Lenght of Name")
+dev.off()
+
 ```
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/fill_box_introR.png" height="500" width="575">
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/color_box_introR.png" height="500" width="575">
 
 Change the layout of the plot:
 * Add a plot title.
@@ -594,17 +612,6 @@ Change the layout of the plot:
 * Change the color of the boxplot. A good place to look up color names are:
     * http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf
     * http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3
-
-
-### Save plot as a pdf 
-
-```R
-pdf(file="boxplot.pdf")
-
-boxplot(Name.length~Sex,data=baby.names, col=c("cornflowerblue", "deeppink3"))
-
-dev.off()
-```
 
 
 ### 5.2 Histograms
@@ -615,12 +622,24 @@ How many names were recorded for each year?
 * How many records were obtained in total?
 
 ```R
-hist(baby.names$Year)
+png("basic_histogram_introR.png", width = 7, height = 6, res = 300, units = "in" )
+ggplot(baby.names, aes(x = Name.length)) + 
+  geom_histogram()
+dev.off()
 ```
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/basic_histogram_introR.png" height="500" width="575">
 
 ----
 
 Exercise # 4:
-Take a look at ```?hist``` and change the layout of the plot.
+Take a look at `?geom_histogram` and change the layout of the plot. Googling works well as well! 
 
 ----
+
+Other tutorials using the baby names data: [rpub](https://rpubs.com/jalapic/babynames)
+
+[ggplot2 tutorial](http://r-statistics.co/Complete-Ggplot2-Tutorial-Part1-With-R-Code.html)
+
+[tidyverse tutorial](https://datacarpentry.org/R-ecology-lesson/03-dplyr.html)
+
+[RStudio cheat sheets](https://www.rstudio.com/resources/cheatsheets/)
