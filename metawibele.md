@@ -315,9 +315,18 @@ These two demo samples were taken from the PRISM (Prospective Registry in IBD St
 ### 2.2 Running MetaWIBELE utility: preprocessing module
 The preprocessing module is a utility in the MetaWIBELE package for preprocessing metagenomic reads. It performs the following steps: (i) metagenomic assembly, (ii) open reading frame prediction, (iii) gene family (i.e. non-redundant gene catalogs) construction, and (iv) gene abundance estimation.
 
-If you're on the VM, use these files from `metawibele/raw_reads`. If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/raw_reads`. To run the following command, change to the `metawibele/` directory and run:
+ If you installed from conda / pip, download them here and save them to `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to `metawibele/raw_reads`. 
 
-`$ metawibele preprocess --input raw_reads/ --output output/preprocess/ --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4`
+In the VM, navigate to the correct directory with:
+```
+cd ~/Tutorials/metawibele
+```
+Use the `fastq.gz` files from `metawibele/raw_reads` to run the command:
+
+```
+metawibele preprocess --input raw_reads/ --output output/preprocess/ \
+--output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4
+```
 
 **Note:**
 
@@ -325,22 +334,6 @@ If you're on the VM, use these files from `metawibele/raw_reads`. If you install
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The preprocessing workflow will run with the default settings for all subtasks. You can change the command line parameters to customize your settings for the preprocessing workflow. 
 	* For example, if your samples have a different file type extension or different paired-end labels you can modify the default settings when running the assembly task using the command line parameters `--extension` and `--extension-paired`. Using the text that follows after `$SAMPLE` in the input file name specify: `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"`
-
-
-This command yields:
-
-```
-(May 09 15:48:31) [ 1/28 -   3.57%] **Started  ** Task 13: sample1__prodigal
-(May 09 15:48:31) [ 3/28 -  10.71%] **Started  ** Task 19: ln__sample1.faa
-(May 09 15:48:32) [ 8/28 -  28.57%] **Started  ** Task  9: format_contig_table
-(May 09 15:48:33) [16/28 -  57.14%] **Started  ** Task 30: extract_complete_ORF_seq
-(May 09 15:48:37) [20/28 -  71.43%] **Started  ** Task 33: extract_cluster_CD-hit
-(May 09 15:48:38) [23/28 -  82.14%] **Started  ** Task 41: sample1__gene_abundance
-(May 09 15:48:25) [ 0/28 -   0.00%] **Started  ** Task  4: sample1__megahit
-(May 09 15:48:31) [ 3/28 -  10.71%] **Started  ** Task 17: ln__sample1.faa
-(May 09 15:48:32) [ 7/28 -  25.00%] **Started  ** Task  7: ln__sample2.contigs.fa
-...
-```
 
 
 ### 2.3 Preprocessing outputs
@@ -444,7 +437,11 @@ A canonical MetaWIBELE run uses gene families (non-redundant gene catalogs) to b
 
 If you're on the VM, use the files from `metawibele/input/`. If you installed with `pip` or `conda`, download them here and save them to the `metawibele/raw_reads` directory. If you installed from source, copy them from the metawibele source package to the `metawibele/input/` directory. To run the following command, change to the `metawibele/` directory and run:
 
-`$ metawibele characterize --input-sequence input/demo_genecatalogs.centroid.faa --input-count input/demo_genecatalogs_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv --output output/characterization/ --local-jobs 4 --bypass-psortb`
+```
+metawibele characterize --input-sequence input/demo_genecatalogs.centroid.faa \
+--input-count input/demo_genecatalogs_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv \
+--output output/characterization/ --local-jobs 4 --bypass-psortb
+```
 
 
 **Note:**
@@ -454,28 +451,6 @@ If you're on the VM, use the files from `metawibele/input/`. If you installed wi
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/metawibele#workflow-by-bypass-mode)).
 	
-
-This command yields:
-
-```
-(May 09 14:18:39) [ 0/86 -   0.00%] **Ready    ** Task 118: metadata_format
-(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 30: interproscan____split2
-(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 32: interproscan____split3
-(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 34: interproscan____split4
-(May 09 14:18:41) [ 0/86 -   0.00%] **Ready    ** Task 27: interproscan____split1
-(May 09 14:18:42) [ 0/86 -   0.00%] **Ready    ** Task  0: clustering-proteins
-(May 09 14:18:42) [ 0/86 -   0.00%] **Ready    ** Task  9: uniref_annotator
-(May 09 14:18:42) [ 1/86 -   1.16%] **Completed** Task 118: metadata_format
-(May 09 14:20:16) [ 2/86 -   2.33%] **Completed** Task 34: interproscan____split4
-(May 09 14:20:16) [ 2/86 -   2.33%] **Ready    ** Task 39: ln____split4.interproscan.txt
-(May 09 14:20:20) [ 3/86 -   3.49%] **Completed** Task  0: clustering-proteins
-(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  3: store__clustering-proteins
-(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  4: ln__clustering-proteins
-(May 09 14:20:20) [ 3/86 -   3.49%] **Ready    ** Task  5: extract_cluster_CD-hit
-(May 09 14:20:22) [ 4/86 -   4.65%] **Completed** Task  9: uniref_annotator
-(May 09 14:20:22) [ 4/86 -   4.65%] **Ready    ** Task 13: uniref_annotator_stat
-...
-```
 
 Note the characterization phases of MetaWIBELE-characterize in the above log: 1) building protein families, 2) mapping proteins to UniRef (global-homology based annotation), 3) characterizing protein domains and motifs for protein families (domain-motif based annotation), 4) profiling taxonomy by binning co-abundant gene families and propagating the taxa to unclassified genes, 5) building an abundance table for protein families and associating it with environmental parameters or phenotypes.
 
@@ -487,6 +462,16 @@ Note the characterization phases of MetaWIBELE-characterize in the above log: 1)
 
 
 ### 3.3 MetaWIBELE characterization outputs
+
+MetaWIBELE-characterize creates four main output subfolders that contain the main outputs of each step:
+
+```
+output/characterization/abundance_annotation/
+output/characterization/clustering/
+output/characterization/domain_motif_annotation/
+output/characterization/finalized/
+output/characterization/global_homology_annotation/
+```
 
 These are the main finalized characterization output files:
 
@@ -505,19 +490,7 @@ The pre-generated demo files can be directly downloaded here:
 - [demo\_proteinfamilies_nrm.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_nrm.tsv)
 
 
-MetaWIBELE-characterize creates four main output subfolders that contain the main outputs of each step:
-
-```
-output/characterization/clustering/
-output/characterization/global_homology_annotation/
-output/characterization/domain_motif_annotation/
-output/characterization/abundance_annotation/
-```
-
-
-Let's inspect the contents of the finalized annotation files (not in a subfolder) and the intermediate subfolders for each annotation step:
-
-
+Let's inspect the contents of the finalized annotation files (in the sub-folder `finalized`) and the intermediate subfolders for each annotation step:
 
 #### 3.3.1 finalized annotations
 
@@ -592,13 +565,13 @@ Cluster_1001    demo    UniRef90_characterized  high_confidence high_confidence 
 ##### demo\_proteinfamilies\_nrm.tsv
 
 ```
-ID      CSM5FZ3N_P      CSM5FZ3R_P      CSM5FZ3T_P      CSM5FZ3V_P      CSM5FZ3X_P      CSM5FZ3Z_P      CSM5FZ42_P      CSM5F
-Cluster_1       399.304 15.8845 0       171.157 1.41663 0.275544        1.16031 0       0       8.46607 321.148 60.9853 347.5
-Cluster_10      11.1512 8.81212 9.00341 5.77603 0       3.019   4.62291 5.2878  2.12412 7.00065 8.10752 27.1621 47.862  39.04
-Cluster_100     54.6202 26.7423 0       13.5309 8.26367 0       2.21515 11.261  0       44.7264 12.0862 65.9435 284.451 165.2
-Cluster_1000    21.6101 11.235  134.379 157.494 244.854 361.196 93.9497 126.383 269.297 0       280.881 13.575  11.6934 20.65
-Cluster_10000   62.6742 4.6883  0       48.853  0       0       0       0       0       0       72.9965 2.8902  20.9542 16.77
-Cluster_10001   2.42532 7.18719 0       0.628126        0       0       0       0       0       12.5615 7.93502 2.21535 8.351
+ID            PRISM_7122  PRISM_7147  PRISM_7150  PRISM_7153  PRISM_7184  PRISM_7238  
+Cluster_1     1628.57     344.191     1779.04     361.815     21274.3     2531.96     
+Cluster_10    0           1775.32     1406.68     1703.73     1168.16     61.7906     
+Cluster_100   0           1787.4      1288.79     1809.2      0           203.804     
+Cluster_1000  0           1726.58     4340.43     1776.75     0           385.693     
+Cluster_1001  0           1742.53     1174.7      1638.48     0           293.861     
+Cluster_1002  0           0           0           0           0           1597.87     
 ...
 ```
 		
@@ -928,7 +901,11 @@ A canonical MetaWIBELE run will prioritize protein families using unsupervised a
 
 From the working directory where you executed the MetaWIBELE-prioritize module (`metawibele/` directory), execute the following:
 
-`$ metawibele prioritize --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --local-jobs 4`
+```
+metawibele prioritize --input-annotation output/characterization/finalized/demo_proteinfamilies_annotation.tsv \
+--input-attribute output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv \
+--output output/prioritization/ --local-jobs 4
+```
 
 **Note:**
 
