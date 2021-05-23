@@ -1,9 +1,11 @@
 # Metagenomic analysis of the Ethiopian cohort
 
+**Note: This page is running a reduced-size version of the MAGs and the correspounding database to run within a normal tutorial window.** To see the full verisons of the commands please see the main [PhyloPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3) specifically - [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application); [4. High-resolution phylogeny of genomes and MAGs of a known species (E. coli)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli); [5.Phylogenetic characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
+
+----- 
 This tutorial will show you how to phylogenetically characterize newly assemble genomes from metagenomes in the context of the Species Genome Bins (SGBs).
 
-_Note:_ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
-
+_Note:_ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).   
 
 #### To do this we use 50 metagenomes of the Ethiopian cohort:
 From the 50 Ethiopian metagenomes 369 MAGs were reconstructed 
@@ -11,20 +13,86 @@ From the 50 Ethiopian metagenomes 369 MAGs were reconstructed
 
 **Disclaimer: The Ethiopian MAGs were reduced to 181 because of the limited time for the tutorial**
 
-## 1. Download the Ethiopian MAGs setup files 
+# 1. Setup for  PhyloPhlAn metgenomic run 
+
+Ingredients you will need to run PhyloPhlAn metagenomic include: 
+
+1. A directory with contigs (genome bins) from your metagenomic study  
+2. A database of SGBs to pull annotation from (lastest release SGB.Jan19  
+
+Ingredients you will need to run PhyloPhlAn include: 
+
+1. Reference genomes   
+2. Gemone bins assigned to each phylogeny   
+3. Database of marker genes with annotation   
+4. Configuration file ([How to make a configuration file](https://github.com/biobakery/phylophlan/wiki#configuration-file))
+
+## 1.1 Download the Ethiopian MAGs setup files 
+
+Pull the script to do this from Dropbox:
 
 ```
 wget https://github.com/biobakery/biobakery/releases/download/1.8/setup.sh
 ```
 
-## Running the `setup.sh`
+View the setup.sh file
+
+```
+less -S setup.sh
+
+# database and data download
+wget https://www.dropbox.com/s/z2v7nmosua9ty19/tutorial_ethiopia__mag2meta.tsv
+wget https://www.dropbox.com/s/ktwviuvwmrf0u2l/tutorial_ethiopia__mags.tar.bz2
+tar -xjf tutorial_ethiopia__mags.tar.bz2
+
+mkdir -p phylophlan_databases/
+cd phylophlan_databases/
+wget https://www.dropbox.com/s/tik9yubeerq4t37/tutorial_ethiopia.md5
+#wget https://www.dropbox.com/s/br0yjonlk4bxyfc/tutorial_ethiopia.tar
+wget https://www.dropbox.com/s/9oey75prd2v7lfs/tutorial_ethiopia.txt.bz2
+mkdir -p s__Escherichia_coli phylophlan_chlamydiae
+cd s__Escherichia_coli/
+wget https://www.dropbox.com/s/8quyu04fucl3dwj/s__Escherichia_coli.faa
+cd ../phylophlan_chlamydiae/
+wget https://www.dropbox.com/s/b1ykd7gh98n8fry/phylophlan_chlamydiae.faa
+
+cd ..
+cd ..
+mkdir phylophlan_configs/
+cd phylophlan_configs
+wget https://github.com/biobakery/biobakery/releases/download/1.8/d_aa__i_nt.cfg
+
+cd ..
+mkdir ecoli chlamydiae
+cd ecoli/
+wget https://www.dropbox.com/s/ovjh8u3jl4d6oc5/ecoli_refgen.tar
+tar -xf ecoli_refgen.tar
+cd ../chlamydiae/
+wget https://www.dropbox.com/s/4m7iwalfvc34dtc/chlamydiae_refgen.tar
+tar -xf chlamydiae_refgen.tar
+
+```
+
+----- 
+
+What does this code do?
+
+-----
+
+Let's run the `setup.sh` to set up out environment to run PhyloPhlAn on metagenomic samples.   
+
 ```
 sh setup.sh
 ```
+-----
 
-## 2. Assign a taxonomic label to each bin
+# 2. Running PhyloPhlAn metagenomic  
+
+## 2.1 Assign a taxonomic label to each bin
 
 With the following command, we will use the SGB release of January 2019 (MetaRefSGB, *[Pasolli E, et al. Cell 176.3 (2019)](https://www.cell.com/cell/fulltext/S0092-8674(19)30001-7?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867419300017%3Fshowall%3Dtrue)*) to assign to each genome bin its closest SGB.
+
+**Reminder this is a reduced sized database - if you are trying to run aganist the full database plesase use the lastest fullsize edition located [here](https://opendata.lifebit.ai/table/SGB).**
 
 ```
 phylophlan_metagenomic \
@@ -36,19 +104,20 @@ phylophlan_metagenomic \
 
 In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <5% from the reported SGB, we can consider that bin as part of it and assign the SGB's taxonomic label.
 
-### Have a look at the output file
+### What does the output of this code?
+
 ```
 less -S tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv
 ```
 
-# 2.2 Heatmaps of the top 21 SGBs found in the Ethiopian metagenomes
+## 2.2 Heatmaps of the top 21 SGBs found in the Ethiopian metagenomes
 
 This step allows you to visualize the top 21 SGBs found in the Ethiopian metagenomes.
 
 To be able to do this, you need to provide a mapping file that maps each genome bin to the metagenome it was assembled from.
 The mapping file should be a tab-separated text file where the genome bins are listed in the first column and the corresponding metagenome in the second column.
 
-For this example, we are providing the mapping file `bin2meta.tsv` present inside the example folder.
+For this example, we are providing the mapping file `tutorial_ethiopia__mag2meta.tsv` present inside the example folder. To further visualize this file run `column -t -s "," tutorial_ethiopia/tutorial_ethiopia__mag2meta.tsv | less -S` then `q` to escape. 
 
 ```
 phylophlan_draw_metagenomic \
@@ -69,19 +138,22 @@ This will produce two heatmaps:
 ![PhyloPhlAn 3.0: Example 03: Metagenomic application: counter uSGBs, kSGBs, unassinged heatmap](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex3_2.png)
 
 
-# What to do after the SGBs profiling?
+### Where do we go from here?
 
 The SGBs profiles of the Ethiopian cohort can be further analyzed focusing on some specific known and/or unknown SGBs.
 
-For instance, if we focus on the common gut commensal *Escherichia coli*, we can put into phylogenetic context the 8 Ethiopian bins falling into kSGB 10068, as shown in [4. High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli).
+For instance, if we focus on the common gut commensal *Escherichia coli*, we can put into phylogenetic context the 8 Ethiopian bins falling into kSGB 10068, as shown in [4. High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli) **or a reduced version below.**
 
 Moreover, if we focus on the most prevalent unknown SGB in the Ethiopian cohort (uSGB 19436), we can further phylogenetically characterize the 13 Ethiopian bins in the context of the reference genomes of the Proteobacteria phylum and the MAGs from *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)* belonging to the same uSGB 19436, as shown in [5. Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria).
 
-## Next Steps:
+# 3. PhyloPhlAn to phylogenically place MAGs  
+
+## 3.1 _E.coli_ in the Ethiopian MAGs   
+
 ### Study the 8 Ethiopian MAGs assigned to the common gut commensal Escherichia coli (kSGB 10068) with 42 E. coli reference genomes
 ### kSGB 10068: Escherichia coli
 
-Retrieve the genomes that phylophlan_metagenomic has assigned to the `E. coli SGB (ID 10068)` and move them into the input bins (`tutorial_ethiopia/ecoli/`) folder. To check which genome bins have been assigned to each SGB:
+Retrieve the genomes that phylophlan_metagenomic has assigned to the `E. coli SGB (ID 10068)` and move them into the input bins (`tutorial_ethiopia/ecoli/`) folder. To move just those genomes over to the _E.coli_ run the following command:
  
 ```
 
@@ -95,7 +167,7 @@ ls -lthr tutorial_ethiopia/ecoli/
 
 ```
 
-Run **PhyloPhlAn** to build a phylogenetic tree and check where the new known Ethiopian _E.coli_ SGBs all within the phylogeny. 
+Run **PhyloPhlAn** to build a phylogenetic tree and check where the new known Ethiopian _E.coli_ SGBs fall within the phylogeny. 
 
 ```
 phylophlan \
@@ -112,12 +184,18 @@ phylophlan \
 --verbose 2>&1 | tee phylophlan2_ecoli.log
 
 ```
+
 Visualize the tree using ggtree (the same way that we did in StrainPhlAn).
 
 ```
 
+phylophlan_ggtree.R ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
 
 ```
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/ecoli_tree1.png" height="500" width="450">
+
+## 3.2 Chlamydiae phylum in the Ethiopian MAGs  
 
 ### Study the 10 Ethiopian MAGs assigned to the most prevalent uSGB 19436 to phylogenetically characterize them in the context of all species in the Chlamydiae phylum
 ### uSGB 19436: Chlamydiae phylum
@@ -145,3 +223,10 @@ phylophlan \
 
 ```
 
+```
+
+phylophlan_ggtree.R chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
+
+```
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/chlamydiae_tree2.png" height="600" width="700">
