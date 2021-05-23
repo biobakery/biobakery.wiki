@@ -334,12 +334,12 @@ Which looks like:
 
 HAllA uses robust similarity measures to build hierarchical clusters within datasets and to find associations between datasets. By default, HAllA uses Spearman Correlation for purely continuous datasets and Normalized Mutual Information (NMI) for datasets containing categorical variables. You can use the `-m` flag to manually specify a similarity measure for a given HAllA run.
 
-Let's try a HAllA run on the synthetic data using [Distance Correlation](https://en.wikipedia.org/wiki/Distance_correlation) as an alternative to Spearman Correlation for quantifying association strength among continuous variables.
+Let's try a HAllA run on the synthetic data using [mutual information](https://en.wikipedia.org/wiki/Mutual_information) as an alternative to Spearman Correlation for quantifying association strength.
 
 ```
 $ halla -x X_16_100.txt -y Y_16_100.txt \
-    -o synthetic_output_dcor \
-    -m dcor
+    -o synthetic_output_mi \
+    -m mi
 ```
 
 ----
