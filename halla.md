@@ -281,12 +281,12 @@ And here is the resulting figure:
 - **How would your answers regarding the previous hallagram change here?**
 ----
 
-Additionally, we can investigate specific associations within clusters. The `hallagnostic` utility generates a lattice plot showing the pairwise associations between microbiome features and metadata for each significant cluster. We can specify the number of top clusters used for generating plots with the `-n` flag.
+Additionally, we can investigate specific associations within clusters. The `hallagnostic` utility generates a lattice plot showing the pairwise associations between microbiome features and metadata for each significant cluster. We can use `-n 8` to specify that we only want diagnostic plots for the first 8 blocks.
 
 Let's explore diagnostic plots for the pouchitis data:
 
 ```
-$  hallagnostic -i pouchitis_output/
+$  hallagnostic -i pouchitis_output/ -n 8
 ```
 
 A directory called `diagnostic` will be generated in the `pouchitis_output/` containing the diagnostic plots. The plot for the first cluster is called `association_1.png` (shown below). The diagonal entries show empirical cumulative density plots for each feature in the cluster. The off-diagonal plots show pairwise feature plots for each pair of features in the cluster. This can be helpful for distinguishing between real associations driven by consistent trends and spurious associations driven by outliers.
