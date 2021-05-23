@@ -282,7 +282,7 @@ Output:
 
 
 
-* The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species merged into a single representative.
+* The fourth column lists additional species for cases where the metagenome profile contains clades that represent multiple species. The species listed in column 1 is the representative species in such cases.
 
 ------------------------------------------------------------------------
 
@@ -445,7 +445,10 @@ providing the abundance table (
 [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
 ) created in prior tutorial steps: :
 
-    $  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g' | cut -f1,3-8 | sed -e 's/clade_name/body_site/g' > merged_abundance_table_species.txt
+```
+$  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g'\
+| cut -f1,3-8 | sed -e 's/clade_name/body_site/g' > merged_abundance_table_species.txt
+```
 
 There are four parts to this command. The first grep searches the file
 for the regular expression `"s__|clade"` which matches to those lines
@@ -482,8 +485,11 @@ The first few lines of the file will look like:
 
 Next generate the species only heatmap by running the following command:
 
-
-    $ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
+```
+$ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png\ 
+--f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l \
+--flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
+```
 
 We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This script uses
 Bray-Curtis as the distance measure both between samples (s) and between
@@ -584,8 +590,10 @@ Run the following commands to generate the cladogram providing the tree
 [merged\_abundance.annot.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance.annot.txt)
 ) files from the prior step :
 
+```
     $ graphlan_annotate.py --annot merged_abundance.annot.txt merged_abundance.tree.txt merged_abundance.xml
     $ graphlan.py --dpi 300 merged_abundance.xml merged_abundance.png --external_legends
+```
 
 The first command creates an xml file from the tree and annotation
 inputs. The second command creates the image, sets the image
