@@ -885,15 +885,11 @@ Now let's look at each file to see what the format is and what the contents are.
 
 ```$ head -n 5 kneaddata_read_count_table.tsv```
 
-The read count table is a tab-delimited file with samples as rows and read counts at each step of the quality control filtering process as columns. 
-
-The taxonomic profiles file is another tab-delimited file with samples as columns and rows with taxonomic abundance information. The file was subset to only include the top 50 species based on significant associations from running MaAsLiN plus the 15 most abundant species and genera using average abundance. 
-
-The pathway abundance file is tab-delimited with samples as columns and rows with pathway abundances. This file was subset to only include the top 50 pathways based on significant associations from running MaAsLiN.
-
-The HMP2 metadata file is reduced from the original to just contain a couple metadata variables. It includes some categorical and some continuous variables to illustrate different features of the visualization workflows. 
-
-The Anadama2 log is reduced to just include the commands run for a couple of the samples. This log file is generated when running the data processing workflows, metagenomics and 16s, and it includes information about the workflow run. It captures the command line options, the versions of the software, and the exact commands run to generate the data products.
+* `kneaddata_read_count_table.tsv` : The read count table is a tab-delimited file with samples as rows and read counts at each step of the quality control filtering process as columns. 
+* `metaphlan_taxonomic_profiles.tsv` : The taxonomic profiles file is another tab-delimited file with samples as columns and rows with taxonomic abundance information. The file was subset to only include the top 50 species based on significant associations from running MaAsLiN plus the 15 most abundant species and genera using average abundance. 
+* `pathabundance_relab.tsv` : The pathway abundance file is tab-delimited with samples as columns and rows with pathway abundances. This file was subset to only include the top 50 pathways based on significant associations from running MaAsLiN.
+* `HMP2_metadata_subset.tsv` : The HMP2 metadata file is reduced from the original to just contain a couple metadata variables. It includes some categorical and some continuous variables to illustrate different features of the visualization workflows. 
+* `anadama.log` : The Anadama2 log is reduced to just include the commands run for a couple of the samples. This log file is generated when running the data processing workflows, metagenomics and 16s, and it includes information about the workflow run. It captures the command line options, the versions of the software, and the exact commands run to generate the data products.
 
 ---
 - **Why do you think the HMP2 files were subset from the originals for the tutorials?**
