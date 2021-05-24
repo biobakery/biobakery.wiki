@@ -486,9 +486,7 @@ The first few lines of the file will look like:
 Next generate the species only heatmap by running the following command:
 
 ```
-$ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png\ 
---f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l \
---flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
+$ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
 ```
 
 We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This script uses
