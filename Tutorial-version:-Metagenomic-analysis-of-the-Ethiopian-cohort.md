@@ -188,8 +188,8 @@ phylophlan \
 Visualize the tree using ggtree (the same way that we did in StrainPhlAn).
 
 ```
-
-./tutorial_example/example_output/phylophlan_ggtree.R ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
+cd ecoli_s__Escherichia_coli
+../tutorial_example/example_output/phylophlan_ggtree.R ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
 
 ```
 
@@ -224,8 +224,8 @@ phylophlan \
 ```
 
 ```
-
-./tutorial_example/example_output/phylophlan_ggtree.R chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
+cd chlamydiae_phylophlan_chlamydiae
+../tutorial_example/example_output/phylophlan_ggtree.R chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
 
 ```
 
