@@ -110,7 +110,7 @@ There are four steps to run the subsequent StrainPhlAn analysis.
 
 The first step is to run MetaPhlAn 3.0 to obtain the sam output files. The
 sam files contain the alignment information from mapping the reads of
-each sample against the MetaPhlAn2 marker database. For that, run the
+each sample against the MetaPhlAn3 marker database. For that, run the
 following Script:
 
     mkdir -p sams
