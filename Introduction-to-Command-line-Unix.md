@@ -38,8 +38,7 @@ of upcoming labs.
 
 ## 1. Navigating the Directory Structure
 
-The Unix directory structure can be visualized as a tree. Each level of the tree indicates a series 
-of folders or files which can have zero or many nested child folders/files. Here is a simplified example from our cloud VMs:
+The Unix directory structure can be visualized as a tree. Each level of the tree indicates a series of folders or files which can have zero or many nested child folders/files. Here is a simplified example from our cloud VMs:
 
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/Unix_directory_structure.png">
 
@@ -56,10 +55,10 @@ you operate out of is called the **Working Directory** and we can print this out
 ~/ $ pwd 
 /home/hutlab_public
 ```
-**Note**: Using the '~' is shorthand for your home directory. In this case the home directory is 'home/hutlab_public'
+**Note**: Using the '~' is shorthand for your home directory. In this case, the home directory is 'home/hutlab_public'
 
 ### 1.2 Moving Between Directories
-Navigation is primarly handled by the **C**hange **D**irectory command `cd`:
+Navigation is primarily handled by the **C**hange **D**irectory command `cd`:
 
 ```
 ~/ $ cd Tutorials/
@@ -124,8 +123,7 @@ Tutorials/ $ cd ~
 ----
 
 ### 1.3 Listing Files
-Now that we know how to navigate around the Unix file structure we will want to see what files/directories are 
-present in our working directory. This is accomplished using the `ls` command:
+Now that we know how to navigate around the Unix file structure we will want to see what files/directories are present in our working directory. This is accomplished using the `ls` command:
 
 ```
 ~/ $ cd
@@ -241,8 +239,7 @@ In this section, we will cover how to move, download, rename, and delete files.
 
 ### 2.1 Downloading and Extracting Compressed Files
 Before moving on we'll want to download some example files that we will play with to our cloud machine. The command-line has no 
-"Save As" prompt as you may be used to when working with a graphical interface but we can use the `wget` command to 
-grab files from a remote location.
+"Save As" prompt as you may be used to when working with a graphical interface but we can use the `wget` command to grab files from a remote location.
 
 ```
 unix_intro/ $ cd labs/lab_2/data
@@ -324,7 +321,7 @@ Once invoked the `less` command takes over the entirety of our terminal window a
 
 ### Tip 2: The Wildcard Character
 
-Before we proceed it is useful to note that the Unix command-line has robust support for pattern matching in almost all of commands using the 
+Before we proceed it is useful to note that the Unix command-line has robust support for pattern matching in almost all of the commands using the 
 wildcard character `*`.
 
 An example would be using the wildcard character to list all fasta files in a directory:
@@ -380,7 +377,7 @@ total 32
 -rw-r--r--  1 hutlab_public hutlab_public  1742 Mar 28 2018 story.txt
 ```
 
-The `mv` command can also used to rename files/directories by providing a new file/directory name during execution:
+The `mv` command can also be used to rename files/directories by providing a new file/directory name during execution:
 
 ```
 data/ $ mv sequences_A.fasta new_sequencesA.fasta
@@ -407,8 +404,7 @@ Let's try deleting the `new_sequencesA.fasta` file we just renamed:
 data/ $ rm new_sequencesA.fasta
 ```
 
-When deleting directories we must supply `rm` with the additional `-rf` arguments to ensure that any files found under 
-the specified directory are also deleted. Failure to provide the `-rf` argument will result in `rm` returning an error:
+When deleting directories we must supply `rm` with the additional `-rf` arguments to ensure that any files found under the specified directory are also deleted. Failure to provide the `-rf` argument will result in `rm` returning an error:
 
 ```
 data/ $ pwd
@@ -481,8 +477,7 @@ executing the following command:
 example_dirB/ $ xclock
 ```
 
-You should now see that you can't type anything else into the terminal. The `xclock` command has taken over our terminal window and will not 
-relinquish control until we close the clock window. Once you do this you should notice you can now type new commands into the terminal.
+You should now see that you can't type anything else into the terminal. The `xclock` command has taken over our terminal window and will not relinquish control until we close the clock window. Once you do this you should notice you can now type new commands into the terminal.
 
 We can get around this by adding the `&` character to any of our commands. Doing this tells Unix that we would like to run this command in the background and still retain control over our terminal and execute more commands.
 
@@ -492,7 +487,7 @@ We can get around this by adding the `&` character to any of our commands. Doing
 
 -----
 
-Programs/commands like `tmux` can be used for interactive background sessions as well. For more information this see this in-depth [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/). 
+Programs/commands like `tmux` can be used for interactive background sessions as well. For more information, see this in-depth [tutorial](https://www.hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/). 
 
 
 ## Misc. Tips and Tricks
@@ -569,7 +564,7 @@ This seems not so useful seeing as we can do this with `less` commands with the 
 
 -----
 
-**Excercise #7**: Using Unix pipelining list all sequences under the `sequences` directory and use the `grep` command to exact all sequences that beging with `ACT` and then grep these lines again for the `GGC` nucleotide sequence.
+**Excercise #7**: Using Unix pipelining list all sequences under the `sequences` directory and use the `grep` command to exact all sequences that begin with `ACT` and then grep these lines again for the `GGC` nucleotide sequence.
 
 -----
 
@@ -594,7 +589,7 @@ for <ITEM> in <COLLECTION>
 ```
 
 allows us to iterate over each of the elements in `<COLLECTION>` and stores the current element in a variable that we define as `<ITEM>`. A more relevant example here 
-would be if we wanted to iterate over each of the sequence files ending in .fasta in the currenct directory:
+would be if we wanted to iterate over each of the sequence files ending in .fasta in the current directory:
 
 ```
 for file in *.fasta
@@ -617,7 +612,7 @@ do
   grep ">" $file > sequence_headers.txt
 ```
 
-The important thing to note here is that when we want to make use of the item we are iterating over we need to prepend the `$` character to whatever name we provided to our variable. Our example above our varibale is named `file` so when we intend to use it in any Unix command we can call up the file by supplying `$file` to the command. The key here being the `$` attached to our filename to indicate to Unix that we are calling up the value stored in a variable.
+The important thing to note here is that when we want to make use of the item we are iterating over we need to prepend the `$` character to whatever name we provided to our variable. In our example above our variable is named `file` so when we intend to use it in any Unix command we can call up the file by supplying `$file` to the command. The key here being the `$` attached to our filename to indicate to Unix that we are calling up the value stored in a variable.
 
 The final line simply tells Unix that we are ending our `for` loop and to execute the actions on all of the items on our collection:
 
