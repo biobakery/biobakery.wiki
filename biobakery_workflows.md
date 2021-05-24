@@ -896,8 +896,8 @@ The HMP2 metadata file is reduced from the original to just contain a couple met
 The Anadama2 log is reduced to just include the commands run for a couple of the samples. This log file is generated when running the data processing workflows, metagenomics and 16s, and it includes information about the workflow run. It captures the command line options, the versions of the software, and the exact commands run to generate the data products.
 
 ---
-- ** Why do you think the HMP2 files were subset from the originals for the tutorials?
-- ** How do you think reducing the files will affect the results?
+- ** Why do you think the HMP2 files were subset from the originals for the tutorials? **
+- ** How do you think reducing the files will affect the results? **
 ---
 
 ### **4.2 Vis workflow**
@@ -978,8 +978,8 @@ biobakery_workflows vis --help
 The output of the help command, in the input argument section, describes all of the files the workflow can use to generate the report.
 
 ---
-- ** What files are required when running the workflow to process metagenomics data?
-- ** What files are required when running the workflow to process 16s data?
+- ** What files are required when running the workflow to process metagenomics data? **
+- ** What files are required when running the workflow to process 16s data? **
 ---
 
 #### **4.2.1 Run the workflow**
@@ -1004,8 +1004,8 @@ biobakery_workflows vis --input input_stats_vis --input-metadata input_stats_vis
 This command will take about 10 minutes to finish running due to the large number of plots generated. Continue to read through the tutorial while the command finishes running. You can also download the final report right away if needed [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
 
 ---
-- * How do you expect the vis with metadata will differ from the vis without metadata? What additional plots and/or plot modifications do you think there will be?
-- * When do you think you would expect to use the workflow with metadata and without?
+- **How do you expect the vis with metadata will differ from the vis without metadata? What additional plots and/or plot modifications do you think there will be?**
+- **When do you think you would expect to use the workflow with metadata and without?**
 ---
 
 #### **4.2.2 Output files**
