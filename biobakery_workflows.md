@@ -1016,7 +1016,7 @@ anadama.log  data  figures  wmgx_report.pdf
 ```
 
 The log file named `anadama.log`, like the one generated for the data product workflows, captures the command line options, software versions for any command line executed tools, plus any command line executed tasks. The data folder named `data` contains all of the data files that were used to generate the figures in the report. These files were created using the original files contained in the input folder. The figures folder named `figures` contains high resolution images of all of the figures contained in the report. 
-The report named `wmgx_report.pdf` contains multiple sections with more sections included when more data files are included in the input folder. The report name is `16S_report.pdf` if the input files are data products from a 16s workflow. The method to run data products from a 16s workflow is exactly the same as with metagenomics data with the sample command line options used.
+The report named `wmgx_report.pdf` contains multiple sections with more sections included when more data files are included in the input folder. The report name is `16S_report.pdf` if the input files are data products from a 16s workflow. The method to run data products from a 16s workflow is exactly the same as with metagenomics data with the same command line options available.
 
 The report begins with a header including the optional image if provided, the project name, author and date. Next a table of contents is included that is dynamically generated based on the contents of the report with the contents of the report determined by the input files provided. The table of contents includes links to each section of the report.
 
