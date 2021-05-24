@@ -49,6 +49,15 @@ Table of Contents
     + [**3.4.2 Taxonomic profiling data**](#342-taxonomic-profiling-data)
     + [**3.4.3 Phylogenetic tree**](#343-phylogenetic-tree)
     + [**3.4.4 RDS files**](#344-rds-files)
+- [**4. Visualization workflows**](#4-visualization-workflows)
+  * [**4.1 Input files**](#41-input-files)
+  * [**4.2 Vis workflow**](#42-vis-workflow)
+    + [**4.2.1 Run the workflow**](#421-run-the-workflow)
+    + [**4.2.2 Output files**](#422-output-files)
+  * [**4.3 Stats workflow**](#43-stats-workflow)
+    + [**4.3.1 Run the workflow**](#431-run-the-workflow)
+    + [**4.3.2 Output files**](#432-output-files)
+
 
 ------------------------------------------------------------------------
 
