@@ -178,9 +178,9 @@ phylophlan \
 --force_nucleotides \
 -f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg \
 -t a \
---subsample twentyfive \
+--subsample tenpercent \
 --trim greedy \
---nproc 4 \
+--nproc 2 \
 --verbose 2>&1 | tee phylophlan2_ecoli.log
 
 ```
@@ -216,9 +216,9 @@ phylophlan \
 --force_nucleotides \
 -f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg \
 -t a \
---subsample twentyfive \
+--subsample tenpercent \
 --trim greedy \
---nproc 4 \
+--nproc 2 \
 --verbose 2>&1 | tee phylophlan2_chlamydiae.log
 
 ```
