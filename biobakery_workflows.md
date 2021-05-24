@@ -1020,15 +1020,17 @@ The report named `wmgx_report.pdf` contains multiple sections with more sections
 
 The report begins with a header including the optional image if provided, the project name, author and date. Next a table of contents is included that is dynamically generated based on the contents of the report with the contents of the report determined by the input files provided. The table of contents includes links to each section of the report.
 
-The first section in the report contains an introduction. By default the workflow diagram of the workflow corresponding to the type of data products is included in this section along with a short description. The user can modify this section to include a custom introduction by using the option `--introduction-text $TEXT`, replacing `$TEXT` with the custom introduction. 
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_table_of_contents.png)
 
-![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_alpha_diversity.png)
+The first section in the report contains an introduction. By default the workflow diagram of the workflow corresponding to the type of data products is included in this section along with a short description. The user can modify this section to include a custom introduction by using the option `--introduction-text $TEXT`, replacing `$TEXT` with the custom introduction. 
 
 The next section includes the quality control data if provided. If no quality control data is provided in the input folder this section will simply not be included in the report. The metagenomic quality control section, much like the sections for 16s, describes the number of reads filtered at each step. If paired end, the results are broken down by paired and orphan reads. Data is shown with respect to the number of raw reads; Raw reads are those included in the original input files which have not gone through any processing steps. Starting in this section and continuing through the following sections if any table is too large because of the number of samples included, a partial table is included in the document with a link to the full table which is included as a text file in the "data" folder.
 
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_qc_barplot.png)
+
 The third section, which is always included because a taxonomic abundance file is required, plots the abundance of species and genera for metagenomic data. For 16s data species and terminal taxa are plotted. The section begins with a table listing the total number of taxa after filtering for abundance and prevalence. Then if metadata is provided alpha diversity plots generated using the inverse Simpson index are included with box plots for categorical variables and scatter plots for continuous variables.
 
-![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_qc_barplot.png)
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_alpha_diversity.png)
 
 Next PCoA, principal coordinate analysis, plotting variations among samples using Bray-Curtis dissimilarities are shown. If metadata is included, these plots are replicated, one for each metadata variable, to show the dissimilarities annotated with the values for each metadata variable with continuous variables colored with a gradient and categorical variables colored individually. Next heatmaps are generated for the top N taxa, with N a variable setting for the workflow that defaults to 25 and is modifiable on the command line. These are annotated with categorical metadata if provided. Finally, stacked barplots show the abundance of the top N taxa, with N a variable setting for the workflow that is modifiable on the commandline that defaults to 15. These plots are shown grouped by metadata if metadata is provided. Additionally if metadata is provided plots of average abundance are shown for each categorical metadata variable grouped by level.
 
