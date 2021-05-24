@@ -24,7 +24,7 @@ Ingredients you will need to run PhyloPhlAn include:
 
 1. Reference genomes   
 2. Genome bins assigned to each phylogeny of interest    
-3. Database with annotated marker genes (see    
+3. Database with annotated marker genes (see [Database setup](https://github.com/biobakery/phylophlan/wiki#database-setup))
 4. Configuration file ([How to make a configuration file](https://github.com/biobakery/phylophlan/wiki#configuration-file))
 
 ## 1.1 Download the Ethiopian MAGs setup files 
