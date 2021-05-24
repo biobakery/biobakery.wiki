@@ -41,6 +41,8 @@ of upcoming labs.
 The Unix directory structure can be visualized as a tree. Each level of the tree indicates a series 
 of folders or files which can have zero or many nested child folders/files. Here is a simplified example from our cloud VMs:
 
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/Unix_directory_structure.png">
+
 **Let's launch the VMs**:
 [Link to VMs](http://huttenhower.sph.harvard.edu/guacamole)  
 _Username_: student  
@@ -250,7 +252,7 @@ wget https://github.com/biobakery/biobakery/releases/download/1.8/lab_2_examples
 This file type is a compressed tarball file that we can extract using the `tar` command:
 
 ```
-data/ $ tar zxvf lab_2_example.tgz
+data/ $ tar zxvf lab_2_examples.tgz
 example_dirA/
 example_dirA/input/
 example_dirA/output/
@@ -625,12 +627,14 @@ done
 
 Put it all together it looks something like this:
 
+Note: Here the `{file%%.*}` is telling the command to ignore the `.fasta` when creating or navigating into the directory. 
+
 ```
 for file in *.fasta
 do
-  mkdir $file
-  grep ">" $file > $file/fasta_headers.txt
-  cp $file $file/sequences.txt
+  mkdir ${file%%.*}
+  grep ">" $file > ${file%%.*}/fasta_headers.txt
+  cp $file ${file%%.*}/sequences.txt
 done
 ```
 -----
