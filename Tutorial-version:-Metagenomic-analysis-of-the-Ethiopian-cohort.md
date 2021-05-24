@@ -68,7 +68,7 @@ cd ecoli/
 wget https://github.com/biobakery/biobakery/releases/download/1.8/ecoli_refgen.tar
 tar -xf ecoli_refgen.tar
 cd ../chlamydiae/
-wget https://www.dropbox.com/s/4m7iwalfvc34dtc/chlamydiae_refgen.tar
+wget https://github.com/biobakery/biobakery/releases/download/1.8/chlamydiae_refgen.tar
 tar -xf chlamydiae_refgen.tar
 
 ```
