@@ -116,7 +116,7 @@ following Script:
     mkdir -p sams
     mkdir -p bowtie2
     mkdir -p profiles
-    for f in reads/*
+    for f in input/*
     do
         echo "Running metaphlan 3.0 on ${f}"
         bn=$(basename ${f%fastq.bz2})
