@@ -69,9 +69,9 @@ Tutorials/$ pwd
 It is also possible to traverse multiple directories in one `cd` command:
 
 ```
-Tutorials/ $ cd ~/Tutorials/kneadadata/kneaddataOutputPairedEnd/
-kneaddataOutputPairedEnd/ $ pwd
-/home/hutlab_public/Tutorials/kneadadata/kneaddataOutputPairedEnd
+Tutorials/ $ cd home/hutlab_public/Tutorials/kneadadata/input/
+input/ $ pwd
+/home/hutlab_public/Tutorials/kneadadata/input
 ```
 ------
 
@@ -84,9 +84,9 @@ We can navigate backwards up the Unix directory tree by using using the special 
 conjunction with `cd`:
 
 ```
-kneaddataOutputPairedEnd/ $ pwd
-/home/hutlab_public/Tutorials/kneadadata/kneaddataOutputPairedEnd
-kneaddataOutputPairedEnd/ $ cd ..
+input/ $ pwd
+/home/hutlab_public/Tutorials/kneadadata/input
+input/ $ cd ..
 kneaddata/ $ pwd 
 /home/hutlab_public/Tutorials/kneadadata
 ```
@@ -94,10 +94,11 @@ kneaddata/ $ pwd
 Note that this can be chained multiple times to navigate backwards several levels in the directory tree:
 
 ```
-kneaddata/ $ cd kneaddataOutputPairedEnd/
-kneaddataOutputPairedEnd/ $ cd ../..
+kneaddata/ $ cd input/
+input/ $ cd ../..
 Tutorials/ $ pwd 
 /home/hutlab_public/Tutorials
+
 ```
 
 From any location we can return to our home directory by executing the `cd` command alone:
@@ -111,7 +112,7 @@ Tutorials/ $ cd
 or by changing directory to the `~` character which is short-hand for our home directory:
 
 ```
-~/ $ cd /Tutorials
+~/ $ cd Tutorials/
 Tutorials/ $ cd ~
 ~/ $ pwd
 /home/hutlab_public
@@ -608,7 +609,7 @@ Next up we supply any actions we'd like to execute. Following our sequence examp
 ```
 for file in *.fasta
 do
-  mkdir $file
+  mkdir ${file%%.*}
   grep ">" $file > sequence_headers.txt
 ```
 
