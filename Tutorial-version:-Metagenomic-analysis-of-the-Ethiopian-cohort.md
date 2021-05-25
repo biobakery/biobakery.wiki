@@ -50,11 +50,11 @@ cd phylophlan_databases/
 wget https://www.dropbox.com/s/tik9yubeerq4t37/tutorial_ethiopia.md5
 #wget https://www.dropbox.com/s/br0yjonlk4bxyfc/tutorial_ethiopia.tar
 wget https://www.dropbox.com/s/9oey75prd2v7lfs/tutorial_ethiopia.txt.bz2
-mkdir -p s__Escherichia_coli phylophlan_chlamydiae
+mkdir -p s__Escherichia_coli phylophlan_proteobacteria
 cd s__Escherichia_coli/
 wget https://www.dropbox.com/s/8quyu04fucl3dwj/s__Escherichia_coli.faa
-cd ../phylophlan_chlamydiae/
-wget https://www.dropbox.com/s/b1ykd7gh98n8fry/phylophlan_chlamydiae.faa
+cd ../phylophlan_proteobacteria/
+wget https://www.dropbox.com/s/b1ykd7gh98n8fry/phylophlan_proteobacteria.faa
 
 cd ..
 cd ..
@@ -63,13 +63,13 @@ cd phylophlan_configs
 wget https://github.com/biobakery/biobakery/releases/download/1.8/d_aa__i_nt.cfg
 
 cd ..
-mkdir ecoli chlamydiae
+mkdir ecoli proteobacteria
 cd ecoli/
 wget https://github.com/biobakery/biobakery/releases/download/1.8/ecoli_refgen.tar
 tar -xf ecoli_refgen.tar
-cd ../chlamydiae/
-wget https://github.com/biobakery/biobakery/releases/download/1.8/chlamydiae_refgen.tar
-tar -xf chlamydiae_refgen.tar
+cd ../proteobacteria/
+wget https://github.com/biobakery/biobakery/releases/download/1.8/proteobacteria_refgen.tar
+tar -xf proteobacteria_refgen.tar
 
 ```
 
@@ -195,22 +195,22 @@ cd ecoli_s__Escherichia_coli
 
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/ecoli_tree1.png" height="500" width="450">
 
-## 3.2 Chlamydiae phylum in the Ethiopian MAGs  
+## 3.2 Proteobacteria phylum in the Ethiopian MAGs  
 
-### Study the 10 Ethiopian MAGs assigned to the most prevalent uSGB 19436 to phylogenetically characterize them in the context of all species in the Chlamydiae phylum
-### uSGB 19436: Chlamydiae phylum
+### Study the 10 Ethiopian MAGs assigned to the most prevalent uSGB 19436 to phylogenetically characterize them in the context of all species in the Proteobacteria phylum
+### uSGB 19436: Proteobacteria phylum
 
 ```
 
-for b in $(grep uSGB_19436 tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv | cut -f1); do cp tutorial_ethiopia/ethiopian_mags/${b}.fna tutorial_ethiopia/chlamydiae/; done
+for b in $(grep uSGB_19436 tutorial_ethiopia/ethiopian_mags/ethiopian_mags.tsv | cut -f1); do cp tutorial_ethiopia/ethiopian_mags/${b}.fna tutorial_ethiopia/proteobacteria/; done
 
 ```
 
 ```
 
 phylophlan \
--i tutorial_ethiopia/chlamydiae/ \
--d tutorial_ethiopia/phylophlan_databases/phylophlan_chlamydiae \
+-i tutorial_ethiopia/proteobacteria/ \
+-d tutorial_ethiopia/phylophlan_databases/phylophlan_proteobacteria \
 --diversity high \
 --fast \
 --force_nucleotides \
@@ -219,13 +219,13 @@ phylophlan \
 --subsample tenpercent \
 --trim greedy \
 --nproc 2 \
---verbose 2>&1 | tee phylophlan2_chlamydiae.log
+--verbose 2>&1 | tee phylophlan_proteobacteria.log
 
 ```
 
 ```
-cd chlamydiae_phylophlan_chlamydiae
-../tutorial_example/example_output/phylophlan_ggtree.R chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
+cd phylophlan_proteobacteria
+../tutorial_example/example_output/phylophlan_ggtree.R proteobacteria.tre proteobacteria_concatenated.aln proteobacteria_tree1.png proteobacteria_tree2.png 
 
 ```
 
