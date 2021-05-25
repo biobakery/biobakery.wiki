@@ -31,6 +31,7 @@ R is a language and environment for statistical computing and graphics. R and it
 - [5. Simple graphs](#5-simple-graphs)
     - [5.1 Boxplots](#51-boxplots)
     - [5.2 Histograms](#52-histograms)
+- [6. tidyverse](#6-tidyverse)
 <!-- /TOC -->
 
 -----
@@ -656,6 +657,38 @@ Exercise # 4:
 Take a look at `?geom_histogram` and change the layout of the plot. Googling works well as well! 
 
 ----
+
+# tidyverse
+
+The "tidyverse" is 
+
+* a dialect of R 
+* a collection of R packages with a shared design philosophy focused on manipulating data frames
+
+One prominent feature of the tidyverse is the pipe: `%>%`. Pipes take input from their left and pass it to the function on their right. So these two lines of code will produce the same result:
+
+```
+f(x,y)
+
+x %>% f(y)
+```
+
+This makes code more readable when chaining multiple operations performed on an input data frame. 
+
+The example command above takes the baby.names data, filters out the "England and Wales" observations, groups by Year and Sex, then computes the average name length by group, and arranges the result in descending order. This is done using several functions from the `dplyr` package from the tidyverse family.
+
+```
+library(dplyr)
+
+baby.names %>%
+    filter(Location != "England and Wales") %>% 
+    group_by(Year, Sex) %>%
+    summarise(mean_length = mean(Name.length)) %>%
+    arrange(-mean_length)
+```
+You can see that the command ends up looking similar to the English sentence describing what it does. The final result shows that Females in 1989 had the longest names on average.
+
+....
 
 Other tutorials using the baby names data: [rpub](https://rpubs.com/jalapic/babynames)
 
