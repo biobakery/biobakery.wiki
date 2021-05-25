@@ -579,11 +579,14 @@ summary(baby.names)
 Compare the length of baby names for boys and girls using a boxplot.
 
 ```R
-png("basic_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
+p = ggplot(data = baby.names, aes(x = Sex, y = Name.length)) +
+        geom_boxplot()
 
-ggplot(data = baby.names, aes(x = Sex, y = Name.length)) + geom_boxplot()
+ggsave(plot = p,
+       filename = "basic_box_introR.png",
+       width = 7, height = 6)
 
-dev.off()
+p
 ```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/basic_box_introR.png" height="500" width="575">  
 
@@ -592,18 +595,31 @@ dev.off()
 Adding color to the boxplot:
 
 ```R
+p2 = ggplot(baby.names, aes(x = Sex, y = Name.length, fill = Sex)) + 
+         geom_boxplot() + 
+         theme_bw() + 
+         labs(y = "Length of Name")
 
-png("fill_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
-ggplot(baby.names, aes(x = Sex, y = Name.length, fill = Sex)) + geom_boxplot() + theme_bw() + ylab("Lenght of Name")
-dev.off()
+ggsave(plot = p2,
+       filename = "fill_box_introR.png", 
+       width = 7, height = 6)
 
-png("color_box_introR.png", width = 7, height = 6, res = 300, units = "in" )
-ggplot(baby.names, aes(x = Sex, y = Name.length, color = Sex)) + geom_boxplot(lwd = 2) + theme_bw() + ylab("Lenght of Name")
-dev.off()
+p3 = ggplot(baby.names, aes(x = Sex, y = Name.length, color = Sex)) + 
+         geom_boxplot(lwd = 2) + 
+         theme_bw() + 
+         labs(y = "Length of Name")
 
+ggsave(plot = p3,
+       filename = "color_box_introR.png", 
+       width = 7, height = 6)
+
+p2
 ```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/fill_box_introR.png" height="500" width="575">
 
+```
+p3
+```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/color_box_introR.png" height="500" width="575">
 
 Change the layout of the plot:
@@ -622,10 +638,15 @@ How many names were recorded for each year?
 * How many records were obtained in total?
 
 ```R
-png("basic_histogram_introR.png", width = 7, height = 6, res = 300, units = "in" )
-ggplot(baby.names, aes(x = Name.length)) + 
-  geom_histogram()
-dev.off()
+
+p4 = ggplot(baby.names, aes(x = Name.length)) + 
+         geom_histogram()
+
+ggsave(plot = p4,
+       filename = "basic_histogram_introR.png", 
+       width = 7, height = 6)
+
+p4
 ```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/basic_histogram_introR.png" height="500" width="575">
 
