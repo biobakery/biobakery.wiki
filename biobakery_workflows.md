@@ -1145,22 +1145,25 @@ The stats report contains the same title page like the vis report with an option
 
 *Section 1:* All against all: This section includes correlations between pairs of data sets computed using a Mantel test with Bray-Curtis dissimilarities. Because the mantel test is a permutational method which addresses the dependence of distances (unlike a simple correlation coefficient) and does not make assumptions about the statistical distributions, it is appropriate for a wide variety of data that can be supplied by the user, so long as the matrices are the same shape (e.g. taxa and pathways). This section is included for all study types with a plot and corresponding data table, included as a text file, generated for the manel test.
 
-[image]
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_mantel_test.png)
 
 *Section 2:* One against all: The second section includes associations of each metadata variable with each full data set. PERMANOVA is used as a robust method to associate metadata under a variety of experimental designs and metadata distributions with all outcome features simultaneously. This, like ANOVA, compares the between- and within-group variance, but does so without assuming normality and on underlying measures, factors crucial for microbiome data analysis. These results can often be seen qualitatively on the PCoA plots from the vis workflow, however, note that PERMANOVA is performed not on the ordination, but the underlying data. Univariable, multivariable, and longitudinal tests are supported, and plots are generated based on the study type. Pairwise tests are included for multivariable studies. 
 
-[image]
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_permanova.png)
 
 *Section 3:* Each metadata against all features individually: The third section computes associations for each metadata variable against each individual feature in the data sets. A general linear model approach is utilized through the MaAsLin2 package which appropriately treats microbial meta’omic data to be tested against a wide range of metadata and experimental designs, with widely customizable parameters with defaults determined by extensive benchmarking. Compared to PERMANOVA, which outputs a single test statistic per metadata variable, MaAsLin2 runs every feature against every variable as specified in the input model and multiple hypothesis corrects to account for the large number of tests. Note that a significant PERMANOVA result does not ensure significant MaAsLin2 results and vice versa, due to both the differing natures of the tests and how some associations are more apparent at the community or at the feature level. 
 
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_maaslin_heatmap.png)
+
 The report contains for each input meta’omic data matrix a heatmap of all significant results relative to the reference level for each variable and up to the top 9 significant results (by corrected p-value) represented by bar or scatter plots as appropriate. Additional figures and full text output can be found in the same directory as the report. For more information on these see the MaAsLin2 tutorial. Additionally, for HUMAnN generated stratified pathways, if provided, the most significant associations, for categorical features only, are plotted stratified by species, using the humann_barplot script provided in that package. Details on these plots are found in the HUMAnN tutorial.
 
-[image]
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_humann_stratified_barplot.png)
 
 *Section 4:* Each data type against all other data types: The final section computes correlations between all pairs of features. HAllA is used to discover associations in high-dimensional datasets by a hierarchical hypothesis testing approach which avoids the pitfalls of traditional correlation techniques regarding meta’omic data while retaining high sensitivity. This software reports a correlation for each pair of features as well as generating ranked blocks of associated features, which improves power at the feature level and aids in interpretability. It can handle heterogeneous datasets through a wide variety of supported correlation coefficients and clustering algorithms, and unlike the Mantel test, it is not reliant on a shared distance metric nor equal dimensionality of inputs. 
 
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_halla_heatmap.png)
+
 Output from HAllA is visualized as a hallagram which resembles a typical pairwise correlation heatmap, with rows of features from the first input matrix and columns of features from the second, but with these features arranged by hierarchical clustering and densely associated blocks of features numbered to match output text files. For more information on HAllA and the interpretation of hallagrams, see the HAllA tutorial.
 
-[image]
 
 
