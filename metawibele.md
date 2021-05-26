@@ -328,13 +328,22 @@ metawibele preprocess --input raw_reads/ --output output/preprocess/ \
 --output-basename demo --extension-paired "_R1.fastq.gz,_R2.fastq.gz" --extension ".fastq.gz" --local-jobs 4
 ```
 
+On the terminal, you will notice tasks being initiated and completed.
+```
+(May 26 00:04:46) [ 2/28 -   7.14%] **Started  ** Task 13: sample1__prodigal
+(May 26 00:04:47) [ 5/28 -  17.86%] **Started  ** Task 18: ln__sample1.faa
+(May 26 00:04:47) [ 9/28 -  32.14%] **Started  ** Task 14: ln__sample2.faa
+(May 26 00:04:47) [12/28 -  42.86%] **Started  ** Task 22: format_protein_sequences
+(May 26 00:04:47) [16/28 -  57.14%] **Started  ** Task 26: extract_protein_coding_genes
+```
+
 **Note:**
 
 * The input directory should contain quality-controlled shotgun sequencing metagenome files (fastq, fastq.gz, fasta, or fasta.gz format)
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The preprocessing workflow will run with the default settings for all subtasks. You can change the command line parameters to customize your settings for the preprocessing workflow. 
 	* For example, if your samples have a different file type extension or different paired-end labels you can modify the default settings when running the assembly task using the command line parameters `--extension` and `--extension-paired`. Using the text that follows after `$SAMPLE` in the input file name specify: `--extension-paired "$R1_suffix,$R2_suffix"`, `--extension "$fastq_suffix"`
-
+* To write the log and err files in the working directory, add `>preprocess.log 2>preprocess.err` after the command above.
 
 ### 2.3 Preprocessing outputs
 
@@ -356,10 +365,20 @@ The pre-generated demo files can be directly downloaded here:
 
 
 ##### demo\_genecatalogs.centroid.faa
-		
+
+To view this file, enter:
 ```
->sample1_11-1
-MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVSKSSLARANQDRDYHIFEEYAYYLVSEAREKRVTHIFKLGGNVYAFDSTTIDLCLSVFWWAKFRKKKGGIKVHTLYDIETQIPAFFHITEASVHDSKVMNEIPYEPGSYYIFDRGYNNFKMLYKIHQIEAYFVVRAKKNLQYKSIKWKRRLPKNVFSDASILLTGFYPKQYYPEPLRLVKYWDEEQEREFTFITNAMHISALQVAELYKNRWQVELFFKWLKQHLKIKRFWGTTENAVRIQIYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFNF
+less output/preprocess/finalized/demo_genecatalogs.centroid.faa		
+```
+which yields:
+
+```
+>sample1_14-1
+MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVS
+KSSLARANQDRDYHIFEEYAYYLVSEAREKRVTHIFKLGGNVYAFDSTTIDLCLSVFWWAKFRKKKGGIKVHTLYDIETQ
+IPAFFHITEASVHDSKVMNEIPYEPGSYYIFDRGYNNFKMLYKIHQIEAYFVVRAKKNLQYKSIKWKRRLPKNVFSDASI
+LLTGFYPKQYYPEPLRLVKYWDEEQEREFTFITNAMHISALQVAELYKNRWQVELFFKWLKQHLKIKRFWGTTENAVRIQ
+IYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFNF
 ```
 	
 * This file provides the amino acid sequences for each gene identified as the representative of its gene family (Fasta format file).
@@ -367,9 +386,14 @@ MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVS
 
 ##### demo\_genecatalogs\_counts.all.tsv
 
+To view this file, enter:
+```
+less output/preprocess/finalized/demo_genecatalogs_counts.all.tsv		
+```
+which yields:
 ```
 ID	sample1	sample2
-sample1_11-1	67	5
+sample1_14-1	67	5
 ```
 
 * This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns) (TSV format file).
@@ -429,6 +453,58 @@ This tutorial will use the demo input files distributed with the MetaWIBELE inst
 - [demo\_genecatalogs_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_genecatalogs_counts.all.tsv)
 - [demo\_mgx_metadata.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/input/demo_mgx_metadata.tsv)
 
+Let's see the contents of these files.
+
+#### demo_mgx_metadata.tsv
+
+```
+column -t -s $'\t' input/demo_mgx_metadata.tsv | less -S
+```
+which yields:
+```
+SID         study  sex     consent_age  antibiotic  mesalamine  steroids  immunosuppressant  diagnosis
+PRISM_7122  PRISM  Female  38           No          No          No        Yes                CD
+PRISM_7147  PRISM  Male    50           No          Yes         No        No                 CD
+PRISM_7150  PRISM  Male    41           No          No          No        Yes                CD
+PRISM_7153  PRISM  Male    51           No          Yes         No        No                 CD
+PRISM_7184  PRISM  Male    68           No          No          No        No                 CD
+```
+The first column is the sample ID of a stool donor in the PRISM cohort which contains Crohn's disease (CD) patients and healthy controls (nonIBD). Other relevant metadata is also listed for these individuals. There are 102 samples (68 CD). In this tutorial, we are interested in prioritizing gene families associated with CD. Some of the relevant lines in the `metawibele.cfg` file (under [maaslin2] options) are:
+```
+reference = diagnosis,nonIBD
+# The minimum percent of case-control samples used for comparison in which a feature is detected [ Default: 0.1 ]
+effect_size = mean(log)
+# The main phenotype metadata used for prioritization, e.g. metadata1. [ Default: none ]: skip the association with environmental/phenoty
+phenotype = diagnosis
+```
+
+#### demo_genecatalogs.centroid.faa
+
+To view this file, type:
+```
+less -S input/demo_genecatalogs.centroid.faa
+```
+Let's count the number of genes (centroids):
+```
+grep ">" input/demo_genecatalogs.centroid.faa | wc -l
+```
+which yields `1899` genes.
+
+
+####  demo_genecatalogs_counts.all.tsv 
+
+To view this file, type:
+```
+less -S input/demo_genecatalogs_counts.all.tsv 
+```
+which yields:
+```
+ID      PRISM_7122      PRISM_7147      PRISM_7150      PRISM_7153      PRISM_7184      PRISM_7238
+PRISM_7122_03545        42      2       0       4       2       22      1098    117     16      26
+PRISM_7122_03875        197     16      2       15      87      0       0       80      92      0
+PRISM_7122_12067        216     20      6       28      2       12      2006    258     17      102
+PRISM_7122_131770       36      6       6       2       0       70      2274    24      22      58
+```
 
 ### 3.2 Running MetaWIBELE: characterization module
 
