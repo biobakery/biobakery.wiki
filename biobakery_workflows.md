@@ -1114,7 +1114,7 @@ Thank you for following along with all the linux commands. If you would prefer t
 Now run the stats workflow on this subset of data which is now no longer a longitudinal study because it only has a single time point.
 
 ```
-biobakery_workflows stats --input input_subset/ --input-metadata input_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age" --project-name HMP2 --output HMP2_stats_subset_output --static-covariates="age" --maaslin-options="reference='diagnosis,nonIBD'" --author-name LM
+biobakery_workflows stats --input input_subset/ --input-metadata input_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age" --project-name HMP2 --output HMP2_stats_subset_output --static-covariates="age" --maaslin-options="reference='diagnosis,nonIBD'" --author-name $AUTHOR_NAME
 ```
 
 This should take about a minute to run with a single core. You can download the resulting report: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output_subset/stats_report.pdf).
