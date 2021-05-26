@@ -9,6 +9,7 @@ Most likely the easiest way to understand how you can use PhyloPhlAn in your ana
 * [Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
 * [High-resolution phylogeny of genomes and MAGs of a known species (E. coli)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
 * [Phylogenetic characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
+* [Tutorial version: Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/Tutorial-version:-Metagenomic-analysis-of-the-Ethiopian-cohort)
 
 
 # Citation
