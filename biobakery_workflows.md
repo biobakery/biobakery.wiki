@@ -871,8 +871,8 @@ We use the [HMP2 data set](https://ibdmdb.org/tunnel/public/summary.html) for th
 
 To begin, first create an input folder and then download the files into the folder:
 ```
-$ mkdir input_stats_vis
-$ cd input_stats_vis
+$ mkdir input_vis_stats
+$ cd input_vis_stats
 ```
 HMP2 tutorial input files:
 * [kneaddata_read_count_table.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/kneaddata_read_count_table.tsv)
@@ -983,7 +983,7 @@ The output of the help command, in the input argument section, describes all of 
 To run the workflow, at a minimum, the user would need a taxonomic profile. To generate additional visualizations, include files for quality control and functional profiling. 
 
 ```
-biobakery_workflows vis --input input_stats_vis --project-name HMP2 --output HMP2_vis_no_metadata --author-name $YOUR_NAME
+biobakery_workflows vis --input input_vis_stats --project-name HMP2 --output HMP2_vis_no_metadata --author-name $YOUR_NAME
 ```
 In the command above replace `$YOUR_NAME` with your name as you are the author on this report. You can also replace `HMP2` with a different project name and use a different output folder if you would like. 
 
@@ -994,7 +994,7 @@ The vis workflow command above, with or without the image file as this does not 
 Now lets run the workflow again but this time with metadata.
 
 ```
-biobakery_workflows vis --input input_stats_vis --input-metadata input_stats_vis/HMP2_metadata_subset.tsv --project-name HMP2 --output HMP2_vis_with_metadata --author-name $YOUR_NAME
+biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --project-name HMP2 --output HMP2_vis_with_metadata --author-name $YOUR_NAME
 ```
 
 This command will take about 10 minutes to finish running due to the large number of plots generated. Continue to read through the tutorial while the command finishes running. You can also download the final report right away if needed: [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
@@ -1061,7 +1061,7 @@ Running the stats workflow by default is similar to running the vis workflow. Ho
 To run the HMP2 tutorial example, run the stats workflow with the following options, replacing `$AUTHOR_NAME` with your name.
 
 ```
-biobakery_workflows stats --input input_stats_vis/ --input-metadata input_stats_vis/HMP2_metadata_subset.tsv --fixed-effects="diagnosis,antibiotics,age" --random-effects="site,subject" --project-name HMP2 --output HMP2_stats --static-covariates="age" --permutations 10 --maaslin-options="reference='diagnosis,nonIBD'" --author-name $AUTHOR_NAME
+biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --fixed-effects="diagnosis,antibiotics,age" --random-effects="site,subject" --project-name HMP2 --output HMP2_stats --static-covariates="age" --permutations 10 --maaslin-options="reference='diagnosis,nonIBD'" --author-name $AUTHOR_NAME
 ```
 
 First the input folder remains the same as for the vis workflow with the same files included. The metadata file is also the same. The project name is the same with the output folder different.
@@ -1080,27 +1080,27 @@ We will use a workflows utility script named `subset_file_by_sample_id.py` to su
 
 First lets create a subset metadata file, excluding column 5 which is the subject id. Then let's create subset taxonomy and pathways files.
 ```
-subset_file_by_sample_id.py --input input_stats_vis/HMP2_metadata_subset.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --exclude-column 5
+subset_file_by_sample_id.py --input input_vis_stats/HMP2_metadata_subset.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --exclude-column 5
 ```
 
 ```
-subset_file_by_sample_id.py --input input_stats_vis/metaphlan_taxonomic_profiles.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv 
+subset_file_by_sample_id.py --input input_vis_stats/metaphlan_taxonomic_profiles.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv 
 ```
 
 ```
-subset_file_by_sample_id.py --input input_stats_vis/pathabundance_relab.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/pathabundance_relab.tsv
+subset_file_by_sample_id.py --input input_vis_stats/pathabundance_relab.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/pathabundance_relab.tsv
 ```
 
 Let’s walk through the bash commands the script uses one at a time to see how the utility script created the new files. 
 
 ```
-cut --complement -f 5 input_stats_vis/HMP2_metadata_subset.tsv | head -n 1 > input_stats_vis_subset/HMP2_metadata_subset_multivariable.tsv && cut --complement -f 5 input_stats_vis/HMP2_metadata_subset.tsv | grep -f HMP2_samples_first_timepoint.txt >> input_stats_vis_subset/HMP2_metadata_subset_multivariable.tsv
+cut --complement -f 5 input_vis_stats/HMP2_metadata_subset.tsv | head -n 1 > input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv && cut --complement -f 5 input_vis_stats/HMP2_metadata_subset.tsv | grep -f HMP2_samples_first_timepoint.txt >> input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv
 ```
 
 The first command excludes column 5 from the original metadata file with `cut --complement -f 5` and then it adds just the first line of this output with `head -n 1`. The second command, joined with an `&&`, excludes column 5 and then excludes all rows that do not include the sample ids included in the list with `grep -f `. The command then appends this to the file using the directive `>>`. 
 
 ```
-COLUMNS=$(head -n 1 input_stats_vis/metaphlan_taxonomic_profiles.tsv | tr '\t' '\n' | cat -n | grep -f HMP2_samples_first_timepoint.txt | awk -F' ' '{ print $1}' | tr '\t' ',' | sed 's/,$//' ) && cut -f '1,'$COLUMNS  input_stats_vis/metaphlan_taxonomic_profiles.tsv > input_stats_vis_subset/metaphlan_taxonomic_profiles.tsv
+COLUMNS=$(head -n 1 input_vis_stats/metaphlan_taxonomic_profiles.tsv | tr '\t' '\n' | cat -n | grep -f HMP2_samples_first_timepoint.txt | awk -F' ' '{ print $1}' | tr '\t' ',' | sed 's/,$//' ) && cut -f '1,'$COLUMNS  input_vis_stats/metaphlan_taxonomic_profiles.tsv > input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv
 ```
 
 Next we check out the commands to generate the subset taxonomic profile. The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
