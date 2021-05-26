@@ -40,7 +40,7 @@ Note that in Example 2, if species **C** had hits to the 2nd and 5th loci that e
 
 ## Getting started with WAAFLE
 
-You can test if WAAFLE is available in your computing environment by running `waafle_search -h`, which should return a help menu. If it doesn't, then please consult the [WAAFLE manual](https://bitbucket.org/biobakery/waafle/src/default/README.md) for help installing and setting up WAAFLE.
+You can test if WAAFLE is available in your computing environment by running `waafle_search -h`, which should return a help menu. If it doesn't, then please consult the [WAAFLE manual](https://github.com/biobakery/waafle) for help installing and setting up WAAFLE.
 
 If you cloned the WAAFLE repository, or are working in a bioBakery computing environment, you may already have the WAAFLE demo files available to you. If not, or if you're not sure, you can [download them from here](https://github.com/biobakery/waafle/archive/master.zip). The download will appear as a zip archive, `master.zip`. Extract the archive (with e.g. `unzip master.zip` on the command line) and then navigate to `waafle-master/demo` to find the demo files.
 
@@ -71,16 +71,16 @@ Inspect the demo files with `less` or other shell commands to answer the followi
 The first step in the WAAFLE workflow is to search the input contigs against a WAAFLE-formatted pangenome database. See the options for the `waafle_search` program using the help command:
 
 ```
-$ waafle_search --help
+waafle_search --help
 ```
 
 The two critical parameters are the query (contigs) and database. Let's search the demo contigs ([`demo_contigs.fna`](https://raw.githubusercontent.com/biobakery/waafle/master/demo/input/demo_contigs.fna)) against the demo database:
 
 ```
-$ waafle_search input/demo_contigs.fna input/demo_waafledb/demo_waafledb
+waafle_search input/demo_contigs.fna input/demo_waafledb/demo_waafledb
 ```
 
-The command will finish quickly as both the input and database are small. By default, this produces an output file [`demo_contigs.blastout`](https://raw.githubusercontent.com/biobakery/waafle/master/demo/output/demo_contigs.blastout). Let's inspect this output file with `$ less demo_contigs.blastout`:
+The command will finish quickly as both the input and database are small. By default, this produces an output file [`demo_contigs.blastout`](https://raw.githubusercontent.com/biobakery/waafle/master/demo/output/demo_contigs.blastout). Let's inspect this output file with `less demo_contigs.blastout`:
 
 ```
 1458  GENE000041992|s__Faecalibacterium_prausnitzii|UniProt=D4JZK5  5194  1347  1347  3675  5021  1347  1     92.72  1249  0   0.0     1947  minus
@@ -115,13 +115,13 @@ Answer the following questions about the BLAST output by using shell commands or
 In order to classify the contigs, WAAFLE compares the BLAST hits generated above to a set of predicted protein-coding loci within the contigs, as defined by a [GFF file](https://useast.ensembl.org/info/website/upload/gff.html). WAAFLE includes a utility to call genes within contigs based on the BLAST output itself by clustering the start and stop coordinates of hits along the length of the contig.
 
 ```
-$ waafle_genecaller --help
+waafle_genecaller --help
 ```
 
 This utility requires a single input to run: the BLAST output file:
 
 ```
-$ waafle_genecaller demo_contigs.blastout
+waafle_genecaller demo_contigs.blastout
 ```
 
 This produced a file in GFF format called [`demo_contigs.gff`](https://raw.githubusercontent.com/biobakery/waafle/master/demo/output/demo_contigs.gff). Inspect its contents using the `less` command:
@@ -180,7 +180,7 @@ The two most important parameters are k<sub>1</sub> and k<sub>2</sub>, as introd
 Lets try a run of `waafle_orgscorer` with only the four required arguments, `contigs blastout gff taxonomy`:
 
 ```
-$ waafle_orgscorer \
+waafle_orgscorer \
 	input/demo_contigs.fna \
 	demo_contigs.blastout \
 	demo_contigs.gff \
@@ -198,7 +198,7 @@ This produces three output files:
 Most contigs are assigned to the `no_lgt` bin. Let's inspect a subset of the fields from this file with `cut` and `less`:
 
 ```
-$ cut -f1,4-7 demo_contigs.no_lgt.tsv | less
+cut -f1,4-7 demo_contigs.no_lgt.tsv | less
 ```
 
 Which yields:
@@ -237,7 +237,7 @@ When WAAFLE fails to find a one- or two-species explanation, it repeats its sear
 Now for exciting part: examining the putative LGTs in the `demo_contigs.lgt.tsv` file. We'll again focus on a subset of the output columns:
 
 ```
-$ cut -f1,4-10 demo_contigs.lgt.tsv
+cut -f1,4-10 demo_contigs.lgt.tsv
 ```
 
 Which yields:
@@ -283,10 +283,10 @@ In the workflow above, we used `waafle_genecaller` to identify potential coding 
 Run prodigal on the input contigs to produce an alternate GFF file:
 
 ```
-$ prodigal.linux \
-	-i input/demo_contigs.fna \
-	-f gff \
-	-o demo_contigs.prodigal.gff
+prodigal.linux \
+    -i input/demo_contigs.fna \
+    -f gff \
+    -o demo_contigs.prodigal.gff
 ```
 
 (If you don't have Prodigal available on your system, you can use the Prodigal GFF file in `output_prodigal/`.) Inspect the alternate GFF file [`demo_contigs.prodigal.gff`](https://raw.githubusercontent.com/biobakery/waafle/master/demo/output_prodigal/demo_contigs.prodigal.gff) with `less`. You'll find it has more details than the equivalent file produced by WAAFLE, but the overall format is the same.
