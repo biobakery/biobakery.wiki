@@ -184,7 +184,7 @@ Next we will connect all samples from a particular subject and add time point nu
 ```
 subject1="H4009"
 
-PointsP1=pcoa[pcoa$individual == subject1,]
+PointsP1 = pcoa[pcoa$individual == subject1,]
 PointsP1 = PointsP1[order(as.numeric(as.character(PointsP1$time_point))),]
 PointsP1$time_point = factor(PointsP1$time_point, levels = unique(PointsP1$time_point))
 
@@ -413,7 +413,7 @@ MGX_a_div_sub = MGX_a_div[rowSums(!MGX_a_div < 0) > my_presence_threshold,]
 #average alpha diversity computed over all dataset
 summary_MGX_a_div = 0
 summary_MGX_a_div = apply(MGX_a_div_sub, 1,
-                          function(x) mean(x[x>=0]))
+                          function(x) mean(x[x >= 0]))
 
 
 #subset the dataframe and compute alpha diversity for the metatranscriptomic data
