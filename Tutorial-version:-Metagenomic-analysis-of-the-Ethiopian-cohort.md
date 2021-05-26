@@ -48,7 +48,6 @@ tar -xjf tutorial_ethiopia__mags.tar.bz2
 mkdir -p phylophlan_databases/
 cd phylophlan_databases/
 wget https://www.dropbox.com/s/tik9yubeerq4t37/tutorial_ethiopia.md5
-#wget https://www.dropbox.com/s/br0yjonlk4bxyfc/tutorial_ethiopia.tar
 wget https://www.dropbox.com/s/9oey75prd2v7lfs/tutorial_ethiopia.txt.bz2
 mkdir -p s__Escherichia_coli phylophlan_chlamydiae
 cd s__Escherichia_coli/
@@ -153,7 +152,7 @@ Moreover, if we focus on the most prevalent unknown SGB in the Ethiopian cohort 
 ### Study the 8 Ethiopian MAGs assigned to the common gut commensal Escherichia coli (kSGB 10068) with 42 E. coli reference genomes
 ### kSGB 10068: Escherichia coli
 
-Retrieve the genomes that phylophlan_metagenomic has assigned to the `E. coli SGB (ID 10068)` and move them into the input folder: `tutorial_ethiopia/ecoli/`. To move just those genomes over to the _E.coli_ run the following command:
+Retrieve the genomes that phylophlan_metagenomic has assigned to the `E. coli SGB (ID 10068)` and move them into the input folder: `tutorial_ethiopia/ecoli/`. To move just those genomes over to the _E.coli_ directory run the following command:
  
 ```
 
