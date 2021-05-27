@@ -38,8 +38,8 @@ download.file(data_url,
 load("Data/MGX_species_relab.Rdata", verbose = TRUE)
 ```
 
-- **Prepare the data**
-1. Extract the metadata
+**Prepare the data**
+
 ```
 metadata = data.frame(t(data[1:7,]))
 metadata$GID = factor(rownames(metadata), 
@@ -55,34 +55,42 @@ metadata[1:4,]
   * How old are the subjects on average?
   * Which cohorts do they come from?
 
-2. Format species abundance data
+**Format species abundance data**
 ```
 species = t(data[8:nrow(data),])
-species = apply(species,c(1,2),
-                function(x) as.numeric(x))
+species = apply(species,
+                c(1,2),
+                as.numeric)
 species[1:4,1:4]
 ``` 
 
-3. Ordination: PCoA with Bray-Curtis distance
+**Ordination: PCoA with Bray-Curtis distance**
 ```
 data.bray = vegdist(species)
 data.b.pcoa = cmdscale(data.bray, k = (nrow(species) - 1), eig = TRUE)
 
 str(data.b.pcoa)
 ```
-- **Extracting information of the first two PCs**
+**Extracting information of the first two PCs**
 ```
 pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
+head(pcoa)
 ```
 
-4. Plotting the samples
+**Plotting the samples**
+
+Now we run the first minimal plotting command. Note the structure:
+
+1. `ggplot()` takes two inputs: a data frame and an "aesthetic mapping" created by `aes()`
+2. A graphical element (a "geom") is added to the ggplot with a plus sign
+
 ```
 p = ggplot(pcoa, aes(x = PC1, y = PC2)) + 
-        geom_point(size = 3)
+        geom_point()
 p
 ```
 
-- **Adding metadata to the plot**
+**Adding metadata to the plot**
 
 ```
 pcoa$individual = metadata$Participant_ID
