@@ -449,7 +449,7 @@ data_all = data.frame(RNA = summary_MTX_a_div[names(summary_MTX_a_div) %in% pwy_
 Now, plot..
 ```
 #basic
-g = ggplot(data_all, aes(y = RNA, x = DNA)) + 
+g = ggplot(data_all, aes(x = DNA, y = RNA)) + 
         geom_point(color="dodgerblue", size = 3) + 
         theme_bw()
 
@@ -486,7 +486,7 @@ data_all$log_mean_ratio = sapply(data_all$mean_ratio,
                                  function(x) log(mean(x)))
 
 #add colors to the previous plot
-g = ggplot(data_all, aes(y = RNA, x = DNA, color = log_mean_ratio)) + 
+g = ggplot(data_all, aes(x = DNA, y = RNA, color = log_mean_ratio)) + 
         geom_point(size = 3) + 
         theme_bw() + 
         scale_color_gradient(low = "blue", high = "red")
