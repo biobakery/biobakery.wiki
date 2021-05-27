@@ -287,13 +287,13 @@ ggsave(plot = p_biplot,
 ```
 
 ------
-## Scatterplots and alpha diversity
+# Scatterplots and alpha diversity
 
 We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from the 78 samples that were part of the HMP2 pilot study and compare DNA versus RNA alpha diversity (Gini-Simpson index) of MetaCyc metabolic pathways. We will only consider pathways that were detected in both data types.
 
-### Set up
+## Set up
 
-Start from a clean environment, download and load the data
+Download and load the data
 ```
 download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MGX_pwys.Rdata", 
               "Data/MGX_pwys.Rdata")
