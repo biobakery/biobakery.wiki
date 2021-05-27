@@ -510,3 +510,9 @@ ggsave(plot = g,
        filename = "AlphaDiv_DNA_vs_RNA.pdf", 
        width = 5, height = 5)
 ```
+
+----
+
+### External links
+
+* [RStudio ggplot2 cheat sheet](https://github.com/rstudio/cheatsheets/raw/master/data-visualization-2.1.pdf)
