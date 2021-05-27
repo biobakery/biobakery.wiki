@@ -139,7 +139,7 @@ This is a place holder right now.
 
 **Set up**
 
-Launch RStudio and in the R script window:
+Launch R and in the R script window:
 
 ```
 rm(list=ls())
