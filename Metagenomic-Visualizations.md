@@ -12,20 +12,20 @@ Table of contents
 - Load libraries, then create and set your working directory.
 
 ```
-library(vegan)
-library(ggplot2)
-library(grid)
-
 setwd("~/Desktop")
 dir.create("R_Metagenomic_Viz")
 dir.create("R_Metagenomic_Viz/Data") 
 setwd("R_Metagenomic_Viz") 
 
+library(vegan)
+library(ggplot2)
+library(grid)
 ```
-------------
-## **PCoAs and Biplots**
 
-- **Download and save the data**
+------------
+# **PCoAs and Biplots**
+
+**Download and save the data**
 
 This is the species abundance data (from MetaPhlAn) for the subjects in the HMP cohort. Metadata and species are listed in rows and subjects in columns.
 
