@@ -302,12 +302,12 @@ download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/l
 download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_ratio_pwys.Rdata", 
               "Data/ratio_pwys.Rdata")
 
-load(file = "Data/MTX_pwys.Rdata")
-load(file = "Data/MGX_pwys.Rdata")
-load(file = "Data/ratio_pwys.Rdata")
+load(file = "Data/MTX_pwys.Rdata", verbose = TRUE)
+load(file = "Data/MGX_pwys.Rdata", verbose = TRUE)
+load(file = "Data/ratio_pwys.Rdata", verbose = TRUE)
 ```
 
-### Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
+## Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
 ```
 MGX_pwy_lst_all = unique(gsub("\\|.*", "", MGX_pwys$Pathway)) #just the pathway names
 MGX_pwy_lst = MGX_pwy_lst_all[intersect(grep("UNMAPPED", MGX_pwy_lst_all, invert = TRUE), 
