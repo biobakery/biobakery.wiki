@@ -1087,7 +1087,7 @@ We will use a workflows utility script named `subset_file_by_sample_id.py` to su
 
 First lets create a subset metadata file, excluding column 5 which is the subject id. Then let's create subset taxonomy and pathways files.
 ```
-subset_file_by_sample_id.py --input input_vis_stats/HMP2_metadata_subset.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --exclude-column 5
+subset_file_by_sample_id.py --input input_vis_stats/HMP2_metadata_subset.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --exclude-row-name subject
 ```
 
 ```
