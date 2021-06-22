@@ -1098,19 +1098,13 @@ subset_file_by_sample_id.py --input input_vis_stats/metaphlan_taxonomic_profiles
 subset_file_by_sample_id.py --input input_vis_stats/pathabundance_relab.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/pathabundance_relab.tsv
 ```
 
-Let’s walk through the bash commands the script uses one at a time to see how the utility script created the new files. 
-
-```
-cut --complement -f 5 input_vis_stats/HMP2_metadata_subset.tsv | head -n 1 > input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv && cut --complement -f 5 input_vis_stats/HMP2_metadata_subset.tsv | grep -f HMP2_samples_first_timepoint.txt >> input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv
-```
-
-The first command excludes column 5 from the original metadata file with `cut --complement -f 5` and then it adds just the first line of this output with `head -n 1`. The second command, joined with an `&&`, excludes column 5 and then excludes all rows that do not include the sample ids included in the list with `grep -f `. The command then appends this to the file using the directive `>>`. 
+Let’s walk through the bash command the script uses to see how the utility script created the new files. 
 
 ```
 COLUMNS=$(head -n 1 input_vis_stats/metaphlan_taxonomic_profiles.tsv | tr '\t' '\n' | cat -n | grep -f HMP2_samples_first_timepoint.txt | awk -F' ' '{ print $1}' | tr '\t' ',' | sed 's/,$//' ) && cut -f '1,'$COLUMNS  input_vis_stats/metaphlan_taxonomic_profiles.tsv > input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv
 ```
 
-Next we check out the commands to generate the subset taxonomic profile. The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
+Lets check out the commands to generate the subset taxonomic profile. The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
 
 ---
 - **Check out the commands to generate the pathway abundance file. How do they differ from those to generate the taxonomic profile file and how are they similar?**
