@@ -272,7 +272,7 @@ default to account for the subsampled file size.
 > NOTE: Putting all of this information together, if you want to get the
 > most out of a demo run and have the time to wait for it, use the
 > command
-> `biobakery_workflows wmgx --input input --output output_data --strain-profiling-options="--marker_in_clade 0.01"`
+> `biobakery_workflows wmgx --input input --output output_data --strain-profiling-options="--sample_with_n_markers 1"`
 
 #### **2.2.3 Standard output**
 
