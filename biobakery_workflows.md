@@ -1166,7 +1166,7 @@ The report contains for each input meta’omic data matrix a heatmap of all sign
 
 *Section 4:* Feature and metadata all-against-all testing semi-individually: The final section computes correlations between all pairs of features and metadata for each input dataset. HAllA is used to discover associations in high-dimensional datasets by a hierarchical hypothesis testing approach which avoids the pitfalls of traditional correlation techniques regarding meta’omic data while retaining high sensitivity. This software reports a correlation for each possible comparison as well as generating ranked blocks of associated features, which improves power and aids in interpretability. It can handle heterogeneous datasets (e.g. clinical metadata) through a wide variety of supported correlation coefficients and clustering algorithms, and unlike the Mantel test, it is not reliant on a shared distance metric nor equal dimensionality of inputs.
 
-![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_halla_heatmap.png)
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_halla_heatmap_metadata.png)
 
 Output from HAllA is visualized as a hallagram which resembles a typical pairwise correlation heatmap, with rows of features from the first input matrix and columns of features from the second, but with these features arranged by hierarchical clustering and densely associated blocks of features numbered to match output text files. For more information on HAllA and the interpretation of hallagrams, see the [HAllA documentation](http://huttenhower.sph.harvard.edu/halla).
 
