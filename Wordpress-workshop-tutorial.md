@@ -1,4 +1,4 @@
-## Login to wordpress dashboard as admin
+## 1. Login to wordpress dashboard as admin
 - Login as Admin in wordpress by directing to the link: (https://huttenhower.sph.harvard.edu/wp-admin)
 
 ``
@@ -11,7 +11,7 @@ If you do not have your Admin wordpress access, please feel free to ping "Sagun 
 
 (It is not recommended to use the admin account for the general edits, therefore we are creating user accounts with "Editor access"-low access)
 
-## Publishing a new page
+## 2. Publishing a new page
 #### Step1: Cloning existing template
 - Please direct to: https://huttenhower.sph.harvard.edu/wp-admin/edit.php?post_type=page
 - Please right click on "Clone me" button and click "Open in new tab" option. 
@@ -23,9 +23,23 @@ If you do not have your Admin wordpress access, please feel free to ping "Sagun 
 
 #### Step3: Editing the new page
 - Click on the `Beaver Build` option at the top menu bar. 
--  
+-  Make the necessary edits by clicking on the template blocks
+- Finally click on "`Done`" and followed by "`Publish`" button to save and publish the changes. 
+- Verify your changes by going to `Step 2`
 
-## 301 URL Redirects
+## 3. Adding Media files
+- Please direct to: https://huttenhower.sph.harvard.edu/wp-admin/upload.php
+- Click on "Add new button"
+
+##### Note: Maximum upload file size: 1,000 MB.
+#####  Supported Files: 
+- Images
+- Audio
+- Video
+- Spreadsheets
+- Archives
+
+## 4. 301 URL Redirects
 
 - Direct to the "301 Redirect Dashboard", by clickling the link(https://huttenhower.sph.harvard.edu/wp-admin/options-general.php?page=eps_redirects) 
 
