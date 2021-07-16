@@ -39,7 +39,7 @@ If you do not have your Admin wordpress access, please feel free to ping "Sagun 
 - Spreadsheets
 - Archives
 
-## 4. 301 URL Redirects
+## 4. 301 URL Redirects (Requires Admin Access)
 
 - Direct to the "301 Redirect Dashboard", by clickling the link(https://huttenhower.sph.harvard.edu/wp-admin/options-general.php?page=eps_redirects) 
 
