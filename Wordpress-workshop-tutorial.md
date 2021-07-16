@@ -8,8 +8,9 @@ If you do not have your Admin wordpress access, please feel free to ping "Sagun 
 ####  Create your own account with "Editor access"
 - If you do not already have your own Hutlab wordpress editor account, please direct to: https://huttenhower.sph.harvard.edu/wp-admin/user-new.php
 - Fill up the required information and put the role as "Editor" and hit "Add new user" button.
+- Logout from the admin account and log in using the `Editor account`.
 
-(It is not recommended to use the admin account for the general edits, therefore we are creating user accounts with "Editor access"-low access)
+(It is not recommended to use the `admin account` for the general edits, therefore we are creating user accounts with "Editor access"-low access)
 
 ## 2. Publishing a new page
 #### Step1: Cloning existing template
@@ -39,7 +40,7 @@ If you do not have your Admin wordpress access, please feel free to ping "Sagun 
 - Spreadsheets
 - Archives
 
-## 4. 301 URL Redirects (Requires Admin Access)
+## 4. 301 URL Redirects
 
 - Direct to the "301 Redirect Dashboard", by clickling the link(https://huttenhower.sph.harvard.edu/wp-admin/options-general.php?page=eps_redirects) 
 
