@@ -1,4 +1,4 @@
-# MaAsLin 2.0 tutorial (with a brief introduction to R)
+# MaAsLin 2.0 tutorial 
 
 
 MaAsLin2 is the next generation of MaAsLin (Microbiome Multivariable Association with Linear Models).
@@ -208,6 +208,26 @@ df_input_metadata[1:5, ]
 ```
 
 ### 3.2 Running MaAsLin2
+
+Several different types of statistical models can be used for association testing in **MaAsLin** (e.g. simple linear, zero-inflated, count-based, etc.). We have evaluated their pros and cons in the  [associated manuscript](https://www.biorxiv.org/content/10.1101/2021.01.20.427420v1), and while the default is generally appropriate for most analyses, a user might want to select a different model under some circumstances. This is true for many different microbial community data types (taxonomy or functional profiles), environments (human or otherwise), and measurements (counts or relative proportions), as long as alternative models are used with appropriately modified normalization/transformation schemes.
+
+* For models, if your inputs are counts, then you can use `NEGBIN` and `ZINB`, whereas, for non-count (e.g. percentage, CPM, or relative abundance) input, you can use `LM` and `CPLM`.
+* Among the normalization approaches implemented in MaAsLin 2, `TMM` and `CSS` only work on counts, and they also return normalized counts, unlike `TSS` and `CLR`. Therefore, if your inputs are counts, you can use the above two normalizations (i.e., `TMM`, `CSS`, or `NONE` (in case the data is already normalized)) without a further transformation (i.e. transform = `NONE`).
+* Among the non-count models, `CPLM` requires the data to be positive. Therefore, any transformation that produces negative values will typically NOT work for `CPLM`.
+* All the non-LM models use an intrinsic log link transformation due to their close connection to GLMs and they are recommended to be run with `transform = NONE`.
+* Apart from that, `LM` is the only model that works on both positive and negative values (following normalization/transformation), and (as per our manuscript), it is generally much more robust to parameter changes (which are typically limited for non-LM models).
+Regarding whether to use `LM`, `CPLM`, or other models, intuitively, `CPLM` or a zero-inflated alternative should perform better in the presence of zeroes, but based on our benchmarking, we do not have evidence that `CPLM` is significantly better than `LM` in practice.
+
+
+| Model (-m ANALYSIS_METHOD) | Data type | Normalization (-n NORMALIZATION) | Transformation (-t TRANSFORM) |
+|-------|--------------|---------------|-----------------|
+| LM | count and non-count | `TSS`,`CLR`, `NONE` | `LOG`, `LOGIT`, `AST`,`NONE` |
+| CPLM | count and non-count | `TSS`, `TMM`, `CSS`, `NONE` | `NONE` |
+| NEGBIN | count | `TMM`, `CSS`, `NONE` | 
+| ZINB | count |`TMM`, `CSS`, `NONE`| `NONE` | 
+
+**NOTE:** generally you will also need to consider what thresholds you have used to filter the data (i.e. the prevalence and abundance threshold) to reduce outliers and false positives. See section [4.3.1 Prevalence and abundance filtering in MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2#431-prevalence-and-abundance-filtering-in-maaslin2) for some more details on this. 
+
 The following command runs MaAsLin2 on the HMP2 data, running a multivariable
 regression model to test for the association between microbial species abundance 
 versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
@@ -469,7 +489,7 @@ Options:
 
     -m ANALYSIS_METHOD, --analysis_method=ANALYSIS_METHOD
         The analysis method to apply [ Default: LM ]
-        [ Choices: LM, CPLM, ZICP, NEGBIN, ZINB ]
+        [ Choices: LM, CPLM, NEGBIN, ZINB ]
 
     -r RANDOM_EFFECTS, --random_effects=RANDOM_EFFECTS
         The random effects for the model, comma-delimited
