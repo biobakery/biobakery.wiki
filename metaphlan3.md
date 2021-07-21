@@ -107,7 +107,7 @@ input files that have been subsampled for rapid analysis:
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
 
-- **IF** you are running this tutorial as a part of short course** on a cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
+- **IF you are running this tutorial as a part of short course** on a cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
 
         cd Tutorials/metaphlan3
         ls input
@@ -124,7 +124,7 @@ Please proceed to [**Run a single sample**](#run-a-single-sample) section below.
 ***
 
 
--  **IF** you're running this tutorial locally (your PC/laptop), make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analysis.
+-  **IF you're running this tutorial locally (your PC/laptop)**, make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analysis.
 
          mkdir metaphlan_analysis
          cd metaphlan_analysis
@@ -161,8 +161,7 @@ Use the `ls` command to check if the files have been correctly copied/downloaded
 
 ### **Run a single sample**
 
-Here is the basic example to profile a single metagenome from raw reads.
-:
+Here is the basic example to profile a single metagenome from raw reads:
 
      metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
 
@@ -231,7 +230,7 @@ Output:
 
 <!--img src="https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_profile.png" width=2400-->
 
-* The file has a 4-lines header. The **first line** lists the reference marker genes database that MetaPhlAn uses. There are ~1.1M unique clade-specific marker genes identified from ~100k reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic). The **second line** lists the path to the tool, the name of the input file and the arguments that mentioned. The **fourth line** has the column headers for the columns below.
+* The file has a 4-line header. The **first line** lists the reference marker genes database that MetaPhlAn uses. There are ~1.1M unique clade-specific marker genes identified from ~100k reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic). The **second line** lists the path to the tool, the name of the input file and the arguments that mentioned. The **fourth line** has the column headers for the columns below.
 * The first column lists clades, ranging from taxonomic kingdoms
 (Bacteria, Archaea, etc.) through species. The taxonomic level of each
 clade is prefixed to indicate its level:
