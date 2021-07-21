@@ -107,26 +107,27 @@ input files that have been subsampled for rapid analysis:
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
 
-- **If you are running this tutorial as a part of short course** on a cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
+- **IF** you are running this tutorial as a part of short course** on a cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
 
-       $ cd Tutorials/metaphlan3
-       $ ls input
+        cd Tutorials/metaphlan3
+        ls input
 
 - Copy the input files into the current working directory
 
-       $ cp input/*fasta.gz .
+        cp input/*fasta.gz .
 
 Use the `ls` command to check if the files have been correctly copied/downloaded. 
 We are now ready to run MetaPhlAn.
 
+Please proceed to [**Run a single sample**](#run-a-single-sample) section below. 
 
 ***
 
 
--  If you're running this tutorial locally (your PC/laptop), make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analysis.
+-  **IF** you're running this tutorial locally (your PC/laptop), make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analysis.
 
-        $ mkdir metaphlan_analysis
-        $ cd metaphlan_analysis
+         mkdir metaphlan_analysis
+         cd metaphlan_analysis
 
 -   Click on the links to download
 each file. **NOTE** that if you are using the Google Chrome browser, it
@@ -134,16 +135,16 @@ may automatically decompress (gunzip) the gzip-ed files. The files
 should download to your default `Downloads` folder location.
 Copy files to this location from your Downloads folder:
 
-        $ cp ~/Downloads/SRS*.fasta.gz .
+         cp ~/Downloads/SRS*.fasta.gz .
 
 -   OR, you can use the `curl` or `wget` programs to download each file directly into the folder you created. Make sure in the correct folder i.e. `metaphlan_analysis` with `pwd`. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
 type:
 
-        $ curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
+         curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
         or
 
-        $ wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
+         wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
 Use the `ls` command to check if the files have been correctly copied/downloaded. We are now ready to run MetaPhlAn.
         
@@ -163,7 +164,7 @@ Use the `ls` command to check if the files have been correctly copied/downloaded
 Here is the basic example to profile a single metagenome from raw reads.
 :
 
-    $ metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
+     metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
 
 ### **Output files**
 
@@ -179,7 +180,7 @@ markers.
 Alignments are listed one per line in tab-separated columns of read and
 reference marker.
 
-    $ less -S SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt
+     less -S SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt
 
 Output:
 
@@ -206,7 +207,7 @@ This file contains the final computed organism abundances.
 Organism abundances are listed one clade per line, tab-separated from
 the clade's percent abundance:
 
-    $ less -S SRS014476-Supragingival_plaque_profile.txt
+     less -S SRS014476-Supragingival_plaque_profile.txt
 
 Output:
 
@@ -239,7 +240,7 @@ clade is prefixed to indicate its level:
 We will look for (grep) lines which contain the pattern `s__` that is associated with species and print the first match with the `-m1` argument. Remember that this file have 4 tab-separated columns and the taxonomy is listed in the first; so we will use `cut -f1` to get (cut out) the first column only (the field at position 1). Finally, the taxonomic levels are separated by the `|` character which we will replace with the new line character `\n`.
 
 
-     $ grep s__ -m1 SRS014476-Supragingival_plaque_profile.txt | cut -f1 | sed 's/|/\n/g'
+      grep s__ -m1 SRS014476-Supragingival_plaque_profile.txt | cut -f1 | sed 's/|/\n/g'
 
 Output (The taxonomy of the microbe *C. matruchotii*):
 
@@ -264,7 +265,7 @@ clades unclassified at this level).
 Let us check if all orders sum to 100% using `grep`. The orders 'Corynebacteriales' and 'Micrococcales' are in the class 'Actinobacteria'. 
 
 
-     $ grep o__ SRS014476-Supragingival_plaque_profile.txt | grep -v f__
+      grep o__ SRS014476-Supragingival_plaque_profile.txt | grep -v f__
 
 Output:
 
@@ -273,7 +274,7 @@ Output:
     
 Similarly, the families must sum to 100%. In this example, let us also display the fields of interest i.e. taxonomy names and percentages for ease of viewing.
   
-    $ grep f__ SRS014476-Supragingival_plaque_profile.txt | grep -v g__ | cut -f1,3
+     grep f__ SRS014476-Supragingival_plaque_profile.txt | grep -v g__ | cut -f1,3
 
 Output:
 
@@ -301,16 +302,16 @@ Output:
 
 If available, it is recommended to use the bowtie2out file as an input to MetaPhlAn as it significantly speeds up metagenomic profiling. Let us delete the **File 2** we created in the previous step and use the bowtie2out file (**File1**) to regenerate it. Notice that we will have to change the `--input_type` argument.
 
-    $ rm -f SRS014476-Supragingival_plaque_profile.txt
-    $ metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile.txt
-    $ ls -ltr
+     rm -f SRS014476-Supragingival_plaque_profile.txt
+     metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile.txt
+     ls -ltr
 
 ### **Run on multiple cores**
 
 When available, MetaPhlAn can take advantage of multiple cores using
 the `nproc` flag: 
 
-    $ metaphlan SRS014459-Stool.fasta.gz --input_type fasta --nproc 4 > SRS014459-Stool_profile.txt
+     metaphlan SRS014459-Stool.fasta.gz --input_type fasta --nproc 4 > SRS014459-Stool_profile.txt
 
 **Note:** `nproc` is used by bowtie2 which processes 10K reads per second per thread. Since we have a very small number of reads in this demo, the difference in speed up is negligible.
 
@@ -323,16 +324,16 @@ abundance table spanning multiple samples. Let's finish the last four
 samples from the input files tutorial section: 
 
 ```
-    $ metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
-    $ metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
-    $ metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
-    $ metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
+     metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
+     metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
+     metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
+     metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
 ```
 
 - Alternatively, if you are familiar with shell syntax, you can loop over all input files (make sure you have deleted previously generated output files to prevent errors):
 
 ```
-    $ for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
+     for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
 ```
 
 Either way, you will now have a complete set of six profile output files
@@ -361,7 +362,7 @@ following links (right-click on the link and pick 'Save Link as ..' or click on 
 
 - **If you are running this tutorial as part of a short course**, the output bowtie2out and profile files are in the `output` folder. To copy them to the current directory, enter:
 ```
-    $ cp output/*_profile.txt .
+     cp output/*_profile.txt .
 ```
 
 ### **Merge outputs**
@@ -369,7 +370,7 @@ following links (right-click on the link and pick 'Save Link as ..' or click on 
 Finally, the MetaPhlAn distribution includes a utility script that will
 create a single tab-delimited table from these files: 
 
-    $ merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
+     merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
 
 -   [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
 
@@ -377,7 +378,7 @@ The resulting table can be opened in Excel, any gene expression analysis
 program, `less` (example below), or visualized graphically as per
 subsequent tutorial sections:
 
-    $ less -S merged_abundance_table.txt
+     less -S merged_abundance_table.txt
 
 The first few lines look like:
 
@@ -427,7 +428,7 @@ cloud), hclust2 is already installed!** Otherwise, you can install
 hclust2 and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/). :
 
-    $ conda install -c biobakery hclust2
+     conda install -c biobakery hclust2
 
 This will install hclust2 and all of its dependencies.
 
@@ -446,7 +447,7 @@ providing the abundance table (
 ) created in prior tutorial steps: :
 
 ```
-$  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g'\
+  grep -E "s__|clade" merged_abundance_table.txt | sed 's/^.*s__//g'\
 | cut -f1,3-8 | sed -e 's/clade_name/body_site/g' > merged_abundance_table_species.txt
 ```
 
@@ -486,7 +487,7 @@ The first few lines of the file will look like:
 Next generate the species only heatmap by running the following command:
 
 ```
-$ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
+ hclust2.py -i merged_abundance_table_species.txt -o abundance_heatmap_species.png --f_dist_f braycurtis --s_dist_f braycurtis --cell_aspect_ratio 0.5 -l --flabel_size 10 --slabel_size 10 --max_flabel_len 100 --max_slabel_len 100 --minv 0.1 --dpi 300
 ```
 
 We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This script uses
@@ -540,8 +541,8 @@ cloud), GraPhlAn is already installed!** Otherwise, you can install
 GraPhlAn and other bioBakery tools automatically with
 [Conda](https://docs.conda.io/en/latest/):
 
-    $ conda install -c biobakery graphlan
-    $ conda install -b bioconda export2graphlan
+     conda install -c biobakery graphlan
+     conda install -b bioconda export2graphlan
 
 This will install GraPhlAn, export2graphlan, and all of its dependencies.
 
@@ -561,8 +562,8 @@ Run the following command to generate the two input files for GraPhlAn
 (the tree and annotation files) providing the abundance table
 ([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps reformatted to remove the version header and the NCBI taxon id in the second column.
 
-    $ tail -n +2 merged_abundance_table.txt | cut -f1,3- > merged_abundance_table_reformatted.txt
-    $ export2graphlan.py --skip_rows 1 -i merged_abundance_table_reformatted.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
+     tail -n +2 merged_abundance_table.txt | cut -f1,3- > merged_abundance_table_reformatted.txt
+     export2graphlan.py --skip_rows 1 -i merged_abundance_table_reformatted.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
 
 
 The command above has options to skip rows 1 and 2 (headers), select the top 100
@@ -589,8 +590,8 @@ Run the following commands to generate the cladogram providing the tree
 ) files from the prior step :
 
 ```
-    $ graphlan_annotate.py --annot merged_abundance.annot.txt merged_abundance.tree.txt merged_abundance.xml
-    $ graphlan.py --dpi 300 merged_abundance.xml merged_abundance.png --external_legends
+     graphlan_annotate.py --annot merged_abundance.annot.txt merged_abundance.tree.txt merged_abundance.xml
+     graphlan.py --dpi 300 merged_abundance.xml merged_abundance.png --external_legends
 ```
 
 The first command creates an xml file from the tree and annotation
