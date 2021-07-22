@@ -145,8 +145,8 @@ species found in the sample, which will be used for SNP profiling. Run
 the command below to generate the marker files in your current working
 directory:
 
-    $ mkdir consensus_markers
-    $ sample2markers.py -i sams_simplified/*.sam.bz2 -o consensus_markers --nproc 4
+     mkdir consensus_markers
+     sample2markers.py -i sams_simplified/*.sam.bz2 -o consensus_markers --nproc 4
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
@@ -170,10 +170,10 @@ some genome sequence for *E. rectale*, for comparative purposes,
 which can be downloaded
 [here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/reference_genomes/):
 
-    $ mkdir clade_markers
-    $ mkdir output
-    $ extract_markers.py -c s__Eubacterium_rectale -o clade_markers
-    $ strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna -o output -c s__Eubacterium_rectale --phylophlan_mode fast --nproc 4
+     mkdir clade_markers
+     mkdir output
+     extract_markers.py -c s__Eubacterium_rectale -o clade_markers
+     strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna -o output -c s__Eubacterium_rectale --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna). 
 
@@ -237,8 +237,8 @@ The tree generated will appear as follows:
 
 **Step 1:** Install GraPhlAn with Homebrew: :
 
-    $ brew tap biobakery/biobakery
-    $ brew install graphlan
+     brew tap biobakery/biobakery
+     brew install graphlan
 
 This will install GraPhlAn and all of its dependencies.
 
@@ -256,11 +256,11 @@ First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow, which should be run from within the output folder. :
 
-    $ add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
+     add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
 
-    $ plot_tree_graphlan.py --ifn_tree RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
+     plot_tree_graphlan.py --ifn_tree RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
 
 The resulting image is shown below:
 
@@ -286,7 +286,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-    $ strainphlan_ggtree_vis.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
+     strainphlan_ggtree_vis.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
@@ -315,7 +315,7 @@ Coordinate Analysis).
 
 Enter this command from your terminal: :
 
-    $ distmat
+     distmat
 
 Following this command provide the MSA input file.
 
@@ -346,7 +346,7 @@ between a given pair of samples.
 Now run the following command to generate an ordination plot from the
 distance matrix: :
 
-    $ strainphlan_ordination_vis.R strainphlan3_concatenated.distmat ../metadata.txt strainphlan_ordination.png
+     strainphlan_ordination_vis.R strainphlan3_concatenated.distmat ../metadata.txt strainphlan_ordination.png
 
 The plot created will look like that below:
 
