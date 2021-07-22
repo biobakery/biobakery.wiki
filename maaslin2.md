@@ -223,7 +223,7 @@ Regarding whether to use `LM`, `CPLM`, or other models, intuitively, `CPLM` or a
 |-------|--------------|---------------|-----------------|
 | LM | count and non-count | `TSS`,`CLR`, `NONE` | `LOG`, `LOGIT`, `AST`,`NONE` |
 | CPLM | count and non-count | `TSS`, `TMM`, `CSS`, `NONE` | `NONE` |
-| NEGBIN | count | `TMM`, `CSS`, `NONE` | 
+| NEGBIN | count | `TMM`, `CSS`, `NONE` | `NONE` | 
 | ZINB | count |`TMM`, `CSS`, `NONE`| `NONE` | 
 
 **NOTE:** generally you will also need to consider what thresholds you have used to filter the data (i.e. the prevalence and abundance threshold) to reduce outliers and false positives. See section [4.3.1 Prevalence and abundance filtering in MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2#431-prevalence-and-abundance-filtering-in-maaslin2) for some more details on this. 
