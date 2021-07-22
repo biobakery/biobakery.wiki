@@ -28,7 +28,7 @@
 - [BAnOCC](https://github.com/biobakery/biobakery/wiki/banocc)
 
 ##### Infrastructure and utilities
-- [GraPhlAn](https://github.com/biobakery/biobakery/wiki/graphlan)
+- [GraPhlAn](https://github.com/biobakery/graphlan/wiki)
 - [KneadData](https://github.com/biobakery/biobakery/wiki/kneaddata)
 - [AnADAMA 2.0](https://github.com/biobakery/biobakery/wiki/anadama2)
 - [bioBakery](https://github.com/biobakery/biobakery/wiki/biobakery_workflows)
