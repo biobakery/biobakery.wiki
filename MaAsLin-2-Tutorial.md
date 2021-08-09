@@ -24,7 +24,7 @@ If you have questions, please direct it to :
   * [3.1 MaAsLin 2 Input](#31-maaslin-2-input)
   * [3.2 Running MaAsLin 2](#32-running-maaslin-2)
   * [3.3 MaAsLin 2 Output](#33-maaslin-2-output)
-  * [3.4 3.4 MaAsLin 2 on functional profiles](#34-maaslin-2-on-functional-profiles)
+  * [3.4 MaAsLin 2 on functional profiles](#34-maaslin-2-on-functional-profiles)
 * [4. Advanced Topics](#4-advanced-topics)
   * [4.1 Interactions](#42-interactions)
   * [4.2 Random Effects](#43-random-effects)
@@ -374,9 +374,11 @@ Some helpful tips and tricks (HUMAnN related)
 * [HUMAnN renorm function](https://github.com/biobakery/humann#humann_renorm_table)
 * [HUMAnN split stratified table](https://github.com/biobakery/humann#humann_split_stratified_table)
 
----
+---------
+
 Q: Does the output of the functional run make sense? What are some of the important features to investigate further?
----
+
+----------
 
 ## 4. Advanced Topics
 
