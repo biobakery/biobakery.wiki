@@ -1,29 +1,30 @@
 # MaAsLin 2.0 tutorial 
 
 
-MaAsLin2 is the next generation of MaAsLin (Microbiome Multivariable Association with Linear Models).
+**MaAsLin 2** is the next generation of **M**a**A**s**L**in (**M**icrobiome **M**ultivariable **A**ssociation with **L**inear Models).
 
-[MaAsLin2](http://huttenhower.sph.harvard.edu/maaslin2) is a comprehensive R 
-package for efficiently determining multivariable association between phenotypes, environments, exposures, covariates and microbial meta-omics features. MaAsLin2 relies on general linear models to accommodate most modern epidemiological study designs, including cross-sectional and longitudinal, along with a variety of data exploration, normalization, and transformation methods.
+[**MaAsLin 2**](http://huttenhower.sph.harvard.edu/maaslin2) is a comprehensive R 
+package for efficiently determining multivariable association between phenotypes, environments, exposures, covariates and microbial meta-omics features. **MaAsLin 2** relies on general linear models to accommodate most modern epidemiological study designs, including cross-sectional and longitudinal, along with a variety of data exploration, normalization, and transformation methods.
 
-If you use the MaAsLin2 software, please cite our manuscript: 
+If you use the **MaAsLin 2** software, please cite our manuscript: 
 
 > Himel Mallick, Ali Rahnavard, Lauren J. McIver, Siyuan Ma, Yancong Zhang, Long H. Nguyen, Timothy L. Tickle, George Weingart, Boyu Ren, Emma Schwager, Suvo Catterjee, Kelsey N. Thompson, Jeremy E. Wilkinson, Ayshwarya Subramanian, Yiren Lu, Levi Waldron, Joseph N. Paulson, Eric A. Franzosa, Hector Corrada Bravo, Curtis Huttenhower. "Multivariable Association in Population-scale Meta-omics Studies". BioRxiv Preprint: https://doi.org/10.1101/2021.01.20.427420
 
 ## Support
 If you have questions, please direct it to :   
-[MaAsLin2 Forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/MaAsLin2)    
+[**MaAsLin 2** Forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/MaAsLin2)    
 [Google Groups](https://groups.google.com/forum/#!forum/maaslin-users) (Read only)  
 
 ## Contents
 * [1. Installing R](#1-installing-r)
-* [2. Installing MaAsLin2](#2-installing-maaslin2)
+* [2. Installing MaAsLin 2](#2-installing-maaslin-2)
   * [2.1 With Bioconductor](#21-with-bioconductor)
   * [2.2 With Docker](#22-with-docker)
-* [3. Microbiome Association Detection with MaAsLin2](#3-microbiome-association-detection-with-maaslin2)
-  * [3.1 MaAsLin2 Input](#31-maaslin2-input)
-  * [3.2 Running MaAsLin2](#32-running-maaslin2)
-  * [3.3 MaAsLin2 Output](#33-maaslin2-output)
+* [3. Microbiome Association Detection with MaAsLin 2](#3-microbiome-association-detection-with-maaslin-2)
+  * [3.1 MaAsLin 2 Input](#31-maaslin-2-input)
+  * [3.2 Running MaAsLin 2](#32-running-maaslin-2)
+  * [3.3 MaAsLin 2 Output](#33-maaslin-2-output)
+  * [3.4 3.4 MaAsLin 2 on functional profiles](#34-maaslin-2-on-functional-profiles)
 * [4. Advanced Topics](#4-advanced-topics)
   * [4.1 Interactions](#42-interactions)
   * [4.2 Random Effects](#43-random-effects)
@@ -37,13 +38,13 @@ If you have questions, please direct it to :
 statistical computing and graphics. You can use R just the same as any other 
 programming languages, but it is most useful for statistical analyses, with 
 well-established packages for common tasks such as [linear modeling](https://cran.r-project.org/web/packages/lme4/index.html), ['omic 
-data analysis](https://bioconductor.org/), [machine learning](http://topepo.github.io/caret/index.html), and [visualization](https://ggplot2.tidyverse.org/).
+data analysis](https://bioconductor.org/), [machine learning](http://topepo.github.io/caret/index.html), and [visualization](https://ggplot2.tidyverse.org/). We have created a short introduction tutorial [here](https://github.com/biobakery/biobakery/wiki/Introduction-to-R#1-lab-setup-and-basics-in-r), but we note there are many other more comprehensive tutorials out there to learn R. 
 
 #### Installing R for the first time
 
 You can download and install the free R software environment 
 [here](https://cloud.r-project.org/). Note that you should download the latest
-release - this will ensure the R version you have is compatible with MaAsLin2.
+release - this will ensure the R version you have is compatible with **MaAsLin 2**.
 Once you've finished the installation, locate the R software and launch it - 
 you should have a window that looks like this:
 
@@ -60,23 +61,23 @@ for this tutorial.
 #### Important: the correct R version
 
 If you already have R installed, then it is possible that the R version you have 
-does not support MaAsLin2. The easiest way to check this is to launch R/RStudio,
+does not support **MaAsLin 2**. The easiest way to check this is to launch R/RStudio,
 and in the console ("Console" pane in RStudio), type in the following command 
 (without the `>` symbol):
 
-```
+```R
 > sessionInfo()
 ```
 
 The first line of output message should indicate your current R version. For 
-example, I got
+example:
 
-```
+```R
 > sessionInfo()
 R version 3.6.3 (2020-02-29)
 ```
 
-For MaAsLin2 to install, you will need R >= 3.6.0. If your version is older than
+For **MaAsLin 2** to install, you will need R >= 3.6.0. If your version is older than
 that, please refer to section 
 [Installing R for the first time](#installing-r-for-the-first-time) to download 
 the latest R. Note that
@@ -87,14 +88,14 @@ executable. For more information refer to [here](https://support.rstudio.com/hc/
 the software and use `sessionInfo()` to make sure that you indeed have R >= 3.6.0.
 
 
-## 2. Installing MaAsLin2
+## 2. Installing **MaAsLin 2**
 
 ### 2.1 With Bioconductor
 
 Once you have the correct R version, you can 
-[install MaAsLin2 with Bioconductor](https://bioconductor.org/packages/release/bioc/html/Maaslin2.html):
+[install **MaAsLin 2** with Bioconductor](https://bioconductor.org/packages/release/bioc/html/Maaslin2.html):
 
-```
+```R
 if(!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install("Maaslin2")
@@ -104,7 +105,7 @@ BiocManager::install("Maaslin2")
 
 You might encounter an error message that states:
 
-```
+```R
 Warning message:
 package ‘Maaslin2’ is not available (for R version x.x.x) 
 ```
@@ -119,29 +120,29 @@ Bioconductor >= 3.10. You can check your Bioconductor version with
 `BiocManager::version()`. If the returned version is anything older than 3.10,
 you can update with
 
-```
+```R
 BiocManager::install(version = "3.10")
 ```
 
 And then
 
-```
+```R
 BiocManager::install("Maaslin2")
 ```
 
 ### 2.2 With Docker
 
-This is a place holder right now.
+This is a place-holder right now.
 
-## 3. Microbiome Association Detection with MaAsLin2
+## 3. Microbiome Association Detection with **MaAsLin 2**
 
-### 3.1 MaAsLin2 Input
+### 3.1 **MaAsLin 2** Input
 
 **Set up**
 
 Launch R and in the R script window:
 
-```
+```R
 rm(list=ls())
 getwd()
 setwd("~/Desktop")
@@ -149,12 +150,12 @@ dir.create("R_Maaslin_tutorial") # Create a new directory
 setwd("R_Maaslin_tutorial") # Change the current working directory 
 getwd() #check if directory has been successfully changed
 
-#Load MaAsLin2 package into the R environment
+#Load MaAsLin 2 package into the R environment
 library(Maaslin2)
 ?Maaslin2
 ```
 
-MaAsLin2 requires two input files, one for taxonomic or functional feature 
+**MaAsLin 2** requires two input files, one for taxonomic or functional feature 
 abundances, and one for sample metadata.
 
 1. Data (or features) file
@@ -173,16 +174,19 @@ included in both files will be removed from the analysis.
 Also the samples do not need to be in the same order in the two files.
 
 Example input files can be found in the ``inst/extdata`` folder 
-of the MaAsLin2 source. The files provided were generated from
+of the **MaAsLin 2** source. The files provided were generated from
 the HMP2 data which can be downloaded from https://ibdmdb.org/ .
 
-```    
-input_data = system.file(
-    "extdata", "HMP2_taxonomy.tsv", package="Maaslin2") # The abundance table file
+```R   
+input_data = system.file("extdata", "HMP2_taxonomy.tsv", package="Maaslin2") # The abundance table file
 input_data
-input_metadata = system.file(
-    "extdata", "HMP2_metadata.tsv", package="Maaslin2") # The metadata table file
+
+input_metadata = system.file("extdata", "HMP2_metadata.tsv", package="Maaslin2") # The metadata table file
 input_metadata
+
+#get the pathway (functional) data - place holder
+download.file("https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/pathabundance_relab.tsv", "./pathabundance_relab.tsv")
+
 ```
 
 ``HMP2_taxonomy.tsv``: is a tab-demilited file with species as columns and 
@@ -193,26 +197,30 @@ species abundances for all samples.
 as columns. It is a subset of the metadata file so that it just includes some of 
 the fields.
 
+``pathabundance_relab.tsv``: is a tab-delimited file with samples as columns and pathway level features 
+as rows. It is a subset of the pathway file so it just includes the 
+species abundances for all samples.
+
 
 **Saving inputs as data frames**
 
-```
-df_input_data = read.table(file = input_data, header = TRUE, sep = "\t",
-                            row.names = 1,
-                            stringsAsFactors = FALSE)
+```R
+df_input_data = read.table(file = input_data, header = TRUE, sep = "\t", row.names = 1, stringsAsFactors = FALSE)
 df_input_data[1:5, 1:5]
-df_input_metadata = read.table(file = input_metadata, header = TRUE, sep = "\t",
-                                row.names = 1,
-                                stringsAsFactors = FALSE)
+
+df_input_metadata = read.table(file = input_metadata, header = TRUE, sep = "\t", row.names = 1, stringsAsFactors = FALSE)
 df_input_metadata[1:5, ]
+
+df_input_path = data.frame(read.csv("./pathabundance_relab.tsv", sep = "\t", stringsAsFactors = F, row.names = 1))
+df_input_path[1:5, 1:5]
 ```
 
-### 3.2 Running MaAsLin2
+### 3.2 Running **MaAsLin 2**
 
 Several different types of statistical models can be used for association testing in **MaAsLin** (e.g. simple linear, zero-inflated, count-based, etc.). We have evaluated their pros and cons in the  [associated manuscript](https://www.biorxiv.org/content/10.1101/2021.01.20.427420v1), and while the default is generally appropriate for most analyses, a user might want to select a different model under some circumstances. This is true for many different microbial community data types (taxonomy or functional profiles), environments (human or otherwise), and measurements (counts or relative proportions), as long as alternative models are used with appropriately modified normalization/transformation schemes.
 
 * For models, if your inputs are counts, then you can use `NEGBIN` and `ZINB`, whereas, for non-count (e.g. percentage, CPM, or relative abundance) input, you can use `LM` and `CPLM`.
-* Among the normalization approaches implemented in MaAsLin 2, `TMM` and `CSS` only work on counts, and they also return normalized counts, unlike `TSS` and `CLR`. Therefore, if your inputs are counts, you can use the above two normalizations (i.e., `TMM`, `CSS`, or `NONE` (in case the data is already normalized)) without a further transformation (i.e. transform = `NONE`).
+* Among the normalization approaches implemented in **MaAsLin 2**, `TMM` and `CSS` only work on counts, and they also return normalized counts, unlike `TSS` and `CLR`. Therefore, if your inputs are counts, you can use the above two normalizations (i.e., `TMM`, `CSS`, or `NONE` (in case the data is already normalized)) without a further transformation (i.e. transform = `NONE`).
 * Among the non-count models, `CPLM` requires the data to be positive. Therefore, any transformation that produces negative values will typically NOT work for `CPLM`.
 * All the non-LM models use an intrinsic log link transformation due to their close connection to GLMs and they are recommended to be run with `transform = NONE`.
 * Apart from that, `LM` is the only model that works on both positive and negative values (following normalization/transformation), and (as per our manuscript), it is generally much more robust to parameter changes (which are typically limited for non-LM models).
@@ -226,14 +234,14 @@ Regarding whether to use `LM`, `CPLM`, or other models, intuitively, `CPLM` or a
 | NEGBIN | count | `TMM`, `CSS`, `NONE` | `NONE` | 
 | ZINB | count |`TMM`, `CSS`, `NONE`| `NONE` | 
 
-**NOTE:** generally you will also need to consider what thresholds you have used to filter the data (i.e. the prevalence and abundance threshold) to reduce outliers and false positives. See section [4.3.1 Prevalence and abundance filtering in MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2#431-prevalence-and-abundance-filtering-in-maaslin2) for some more details on this. 
+**NOTE:** generally you will also need to consider what thresholds you have used to filter the data (i.e. the prevalence and abundance threshold) to reduce outliers and false positives. See section [4.3.1 Prevalence and abundance filtering in MaAsLin 2](https://github.com/biobakery/biobakery/wiki/maaslin2#431-prevalence-and-abundance-filtering-in-maaslin2) for some more details on this. 
 
-The following command runs MaAsLin2 on the HMP2 data, running a multivariable
+The following command runs **MaAsLin 2** on the HMP2 data, running a multivariable
 regression model to test for the association between microbial species abundance 
 versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
 (`fixed_effects = c("diagnosis", "dysbiosis")`). For any categorical variable with more than 2 levels, you will also have to specify which variable should be the reference level by using (`reference = c("diagnosis,nonIBD")`). NOTE: adding a space between the variable and level might result in the wrong reference level being used. Output are generated in a folder called `demo_output` under the current working directory (`output = "demo_output"`).
 
-```
+```R
 fit_data = Maaslin2(
     input_data = input_data, 
     input_metadata = input_metadata, 
@@ -244,11 +252,11 @@ fit_data = Maaslin2(
 
 #### Providing data frames as input
 If you are familiar with the data frame class in R, you can also provide data 
-frames for `input_data` and `input_metadata` for MaAsLin2, instead of 
+frames for `input_data` and `input_metadata` for **MaAsLin 2**, instead of 
 file names. One potential benefit of this approach is that it allows you to 
 easily manipulate these input data within the R environment.
 
-```
+```R
 fit_data2 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
@@ -261,16 +269,16 @@ fit_data2 = Maaslin2(
   subjects?
   * Hint: try `?subset`
 
-### 3.3 MaAsLin2 Output
+### 3.3 **MaAsLin 2** Output
 
 #### Significant associations
 
-Perhaps the most important output from MaAsLin2 is the list of significant 
+Perhaps the most important output from **MaAsLin 2** is the list of significant 
 associations. These are provided in `significant_results.tsv`:
 
 <img src="https://raw.githubusercontent.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/master/assets/sigresults_screenshot.png" width="500">
 
-These are the full list of associations that pass MaAsLin2's significance 
+These are the full list of associations that pass **MaAsLin 2**'s significance 
 threshold, ordered by increasing q-values. Columns are:
 
 * `metadata`: the variable name being associated with a microbial feature.
@@ -279,9 +287,6 @@ threshold, ordered by increasing q-values. Columns are:
 * `coef`: the model coefficient value (effect size).
   * Coefficients for categorical variables indicate the contrast between the
     category specified in `value` versus the reference category.
-  * MaAsLin2 by default sets the first category in alphabetical order as the 
-    reference. See [4.1 Setting Reference Levels](#41-setting-reference-levels) on
-    how to change this behavior.
 * `stderr`: the standard error from the model.
 * `N`: the total number of samples used in the model for this association (since e.g. missing values can be excluded).
 * `N.not.0`: the total of number of these samples in which the feature is non-zero.
@@ -291,7 +296,7 @@ threshold, ordered by increasing q-values. Columns are:
 
 * Question: how would you interpret the first row of this table?
 
-For each of the significant associations in `significant_results.tsv`, MaAsLin2
+For each of the significant associations in `significant_results.tsv`, **MaAsLin 2**
 also generates visualizations for inspection (boxplots for categorical variables,
 scatter plots for continuous). These are named as "metadata_name.pdf". For 
 example, from our analysis run, we have the visualization files `dysbiosis.pdf`
@@ -303,7 +308,7 @@ and `diagnosis.pdf`:
 
 #### Full list of output files
 
-MaAsLin2 generates two types of output files: data and visualization.
+**MaAsLin 2** generates two types of output files: data and visualization.
 
 1. Data output files
     * ``significant_results.tsv``
@@ -326,27 +331,74 @@ MaAsLin2 generates two types of output files: data and visualization.
         * Box plots are for categorical data.
         * Data points plotted are after normalization, filtering, and transform.
 
+### 3.4 MaAsLin 2 on functional profiles
+
+If your functional tables have been produced by HUMAnN and been normalized with the `humann_renorm_table` script, then you don’t need to perform any additional normalization – the effects of sequencing depth will have already been removed (which is what we will be using in this tutorial). We tend to work with CPM units because we find them to be more convenient, but they are numerically equivalent to relative abundances for modeling purposes (CPM = RA * 1e6).
+
+Otherwise - you will want to use the same thoughts above about model/normalization/transformation as above. 
+
+Some other quick tips for using **MaAsLin 2** on functional profiles:
+* To reduce the number of features, you typically want to run either the unstratified functional features (or a filtered subset of the stratified features) 
+* You may also want to remove functional features that are highly correlated to one specific taxon (i.e. likely contributed by that microbe), since these can be better-explained by taxonomic changes. 
+
+```R
+#This can also be done with with the HUMAnN 3 untiliy `humann_split_stratified_table`
+unstrat_pathways <-function(dat_path){
+  temp = dat_path[!grepl("\\|",rownames(dat_path)),]
+  return(temp)
+}
+
+df_input_path = unstrat_pathways(df_input_path)
+```
+
+Run the same model as above on the MetaCyc pathway table generated from the [bioBakery workflows](https://github.com/biobakery/biobakery/wiki/biobakery_workflows). 
+
+```R
+fit_func = Maaslin2(
+  input_data = df_input_path, 
+  input_metadata = df_input_metadata, 
+  output = "demo_functional", 
+  fixed_effects = c("diagnosis", "dysbiosis"),
+  reference = c("diagnosis,nonIBD"),
+  min_abundance = 0.0001,
+  min_prevalence = 0.1)
+```
+
+**Note:** Here we have the samples in the columns and the features in the rows and **MaAsLin 2** correctly identified this and was able to match the samples. 
+
+We have also recently published on using **MaAsLin 2** to analyze differential features in metatranscriptomic data (MTX), for further information on that please see our [recent publication](https://academic.oup.com/bioinformatics/article/37/Supplement_1/i34/6319701). 
+
+Some helpful tips and tricks (HUMAnN related) 
+* [HUMAnN regroup function](https://github.com/biobakery/humann#humann_regroup_table)
+* [HUMAnN rename function](https://github.com/biobakery/humann#humann_rename_table)
+* [HUMAnN renorm function](https://github.com/biobakery/humann#humann_renorm_table)
+* [HUMAnN split stratified table](https://github.com/biobakery/humann#humann_split_stratified_table)
+
+---
+Q: Does the output of the functional run make sense? What are some of the important features to investigate further?
+---
+
 ## 4. Advanced Topics
 
 ### 4.1 Interactions
 
 Many statistical analysis are interested in testing for [interaction](https://en.wikipedia.org/wiki/Interaction_(statistics)#In_regression) 
-between certain variables. Unfortunately, MaAsLin2 does not provide a direct 
+between certain variables. Unfortunately, **MaAsLin 2** does not yet provide a direct 
 interface for this. Instead, the user needs to create artificial interaction
 columns as additional `fixed_effects` terms. Using the above fit as an example,
 to test for the interaction between `diagnosis` and `dysbiosis`, I
 can create two additional columns: `CD_dysbiosis` and `UC_dysbiosis` (since the 
 reference for `diagnosis` is `nonIBD`):
 
-```
+```R
 df_input_metadata$CD_dysbiosis = (df_input_metadata$diagnosis == "CD") *
                                  df_input_metadata$dysbiosis
 df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis == "UC") *
                                  df_input_metadata$dysbiosis
-fit_data5 = Maaslin2(
+fit_data_interaction = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "demo_output5", 
+    output = "demo_output_interaction", 
     fixed_effects = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
     reference = c("diagnosis,nonIBD"))
 ```
@@ -356,18 +408,18 @@ fit_data5 = Maaslin2(
 Certain studies have a natural "grouping" of sample observations, such
 as by subject in longitudinal designs or by family in family designs. It is 
 important for statistic analysis to address the non-independence between samples
-belonging to the same group MaAsLin2 provides a simple interface for this
+belonging to the same group **MaAsLin 2** provides a simple interface for this
 through the parameter `random_effects`, where the user can specify the grouping
 variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html) instead. For
 example, we note that HMP2 is a longitudinal design where the same subject 
-(column `subject`) can have multiple samples. We thus ask MaAsLin2 to use
+(column `subject`) can have multiple samples. We thus ask **MaAsLin 2** to use
 subject as its random effect grouping variable:
 
-```
-fit_data6 = Maaslin2(
+```R
+fit_data_random = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "demo_output6", 
+    output = "demo_output_random", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     random_effects = c("subject"),
     reference = c("diagnosis,nonIBD"))
@@ -375,7 +427,7 @@ fit_data6 = Maaslin2(
 
 If you are interested in testing the effect of time in a longitudinal study,
 then the time point variable should be included in `fixed_effects` during your
-MaAsLin2 call.
+**MaAsLin 2** call.
 
 * Question: intuitively, can you think of a reason why it is important to 
   address non-independence between samples?
@@ -386,7 +438,7 @@ MaAsLin2 call.
 
 ### 4.3 Additional Options
 
-MaAsLin2 provide many parameter options for different data pre-processing (normalization,
+**MaAsLin 2** provide many parameter options for different data pre-processing (normalization,
 filtering, transfomation) and other tasks. The full list of these options are:
 
 * `min_abundance`
@@ -423,21 +475,23 @@ filtering, transfomation) and other tasks. The full list of these options are:
 * `cores`
   * The number of R processes to run in parallel
         [ Default: `1` ]
+* `reference`
+  * The factor to use as a reference for a variable with more than two levels provided as a string of 'variable,reference' semi-colon delimited for multiple variables.
 
 
-#### 4.3.1 Prevalence and abundance filtering in MaAsLin2
+#### 4.3.1 Prevalence and abundance filtering in **MaAsLin 2**
 
-Typically, it only makes sense to test for feature-metadata associations if a feature is non-zero "enough" of the time. "Enough" can vary between studies, but a 10-50% minimum prevalence threshold is not unusual (and up to 70-90% can be reasonable). Since we're already using a small, selected subset of demo data, we'll use `min_prevalence = 0.1` to test only features with at least 10% non-zero values. **Note:** this is the default parameter setting in MaAsLin2. 
+Typically, it only makes sense to test for feature-metadata associations if a feature is non-zero "enough" of the time. "Enough" can vary between studies, but a 10-50% minimum prevalence threshold is not unusual (and up to 70-90% can be reasonable). Since we're already using a small, selected subset of demo data, we'll use `min_prevalence = 0.1` to test only features with at least 10% non-zero values. **Note:** this is the default parameter setting in **MaAsLin 2**. 
 
-Similarly, it's often desirable to test only features that reach a minimum abundance threshold in at least this many samples. By default, MaAsLin2 will consider any non-zero value to be reliable, and if you've already done sufficient QC in your dataset, this is appropriate. However, if you'd like to filter more or be conservative, you can set a minimum abundance threshold like `min_abundance = 0.0001` to test only features reaching at least this (relative) abundance.
+Similarly, it's often desirable to test only features that reach a minimum abundance threshold in at least this many samples. By default, **MaAsLin 2** will consider any non-zero value to be reliable, and if you've already done sufficient QC in your dataset, this is appropriate. However, if you'd like to filter more or be conservative, you can set a minimum abundance threshold like `min_abundance = 0.0001` to test only features reaching at least this (relative) abundance.
 
-Putting these arguments together, we can run MaAsLin2 (and it'll go even faster!) using both:
+Putting these arguments together, we can run **MaAsLin 2** (and it'll go even faster!) using both:
 
-```
-fit_data7 = Maaslin2(
+```R
+fit_data_filter = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
-    output = "demo_output7", 
+    output = "demo_output_filter", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     reference = c("diagnosis,nonIBD"),
     random_effects = c("subject"),
@@ -448,12 +502,14 @@ fit_data7 = Maaslin2(
 
 ## 5. Command Line Interface
 
-MaAsLin2 can also be run with a command line interface. For example, the demo
+**MaAsLin 2** can also be run with a command line interface. For example, the demo
 analysis can be performed with:
 
-``$ Maaslin2.R --transform=AST --fixed_effects="diagnosis,dysbiosis"  inst/extdata/HMP2_taxonomy.tsv inst/extdata/HMP2_metadata.tsv demo_output``
+```
+Maaslin2.R --transform=AST --fixed_effects="diagnosis,dysbiosis"  inst/extdata/HMP2_taxonomy.tsv inst/extdata/HMP2_metadata.tsv demo_output --reference="diagnosis,nonIBD"
+```
 
-* Make sure to provide the full path to the MaAsLin2 executable (ie ./R/Maaslin2.R).
+* Make sure to provide the full path to the **MaAsLin 2** executable (ie ./R/Maaslin2.R).
 * In the demo command:
     * ``HMP2_taxonomy.tsv`` is the path to your data (or features) file
     * ``HMP2_metadata.tsv`` is the path to your metadata file
@@ -522,4 +578,10 @@ Options:
     -e CORES, --cores=CORES
         The number of R processes to run in parallel
         [ Default: 1 ]
+
+    -r REFERENCE, --reference='VARIABLE,REFERENCE'
+        The factor to use as a reference for a 
+        variable with more than two levels 
+        provided as a string of 'variable,reference' 
+        semi-colon delimited for multiple variables.
 ```
