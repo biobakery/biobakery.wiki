@@ -8,7 +8,7 @@ tests for statistical significance with additional tests encoding
 biological consistency and effect relevance.
 
 LEfSe is available as a [Galaxy module](http://huttenhower.org/galaxy/),
-a Conda formula, a Docker image, and included in bioBakery (VM and
+a Conda recipe, a Docker image, and included in bioBakery (VM and
 cloud). For additional information, please refer to the [LEfSe
 paper](http://www.ncbi.nlm.nih.gov/pubmed/21702898).
 
@@ -97,7 +97,7 @@ note, if you are using bioBakery (Vagrant VM or cloud) you do not need
 to install LEfSe because the tool and its dependencies are already
 installed.
 
-Install with Conda: `$ conda install -c biobakery lefse`
+Install with Conda: `$ conda install -c bioconda lefse`
 
 Install with Docker: `$ docker run -it biobakery/lefse bash`
 
@@ -111,26 +111,26 @@ table).
     (hmp\_small\_aerobiosis.txt). This will generate a file
     (hmp\_aerobiosis\_small.in). :
 
-        $ format_input.py hmp_aerobiosis_small.txt hmp_aerobiosis_small.in -c 1 -s 2 -u 3 -o 1000000
+        $ lefse_format_input.py hmp_aerobiosis_small.txt hmp_aerobiosis_small.in -c 1 -s 2 -u 3 -o 1000000
 
 -   Run the following command, passing the file generated in the
     previous step as input. This will generate a file
     (hmp\_aerobiosis\_small.res) consisting of LEfSe analysis results.:
 
-        $ run_lefse.py hmp_aerobiosis_small.in hmp_aerobiosis_small.res
+        $ lefse_run.py hmp_aerobiosis_small.in hmp_aerobiosis_small.res
 
 ------------------------------------------------------------------------
 
 ## **3. Visualization**
 
 To visualize the results, LEfSe provides a couple of options. For all
-the options you will need the output from run\_lefse.py (in this case:
+the options you will need the output from lefse\_run.py (in this case:
 *hmp\_aerobiosis\_small.res*)
 
 -   To plot the results of the LEfSe analysis generated from the
     previous step, run the following command.:
 
-        $ plot_res.py hmp_aerobiosis_small.res hmp_aerobiosis_small.png
+        $ lefse_plot_res.py hmp_aerobiosis_small.res hmp_aerobiosis_small.png
 
 -   This will produce a figure as shown below:
 
@@ -140,7 +140,7 @@ the options you will need the output from run\_lefse.py (in this case:
     following command to generate the Cladogram figure. This will use
     the LEfSe results file generated previously.:
 
-        $ plot_cladogram.py hmp_aerobiosis_small.res hmp_aerobiosis_small.cladogram.png --format png
+        $ lefse_plot_cladogram.py hmp_aerobiosis_small.res hmp_aerobiosis_small.cladogram.png --format png
 
 -   The resulting figure is shown below.
 
