@@ -252,7 +252,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		[maaslin2]
 		# The absolute path of Maaslin2 executable file, e.g. /my/path/Maaslin2/R/Maaslin2.R [ Default: Maaslin2.R ]
 		maaslin2_cmmd = Maaslin2.R
-		# The minimum abundance for each feature [ Default: 0 ]  
+		# The minimum abundance for each feature. [ Default: 0 ]  
 		min_abundance = 0
 		# The minimum percent of samples for which a feature is detected at minimum abundance. [ Default: 0.1 ]
 		min_prevalence = 0.1
