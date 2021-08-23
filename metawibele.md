@@ -272,7 +272,7 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		random_effects = none
 		# The correction method for computing the q-value. [ Default: BH ]
 		correction = BH
-		# Apply z-score so continuous metadata are on the same scale [ Default: TRUE ]pply z-score so continuous metadata are on the same scale. [ Default: TRUE ]
+		# Apply z-score so continuous metadata are on the same scale. [ Default: TRUE ]
 		standardize = TRUE
 		# Generate a heatmap for the significant associations. [ Default: FALSE ]
 		plot_heatmap = FALSE
