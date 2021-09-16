@@ -204,12 +204,22 @@ k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g
 ## 3.2 Simulating microbial observations using fitted template
 Now that we have a fitted SparseDOSSA2 object, we can use it as a template to generate microbial data similar to the original data that was fitted. In this case, `new_features` is set to be `FALSE`, such that the simulated features are based on the specific features from the original dataset.
 ```
-Stool_subset_simulation <- SparseDOSSA2(template = fitted, 
-                                   n_sample = 10, 
-                                   new_features = FALSE,
-                                   verbose = TRUE)
-
-print(Stool_subset_simulation$simulated_data[1:2,1:2])
+> Stool_subset_simulation <- SparseDOSSA2(template = fitted, 
++                                    n_sample = 10, 
++                                    new_features = FALSE,
++                                    verbose = TRUE)
+new_features is FALSE, adopt per-feature parameters from template (n_feature will be ignored)...
+Generating null absolute abundance matrix...
+spike_metadata is "none", no metadata association will be simulated...
+Generating count matrix...
+> 
+> print(Stool_subset_simulation$simulated_data[1:2,1:2])
+                                                                                                                       Sample1
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis   21819
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus      31567
+                                                                                                                       Sample2
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis   27338
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus      38525
 ```
 ## 3.3 SparseDOSSA2 model fitting with Cross-validation
 The user can additionally achieve optimal model fitting via `fitCV_SparseDOSSA2`. They can either provide a vector of tuning parameter values (lambdas) to control sparsity in the estimation of the correlation matrix parameter, or a grid will be selected automatically. `fitCV_SparseDOSSA2` uses cross validation to select an "optimal" model fit across these tuning parameters via average testing log-likelihood. This is a computationally intensive procedure, and best-suited for users that would like accurate fitting to the input dataset, for best simulated new microbial observations on the same features as the input (i.e. not new features).
@@ -252,21 +262,51 @@ In our case, is three columns:
 - The first column is case-control variable.
 - The other two are subject-specific random effects.
 ```
-mat_metadata <- data.frame(disease = c(rep(0, n_s * n_t/2), rep(1, n_s * n_t /2 )),
-                           subject_feature_1 = rep(rnorm(n = n_s), each = n_t),
-                           subject_feature_2 = rep(rnorm(n = n_s), each = n_t))
-head(mat_metadata)
+> mat_metadata <- data.frame(disease = c(rep(0, n_s * n_t/2), rep(1, n_s * n_t /2 )),
++                            subject_feature_1 = rep(rnorm(n = n_s), each = n_t),
++                            subject_feature_2 = rep(rnorm(n = n_s), each = n_t))
+> head(mat_metadata)
+  disease subject_feature_1 subject_feature_2
+1       0        -0.4407285          2.214395
+2       0        -0.4407285          2.214395
+3       0        -0.4407285          2.214395
+4       0        -0.4407285          2.214395
+5       0        -0.4407285          2.214395
+6       0         0.1905382         -1.177451
 ```
 In the simulated data, E. coli and F. prau will be positively and negatively associated with the case/control variable. Each will also be associated with subject effect, simulating longitudinality.
 ```
-spike_in_setup <- data.frame(metadata_datum = c(1, 1, 2, 3 ),
-                             feature_spiked = c(feature_up, feature_down, feature_up, feature_down),
-                             effect_size = c(3, -3, 1 , 1))
-head(spike_in_setup)
+> head(spike_in_setup)
+  metadata_datum
+1              1
+2              1
+3              2
+4              3
+                                                                                                                      feature_spiked
+1 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacteriales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
+2    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
+3 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacteriales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli
+4    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii
+  effect_size
+1           3
+2          -3
+3           1
+4           1
 ```
 ```
-df_metadata_spike <- spike_in_setup %>% tidyr::crossing(associated_property = c("prevalence", "abundance"))
-head(feature_metadata_spike_df, n = 20)
+> df_metadata_spike <- spike_in_setup %>% tidyr::crossing(associated_property = c("prevalence", "abundance"))
+> head(df_metadata_spike, n = 20)
+# A tibble: 8 × 4
+  metadata_datum feature_spiked                                           effect_size associated_prope…
+           <dbl> <chr>                                                          <dbl> <chr>            
+1              1 k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiale…          -3 abundance        
+2              1 k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiale…          -3 prevalence       
+3              1 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o_…           3 abundance        
+4              1 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o_…           3 prevalence       
+5              2 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o_…           1 abundance        
+6              2 k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o_…           1 prevalence       
+7              3 k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiale…           1 abundance        
+8              3 k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiale…           1 prevalence   
 ```
 Now we perform the simulation where we specify these two matrices which we have generated above
 ```
@@ -288,10 +328,10 @@ spiked_up <- data.frame(sample = colnames(spiked_mat),
                           disease = ifelse(mat_metadata$disease == 0, "control", "case"))
 ```
 ```
-library(ggplot2)
 p <- ggplot(spiked_up, aes(x = sample, y = values, color = disease))
 p <- p + geom_point() + theme_classic() + coord_flip()
 p
+
 ```
 And the `feature_down` feature is reduced in abundance and prevalence in the case group
 ```
