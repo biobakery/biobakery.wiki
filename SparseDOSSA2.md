@@ -106,8 +106,17 @@ See demo https://pcmuench.shinyapps.io/sparseDOSSA2/
 
 Now, let's take a brief look into each list element. The first we will look into is the `simulated_data`. This list element contains the simulated counts in the format of a Feature x Sample matrix.
 ```
-dim(Stool_simulation$simulated_data)
-head(Stool_simulation$simulated_data)
+> dim(Stool_simulation$simulated_data)
+[1] 100 100
+> head(Stool_simulation$simulated_data)
+         Sample1 Sample2 Sample3 Sample4 Sample5 Sample6 Sample7 Sample8 Sample9 Sample10 Sample11
+Feature1       2     502       0     190     221      14       0     421     214        8       66
+Feature2       0       0       0       0       0       0       0       0       0        0        0
+Feature3       0       0       0       0       0       0       0       0       0        0        0
+Feature4       0       0       0       0      11       0       0       0       0        0        0
+Feature5       0       0       0       0       0       0       0      11       0        0        0
+Feature6       0       0       0       0       0       0       0      21       0        0        0
+...
 ```
 ### 2.1.2 `simulated_matrices`
 
@@ -141,21 +150,56 @@ The last portion is the `spiked_metadata` element, which we detail in section 4.
 # 3 Simulating Realistic Microbial Observations using a User-supplied Template Dataset
 A user may want to create realistic simulated microbial datasets based on their own data rather than one of the pre-trained templates included in SparseDOSSA2. SparseDOSSA2 provides two functions, `fit_SparseDOSSA2` and `fitCV_SparseDOSSA2`, to fit the SparseDOSSA2 model to microbial count or relative abundance observations. For these functions, as input, SparseDOSSA2 requires a feature-by-sample table of microbial abundance observations. We provide with SparseDOSSA2 a minimal example of such a dataset: a five-by-five of the HMP1-II stool study.
 ```
-data("Stool_subset", package = "SparseDOSSA2")
-# columns are samples.
-Stool_subset[1:2, 1, drop = FALSE]
+> data("Stool_subset", package = "SparseDOSSA2")
+> # columns are samples.
+> Stool_subset[1:2, 1, drop = FALSE]
+                                                                                                                       700024086
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis   1671259
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus       390630
 ```
 From the printed observations, we see that the sample with id "700024086" has 1671259 reads from Bacteroides uniformis and 390630 reads from Bacteroides ovatus.
 ## 3.1 Fitting a SparseDOSSA2 model to your data
 `fit_SparseDOSSA2` fits the SparseDOSSA2 model to estimate the model parameters: per-feature prevalence, mean and standard deviation of non-zero abundances, and feature-feature correlations. It also estimates joint distribution of these parameters and (if input is count) a read count distribution. This will take a few minutes to run.
 ```
-fitted <- fit_SparseDOSSA2(data = Stool_subset,
-                           control = list(verbose = TRUE))
-# fitted mean log non-zero abundance values of the first two features
-fitted$EM_fit$fit$pi0[1:2]
-fitted$EM_fit$fit$mu[1:2]
-fitted$EM_fit$fit$sigma[1:2]
-fitted$EM_fit$fit$Sigma
+> fitted <- fit_SparseDOSSA2(data = Stool_subset,
++                            control = list(verbose = TRUE))
+Filtering for all-zero features/samples...
+Data appears to be count table. Fitting library size distribution...
+Fitting EM algorithm...
+EM iteration 1
+EM iteration 2
+EM iteration 3
+EM iteration 4
+EM iteration 5
+EM iteration 6
+EM iteration 7
+Fitting joint distribution of per-feature parameters...
+> # fitted absence probabilities for first two features in zero-inflated model 
+> fitted$EM_fit$fit$pi0[1:2]
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis 
+                                                                                                                   0.1 
+   k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus 
+                                                                                                                   0.1 
+> # fitted mean log non-zero abundance values of the first two features
+> fitted$EM_fit$fit$mu[1:2]
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis 
+                                                                                                             0.9572967 
+   k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus 
+                                                                                                             0.1045463 
+> # fitted non-zero variance values of first two features
+> fitted$EM_fit$fit$sigma[1:2]
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_uniformis 
+                                                                                                             0.1840013 
+   k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus 
+                                                                                                             0.6789292 
+> # fitted correlation values. Notice that by default, features are considered to be independent. Decreasing `lambda` in the fitting function will change this.
+> fitted$EM_fit$fit$Sigma
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    1    0    0    0    0
+[2,]    0    1    0    0    0
+[3,]    0    0    1    0    0
+[4,]    0    0    0    1    0
+[5,]    0    0    0    0    1
 ```
 ## 3.2 Simulating microbial observations using fitted template
 Now that we have a fitted SparseDOSSA2 object, we can use it as a template to generate microbial data similar to the original data that was fitted. In this case, `new_features` is set to be `FALSE`, such that the simulated features are based on the specific features from the original dataset.
