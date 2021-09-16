@@ -1,6 +1,6 @@
 # 1 Installation of `sparseDOSSA2`
 Install SparseDOSSA2 through GitHub:
-```{r, eval=F}
+```R
 devtools::install_github("biobakery/SparseDOSSA2")
 library(SparseDOSSA2)
 ```
