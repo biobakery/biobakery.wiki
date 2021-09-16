@@ -196,6 +196,7 @@ k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g
                                                                                                                    0.1 
    k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_ovatus 
                                                                                                                    0.1 
+```
 ```R
 # fitted mean log non-zero abundance values of the first two features
 fitted$EM_fit$fit$mu[1:2]
@@ -364,8 +365,7 @@ spiked_mat <- sim$simulated_data
 spiked_up <- data.frame(sample = colnames(spiked_mat),
                           values = spiked_mat[which(rownames(spiked_mat) == feature_up),],
                           disease = ifelse(mat_metadata$disease == 0, "control", "case"))
-```
-```R
+
 p <- ggplot(spiked_up, aes(x = sample, y = values, color = disease))
 p <- p + geom_point() + theme_classic() + coord_flip()
 p
@@ -378,7 +378,7 @@ spiked_down <- data.frame(sample = colnames(spiked_mat),
                           values = spiked_mat[which(rownames(spiked_mat) == feature_down),],
                           disease = ifelse(mat_metadata$disease == 0, "control", "case"))
 
- p <- ggplot(spiked_down, aes(x = sample, y = values, color = disease))
+p <- ggplot(spiked_down, aes(x = sample, y = values, color = disease))
 p <- p + geom_point() + theme_classic() + coord_flip()
 p 
 ```
