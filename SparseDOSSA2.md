@@ -5,7 +5,7 @@ devtools::install_github("biobakery/SparseDOSSA2")
 library(SparseDOSSA2)
 ```
 We also need some tidyverse packages for utilities. These come preinstalled so we can just call the library command.
-```
+```R
 library(magrittr)
 library(dplyr)
 library(ggplot2)
@@ -16,7 +16,7 @@ There are 3 pre-trained datasets for use in SparseDOSSA2: Stool, Vaginal and IBD
 
 The 'template' argument also accepts user-supplied data in the form of a 'fit_SparseDOSSA2' or 'fitCV_SparseDOSSA2' output. User-provided input will be covered later in the tutorial.
 
-```
+```R
 # Using the pre-trained dataset for "Stool"
 Stool_simulation <- SparseDOSSA2(template = "Stool",  # choose from "Stool", "Vaginal" or "IBD"
                                  new_features = TRUE,  # should new features be simulated
@@ -36,8 +36,10 @@ Vaginal_simulation <- SparseDOSSA2(template = "Vaginal",  # choose from "Stool",
 
 The 'SparseDOSSA2()' simulation returns a list of matrices that each contain important information. Let's first look at the overall structure, and note the individual elements within the 'Stool_simulation' list.
 
-```
+```R
 str(Stool_simulation)
+```
+```
 List of 5
  $ simulated_data    : num [1:100, 1:100] 2 0 0 0 0 0 359 35 9 0 ...
   ..- attr(*, "dimnames")=List of 2
@@ -105,10 +107,16 @@ See demo https://pcmuench.shinyapps.io/sparseDOSSA2/
 ### 2.1.1 `simulated_data` 
 
 Now, let's take a brief look into each list element. The first we will look into is the `simulated_data`. This list element contains the simulated counts in the format of a Feature x Sample matrix.
+```R
+dim(Stool_simulation$simulated_data)
 ```
-> dim(Stool_simulation$simulated_data)
+```
 [1] 100 100
-> head(Stool_simulation$simulated_data)
+```
+```R
+head(Stool_simulation$simulated_data)
+```
+```
          Sample1 Sample2 Sample3 Sample4 Sample5 Sample6 Sample7 Sample8 Sample9 Sample10 Sample11
 Feature1       2     502       0     190     221      14       0     421     214        8       66
 Feature2       0       0       0       0       0       0       0       0       0        0        0
