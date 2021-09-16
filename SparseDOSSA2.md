@@ -1,1 +1,231 @@
-TBD
+# 1 Installation of `sparseDOSSA2`
+Install SparseDOSSA2 through GitHub:
+```
+devtools::install_github("biobakery/SparseDOSSA2")
+library(SparseDOSSA2)
+```
+We also need some tidyverse packages for utilities. These come preinstalled so we can just call the library command.
+```
+library(magrittr)
+library(dplyr)
+library(ggplot2)
+```
+# 2 Simulating Realistic Micorbial Observations with SparseDOSSA2
+
+There are 3 pre-trained datasets for use in SparseDOSSA2: Stool, Vaginal and IBD. To use any of these, set the 'template' argument as such.
+
+The 'template' argument also accepts user-supplied data in the form of a 'fit_SparseDOSSA2' or 'fitCV_SparseDOSSA2' output. User-provided input will be covered later in the tutorial.
+
+```
+# Using the pre-trained dataset for "Stool"
+Stool_simulation <- SparseDOSSA2(template = "Stool",  # choose from "Stool", "Vaginal" or "IBD"
+                                 new_features = TRUE,  # should new features be simulated
+                                 n_sample = 100,  # number of samples to simulate
+                                 n_feature = 100,  # number of features to simulate (when 'new_features = TRUE')
+                                 verbose = TRUE)  # return detailed info
+
+# Using the pre-trained dataset for "Vaginal"
+Vaginal_simulation <- SparseDOSSA2(template = "Vaginal",  # choose from "Stool", "Vaginal" or "IBD"
+                                 new_features = TRUE,  # should new features be simulated
+                                 n_sample = 100,  # number of samples to simulate
+                                 n_feature = 100,  # number of features to simulate (when 'new_features = TRUE')
+                                 verbose = TRUE)  # return detailed info
+```
+
+## 2.1 Simulation Outputs
+
+The 'SparseDOSSA2()' simulation returns a list of matrices that each contain important information. Let's first look at the overall structure, and note the individual elements within the 'Stool_simulation' list.
+
+```
+str(Stool_simulation)
+```
+See demo https://pcmuench.shinyapps.io/sparseDOSSA2/
+
+### 2.1.1 `simulated_data` 
+
+Now, let's take a brief look into each list element. The first we will look into is the `simulated_data`. This list element contains the simulated counts in the format of a Feature x Sample matrix.
+```
+dim(Stool_simulation$simulated_data)
+head(Stool_simulation$simulated_data)
+```
+### 2.1.2 `simulated_matrices`
+
+A list of matrices that contain: (1) the null (i.e., not spiked-in) absolute abundances; (2) spiked-in absolute abundances; and (3) normalized relative abundances
+```
+# view all matrices
+head(Stool_simulation$simulated_matrices)
+```
+```
+# Null (not spiked)
+head(Stool_simulation$simulated_matrices$a_null)
+```
+```
+# Spiked
+head(Stool_simulation$simulated_matrices$a_spiked)
+```
+```
+# Relative abundace
+head(Stool_simulation$simulated_matrices$rel)
+```
+### 2.1.3 `params`
+
+Returns the parameters used during the simulation. The parameters are provided to the 'template' argument of the 'SparseDOSSA2' function.
+```
+head(Stool_simulation$params)
+```
+** Note:** Refer back to the "Model" Flow chart to see pi, mu, sigma, and omega in action.
+### 2.1.4 `spiked_metadata`
+
+The last portion is the `spiked_metadata` element, which we detail in section 4.
+# 3 Simulating Realistic Microbial Observations using a User-supplied Template Dataset
+A user may want to create realistic simulated microbial datasets based on their own data rather than one of the pre-trained templates included in SparseDOSSA2. SparseDOSSA2 provides two functions, `fit_SparseDOSSA2` and `fitCV_SparseDOSSA2`, to fit the SparseDOSSA2 model to microbial count or relative abundance observations. For these functions, as input, SparseDOSSA2 requires a feature-by-sample table of microbial abundance observations. We provide with SparseDOSSA2 a minimal example of such a dataset: a five-by-five of the HMP1-II stool study.
+```
+data("Stool_subset", package = "SparseDOSSA2")
+# columns are samples.
+Stool_subset[1:2, 1, drop = FALSE]
+```
+From the printed observations, we see that the sample with id "700024086" has 1671259 reads from Bacteroides uniformis and 390630 reads from Bacteroides ovatus.
+## 3.1 Fitting a SparseDOSSA2 model to your data
+`fit_SparseDOSSA2` fits the SparseDOSSA2 model to estimate the model parameters: per-feature prevalence, mean and standard deviation of non-zero abundances, and feature-feature correlations. It also estimates joint distribution of these parameters and (if input is count) a read count distribution. This will take a few minutes to run.
+```
+fitted <- fit_SparseDOSSA2(data = Stool_subset,
+                           control = list(verbose = TRUE))
+# fitted mean log non-zero abundance values of the first two features
+fitted$EM_fit$fit$pi0[1:2]
+fitted$EM_fit$fit$mu[1:2]
+fitted$EM_fit$fit$sigma[1:2]
+fitted$EM_fit$fit$Sigma
+```
+## 3.2 Simulating microbial observations using fitted template
+Now that we have a fitted SparseDOSSA2 object, we can use it as a template to generate microbial data similar to the original data that was fitted. In this case, `new_features` is set to be `FALSE`, such that the simulated features are based on the specific features from the original dataset.
+```
+Stool_subset_simulation <- SparseDOSSA2(template = fitted, 
+                                   n_sample = 10, 
+                                   new_features = FALSE,
+                                   verbose = TRUE)
+
+print(Stool_subset_simulation$simulated_data[1:2,1:2])
+```
+## 3.3 SparseDOSSA2 model fitting with Cross-validation
+The user can additionally achieve optimal model fitting via `fitCV_SparseDOSSA2`. They can either provide a vector of tuning parameter values (lambdas) to control sparsity in the estimation of the correlation matrix parameter, or a grid will be selected automatically. `fitCV_SparseDOSSA2` uses cross validation to select an "optimal" model fit across these tuning parameters via average testing log-likelihood. This is a computationally intensive procedure, and best-suited for users that would like accurate fitting to the input dataset, for best simulated new microbial observations on the same features as the input (i.e. not new features).
+```
+#set.seed(1)
+#fitted_CV <- fitCV_SparseDOSSA2(data = Stool_subset,
+#                                         lambdas = c(0.1, 1),
+#                                         K = 2,
+#                                         control = list(verbose = TRUE))
+## the average log likelihood of different tuning parameters
+#apply(fitted_CV$EM_fit$logLik_CV, 2, mean)
+## The second lambda (1) had better performance in terms of log likelihood,
+## and will be selected as the default fit.
+```
+# 4 Generating spike-in datasets
+## 4.1 Via the build-in settings
+See demo https://pcmuench.shinyapps.io/sparseDOSSA2/ 
+## 4.2 More advanced spiking
+
+The following is a simple example for simulating longitudinal data with SparseDOSSA 2, using the "Stool" fit. 
+
+The spiking will be done with the following characteristics:
+- Two microbes are spiked, in 50 subjects each with five time points.
+- The spiked microbes are associated with a case-control variable, and each is associated with its own Gaussian "random effect" variable that's shared across time points within the same subject.
+
+```
+feature_up <- 
+  "k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Enterobacteriales|f__Enterobacteriaceae|g__Escherichia|s__Escherichia_coli"
+feature_down <- 
+  "k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Ruminococcaceae|g__Faecalibacterium|s__Faecalibacterium_prausnitzii"
+```
+```
+n_s <- 10 # 50 subjects
+n_t <- 5 # 5 time points
+```
+Now we generate the metadata matrix for spiking that defines which samples are associated with one or more spike scenario. 
+
+In our case, is three columns: 
+
+- The first column is case-control variable.
+- The other two are subject-specific random effects.
+```
+mat_metadata <- data.frame(disease = c(rep(0, n_s * n_t/2), rep(1, n_s * n_t /2 )),
+                           subject_feature_1 = rep(rnorm(n = n_s), each = n_t),
+                           subject_feature_2 = rep(rnorm(n = n_s), each = n_t))
+head(mat_metadata)
+```
+In the simulated data, E. coli and F. prau will be positively and negatively associated with the case/control variable. Each will also be associated with subject effect, simulating longitudinality.
+```
+spike_in_setup <- data.frame(metadata_datum = c(1, 1, 2, 3 ),
+                             feature_spiked = c(feature_up, feature_down, feature_up, feature_down),
+                             effect_size = c(3, -3, 1 , 1))
+head(spike_in_setup)
+```
+```
+df_metadata_spike <- spike_in_setup %>% tidyr::crossing(associated_property = c("prevalence", "abundance"))
+head(feature_metadata_spike_df, n = 20)
+```
+Now we perform the simulation where we specify these two matrices which we have generated above
+```
+set.seed(49)
+sim <- SparseDOSSA2::SparseDOSSA2(
+    template = "Stool",
+    n_sample = nrow(mat_metadata), 
+    new_features = FALSE,
+    spike_metadata = "both",
+    metadata_matrix = as.matrix(mat_metadata), 
+    feature_metadata_spike_df = df_metadata_spike,
+    verbose = FALSE)
+```
+Now we can visualize the count values of the (up) spiked features
+```
+spiked_mat <- sim$simulated_data
+spiked_up <- data.frame(sample = colnames(spiked_mat),
+                          values = spiked_mat[which(rownames(spiked_mat) == feature_up),],
+                          disease = ifelse(mat_metadata$disease == 0, "control", "case"))
+```
+```
+library(ggplot2)
+p <- ggplot(spiked_up, aes(x = sample, y = values, color = disease))
+p <- p + geom_point() + theme_classic() + coord_flip()
+p
+```
+And the `feature_down` feature is reduced in abundance and prevalence in the case group
+```
+spiked_mat <- sim$simulated_data
+spiked_down <- data.frame(sample = colnames(spiked_mat),
+                          values = spiked_mat[which(rownames(spiked_mat) == feature_down),],
+                          disease = ifelse(mat_metadata$disease == 0, "control", "case"))
+
+ p <- ggplot(spiked_down, aes(x = sample, y = values, color = disease))
+p <- p + geom_point() + theme_classic() + coord_flip()
+p 
+```
+# 5 Advanced Topics
+## 5.1 Parallelization controls with future
+SparseDOSSA2 internally uses r BiocStyle::CRANpkg("future") to allow for parallel computation. The user can thus specify parallelization through future's interface. See the reference manual for future for more details. This is particularly suited if fitting SparseDOSSA2 in a high-performance computing environment
+```
+# regular fitting 
+ system.time(fitted_regular <- 
+               fit_SparseDOSSA2(data = Stool_subset,
+                                control = list(verbose = FALSE)))
+# parallel fitting with future:
+ future::plan(future::multisession())
+ system.time(fitted_parallel <- 
+               fit_SparseDOSSA2(data = Stool_subset,
+                                control = list(verbose = FALSE)))
+
+# For CV fitting, there are three components that can be paralleled, in order:
+# different cross validation folds, different tuning parameter lambdas, 
+# and different samples. It is usually most efficient to parallelize at the
+# sample level:
+ system.time(fitted_regular_CV <-
+               fitCV_SparseDOSSA2(data = Stool_subset,
+                                  lambdas = c(0.1, 1),
+                                  K = 2,
+                                  control = list(verbose = TRUE)))
+ future::plan(future::sequential(), future::sequential(), future::multisession())
+ system.time(fitted_parallel_CV <-
+               fitCV_SparseDOSSA2(data = Stool_subset,
+                                  lambdas = c(0.1, 1),
+                                  K = 2,
+                                  control = list(verbose = TRUE)))
+```
