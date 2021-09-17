@@ -371,6 +371,7 @@ p <- p + geom_point() + theme_classic() + coord_flip()
 p
 
 ```
+![](https://f000.backblazeb2.com/file/bioinf/hutlab/img_1.png)
 And the `feature_down` feature is reduced in abundance and prevalence in the case group
 ```R
 spiked_mat <- sim$simulated_data
@@ -382,6 +383,7 @@ p <- ggplot(spiked_down, aes(x = sample, y = values, color = disease))
 p <- p + geom_point() + theme_classic() + coord_flip()
 p 
 ```
+![](https://f000.backblazeb2.com/file/bioinf/hutlab/img_2.png)
 # 5 Advanced Topics
 ## 5.1 Parallelization controls with future
 SparseDOSSA2 internally uses r BiocStyle::CRANpkg("future") to allow for parallel computation. The user can thus specify parallelization through future's interface. See the reference manual for future for more details. This is particularly suited if fitting SparseDOSSA2 in a high-performance computing environment
