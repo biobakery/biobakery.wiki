@@ -360,7 +360,7 @@ output/preprocess/finalized/demo_genecatalogs_counts.all.tsv
 The pre-generated demo files can be directly downloaded here:
 
 - [demo\_genecatalogs.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs.centroid.faa) 
-- [demo\_genecatalogs\_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs_counts.all.tsv)
+- [demo\_genecatalogs\_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs_counts.all.tsv.gz)
 
 
 
@@ -560,10 +560,10 @@ output/characterization/finalized/demo_proteinfamilies_nrm.tsv
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv)
-- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv)
-- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.taxonomy.tsv)
-- [demo\_proteinfamilies_nrm.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_nrm.tsv)
+- [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv.gz)
+- [demo\_proteinfamilies_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv.gz)
+- [demo\_proteinfamilies_annotation.taxonomy.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.taxonomy.tsv.gz)
+- [demo\_proteinfamilies_nrm.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/finalized/demo_proteinfamilies_nrm.tsv.gz)
 
 
 Let's inspect the contents of the finalized annotation files (in the sub-folder `finalized`) and the intermediate subfolders for each annotation step:
@@ -713,8 +713,8 @@ The `global_homology_annotation` folder contains the outputs from querying each 
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv)
-- [demo\_UniRef90\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv)
+- [demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv.gz)
+- [demo\_UniRef90\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv.gz)
 
 ##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
 
@@ -762,10 +762,10 @@ The `domain_motif_annotation` folder contains the outputs created by using the l
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_Denovo\_proteinfamilies.signaling.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv)
-- [demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv)
-- [demo\_InterProScan\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv)
-- [demo\_DOMINE\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv)
+- [demo\_Denovo\_proteinfamilies.signaling.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv.gz)
+- [demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv.gz)
+- [demo\_InterProScan\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv.gz)
+- [demo\_DOMINE\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv.gz)
 
 ##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
 
@@ -848,11 +848,11 @@ The `abundance_annotation` folder contains the outputs created from utilizing a 
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_DNA\_proteinfamilies.abundance.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv)
-- [demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv)
-- [demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv)
-- [demo\_MSPminer\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv)
-- [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv)
+- [demo\_DNA\_proteinfamilies.abundance.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv.gz)
+- [demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv.gz)
+- [demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv.gz)
+- [demo\_MSPminer\_proteinfamilies.detail.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv.gz)
+- [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv.gz)
 
 ##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
 
@@ -965,8 +965,8 @@ Cluster_1004	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	
 
 MetaWIBELE can perform prioritization to identify important proteins using the following outputs of the MetaWIBELE-characterize module: 
 
-* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv)
-* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv)
+* annotation file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies_annotation.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.tsv.gz)
+* attribute file produced by MetaWIBELE-characterize workflow, e.g. [demo\_proteinfamilies\_annotation.attribute.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv.gz)
 
 	 
 
@@ -1034,9 +1034,9 @@ output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv
 
 The pre-generated demo files can be directly downloaded here:
 
-- [demo\_unsupervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv)
-- [demo\_supervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv)
-- [demo\_supervised_prioritization.rank.selected.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv)
+- [demo\_unsupervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_unsupervised_prioritization.rank.table.tsv.gz)
+- [demo\_supervised_prioritization.rank.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.table.tsv.gz)
+- [demo\_supervised_prioritization.rank.selected.table.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv.gz)
 
 
 **demo\_unsupervised\_prioritization.rank.table.tsv**
