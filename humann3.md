@@ -159,7 +159,10 @@ A canonical HUMAnN run uses nucleotide mapping and translated search to provide 
 humann --input demo.fastq.gz --output demo_fastq
 ```
 
-(**Note:** If you have more than 1 CPU available for computation, you can use _N_ of them by adding `--threads N` to the above command.)
+(**Note1:** If you have more than 1 CPU available for computation, you can use _N_ of them by adding `--threads N` to the above command.)
+
+(**Note2:** If you experience an issue with the MetaPhlAn database version, you can run `humann --input demo.fastq.gz --output demo_fastq --metaphlan-options "-x mpa_v30_CHOCOPhlAn_201901"`)
+
 
 This command yields (blank lines removed):
 
