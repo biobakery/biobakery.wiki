@@ -60,13 +60,21 @@ HAllA reports significant associations between clusters of related features ("bl
 
 ### **Requirements**
 
-- [Python](http://www.python.org) (version &gt;= 2.7)
-- [Numpy](http://www.numpy.org/) (&gt;= 1.9.2)
-- [SciPy](https://www.scipy.org/) (&gt;= 0.17.1)
-- [Scikit-learn](http://scikit-learn.org/) (&gt;=0.14.1)
-- [MinePy](http://minepy.readthedocs.io/en/latest/) (&gt;=1.1.0)
-- [Pandas](http://pandas.pydata.org/) (&gt;=0.18.1)
-- [Matplotlib](http://matplotlib.org/) (&gt;= 1.5.1)
+- [Python](http://www.python.org) (version &gt;= 3.7)
+- [Numpy](http://www.numpy.org/) (&gt;= 1.19.0)
+- [SciPy](https://www.scipy.org/) (&gt;= 1.5.1)
+- [Scikit-learn](http://scikit-learn.org/) (&gt;= 0.23.1)
+- [Pandas](http://pandas.pydata.org/) (&gt;= 1.0.5)
+- [Matplotlib](http://matplotlib.org/) (&gt;= 3.3.0)
+- [jenkspy](https://github.com/mthh/jenkspy) (>= 0.1.5)
+- [PyYAML](https://pyyaml.org/) (>= 5.4)
+- [rpy2](https://rpy2.github.io/) (>= 3.3.5)
+- [seaborn](https://seaborn.pydata.org/) (>= 0.10.1)
+- [sklearn](http://scikit-learn.org/) (>= 0.0)
+- [statsmodels](https://www.statsmodels.org/stable/index.html) (>=0.11.1)
+- [tqdm](https://github.com/tqdm/tqdm) (>=4.50.2)
+
+HAllA also requires R and the R packages `eva` and `XICOR`. 
 
 ### **Conda install**
 
