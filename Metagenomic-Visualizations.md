@@ -9,16 +9,15 @@ Table of contents
 
 -------
 ## **Set up**
-- Load libraries, then create and set your working directory.
 
-```
-setwd("~/Desktop")
-dir.create("R_Metagenomic_Viz")
-dir.create("R_Metagenomic_Viz/Data") 
-setwd("R_Metagenomic_Viz") 
+In R, we'll first create a directory to work in, then load some libraries we'll use:
 
+```r
+dir.create("~/meta_viz")
+setwd("~/meta_viz") 
+
+library(tidyverse)
 library(vegan)
-library(ggplot2)
 library(grid)
 ```
 
@@ -27,113 +26,115 @@ library(grid)
 
 **Download and save the data**
 
-This is the species abundance data (from MetaPhlAn) for the subjects in the HMP cohort. Metadata and species are listed in rows and subjects in columns.
+We'll be using species abundance data (from MetaPhlAn) from subjects in the HMP cohort. The metadata lists has samples as rows, while the species abundance data has bugs and samples as rows and columns respectively. This code block reads them from a github repository into R as data frames:
 
-```
-data_url = "https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_1_metaphlan_merged_MGX_species_relAb.Rdata"
-
-download.file(data_url,
-              "Data/MGX_species_relab.Rdata")
-
-load("Data/MGX_species_relab.Rdata", verbose = TRUE)
+```r
+bug_df   = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/bugs.tsv")
+metadata = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/metadata.tsv")
 ```
 
-**Prepare the data**
+Take some time to examine these objects. 
 
-```
-metadata = data.frame(t(data[1:7,]))
-metadata$GID = factor(rownames(metadata), 
-                      levels = unique(rownames(metadata)))
-metadata$Age = as.numeric(metadata$Age)
-
-metadata[1:4,]
-```
-
-- Inspect the data
-  * How many subjects are included in this dataset?
-  * How many of them are CD, UC and non-IBD?
-  * How old are the subjects on average?
-  * Which cohorts do they come from?
+* How many subjects are included in this dataset?
+* How many of them are CD, UC and non-IBD?
+* How old are the subjects on average?
+* Which cohorts do they come from?
 
 **Format species abundance data**
-```
-species = t(data[8:nrow(data),])
-species = apply(species,
-                c(1,2),
-                as.numeric)
-species[1:4,1:4]
+
+`vegan` needs the abundance data in the form of a matrix, so here we take the bug_df, move the "bug" column to rownames, change it to a matrix, then transpose:
+
+```r
+bug_mat = bug_df |> 
+  column_to_rownames("bug") |> 
+  as.matrix() |>
+  t()
 ``` 
 
 **Ordination: PCoA with Bray-Curtis distance**
-```
-data.bray = vegdist(species)
-data.b.pcoa = cmdscale(data.bray, k = (nrow(species) - 1), eig = TRUE)
 
-str(data.b.pcoa)
+```r
+dist_mat = vegdist(bug_mat)
+
+cmd_res = cmdscale(dist_mat, 
+                   k = (nrow(bug_mat) - 1),
+                   eig = TRUE)
+
+str(cmd_res)
 ```
+
 **Extracting information of the first two PCs**
-```
-pcoa = data.frame(PC1 = data.b.pcoa$points[,1], PC2 = data.b.pcoa$points[,2])
-head(pcoa)
+
+Here we extract the coordinates of each 
+
+```r
+pcoa_df = tibble(PC1 = cmd_res$points[,1], 
+                 PC2 = cmd_res$points[,2])
 ```
 
 **Plotting the samples**
 
-Now we run the first minimal plotting command. Note the structure:
+Now we run the first minimal plotting command. Note the structure of the command:
 
 1. `ggplot()` takes two inputs: a data frame and an "aesthetic mapping" created by `aes()`
 2. A graphical element (a "geom") is added to the ggplot with a plus sign
 
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2)) + 
+p = ggplot(pcoa_df, aes(x = PC1, y = PC2)) + 
         geom_point()
 p
 ```
 
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa1.png" width="50%" height="50%">
+
 **Adding metadata to the plot**
 
-```
-pcoa$individual = metadata$Participant_ID
-pcoa$diagnosis = metadata$Diagnosis
-pcoa$diagnosis = factor(pcoa$diagnosis, 
-                        levels = c("CD", "UC", "non-IBD"))
-pcoa$cohort = metadata$Cohort
-pcoa$time_point = gsub("C", "", metadata$Time_point)
-pcoa$age = metadata$Age
+`pcoa_df` has the points listed in the same order as the original metadata, so we can just bind the columns of the two data frames together without worrying about a fancier join.
 
-head(pcoa) 
+```
+pcoa_meta = bind_cols(pcoa_df, metadata)
+
+pcoa_meta
 ```
  
 **Color by diagnosis**
 
 Which metadata would be the most interesting to plot? Let's try mapping the color of each point to the diagnosis value.
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2, color = diagnosis)) + 
-        geom_point(size = 3) 
-p
+p_diag = ggplot(pcoa_meta,
+                aes(x = PC1, y = PC2, color = diagnosis)) + 
+           geom_point() 
+
+p_diag
 ```
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa2.png" width="50%" height="50%">
 
 **Color by age**
 
 Here we try mapping age (a _continuous_ variable) onto the color of each point. 
 ```
-p2 = ggplot(pcoa, aes(x = PC1, y = PC2, color = age)) +
-         geom_point(size = 3)
-p2
+p_age = ggplot(pcoa_meta, 
+               aes(x = PC1, y = PC2, color = age)) +
+          geom_point()
+p_age
 ```
+
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa3.png" width="50%" height="50%">
 
 **Plot customization**
 
 There are many ways to customize ggplots. Themes change the overall style of the non-data elements of the plot. Different color scales change the color values that are used. 
 
-Here we add a few tweaks to our first plot. Make sure to print the plot `p` after each step to see what each new component changed.
+Here we add a few tweaks to our diagnosis plot. Make sure to print the plot `p` after each step to see what each new component changed.
 
 ```
-p = p + theme_light()
+p = p_diag + theme_light()
 p = p + scale_color_brewer(palette = "Set1")
 p = p + labs(color = "Diagnosis", 
              title = "Principal coordinates by diagnosis")
+
 ```
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="50%" height="50%">
 
 ----
 **_Question_**
@@ -214,7 +215,7 @@ ggsave(plot = p,
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
 ?wascores
-data.wa = data.frame(wascores(data.b.pcoa$points[,1:2],species))
+data.wa = data.frame(wascores(cmd_res$points[,1:2],species))
 head(data.wa)
 ```
 
