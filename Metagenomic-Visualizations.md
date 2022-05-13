@@ -137,11 +137,6 @@ p_final
 ```
 <img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="50%" height="50%">
 
-----
-**_Question_**
-- We've already mapped the _color_ of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
-----
-
 Once you're happy with a plot, you can save it with `ggsave()`:
 
 ```r
@@ -151,6 +146,11 @@ ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png",
        width = 6,
        height = 4)
 ```
+
+----
+**_Question_**
+- We've already mapped the _color_ of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
+----
 
 **Highlight inter-individual variation: Color by subject**
 
