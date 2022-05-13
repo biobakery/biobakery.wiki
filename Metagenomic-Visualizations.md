@@ -79,7 +79,7 @@ Now we run the first minimal plotting command. Note the structure of the command
 1. `ggplot()` takes two inputs: a data frame and an "aesthetic mapping" created by `aes()`
 2. A graphical element (a "geom") is added to the ggplot with a plus sign
 
-```
+```r
 p = ggplot(pcoa_df, aes(x = PC1, y = PC2)) + 
         geom_point()
 p
@@ -91,7 +91,7 @@ p
 
 `pcoa_df` has the points listed in the same order as the original metadata, so we can just bind the columns of the two data frames together without worrying about a fancier join.
 
-```
+```r
 pcoa_meta = bind_cols(pcoa_df, metadata)
 
 pcoa_meta
@@ -100,7 +100,7 @@ pcoa_meta
 **Color by diagnosis**
 
 Which metadata would be the most interesting to plot? Let's try mapping the color of each point to the diagnosis value.
-```
+```r
 p_diag = ggplot(pcoa_meta,
                 aes(x = PC1, y = PC2, color = diagnosis)) + 
            geom_point() 
@@ -112,7 +112,7 @@ p_diag
 **Color by age**
 
 Here we try mapping age (a _continuous_ variable) onto the color of each point. 
-```
+```r
 p_age = ggplot(pcoa_meta, 
                aes(x = PC1, y = PC2, color = age)) +
           geom_point()
@@ -127,19 +127,30 @@ There are many ways to customize ggplots. Themes change the overall style of the
 
 Here we add a few tweaks to our diagnosis plot. Make sure to print the plot `p` after each step to see what each new component changed.
 
-```
+```r
 p = p_diag + theme_light()
 p = p + scale_color_brewer(palette = "Set1")
-p = p + labs(color = "Diagnosis", 
+p_final = p + labs(color = "Diagnosis", 
              title = "Principal coordinates by diagnosis")
 
+p_final
 ```
 <img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="50%" height="50%">
 
 ----
 **_Question_**
-- We've already mapped the color of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
+- We've already mapped the _color_ of each point to the subject's diagnosis. What other aesthetic mappings does `geom_point` accept?
 ----
+
+Once you're happy with a plot, you can save it with `ggsave()`:
+
+```r
+dir.create("~/meta_viz/outputs")
+ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png", 
+       plot = p_final,
+       width = 6,
+       height = 4)
+```
 
 **Highlight inter-individual variation: Color by subject**
 
