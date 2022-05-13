@@ -516,4 +516,4 @@ ggsave(plot = g,
 
 ### External links
 
-* [RStudio ggplot2 cheat sheet](https://github.com/rstudio/cheatsheets/raw/master/data-visualization-2.1.pdf)
+* [RStudio ggplot2 cheat sheet](https://github.com/rstudio/cheatsheets/blob/main/data-visualization.pdf)
