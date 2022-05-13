@@ -231,9 +231,9 @@ workshop that will allow for all three methods.
 
 3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.*
 
-       a.  If a large number of instances are required, you will need
+       a.  NOTE: **If a large number of instances are required, you will need
             to create a couple groups of instances each in a different
-            region to not overload the max quotas. For information on
+            region to not overload the max quotas.** For information on
             quotas, including max and use, go to
             `Compute Engine -> Quotas`.
         b.  Once this step is complete, students can access the
