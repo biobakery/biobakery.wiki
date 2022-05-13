@@ -281,6 +281,7 @@ allocation.
 
 1.  Create a [Google Cloud Account](https://cloud.google.com) (or login
     to an existing account)
+
     a.  As of June 2016, the time to setup and install bioBakery (about
         2 minutes hands on and about 65 minutes for the automated build)
         is estimated to cost about \$0.20. Running this instance for 8
@@ -288,10 +289,12 @@ allocation.
         please refer to the [Google Cloud Cost
         Calculator](https://cloud.google.com/products/calculator) .
 2.  Create a new instance
+
     a.  From the left-hand menu select `Compute Engine -> Images`
     b.  From the Images page, select `Create Image`
     c.  On the Create an Image page, select the following and then click
         `Create`:
+
         i.  Machine type: n1-standard-2
             A.  This machine has 2 CPUs and 7.5 GB of RAM. The machine
                 selected is the minimal configuration we suggest.
@@ -300,6 +303,7 @@ allocation.
         iii. Disk size: 32 GB
 3.  When your instance is ready, ssh to the instance by clicking on the
     "SSH" selection
+
     a.  A terminal window will appear containing a command prompt
     b.  If there are any issues connecting to your instance with ssh,
         please refer to the Google Cloud documentation about [ssh
@@ -307,10 +311,13 @@ allocation.
         .
 4.  Build bioBakery (all commands should be executed in the cloud
     instance terminal)
+
     a.  Clone the bioBakery repository
+
         i.  `$ sudo apt-get update && sudo apt-get install git`
         ii. `$ git clone https://github.com/biobakery/biobakery`
     b.  Run the script to build bioBakery
+
         i.  `$ cd biobakery/google_cloud/`
         ii. `$ bash -xe build_biobakery.sh`
 5.  Follow the instructions to install [bioBakery dependencies that
