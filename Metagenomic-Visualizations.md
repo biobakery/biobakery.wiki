@@ -129,7 +129,9 @@ Here we add a few tweaks to our diagnosis plot. Make sure to print the plot `p` 
 
 ```r
 p = p_diag + theme_light()
+
 p = p + scale_color_brewer(palette = "Set1")
+
 p_final = p + labs(color = "Diagnosis", 
                    title = "Principal coordinates by diagnosis")
 
