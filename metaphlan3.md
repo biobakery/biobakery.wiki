@@ -97,12 +97,12 @@ arrow key to move up and down. Type `q` to quit back to the prompt.
 For the purpose of this tutorial, we will use the following set of six
 input files that have been subsampled for rapid analysis:
 
--   [SRS014476-Supragingival\_plaque.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz)
--   [SRS014494-Posterior\_fornix.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014494-Posterior_fornix.fasta.gz)
--   [SRS014459-Stool.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014459-Stool.fasta.gz)
--   [SRS014464-Anterior\_nares.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014464-Anterior_nares.fasta.gz)
--   [SRS014470-Tongue\_dorsum.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014470-Tongue_dorsum.fasta.gz)
--   [SRS014472-Buccal\_mucosa.fasta.gz](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014472-Buccal_mucosa.fasta.gz)
+-   [SRS014476-Supragingival\_plaque.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz)
+-   [SRS014494-Posterior\_fornix.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014494-Posterior_fornix.fasta.gz)
+-   [SRS014459-Stool.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014459-Stool.fasta.gz)
+-   [SRS014464-Anterior\_nares.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014464-Anterior_nares.fasta.gz)
+-   [SRS014470-Tongue\_dorsum.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014470-Tongue_dorsum.fasta.gz)
+-   [SRS014472-Buccal\_mucosa.fasta.gz](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014472-Buccal_mucosa.fasta.gz)
 
 The original files, and many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
@@ -140,11 +140,11 @@ Copy files to this location from your Downloads folder:
 -   OR, you can use the `curl` or `wget` programs to download each file directly into the folder you created. Make sure in the correct folder i.e. `metaphlan_analysis` with `pwd`. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal
 type:
 
-         curl -LO https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
+         curl -LO https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
         or
 
-         wget https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
+         wget https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/input/SRS014476-Supragingival_plaque.fasta.gz
 
 Use the `ls` command to check if the files have been correctly copied/downloaded. We are now ready to run MetaPhlAn.
         
@@ -171,7 +171,7 @@ Running MetaPhlAn, following the example in the prior section, will
 create two output files. Check what files have been created with `ls -ltr`.
 
 **File 1:**
-[SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
+[SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
 
 This file contains the intermediate mapping results to unique sequence
 markers.
@@ -199,7 +199,7 @@ Output:
 <!--img src="https://github.com/biobakery/biobakery/blob/master/images/MetaPhlAn3_tutorial_bowtie2out.png" width= 500-->
 
 **File 2:**
-[SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
+[SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
 
 This file contains the final computed organism abundances.
 
@@ -342,21 +342,21 @@ following links (right-click on the link and pick 'Save Link as ..' or click on 
 
 1. **Profile output files**
 
-    -   [SRS014459-Stool\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool_profile.txt)
-    -   [SRS014464-Anterior\_nares\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares_profile.txt)
-    -   [SRS014470-Tongue\_dorsum\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum_profile.txt)
-    -   [SRS014472-Buccal\_mucosa\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa_profile.txt)
-    -   [SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
-    -   [SRS014494-Posterior\_fornix\_profile.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix_profile.txt)
+    -   [SRS014459-Stool\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014459-Stool_profile.txt)
+    -   [SRS014464-Anterior\_nares\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014464-Anterior_nares_profile.txt)
+    -   [SRS014470-Tongue\_dorsum\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014470-Tongue_dorsum_profile.txt)
+    -   [SRS014472-Buccal\_mucosa\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014472-Buccal_mucosa_profile.txt)
+    -   [SRS014476-Supragingival\_plaque\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014476-Supragingival_plaque_profile.txt)
+    -   [SRS014494-Posterior\_fornix\_profile.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014494-Posterior_fornix_profile.txt)
 
 2. **Intermediate mapping output files**
 
-   -   [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014459-Stool.fasta.gz.bowtie2out.txt)
-   -   [SRS014464-Anterior\_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
-   -   [SRS014470-Tongue\_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
-   -   [SRS014472-Buccal\_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
-    -   [SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
-    -   [SRS014494-Posterior\_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
+   -   [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014459-Stool.fasta.gz.bowtie2out.txt)
+   -   [SRS014464-Anterior\_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
+   -   [SRS014470-Tongue\_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
+   -   [SRS014472-Buccal\_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
+    -   [SRS014476-Supragingival\_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
+    -   [SRS014494-Posterior\_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
 
 
 - **If you are running this tutorial as part of a short course**, the output bowtie2out and profile files are in the `output` folder. To copy them to the current directory, enter:
@@ -371,7 +371,7 @@ create a single tab-delimited table from these files:
 
      merge_metaphlan_tables.py *_profile.txt > merged_abundance_table.txt
 
--   [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
+-   [merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance_table.txt)
 
 The resulting table can be opened in Excel, any gene expression analysis
 program, `less` (example below), or visualized graphically as per
@@ -442,7 +442,7 @@ scipy, and matplotlib).
 
 Run the following command to create a species only abundance table,
 providing the abundance table (
-[merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)
+[merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance_table.txt)
 ) created in prior tutorial steps: :
 
 ```
@@ -458,7 +458,7 @@ includes the species name. The `cut` gives us all columns except the NCBI Taxon 
 helps us replace `clade_name` to `body_site`.
 
 The new abundance table
-([merged\_abundance\_table\_species.txt](https://github.com/biobakery/biobakery/blob/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table_species.txt))
+([merged\_abundance\_table\_species.txt](https://github.com/biobakery/biobakery/blob/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance_table_species.txt))
 will contain only the species abundances with just the species names
 (instead of the full taxonomy).
 
@@ -559,7 +559,7 @@ graphical annotation options for the tree.
 
 Run the following command to generate the two input files for GraPhlAn
 (the tree and annotation files) providing the abundance table
-([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps reformatted to remove the version header and the NCBI taxon id in the second column.
+([merged\_abundance\_table.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance_table.txt)) created in the prior tutorial steps reformatted to remove the version header and the NCBI taxon id in the second column.
 
      tail -n +2 merged_abundance_table.txt | cut -f1,3- > merged_abundance_table_reformatted.txt
      export2graphlan.py --skip_rows 1 -i merged_abundance_table_reformatted.txt --tree merged_abundance.tree.txt --annotation merged_abundance.annot.txt --most_abundant 100 --abundance_threshold 1 --least_biomarkers 10 --annotations 5,6 --external_annotations 7 --min_clade_size 1
@@ -583,9 +583,9 @@ are `merged_abundance.tree.txt` and `merged_abundance.annot.txt`.
 
 Run the following commands to generate the cladogram providing the tree
 (
-[merged\_abundance.tree.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance.tree.txt)
+[merged\_abundance.tree.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance.tree.txt)
 ) and its annotation (
-[merged\_abundance.annot.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/metaphlan3/output/merged_abundance.annot.txt)
+[merged\_abundance.annot.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/metaphlan3/output/merged_abundance.annot.txt)
 ) files from the prior step :
 
 ```
