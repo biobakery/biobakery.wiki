@@ -169,10 +169,10 @@ Follow these instructions to add a new public image to the bucket.
 
 ------------------------------------------------------------------------
 
-**4. Add a new demo**
+**4. Add a new demo to test suites**
 ---------------------
 
-Follow these instructions to add a new demo to biobakery demos. You will
+Follow these instructions to add a new demo to biobakery test suite. You will
 only need to add input files, output files, and a bash script to add a
 new demo. You will not need to edit the biobakery demos software. The
 software will discover any new demos that are added to its sub-folders
@@ -180,23 +180,23 @@ and make them available as new tool options.
 
 1.  Make new data folders for your tool (replace NEWTOOL with tool name)
 
-        a. `$ mkdir biobakery_demos/data/NEWTOOL/input`
-        b. `$ mkdir biobakery_demos/data/NEWTOOL/output`
+        a. `$ mkdir biobakery_tests/data/NEWTOOL/input`
+        b. `$ mkdir biobakery_tests/data/NEWTOOL/output`
 
-2.  Add the input files for the demo to the folder `biobakery_demos/data/NEWTOOL/input`
-3.  Add the output files from running the demo to the folder `biobakery_demos/data/NEWTOOL/output`
-4.  Create a bash script with demo commands for your tool (see `biobakery_demos/demos/kneaddata.bash` as an example)
+2.  Add the input files for the demo to the folder `biobakery_tests/data/NEWTOOL/input`
+3.  Add the output files from running the demo to the folder `biobakery_tests/data/NEWTOOL/output`
+4.  Create a bash script with demo commands for your tool (see `biobakery_tests/demos/kneaddata.bash` as an example)
 
         a.   This bash script should be added to the folder
-            `biobakery_demos/demos/`
+            `biobakery_tests/demos/`
         b.   This bash script should be named `NEWTOOL.bash` (replace
             NEWTOOL with tool name)
         c.   Note in the bash script `$INPUT_FOLDER` and `$OUTPUT_FOLDER`
             will be replaced with the full paths to these folders.
 
-5.  Reinstall biobakery_demos (this will add the new files to the install folder): `$ python setup.py install`
+5.  Reinstall biobakery_tests (this will add the new files to the install folder): `$ python setup.py install`
 
-6.  Test running your new demo (replace NEWTOOL with tool name): `$ biobakery_demos --tool NEWTOOL --mode test`
+6.  Test running your new demo (replace NEWTOOL with tool name): `$ biobakery_tests --tool NEWTOOL --mode test`
 
 ------------------------------------------------------------------------
 
