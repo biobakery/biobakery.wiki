@@ -184,9 +184,9 @@ installation under the `examples` directory. If you installed from `pip`
 or `Conda` and don't have this handy, you can obtain a copy by
 right-clicking these links and selecting "save link as":
 
--   [demo.fastq](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq)
--   [demo.sam](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.sam)
--   [demo.m8](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.m8)
+-   [demo.fastq](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/demo.fastq)
+-   [demo.sam](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/demo.sam)
+-   [demo.m8](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/demo.m8)
 
 ### **2.2 Running HUMAnN 2.0: the basics**
 
@@ -765,12 +765,12 @@ input files from the Human Microbiome Project. The original files, and
 many others, can be downloaded from the [HMP
 DACC](http://hmpdacc.org/HMASM/).
 
--   [763577454-SRS014459-Stool.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014459-Stool.fasta)
--   [763577454-SRS014464-Anterior\_nares.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014464-Anterior_nares.fasta)
--   [763577454-SRS014470-Tongue\_dorsum.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014470-Tongue_dorsum.fasta)
--   [763577454-SRS014472-Buccal\_mucosa.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014472-Buccal_mucosa.fasta)
--   [763577454-SRS014476-Supragingival\_plaque.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014476-Supragingival_plaque.fasta)
--   [763577454-SRS014494-Posterior\_fornix.fasta](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014494-Posterior_fornix.fasta)
+-   [763577454-SRS014459-Stool.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014459-Stool.fasta)
+-   [763577454-SRS014464-Anterior\_nares.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014464-Anterior_nares.fasta)
+-   [763577454-SRS014470-Tongue\_dorsum.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014470-Tongue_dorsum.fasta)
+-   [763577454-SRS014472-Buccal\_mucosa.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014472-Buccal_mucosa.fasta)
+-   [763577454-SRS014476-Supragingival\_plaque.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014476-Supragingival_plaque.fasta)
+-   [763577454-SRS014494-Posterior\_fornix.fasta](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/763577454-SRS014494-Posterior_fornix.fasta)
 
 Click on each individual subsampled file to download. Open a terminal
 and change directories into the folder where you have downloaded the
