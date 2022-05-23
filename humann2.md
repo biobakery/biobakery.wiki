@@ -864,7 +864,7 @@ approach to association, but it is useful for tutorial purposes.
 For this and the next section, we'll operate on a table of pathway
 abundances from \~400 samples from the Human Microbiome Project:
 
--   [hmp\_pathabund.pcl](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl)
+-   [hmp\_pathabund.pcl](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/hmp_pathabund.pcl)
 
 Download this file to your working directory and examine it using
 `less`:
