@@ -676,12 +676,12 @@ into CPM units (which will not be).
 
 We can demonstrate this by downloading a collection of six subsampled input files from the Human Microbiome Project. The original files, and many others, can be downloaded from the [HMP DACC](http://hmpdacc.org/HMASM/).
 
-- [763577454-SRS014459-Stool.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014459-Stool.fasta)
-- [763577454-SRS014464-Anterior\_nares.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014464-Anterior_nares.fasta)
-- [763577454-SRS014470-Tongue\_dorsum.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014470-Tongue_dorsum.fasta)
-- [763577454-SRS014472-Buccal\_mucosa.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014472-Buccal_mucosa.fasta)
-- [763577454-SRS014476-Supragingival\_plaque.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014476-Supragingival_plaque.fasta)
-- [763577454-SRS014494-Posterior\_fornix.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/763577454-SRS014494-Posterior_fornix.fasta)
+- [763577454-SRS014459-Stool.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014459-Stool.fasta)
+- [763577454-SRS014464-Anterior\_nares.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014464-Anterior_nares.fasta)
+- [763577454-SRS014470-Tongue\_dorsum.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014470-Tongue_dorsum.fasta)
+- [763577454-SRS014472-Buccal\_mucosa.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014472-Buccal_mucosa.fasta)
+- [763577454-SRS014476-Supragingival\_plaque.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014476-Supragingival_plaque.fasta)
+- [763577454-SRS014494-Posterior\_fornix.fasta](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/763577454-SRS014494-Posterior_fornix.fasta)
 
 Click on each individual subsampled file to download. Open a terminal and change directories into the folder where you have downloaded the files.
 
@@ -736,7 +736,7 @@ For more information, see the [HUMAnN User Manual's description of a standard an
 
 For this section, we'll operate on a table of pathway abundances from \~400 samples from the Human Microbiome Project (as originally profiled by HUMAnN 2.0):
 
-- [hmp\_pathabund.pcl](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_demos/data/humann2/input/hmp_pathabund.pcl)
+- [hmp\_pathabund.pcl](https://raw.githubusercontent.com/biobakery/biobakery/master/demos/biobakery_tests/data/humann/input/hmp_pathabund.pcl)
 
 Download or copy (if in VM: `cp input/hmp_pathabund.pcl .`) this file to your working directory and examine it using `less`:
 
