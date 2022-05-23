@@ -36,13 +36,13 @@ The following figure shows LEfSe's workflow.
 ## **1. LEfSe (Galaxy)**
 
 For the purpose of this tutorial we will be using a sample input file
-([hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt)).
+([hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/lefse/input/hmp_small_aerobiosis.txt)).
 
 -   Go to the Huttenhower Galaxy Server:
     [<http://huttenhower.sph.harvard.edu/galaxy/>](http://huttenhower.sph.harvard.edu/galaxy/)
 -   Click on the `Get Data -> Upload File` link on the left pane and
     upload the demo file
-    ([hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt)).
+    ([hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/lefse/input/hmp_small_aerobiosis.txt)).
     You can do this by clicking on the `Browse` button, selecting the
     demo file, and then pressing the `Start` button. Select the format
     `tabular`.
@@ -102,7 +102,7 @@ Install with Conda: `$ conda install -c bioconda lefse`
 Install with Docker: `$ docker run -it biobakery/lefse bash`
 
 For the purpose of this tutorial we will be using a [sample input file:
-hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/lefse/input/hmp_small_aerobiosis.txt)
+hmp\_small\_aerobiosis.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/lefse/input/hmp_small_aerobiosis.txt)
 depicting the general format of the input file (two rows of metadata,
 one row of sample names and the corresponding microbial abundance
 table).
