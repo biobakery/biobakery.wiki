@@ -166,11 +166,11 @@ visualization analysis.
 
 3.  Run the GraPhlAn demo (all GraPhlAn commands run will be printed to
     the screen)
-    a.  `$ biobakery_demos --tool graphlan --mode run --output ~/Desktop/vagrant/`
+    a.  `$ biobakery_tests --tool graphlan --mode demo --output ~/Desktop/vagrant/`
     b.  This should create output files. For your reference the
         generated cladogram is shown below.
 
-![image](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/graphlan/output/merged_abundance.png)
+![image](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/graphlan/output/merged_abundance.png)
 
 For more information about how to use the other tools, please refer to
 their documentation or the associated tutorials.
