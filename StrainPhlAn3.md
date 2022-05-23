@@ -64,7 +64,7 @@ set of 25 input files that have been subsampled for rapid analysis.
 These 25 files are stool microbiome shotgun sequence files from 14
 different projects,and 9 different countries. StrainPhlAn can take as
 input `.fasta`, `.fastq`, `.fasta.gz`, and `.fastq.gz` files. Download
-[here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/reads/)
+[here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/reads/)
 the set of 25 demo files to get started on the tutorial.
 
 | Sample | Study | Country |
@@ -127,7 +127,7 @@ If you would like to run with multiple cores, add the option `--nproc`.
 
 The sam output files generated from the commands above, can be
 downloaded
-[here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/sams/).
+[here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/sams/).
 
 ------------------------------------------------------------------------
 
@@ -152,7 +152,7 @@ If you would like to run with multiple cores, add the option `--nproc`.
 
 The marker output files generated from the commands above, can be
 **downloaded if you're in a hurry**
-[here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/consensus_markers/).
+[here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/consensus_markers/).
 
 ------------------------------------------------------------------------
 
@@ -168,25 +168,25 @@ Run StrainPhlAn to generate alignments and then trees, providing the
 sample marker files and the clade reference marker file. Also provide 
 some genome sequence for *E. rectale*, for comparative purposes, 
 which can be downloaded
-[here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/reference_genomes/):
+[here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/reference_genomes/):
 
      mkdir clade_markers
      mkdir output
      extract_markers.py -c s__Eubacterium_rectale -o clade_markers
      strainphlan -s consensus_markers/*.pkl -m clade_markers/s__Eubacterium_rectale.fna -r reference_genomes/*.fna -o output -c s__Eubacterium_rectale --phylophlan_mode fast --nproc 4
 
-If you're in a hurry, the marker reference file can be also downloaded from [here](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna). 
+If you're in a hurry, the marker reference file can be also downloaded from [here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/clade_markers/s__Eubacterium_rectale.fna). 
 
     
 The tree generated from the command above, can be downloaded from the
 following link:
 
--   [RAxML\_bestTree.s\_\_Eubacterium\_rectale.StrainPhlAn3.tre](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/output/RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre)
+-   [RAxML\_bestTree.s\_\_Eubacterium\_rectale.StrainPhlAn3.tre](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/output/RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre)
 
 The alignment file generated from the command above, can be downloaded
 from the following link:
 
--   [s\_\_Eubacterium\_rectale.StrainPhlAn3\_concatenated.aln](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/output/s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln)
+-   [s\_\_Eubacterium\_rectale.StrainPhlAn3\_concatenated.aln](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/output/s__Eubacterium_rectale.StrainPhlAn2_concatenated.aln)
 
 ------------------------------------------------------------------------
 
@@ -253,7 +253,7 @@ GraPhlAn and its dependencies are already preinstalled.
 **Step 2:** Visualize the results
 
 First add the metadata to your tree. Download the
-[metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
+[metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt)
 file for the steps that follow, which should be run from within the output folder. :
 
      add_metadata_tree.py --ifn_trees RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
@@ -283,7 +283,7 @@ StrainPhlAn output files, ggtree and distmat.
 
 Run the following script from within the output folder, to generate two dendrograms, providing the
 output tree from StrainPhlAn along with a metadata file. Download the
-[metadata.txt](https://github.com/biobakery/biobakery/tree/master/demos/biobakery_demos/data/strainphlan2/metadata.txt)
+[metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
      strainphlan_ggtree_vis.R RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn3.tre ../metadata.txt s__Eubacterium_rectale.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
