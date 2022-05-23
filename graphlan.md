@@ -140,8 +140,8 @@ dependencies and installation instructions.
 
 For the purpose of this tutorial, we will use the following inputs:
 
--   Run the following command to annotate the Input tree (hmptree.xml)
-    using the annotation file (annot.txt). This will generate an
+-   Run the following command to annotate the Input tree, [hmptree.xml](https://raw.githubusercontent.com/biobakery/biobakery/master/test_suite/biobakery_tests/data/graphlan/input/hmptree.txt),
+    using the annotation file [annot.txt](https://raw.githubusercontent.com/biobakery/biobakery/master/test_suite/biobakery_tests/data/graphlan/input/annot.txt). This will generate an
     annotated tree (hmptree.annot.xml) :
 
         $ graphlan_annotate.py input/hmptree.xml hmptree.annot.xml --annot input/annot.txt
