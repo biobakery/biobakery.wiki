@@ -117,8 +117,8 @@ Add the `--user` option if you do not have root install permissions.
 
 HAllA requires as input two tab-delimited text files representing two paired datasets (sets of features) describing the same set of samples. Download the two demo datasets below and move them to your current working directory to get started with the tutorial:
 
-- [X\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/X_16_100.txt)
-- [Y\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/Y_16_100.txt)
+- [X\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/X_16_100.txt)
+- [Y\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/Y_16_100.txt)
 
 These two files each contain 16 normally-distributed features measured from 100 samples (all synthetic data). Cluster structure was spiked into each dataset, and some clusters were forced to be associated to induce block association structure.
 
@@ -217,8 +217,8 @@ The purpose of this study was to associate human genes and microbial taxa with t
 
 Download the paired, subsampled OTU and gene expression datasets:
 
-- [otu\_299.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/otu_299.txt)
-- [gene\_200.txt](https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/halla/input/gene_200.txt)
+- [otu\_299.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/otu_299.txt)
+- [gene\_200.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/gene_200.txt)
 
 Run HAllA on these datasets: :
 
