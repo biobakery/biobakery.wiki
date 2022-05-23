@@ -367,8 +367,8 @@ engine is available, we recommend using Docker.
     local folder named demo). :
 
         $ mkdir demo
-        $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq
-        $ humann2 --input demo/demo.fastq --output demo/output
+        $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/demo.fastq
+        $ humann --input demo/demo.fastq --output demo/output
 
 5.  Exit the conda environment. :
 
@@ -384,37 +384,37 @@ repo in Anaconda Cloud](https://anaconda.org/biobakery/repo).
 2.  Create and run a container which contains the tool (or tools) of
     your choice.
 
-For example, lets run the HUMAnN2 demo in a docker container.
+For example, lets run the HUMAnN demo in a docker container.
 
 1.  Download the demo file to a local folder and name that folder
     "demo". :
 
         $ mkdir demo
-        $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/demos/biobakery_demos/data/humann2/input/demo.fastq
+        $ wget --directory-prefix demo https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/humann/input/demo.fastq
 
-2.  Download the image with HUMAnN2 installed and create a container
+2.  Download the image with HUMAnN installed and create a container
     from the image. This command will also mount the local folder
     "\~/demo" to the location "/home/demo" in the container. Please
     note, depending on your docker install you might not need to include
     "sudo" in the docker commands. :
 
-        $ sudo docker run -dt -v ~/demo:/home/demo --name humann2 biobakery/humann2 bash
+        $ sudo docker run -dt -v ~/demo:/home/demo --name humann biobakery/humann bash
 
-3.  Access a bash terminal in the container and run humann2 on a demo
+3.  Access a bash terminal in the container and run humann on a demo
     file. Alternatively you could run the command directly in the
     container without first accessing a prompt by running
-    `$ sudo docker exec humann2 humann2 --input /home/demo/demo.fastq --output /home/demo/output`
+    `$ sudo docker exec humann humann --input /home/demo/demo.fastq --output /home/demo/output`
     . :
 
-        $ sudo docker exec -it humann2 bash
-        $ humann2 --input /home/demo/demo.fastq --output /home/demo/output
+        $ sudo docker exec -it humann bash
+        $ humann --input /home/demo/demo.fastq --output /home/demo/output
 
 4.  Exit the container. Stop and delete the container if you would
     like.:
 
         $ exit
-        $ sudo docker stop humann2
-        $ sudo docker rm humann2
+        $ sudo docker stop humann
+        $ sudo docker rm humann
 
 For a complete list of Docker images, see the [bioBakery Docker Hub
 repositories](https://hub.docker.com/u/biobakery/).
@@ -428,7 +428,7 @@ optionally test the full bioBakery tool suite to verify it is
 functioning as expected on your platform. The tests will ensure all
 dependencies are installed and all features are operational.
 
-`$ biobakery_demos --tool all --mode test`
+`$ biobakery_tests --tool all --mode test`
 
 Running tests on the full tool suite should take about 45 minutes.
 
