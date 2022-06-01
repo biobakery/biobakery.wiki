@@ -228,6 +228,7 @@ workshop that will allow for all three methods.
             made for the workshop if needed like installing additional
             tools and changing the desktop configuration (ie new items
             on menus, increasing font).
+
        b. For Physalia an instance with 4 cores and 15 Gb of memory is used. 
             This corresponds to the legacy (first generation) n1 series, n1-standard-4. 
             Access is limited to that required for each instance (all API access is either disabled or read-only).
@@ -241,10 +242,11 @@ workshop that will allow for all three methods.
             region to not overload the max quotas or you can use multiple zones for a group. For information on
             quotas, including max and use, go to
             `Compute Engine -> Quotas`.
+
         b.  Once this step is complete, students can access the
             instances through SSH.
 
-4.  Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
+4.  Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server (name `instance-reverse-proxy`). The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
 
        a.  **NOTE:** An automated script will run on the guacamole
             server to find the group of student instances and update its
@@ -256,6 +258,7 @@ workshop that will allow for all three methods.
             the list of the configuration commands run plus the mapping
             of the google cloud instance name to guacamole instance
             name.
+
         b.  NOTE: Depending on the number of student instances you might
             want to increase the machine size for the guacamole server.
             In a class of 71 instances an 8 core, 30 GB machine was
@@ -269,10 +272,12 @@ workshop that will allow for all three methods.
     there are any issues refer to the log on the guacamole server and
     possibly rerun the configuration script at
     `$HOME/update_config/run_update.bash` if needed.
+
 6.  (Optional) Depending on the number of student connections you might
     need to add or remove access to the new/existing connections for the
     `student` account. If so, logout as admin and and login as `student`
     to make sure all of the instances are visible to this account.
+
 7.  (Optional) To allow students to connect through VNC, add a tag
     `vnc-access` to each of the instances by editing the instance
     properties. Once the changes to the properties have been saved VNC
