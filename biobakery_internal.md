@@ -234,11 +234,11 @@ workshop that will allow for all three methods.
             Traffic settings are determined based on the access type required to the instance. Default settings are enough
             to allow students to access the instances through the Guacamole server by internal IP addresses.
 
-3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.*
+3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.* Select a stateless managed instance group, turn "off" auto-scaling, and enter the total number of instances required, then click "create".
 
        a.  **NOTE:** If a large number of instances are required, you will need
             to create a couple groups of instances each in a different
-            region to not overload the max quotas. For information on
+            region to not overload the max quotas or you can use multiple zones for a group. For information on
             quotas, including max and use, go to
             `Compute Engine -> Quotas`.
         b.  Once this step is complete, students can access the
