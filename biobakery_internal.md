@@ -218,7 +218,7 @@ workshop that will allow for all three methods.
 
 2.  Go to `Compute Engine -> Instance templates` to create a new template that will capture the settings for all of the instances.
 
-       a.  In general instances should have 1 core, 6.5 GB of memory,
+       a.  In general instances should have at least 1 core, 6.5 GB of memory,
             and an image that includes a desktop with vncserver
             installed and set to run on startup. Also instances should
             have the latest bioBakery tool suite installed. The
@@ -228,6 +228,11 @@ workshop that will allow for all three methods.
             made for the workshop if needed like installing additional
             tools and changing the desktop configuration (ie new items
             on menus, increasing font).
+       b. For Physalia an instance with 4 cores and 15 Gb of memory is used. 
+            This corresponds to the legacy (first generation) n1 series, n1-standard-4. 
+            Access is limited to that required for each instance (all API access is either disabled or read-only).
+            Traffic settings are determined based on the access type required to the instance. Default settings are enough
+            to allow students to access the instances through the Guacamole server by internal IP addresses.
 
 3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.*
 
