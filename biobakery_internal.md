@@ -243,7 +243,7 @@ workshop that will allow for all three methods.
             quotas, including max and use, go to
             `Compute Engine -> Quotas`.
 
-        b.  Once this step is complete, students can access the
+       b.  Once this step is complete, students can access the
             instances through SSH.
 
 4.  Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server (name `instance-reverse-proxy`). The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
@@ -259,7 +259,7 @@ workshop that will allow for all three methods.
             of the google cloud instance name to guacamole instance
             name.
 
-        b.  NOTE: Depending on the number of student instances you might
+       b.  NOTE: Depending on the number of student instances you might
             want to increase the machine size for the guacamole server.
             In a class of 71 instances an 8 core, 30 GB machine was
             used. This worked well and appeared to be more than enough
