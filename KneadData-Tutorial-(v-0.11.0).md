@@ -168,7 +168,7 @@ Final output file created:
 ```
 
 
-The above command takes three arguments (`--input`, `--reference-db`, `--output`). 
+The above command takes three arguments (`--unpaired`, `--reference-db`, `--output`). 
 **Please note that all of the three arguments are required.** 
 The output from this command is stored in the `kneaddataOutputSingleEnd` which is automatically created.
 
@@ -223,7 +223,7 @@ It is a good idea to take a look at the QC scores for reads before and after cle
 **Using FastQC**
 - We can invoke FastQC from within KneadData in two ways: `--run-fastqc-start` and `--run-fastqc-end` to check the quality of our reads before and after KneadData has trimmed them. You can even do any one of those which is of interest to you. We will use another single-end read file for this called `SE_extra.fastq`.
 ```
-    kneaddata --input input/SE_extra.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --run-fastqc-start --run-fastqc-end
+    kneaddata --unpaired input/SE_extra.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --run-fastqc-start --run-fastqc-end
 ```
 
 **Output**
