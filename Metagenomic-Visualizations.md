@@ -252,22 +252,20 @@ We will use the plot we created previously but without the time-course informati
 ```
 p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) +
     geom_point(aes(shape = diagnosis), size = 3) + 
+    geom_text(data = wa_subset,
+              aes(x = V1, y = V2, 
+                  label = species), 
+                  color = "black", 
+                  size = 3) + 
     scale_color_manual(values = my_col_individual) + 
     labs(color = "Subject", 
          shape = "Diagnosis",
          title = "PCoA with Bray-Curtis at species level") + 
     theme_bw() + 
-    theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
+    theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold")) + 
+    coord_fixed() 
 
-p_biplot = p
-p_biplot = p_biplot + 
-           coord_fixed() + 
-           geom_text(data = wa_subset,
-                     aes(x = V1, y = V2, 
-                         label = species), 
-                     color = "black", 
-                     size = 3)
-p_biplot
+p
 ```
 
 Let's try directly picking out a handful of species of particular interest by name.
