@@ -233,7 +233,7 @@ ggsave(plot = p,
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
 ?wascores
-wa_data = wascores(cmd_res$points[,1:2], bug_mat)) |>
+wa_data = wascores(cmd_res$points[,1:2], bug_mat) |>
     as_tibble(rownames = 'species')
 
 wa_data
