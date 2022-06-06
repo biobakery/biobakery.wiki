@@ -175,7 +175,7 @@ pcoa_meta = pcoa_meta |>
 
 Use the new color_id column to color points. 
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2, color = color_id)) + 
+p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) + 
         geom_point(aes(shape = diagnosis), size = 3) 
 
 my_col_individual= c("H4008" = "firebrick",
