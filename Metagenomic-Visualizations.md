@@ -196,7 +196,7 @@ p = p + labs(color = "Subject",
         theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
 
 ggsave(plot = p,
-       filename = "Biplot_part1.pdf",
+       filename = "biplot_part1.pdf",
        width = 10,
        height = 7)
 ```
@@ -208,19 +208,22 @@ Next we will connect all samples from a particular subject and add time point nu
 ```
 subject1="H4009"
 
-PointsP1 = pcoa[pcoa_meta$participant_id == subject1,]
-PointsP1 = PointsP1[order(as.numeric(as.character(PointsP1$time_point))),]
-PointsP1$time_point = factor(PointsP1$time_point, levels = unique(PointsP1$time_point))
+subj_df = pcoa_meta |>
+    filter(participant_id == "H4009") |>
+    arrange(time_point) |>
+    mutate(time_label = factor(time_point, levels = time_point))
 
 
 p = p + 
-    geom_path(data = PointsP1) + 
-    geom_text(data = PointsP1, 
-              mapping = aes(x = PC1, y = PC2, label = time_point),
-               size = 3, color = 'black')
+    geom_path(data = subj_df) + 
+    geom_text(data = subj_df, 
+              mapping = aes(x = PC1, y = PC2, 
+                            label = time_point),
+              size = 3, 
+              color = 'black')
 
 ggsave(plot = p,
-       filename = "Biplot_part2.pdf",
+       filename = "biplot_part2.pdf",
        width = 10,
        height = 7)
 ```
@@ -297,7 +300,7 @@ p_biplot = p_biplot +
                      color = "black", size = 3)
 
 ggsave(plot = p_biplot,
-       filename = "Biplot_part3.pdf",
+       filename = "biplot_part3.pdf",
        width = 10,
        height = 7)
 ```
