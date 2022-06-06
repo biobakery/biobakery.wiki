@@ -233,13 +233,13 @@ ggsave(plot = p,
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
 ?wascores
-data.wa = data.frame(wascores(cmd_res$points[,1:2],species))
-head(data.wa)
+wa_data = tibble(wascores(cmd_res$points[,1:2], bug_mat))
+wa_data
 ```
 
 There are too many species to add all of them to the plot. Only add the species furthest away from the origin to the plot. 
 ```
-data.wa.sub = data.wa[which(abs(data.wa$X1) > 0.2 | abs(data.wa$X2) > 0.2),]
+wa_subset = wa_data[which(abs(wa_data$X1) > 0.2 | abs(wa_data$X2) > 0.2),]
 ```
 
 #### Plotting
@@ -247,7 +247,7 @@ data.wa.sub = data.wa[which(abs(data.wa$X1) > 0.2 | abs(data.wa$X2) > 0.2),]
 We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected.
 
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2, color = color_id)) +
+p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) +
     geom_point(aes(shape = diagnosis), size = 3) + 
     scale_color_manual(values = my_col_individual) + 
     labs(color = "Subject", 
@@ -259,8 +259,8 @@ p = ggplot(pcoa, aes(x = PC1, y = PC2, color = color_id)) +
 p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() + 
-           geom_text(data = data.wa.sub,
-                     aes(x = X1, y = X2, label = rownames(data.wa.sub)), 
+           geom_text(data = wa_subset,
+                     aes(x = X1, y = X2, label = rownames(wa_subset)), 
                      color = "black", size = 3)
 p_biplot
 ```
