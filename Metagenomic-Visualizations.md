@@ -233,13 +233,16 @@ ggsave(plot = p,
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
 ```
 ?wascores
-wa_data = tibble(wascores(cmd_res$points[,1:2], bug_mat))
+wa_data = wascores(cmd_res$points[,1:2], bug_mat)) |>
+    as_tibble(rownames = 'species')
+
 wa_data
 ```
 
 There are too many species to add all of them to the plot. Only add the species furthest away from the origin to the plot. 
 ```
-wa_subset = wa_data[which(abs(wa_data$X1) > 0.2 | abs(wa_data$X2) > 0.2),]
+wa_subset = wa_data |> 
+    filter(abs(X1) > 0.2 | abs(X2) > 0.2)
 ```
 
 #### Plotting
@@ -260,8 +263,10 @@ p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() + 
            geom_text(data = wa_subset,
-                     aes(x = X1, y = X2, label = rownames(wa_subset)), 
-                     color = "black", size = 3)
+                     aes(x = X1, y = X2, 
+                         label = species), 
+                     color = "black", 
+                     size = 3)
 p_biplot
 ```
 
@@ -288,16 +293,20 @@ species_list = c("s__Collinsella_intestinalis",
                  "s__Megamonas_rupellensis",                            
                  "s__Fusobacterium_ulcerans")
   
-data.wa.sub = data.wa[species_list,]
+wa_species_subset = wa_data |> 
+    filter(species %in% species_list) |>
+    mutate(species = gsub("_", " ", str_remove(species, "s__")))
 
 rownames(data.wa.sub) = gsub("_", " ", gsub("s__", "", species_list))
 
 p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() +
-           geom_text(data = data.wa.sub,
-                     aes(x = X1, y = X2, label = rownames(data.wa.sub)),
-                     color = "black", size = 3)
+           geom_text(data = wa_species_subset,
+                     aes(x = X1, y = X2, 
+                         label = species),
+                     color = "black",
+                     size = 3)
 
 ggsave(plot = p_biplot,
        filename = "biplot_part3.pdf",
