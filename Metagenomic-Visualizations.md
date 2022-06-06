@@ -214,7 +214,7 @@ subj_df = pcoa_meta |>
     mutate(time_label = factor(time_point, levels = time_point))
 
 
-p = p + 
+p_time_course = p + 
     geom_path(data = subj_df) + 
     geom_text(data = subj_df, 
               mapping = aes(x = PC1, y = PC2, 
@@ -222,7 +222,7 @@ p = p +
               size = 3, 
               color = 'black')
 
-ggsave(plot = p,
+ggsave(plot = p_time_course,
        filename = "biplot_part2.pdf",
        width = 10,
        height = 7)
@@ -270,26 +270,16 @@ wa_species_subset = wa_data |>
     filter(species %in% species_list) |>
     mutate(species = gsub("_", " ", str_remove(species, "s__")))
 
-p = ggplot(pcoa_meta, 
-           aes(x = PC1, y = PC2, 
-               color = color_id)) +
-    geom_point(aes(shape = diagnosis), size = 3) + 
+p_species = p +  
     geom_text(data = wa_species_subset,
               aes(x = V1, y = V2, 
                   label = species), 
                   color = "black", 
-                  size = 3) + 
-    scale_color_manual(values = my_col_individual) + 
-    labs(color = "Subject", 
-         shape = "Diagnosis",
-         title = "PCoA with Bray-Curtis at species level") + 
-    theme_bw() + 
-    theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold")) + 
-    coord_fixed()
+                  size = 3)
 
-p
+p_species
 
-ggsave(plot = p, 
+ggsave(plot = p_species, 
        filename = "biplot_part3.pdf",
        width = 10,
        height = 7)
