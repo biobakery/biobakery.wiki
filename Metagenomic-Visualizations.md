@@ -169,13 +169,13 @@ enough_timepoints = occurrence >= 10
 
 pcoa_meta = pcoa_meta |>
     mutate(gets_a_color = enough_timepoints[participant_id],
-           longitudinal_color = case_when(gets_a_color ~ participant_id,
+           color_id = case_when(gets_a_color ~ participant_id,
                                           TRUE ~ "short"))
 ```
 
-Use the new longitudinal_color column to color points. 
+Use the new color_id column to color points. 
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2, color = longitudinal_color)) + 
+p = ggplot(pcoa, aes(x = PC1, y = PC2, color = color_id)) + 
         geom_point(aes(shape = diagnosis), size = 3) 
 
 my_col_individual= c("H4008" = "firebrick",
@@ -244,7 +244,7 @@ data.wa.sub = data.wa[which(abs(data.wa$X1) > 0.2 | abs(data.wa$X2) > 0.2),]
 We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected.
 
 ```
-p = ggplot(pcoa, aes(x = PC1, y = PC2, color = longitudinal_color)) +
+p = ggplot(pcoa, aes(x = PC1, y = PC2, color = color_id)) +
     geom_point(aes(shape = diagnosis), size = 3) + 
     scale_color_manual(values = my_col_individual) + 
     labs(color = "Subject", 
