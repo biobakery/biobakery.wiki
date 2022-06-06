@@ -169,8 +169,8 @@ enough_timepoints = occurrence >= 10
 
 pcoa_meta = pcoa_meta |>
     mutate(gets_a_color = enough_timepoints[participant_id],
-           color_id = case_when(gets_a_color ~ participant_id,
-                                          TRUE ~ "short"))
+           color_id     = case_when(gets_a_color ~ participant_id,
+                                    TRUE ~ "short"))
 ```
 
 Use the new color_id column to color points. 
