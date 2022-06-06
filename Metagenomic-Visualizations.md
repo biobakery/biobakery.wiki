@@ -239,36 +239,11 @@ wa_data = wascores(cmd_res$points[,1:2], bug_mat) |>
 wa_data
 ```
 
-There are too many species to add all of them to the plot. Only add the species furthest away from the origin to the plot. 
-```
-wa_subset = wa_data |> 
-    filter(abs(V1) > 0.2 | abs(V2) > 0.2)
-```
+There are too many to show on the plot all at once, so we'll select a subset of particular interest.
 
 #### Plotting
 
-We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected.
-
-```
-p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) +
-    geom_point(aes(shape = diagnosis), size = 3) + 
-    geom_text(data = wa_subset,
-              aes(x = V1, y = V2, 
-                  label = species), 
-                  color = "black", 
-                  size = 3) + 
-    scale_color_manual(values = my_col_individual) + 
-    labs(color = "Subject", 
-         shape = "Diagnosis",
-         title = "PCoA with Bray-Curtis at species level") + 
-    theme_bw() + 
-    theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold")) + 
-    coord_fixed() 
-
-p
-```
-
-Let's try directly picking out a handful of species of particular interest by name.
+We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected. We'll pick out the species of particular interest by name:
 
 ```
 species_list = c("s__Collinsella_intestinalis",                     
@@ -295,18 +270,26 @@ wa_species_subset = wa_data |>
     filter(species %in% species_list) |>
     mutate(species = gsub("_", " ", str_remove(species, "s__")))
 
-rownames(data.wa.sub) = gsub("_", " ", gsub("s__", "", species_list))
+p = ggplot(pcoa_meta, 
+           aes(x = PC1, y = PC2, 
+               color = color_id)) +
+    geom_point(aes(shape = diagnosis), size = 3) + 
+    geom_text(data = wa_species_subset,
+              aes(x = V1, y = V2, 
+                  label = species), 
+                  color = "black", 
+                  size = 3) + 
+    scale_color_manual(values = my_col_individual) + 
+    labs(color = "Subject", 
+         shape = "Diagnosis",
+         title = "PCoA with Bray-Curtis at species level") + 
+    theme_bw() + 
+    theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold")) + 
+    coord_fixed()
 
-p_biplot = p
-p_biplot = p_biplot + 
-           coord_fixed() +
-           geom_text(data = wa_species_subset,
-                     aes(x = V1, y = V2, 
-                         label = species),
-                     color = "black",
-                     size = 3)
+p
 
-ggsave(plot = p_biplot,
+ggsave(plot = p, 
        filename = "biplot_part3.pdf",
        width = 10,
        height = 7)
