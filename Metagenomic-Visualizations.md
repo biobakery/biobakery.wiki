@@ -158,17 +158,17 @@ ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png",
 
 This dataset contains multiple observations for some individuals over a period of time. How many subjects are there and how many time points does each subject have?
 ```
-length(unique(pcoa$individual))
-occurrence = table(pcoa$individual)
+n_distinct(pcoa_meta$participant_id)
+occurrence = table(pcoa_meta$participant_id)
 print(occurrence)
 ```
-There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points, and bin everything else into a separate category. To do this we will create a new color variable and add it to the data.frame. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "Short" to indicate which observations come from subjects with short longitudinal periods.
+There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points, and bin everything else into a separate category. We'll do this by creating a new color variable and adding it to the tibble. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "short" to indicate which observations come from subjects with short longitudinal periods.
 
 ```
 enough_timepoints = occurrence >= 10
-pcoa$gets_a_color = enough_timepoints[pcoa$individual]
-pcoa$longitudinal_color = "Short"
-pcoa$longitudinal_color[pcoa$gets_a_color] = pcoa$individual[pcoa$gets_a_color]
+pcoa$gets_a_color = enough_timepoints[pcoa_meta$participant_id]
+pcoa$longitudinal_color = "short"
+pcoa$longitudinal_color[pcoa$gets_a_color] = pcoa_meta$participant_id[pcoa$gets_a_color]
 ```
 
 Use the new longitudinal_color column to color points. 
@@ -182,7 +182,7 @@ my_col_individual= c("H4008" = "firebrick",
                      "C3017" = "sandybrown",
                      "C3011" = "coral3",
                      "P6009" = "cornflowerblue",
-                     "Short" = "grey80")
+                     "short" = "grey80")
 
 p = p + scale_color_manual(values = my_col_individual) 
 # ^ Look at p after this step
@@ -206,7 +206,7 @@ Next we will connect all samples from a particular subject and add time point nu
 ```
 subject1="H4009"
 
-PointsP1 = pcoa[pcoa$individual == subject1,]
+PointsP1 = pcoa[pcoa_meta$participant_id == subject1,]
 PointsP1 = PointsP1[order(as.numeric(as.character(PointsP1$time_point))),]
 PointsP1$time_point = factor(PointsP1$time_point, levels = unique(PointsP1$time_point))
 
