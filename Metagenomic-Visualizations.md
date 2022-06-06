@@ -242,7 +242,7 @@ wa_data
 There are too many species to add all of them to the plot. Only add the species furthest away from the origin to the plot. 
 ```
 wa_subset = wa_data |> 
-    filter(abs(X1) > 0.2 | abs(X2) > 0.2)
+    filter(abs(V1) > 0.2 | abs(V2) > 0.2)
 ```
 
 #### Plotting
@@ -263,7 +263,7 @@ p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() + 
            geom_text(data = wa_subset,
-                     aes(x = X1, y = X2, 
+                     aes(x = V1, y = V2, 
                          label = species), 
                      color = "black", 
                      size = 3)
@@ -303,7 +303,7 @@ p_biplot = p
 p_biplot = p_biplot + 
            coord_fixed() +
            geom_text(data = wa_species_subset,
-                     aes(x = X1, y = X2, 
+                     aes(x = V1, y = V2, 
                          label = species),
                      color = "black",
                      size = 3)
