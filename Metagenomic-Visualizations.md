@@ -166,9 +166,11 @@ There are too many subjects to assign each one its own color. Therefore, we will
 
 ```
 enough_timepoints = occurrence >= 10
-pcoa$gets_a_color = enough_timepoints[pcoa_meta$participant_id]
-pcoa$longitudinal_color = "short"
-pcoa$longitudinal_color[pcoa$gets_a_color] = pcoa_meta$participant_id[pcoa$gets_a_color]
+
+pcoa_meta = pcoa_meta |>
+    mutate(gets_a_color = enough_timepoints[participant_id],
+           longitudinal_color = case_when(gets_a_color ~ participant_id,
+                                          TRUE ~ "short"))
 ```
 
 Use the new longitudinal_color column to color points. 
