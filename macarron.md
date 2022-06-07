@@ -1,12 +1,11 @@
 <h1>MACARRoN Tutorial</h1>
 
-**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks for p**R**ediction of **N**ovel bioactives) is a method for the systematic analysis and prioritization of potentially bioactive small molecules from microbiome-associated metabolomes. It leverages guilt-by-association (covariance with an annotated metabolite) to transfer biological or functional annotations to several thousand unknown metabolic features in untargeted metabolomics datasets. Additionally, for each feature, indicators of bioactivity such as ecological relevance (abundance relative to a covarying annotated metabolite) and association with a phenotype or environmental condition (effect size and q-value of differential abundance) are also quantitatively evaluated. MACARRoN integrates scores from the aforementioned indicators of bioactivity into a meta-rank and based on the meta-rank, prioritizes metabolic features as potential bioactives. 
+**MACARRoN** (**M**etabolome **A**nalysis and **C**ombined **A**nnotation **R**anks to p**R**ioritize **N**ovel bioactives) is a computational workflow for the systematic analysis and prioritization of potentially bioactive small molecules from microbial community metabolomes. MACARRoN uses covariance between metabolic features to associate several thousand unknown metabolic features in untargeted metabolomics datasets with annotated metabolites (standards) and transfer biological or functional annotations to the unknowns. Further, for each feature, quantitative indicators of bioactivity such as abundance relative to a covarying annotated metabolite (AVA) and effect-size and q-value of association with a phenotype (or exposure or environmental condition) are evaluated. A combined rank from these indicators of bioactivity is used to prioritize metabolic features. MACARRoN is available as a Bioconductor package called [Macarron](https://bioconductor.org/packages/release/bioc/html/Macarron.html) and can be run via both R and command line.
+* For more information about the method and its associated publication, visit the [summary page](https://huttenhower.sph.harvard.edu/macarron/) and read the [MACARRoN User Manual](https://github.com/biobakery/MACARRoN).
 
-* **For more information about the method and its associated publication, visit the [summary page](https://huttenhower.sph.harvard.edu/macarron/) and read the [MACARRoN User Manual](https://github.com/biobakery/MACARRoN).** 
+* If you use this tool please cite: Amrisha Bhosle, Sena Bae, Yancong Zhang, Eunyoung Chun, Julian Avila-Pacheco, Ludwig Geistlinger, Jonathan Glickman, Monica Michaud, Levi Waldron, Clary Clish, Ramnik J. Xavier, Hera Vlamakis, Eric A. Franzosa, Wendy S. Garrett*, Curtis Huttenhower*. **Identifying Novel Bioactive Metabolites in Inflammatory Bowel Disease**. _In preparation (2022)_
 
-* **If you use this tool please cite**: Bhosle A, Bae S, Zhang Y, Chun E, Avila-Pacheco J, Geistlinger L, Waldron L, Clish C, Xavier R, Vlamakis H, Franzosa EA, Garrett WS*, Huttenhower C*. **Identifying Novel Bioactive Metabolites in Inflammatory Bowel Disease**. _In preparation_ (2021)
-
-* **Please direct your questions about the tool to the** [**MACARRoN** forum](https://forum.biobakery.org/c/microbial-community-profiling/macarron/37).
+* Please direct your questions about the tool to the [MACARRoN forum](https://forum.biobakery.org/c/microbial-community-profiling/macarron/37).
 
 ---
 
@@ -16,11 +15,11 @@
 - [1. Overview](#1-overview)
 - [2. Setup](#2-setup)  
   - [2.1 Requirements](#21-requirements)  
-  - [2.2 Installation](#22-installation)  
+  - [2.2 Installation with Bioconductor](#22-installation-with-bioconductor)  
 - [3. Prioritizing bioactive metabolites](#3-prioritizing-bioactive-metabolites)
-  - [3.1 MACARRoN input files](#31-macarron-input-files)  
-  - [3.2 Running MACARRoN](#32-running-macarron)
-  - [3.3 MACARRoN output files](#33-macarron-output-files)
+  - [3.1 Macarron input files](#31-macarron-input-files)  
+  - [3.2 Running Macarron](#32-running-macarron)
+  - [3.3 Macarron output files](#33-macarron-output-files)
       - [3.3.1 Prioritized bioactives](#331-prioritized-bioactives)
       - [3.3.2 Intermediate and accessory files](#332-intermediate-and-accessory-files)
 - [4. Visualizing bioactives](#4-visualizing-bioactives)
@@ -35,57 +34,54 @@
 
 <h2>1. Overview</h2>
 
-<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_worklfow.png" height="871" width="750">
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_overview.png" height="871" width="750">
 
 -----
 
 ## 2. Setup
 
 ### 2.1 Requirements 
-**MACARRoN** is an R package that can be run as a set of R functions or via the command line. It depends on multiple libraries:
-* Required CRAN libraries include: `optparse` ,`logging` , `data.table` , `WGCNA`, `ff` , `ffbase` , `dynamicTreeCut` , `plyr` , `psych` , `ggplot2`, `circlize`, `grDevices`, `xml2`, `RCurl`, and `RJSONIO`.
-* Required BioConductor libraries include: `SummarizedExperiment`, `BiocParallel`, `DelayedArray`, `Maaslin2` and `ComplexHeatmap`.
+* [R (>= 4.2.0)](https://cran.r-project.org/doc/manuals/r-release/R-admin.html)
+* Required CRAN libraries: `WGCNA`, `dynamicTreeCut`, `ff`, `plyr`, `stats`, `psych`, `data.table`, `xml2`, `RCurl`, `RJSONIO`, `logging`, `optparse`
+* Required BioConductor libraries: `SummarizedExperiment`, `BiocParallel`, `DelayedArray`, `Maaslin2` 
 
-### 2.2 Installation
-#### With Bioconductor ####
-
-Once you have the correct R and Bioconductor version, you can install MACARRoN with Bioconductor:
+### 2.2 Installation with Bioconductor
+Once you have the correct R and Bioconductor version, you can install Macarron with Bioconductor:
 
 ```{r, eval=FALSE}
 if(!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install("MACARRoN")
+BiocManager::install("Macarron")
 ```
-
-#### With Docker #####
-_coming soon_
-
-
 
 ## 3. Prioritizing bioactive metabolites
 
-### 3.1 MACARRoN input files
-MACARRoN needs four input comma-delimited i.e. CSV files: (1) metabolic features abundances, (2) metabolic features annotations, (3) chemical taxonomy file, and (4) sample metadata . The formatting requirements described below are necessary for successful execution of MACARRoN.
+### 3.1 Macarron input files
+Macarron needs 4 comma-delimited i.e. CSV inputs: (1) metabolic features abundances, (2) metabolic features annotations, (3) sample metadata, and (4) chemical taxonomy. The formatting requirements described below are necessary for successful execution of Macarron.
 
-1. **Metabolic features abundances file**
+1. **Metabolic features abundances table**
     * Metabolic features must be in rows and samples in columns. 
-    * First column identifies features; can be indices. MACARRoN will assign feature names "F1" to "Fn" where n is the total number of features in the abundance and annotation files.
-    * Missing data, (NA cells), are allowed.
-2. **Metabolic features annotations** and 3. **Chemical taxonomy files**
-    * Metabolic features must be in rows and annotations in columns.
-    * First column identifies features; can be indices.
-    * If you do not have the chemical taxonomy file, the second column of the annotation file must contain either a PubChem Compound ID (e.g. for glucose the PubChem CID is 5793) or a Human Metabolome Database Accession ID (e.g. HMDB ID for glucose is HMDB0003345) for the identified metabolites in your study. These are necessary to generate a chemical taxonomy file specifically for your study using a MACARRoN utility script described later under Advanced Topics.
-    * If you have the chemical taxonomy file, the second column of the annotation file can be any unique identifier for the metabolite such as the name of the metabolite or a public database ID. However, these identifiers must be present in the first column of the chemical taxonomy file.
-    * It is preferable to have another meaningful annotation in the third column of the annotation table e.g. if the second column has the HMDB ID, the third column can have the name of the metabolites.
-    * The second and third columns of the chemical taxonomy file should be labelled "Sub_Class" and "Class" and contain the chemical sub-class and class respectively of the metabolite.
-4. **Sample metadata file**
-    * First column must be labelled "sample".
-    * Sample names must match or overlap between sample metadata file and the feature abundance table. Samples that are not included in both files will be removed from the analysis. 
-    * The second column must contain a categorical metadata variable which identifies the conditions or phenotypes of the samples. 
+    * First column identifies features; can be indices. Macarron will assign feature names "F1" to "Fn" where n is the total number of features in the abundance and annotation files.
+    * Missing data (NA cells) are allowed.
+2. **Metabolic features annotation table**
+    * Must contain features in rows and annotations in columns.
+    * First column must identify features.
+    * Second column must contain either HMDB ID or PubChem Compound Identifier (CID) e.g. HMDB0304632 or 24749 for glucose. These will be available only for a small fraction of features in untargeted metabolomes resulting in several empty cells.
+    * Third column must contain the name of the metabolite.
+    * Fourth column must contain a continuous chemical property such as m/z or RT or shift/ppm.
+    * Other compound metadata can be listed column 5 onwards.
+3. **Sample metadata table**
+    * Must contain samples in rows and metadata in columns.
+    * First column must identify samples.
+    * Second column must contain categorical metadata relevant to prioritization such as phenotypes, exposures or environments.
+4. **Chemical taxonomy table**
+    * First column must contain the HMDB ID or PubChem CID. IDs must be consistent between annotation and taxonomy tables.
+    * Second and third columns must contain chemical subclass and class of the respective metabolite.
+    * If you do not have this file, please see instructions under Advanced Topics on how to generate this file using the annotation table and MACARRoN utility `decorate_ID`.
 
 ***
 
-In this tutorial, we will be using a subset of the [PRISM](https://pubmed.ncbi.nlm.nih.gov/30531976/) stool metabolomes of Crohn's disease (inflammatory bowel disorder; IBD) patients and healthy controls to identify bioactive metabolites associated with IBD. The demo input files  can be found in the `inst/extdata` folder of the MACARRoN source. The files can also be downloaded from the links given below:
+In this tutorial, we will be using a subset of the [PRISM](https://pubmed.ncbi.nlm.nih.gov/30531976/) stool metabolomes of Crohn's disease (inflammatory bowel disorder; IBD) patients and healthy controls to identify metabolic features with potential bioactivity in IBD. The demo input files  can be found in the `inst/extdata` folder of the Macarron source. The files can also be downloaded from the links given below:
 
 - Metabolic feature abundance file: [demo_abundances.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_abundances.csv)
 - Metabolic feature annotation file: [demo_annotations.csv](https://github.com/biobakery/MACARRoN/blob/master/inst/extdata/demo_annotations.csv)
@@ -98,7 +94,7 @@ cd ~/Tutorials/macarron/
 ls input
 ```
 
-1. The metabolic features abundance file contains the median-normalized mass-spectrometric abundance values for 900 metabolic features in 102 IBD (case) and healthy (control) gut metabolomes (i.e. samples). Sample names are used as column headers and the first column identifies each of the 900 features. To view this file from the terminal, enter
+1. The metabolic features abundances table contains the median-normalized, mass-spectrometric intensities for 900 metabolic features in 102 IBD (case) and healthy (control) gut metabolomes (i.e. samples). Sample names are used as column headers and the first column identifies the 900 features. To view this file from the terminal, enter
 ```
 column -t -s "," input/demo_abundances.csv | less -S
 ```
@@ -116,25 +112,25 @@ Output:
 ```
 Note: Use arrow keys to navigate and `q` to quit
 
-2. The metabolic feature annotation file has the same number of rows  and column 1 as the abundance file. For a small subset of the features which have been identified through m/z comparisons with a library of chemical standards, the HMDB ID and metabolite name are available. The LC-MS chromatographic column (Method) used to separate the sample, retention time (RT) and mass-to-charge ratio (mz) are available for all features.
+2. The metabolic feature annotations table has the same number of rows and column 1 as the abundances table. For a small subset of the features which have been identified through m/z comparisons with a library of chemical standards, the HMDB ID and metabolite name are available. The LC-MS chromatographic column (Method) used to separate the sample, retention time (RT) and mass-to-charge ratio (mz) are available for all features.
 ```
 column -t -s "," input/demo_annotations.csv | less -S
 ```
 Output:
 ```
-"Feature"  "HMDB_ID"      "Metabolite"                 "Method"     "RT"   "mz"
-"1"        "HMDB0000874"  "tauroursodeoxycholic acid"  "C18-neg"    7.26   498.2898
-"2"        "HMDB0000251"  "taurine"                    "HILIC-neg"  3.72   124.0072
-"3"        "HMDB0000251"  "taurine"                    "HILIC-pos"  6.1    126.0218
-"4"        "HMDB0000921"  "cholestenone"               "C8-pos"     7      385.3465
-"5"        "HMDB0000921"  "cholestenone"               "C8-pos"     7      407.3285
-"6"        ""             ""                           "HILIC-neg"  7      261.0614
-"7"        ""             ""                           "C8-pos"     9.98   651.5886
-"8"        ""             ""                           "HILIC-pos"  1.77   225.1479
+"Feature"  "HMDB_ID"      "Metabolite"                 "mz"       "RT"   "Method"
+1          "HMDB0000874"  "tauroursodeoxycholic acid"  498.2898   7.26   "C18-neg"
+2          "HMDB0000251"  "taurine"                    124.0072   3.72   "HILIC-neg"
+3          "HMDB0000251"  "taurine"                    126.0218   6.1    "HILIC-pos"
+4          "HMDB0000921"  "cholestenone"               385.3465   7      "C8-pos"
+5          "HMDB0000921"  "cholestenone"               407.3285   7      "C8-pos"
+6          ""             ""                           261.0614   7      "HILIC-neg"
+7          ""             ""                           651.5886   9.98   "C8-pos"
+8          ""             ""                           225.1479   1.77   "HILIC-pos"
 ```
-Let us see how many metabolic features have been found via the different LC-MS chromatographic columns
+Let us see how many metabolic features have been found via the different LC-MS chromatographic columns.
 ```
-cut -d"," -f4 input/demo_annotations.csv | grep -v "Method" | sort | uniq -c
+cut -d"," -f6 input/demo_annotations.csv | grep -v "Method" | sort | uniq -c
 ```
 which yields:
 ```
@@ -143,22 +139,8 @@ which yields:
  184 "HILIC-neg"
  248 "HILIC-pos"
 ```
-3. The chemical taxonomy file contains the sub class and the class for each of the unique HMDB IDs in the annotation file. 
-```
-column -t -s "," input/demo_taxonomy.csv | less -S
-```
-Output:
-```
-"HMDB_ID"      "Sub_Class"                             "Class"
-"HMDB0000874"  "Bile acid alcohols and derivatives"    "Steroids and steroid derivatives"
-"HMDB0000251"  "Organosulfonic acids and derivatives"  "Organic sulfonic acids and derivatives"
-"HMDB0000921"  "Cholestane steroids"                   "Steroids and steroid derivatives"
-"HMDB0002121"  "Terpene lactones"                      "Prenol lipids"
-"HMDB0013325"  "Fatty acid esters"                     "Fatty Acyls"
-"HMDB0008036"  "Glycerophosphocholines"                "Glycerophospholipids"
-"HMDB0000908"  "Cholestane steroids"                   "Steroids and steroid derivatives"
-```
-4. The sample metadata file contains categorical metadata describing the diagnosis (i.e. phenotype) of the stool metabolome donor i.e. either "Control" (for healthy) or "IBD" (for Crohn's disease) in the second column per formatting requirements. Other relevant metadata such as age and whether they were on antibiotics or not are also provided.
+
+3. The sample metadata file contains categorical metadata describing the diagnosis (i.e. phenotype) of the stool metabolome donor i.e. either "Control" (for healthy) or "IBD" (for Crohn's disease) in the second column per formatting requirements. Other relevant metadata such as age and antibiotics use are also provided.
 ```
 column -t -s "," input/demo_metadata.csv | less -S
 ```
@@ -183,6 +165,22 @@ which yields:
   68 "IBD"
 ```
 
+4. The chemical taxonomy file contains the sub class and the class for each of the unique HMDB IDs in the annotation file. 
+```
+column -t -s "," input/demo_taxonomy.csv | less -S
+```
+Output:
+```
+"HMDB_ID"      "Sub_Class"                             "Class"
+"HMDB0000874"  "Bile acid alcohols and derivatives"    "Steroids and steroid derivatives"
+"HMDB0000251"  "Organosulfonic acids and derivatives"  "Organic sulfonic acids and derivatives"
+"HMDB0000921"  "Cholestane steroids"                   "Steroids and steroid derivatives"
+"HMDB0002121"  "Terpene lactones"                      "Prenol lipids"
+"HMDB0013325"  "Fatty acid esters"                     "Fatty Acyls"
+"HMDB0008036"  "Glycerophosphocholines"                "Glycerophospholipids"
+"HMDB0000908"  "Cholestane steroids"                   "Steroids and steroid derivatives"
+```
+
 ***
 * Which is the largest metabolic feature? Which is the smallest?
 * How many of the metabolic features have been annotated?
@@ -190,14 +188,15 @@ which yields:
 * How many sample donors were taking antibiotics? What's unique about them?
 *** 
 
-### 3.2 Running MACARRoN ###
-We will now apply MACARRoN to the aforementioned PRISM metabolomes to prioritize IBD-associated bioactive metabolites using the demo input files. The order in which the inputs have to be provided and additional options can be seen with: 
+### 3.2 Running Macarron ###
+We will now apply Macarron to the aforementioned PRISM metabolomes to prioritize IBD-associated bioactive metabolites using the demo input files. The order in which the inputs have to be provided and additional options can be seen with: 
 ```
-MACARRoN.R --help
+Rscript MacarronCMD.R --help
 ```
+If not on the VM, please provide the full path to the Macarron executable.
 Output:
 ```
-Usage: MACARRoN.R [Inputs]
+Usage: MacarronCMD.R [Inputs]
  <feature_abundances.csv>
  <feature_annotations.csv>
  <sample_metadata.csv>
@@ -205,12 +204,14 @@ Usage: MACARRoN.R [Inputs]
 ```
 In the command prompt, enter:
 ```
-MACARRoN.R input/demo_abundances.csv \
-input/demo_annotations.csv \
-input/demo_metadata.csv \
-input/demo_taxonomy.csv
+Rscript MacarronCMD.R demo_abundances.csv \
+demo_annotations.csv \
+demo_metadata.csv \
+demo_taxonomy.csv
 ```
-- When MACARRoN is running successfully, you will see
+If not on the VM, please provide the full path to the Macarron executable and the demo input files.
+
+- When Macarron is running successfully, you will see
 ```
 INFO::Creating output folder
 INFO::Writing function arguments to log file
@@ -219,74 +220,65 @@ INFO::Total number of metabolic features: 900
 INFO::Summarized Experiment created
 INFO::Metabolic features that passed prevalence threshold: 869
 ```
-- When running via the command line, MACARRoN is a systematic single function workflow which performs the following steps serially:
-   - Filtering: Selects features that are prevalent in at least one of the phenotypes or conditions of interest.
-   - Guilt-by-association: Assigns features to modules (clusters) based on pairwise correlation in abundances across samples.
-   - Evaluation of bioactivity: Evaluates quantitative indicators of bioactivity which include abundance relative to co-clustered standard metabolite, and effect-size and q-value of differential abundance.
+- When running via the command line, Macarron is a systematic single function workflow which performs the following steps serially:
+   - Prevalence filtering: Selects features that are prevalent in at least one of the phenotypes or conditions of interest.
+   - Guilt-by-association: Assigns features to modules based on pairwise correlation in abundances across samples.
+   - Evaluation of bioactivity: Evaluates quantitative indicators of bioactivity which include abundance relative to co-clustered standard metabolite (AVA), and effect-size and q-value of differential abundance.
    - Prioritization: Integrates ranks from the aforementioned indicators of bioactivity into a meta-rank and prioritizes features as potential bioactive metabolites based on the meta-rank. 
 
 **Notes:**
-* Use `ls` to check if the input files are in the same folder as the `MACARRoN.R` executable. If not, make sure that the exact path to the input files is correctly specified.
-* By default, MACARRoN will create a folder called `MACARRoN_output` in which all files generated by MACARRoN will be stored. The name of the output folder can be changed with the `--output` option.
-* The `MACARRoN.log` file in the output folder will record the parameter settings and the steps carried out during the analysis.
+* By default, Macarron will create a folder called `Macarron_output` in which all files generated by Macarron will be stored. The name of the output folder can be changed with the `--output` option.
+* The `Macarron.log` file in the output folder will record the parameter settings and the steps carried out during the analysis.
 * The workflow runs with default settings which are expected to work for most datasets. If you need to modify the default settings e.g. the prevalence threshold or the reference categorical variable for differential abundance analysis, please see **Advanced Topics** for instructions on the same.
 
-### 3.3 MACARRoN output files
+### 3.3 Macarron output files
 If you are running this tutorial on the VM, pre-run output is stored in `~/Tutorials/macarron/demo_output/`. 
 #### 3.3.1 Prioritized bioactives
 Two main output files are provided to the user.
-1. **`prioritized_bioactives_IBD.csv`**: This file contains the complete list of potential bioactive metabolites associated with IBD ordered  by rank i.e. priority. This file will be created for each "case" condition in the metadata and will be named as `prioritized_bioactives_xxx.csv` where xxx specifies the name of the case condition. 
+1. **`prioritized_metabolites_all.csv`**: This file contains the complete list of potential bioactive metabolites associated with case phenotypes (IBD in this example) ordered by priority score where 1 represents highest priority. 
 ```
-column -t -s "," MACARRoN_output/prioritized_bioactives_IBD.csv | less -S
+column -t -s "," Macarron_output/prioritized_metabolites_all.csv | less -S
 ```
 Output:
 ```
-"metabolic_feature"  "HMDB_ID"      "Metabolite"                 "rank"  "perturbation"     "module"  "module_anchor_metabolite"   "module_composition"                    "Method"     "RT"   "mz"
-"F829"               ""             ""                           1       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.49   795.699
-"F710"               ""             ""                           2       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.02   851.7614
-"F257"               ""             ""                           3       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    773.7169
-"F380"               ""             ""                           4       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    401.378
-"F584"               ""             ""                           5       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.02   455.3862
-"F197"               ""             ""                           6       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    441.3705
-"F93"                ""             ""                           7       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.58   401.3779
-"F623"               ""             ""                           8       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    427.3549
-"F80"                ""             ""                           9       "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.01   432.4203
-"F696"               ""             ""                           10      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.74   383.3674
-"F344"               ""             ""                           11      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.02   429.4093
-"F178"               ""             ""                           12      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     8.02   397.383
-"F15"                ""             ""                           13      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    371.3583
-"F420"               ""             ""                           14      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    389.3688
-"F875"               "HMDB0000908"  "5alpha-Cholestanol"         15      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "HILIC-pos"  1.69   371.3656
-"F394"               ""             ""                           16      "depleted in IBD"  7         "5alpha-Cholestanol"         "Cholestane steroids"                   "C8-pos"     7.5    404.3889
+"Feature_index"  "HMDB_ID"      "Metabolite"                 "mz"       "Priority_score"  "Status"           "Module"  "Anchor"                     "Related_classes"                         "Covaries_with_standard"  "AVA"    "qvalue"              "effect_size"  "RT"   "Method"
+"829"            ""             ""                           795.699    1                 "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       40.4382  3.47689090224283e-07  12.4852        7.49   "C8-pos"
+"380"            ""             ""                           401.378    0.9988            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       2.9028   3.47689090224283e-07  10.3464        7.5    "C8-pos"
+"257"            ""             ""                           773.7169   0.9977            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       15.7132  8.79853106959839e-07  11.5196        7.5    "C8-pos"
+"197"            ""             ""                           441.3705   0.9965            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       1.2267   3.47689090224283e-07  9.351          7.5    "C8-pos"
+"93"             ""             ""                           401.3779   0.9954            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       1.1977   4.32789652942172e-07  9.5287         8.58   "C8-pos"
+"623"            ""             ""                           427.3549   0.9942            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       2.4931   8.7755193308939e-07   9.0981         7.5    "C8-pos"
+"15"             ""             ""                           371.3583   0.9931            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       0.9775   5.0047257375422e-07   9.3572         7.5    "C8-pos"
+"875"            "HMDB0000908"  "5alpha-Cholestanol"         371.3656   0.9919            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       1        3.09981456651594e-06  8.3768         1.69   "HILIC-pos"
+"420"            ""             ""                           389.3688   0.9908            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       1.569    7.19582524474529e-06  7.3144         7.5    "C8-pos"
+"710"            ""             ""                           851.7614   0.9896            "depleted in IBD"  9         ""                           ""                                        "0"                       0.5514   8.7755193308939e-07   11.2965        8.02   "C8-pos"
+"394"            ""             ""                           404.3889   0.9885            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       11.1613  0.000122289579678283  7.7957         7.5    "C8-pos"
+"806"            ""             ""                           243.2107   0.9873            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       0.5184   5.65927947106562e-07  9.0136         7.5    "C8-pos"
+"330"            ""             ""                           425.3181   0.9862            "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       0.5718   8.79853106959839e-07  8.2735         7.49   "C8-pos"
+"381"            ""             ""                           369.3517   0.985             "depleted in IBD"  16        "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       24.9208  1.35413294278085e-05  5.6839         7.5    "C8-pos"
 ```                
 Let us see what information this file has about the prioritized bioactive metabolites:
 ```
-head -1 MACARRoN_output/prioritized_bioactives_IBD.csv | tr ',' '\n'
+head -1 Macarron_output/prioritized_metabolites_all.csv | tr ',' '\n'
 ```
 which yields:
 ```
-"metabolic_feature"
+"Feature_index"
 "HMDB_ID"
 "Metabolite"
-"rank"
-"perturbation"
-"module"
-"module_anchor_metabolite"
-"module_composition"
-"Method"
-"RT"
 "mz"
+"Priority_score"
+"Status"
+"Module"
+"Anchor"
+"Related_classes"
+"Covaries_with_standard"
+"AVA"
+"qvalue"
+"effect_size"
+"RT"
+"Method"
 ```
-
-   * `metabolic_feature`: identifier (F#) assigned by MACARRoN and feature annotations (column 2 and column 3 of metabolic feature annotation input file).
-   * `rank`: indicates priority (potential bioactivity) of the metabolite.
-   * `perturbation`: epidemiological significance of the metabolite - depleted or enriched in the "case" phenotype or condition.
-   * `module`: ID of the module i.e. cluster to which the feature was assigned. A module ID: '0' indicates that the feature is a singleton i.e. not assigned to any module.
-   * `module_anchor_metabolite`: the metabolite (an annotated compound wherever available) with the highest abundance among all metabolic features in the `module`, or in other words, the most ecologically relevant metabolite in the module e.g. the anchor metabolite in module 7 is 5-alpha-Cholestanol.
-   * `module_composition`: chemical sub-classes of the annotated compounds in the module e.g. module 13 is likely to contain metabolites that are bile acids or their derivatives.
-   * Remaining columns in the annotation file are appended at the end.
-
-2. **`characterizable_bioactives_IBD.csv`**: This file is a subset of **`prioritized_bioactives_IBD.csv`** and contains only those metabolic features which co-cluster with an annotated metabolite (compare the `module_anchor_metabolite` column in the two files) thereby making them easier to functionally characterize further. 
 
 ---------------------------------------------------------------------------
 
