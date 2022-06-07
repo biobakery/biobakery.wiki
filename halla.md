@@ -5,7 +5,7 @@ HAllA (Hierarchical All-against-All association) is a method for finding blocks 
 
 **Citation:**
 
-Gholamali Rahnavard, Kathleen Sucipto, Lauren J. McIver, Emma Schwager,Jason Lloyd-Price, George Weingart, Yo Sup Moon, Xochitl C. Morgan, Levi Waldron, Eric A. Franzosa, Curtis Huttenhower. _High-sensitivity pattern discovery in large multi'omic datasets_. ([huttenhower.sph.harvard.edu/halla](http://huttenhower.sph.harvard.edu/halla.))
+Andrew Ghazi, Kathleen Sucipto, Gholamali Rahnavard, Eric Franzosa, Lauren J. McIver, Jason Lloyd-Price, Emma Schwager, George Weingart, Yo Sup Moon, Xochitl C. Morgan, Levi Waldron, Curtis Huttenhower. _High-sensitivity pattern discovery in large multi-omic datasets_. _ISMB Proceedings_. 2022. ([huttenhower.sph.harvard.edu/halla](http://huttenhower.sph.harvard.edu/halla.))
 
 **HAllA inputs:**
 
@@ -78,7 +78,7 @@ HAllA also requires R and the R packages `eva` and `XICOR`.
 
 ### **Conda install**
 
-You can install HAllA and other bioBakery tools automatically with[Conda](https://docs.conda.io/en/latest/):
+You can install HAllA and other bioBakery tools automatically with [Conda](https://docs.conda.io/en/latest/):
 
 ```
 $ conda install -c biobakery halla
