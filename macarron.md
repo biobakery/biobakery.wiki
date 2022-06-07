@@ -194,6 +194,7 @@ We will now apply Macarron to the aforementioned PRISM metabolomes to prioritize
 Rscript MacarronCMD.R --help
 ```
 If not on the VM, please provide the full path to the Macarron executable.
+
 Output:
 ```
 Usage: MacarronCMD.R [Inputs]
@@ -204,14 +205,14 @@ Usage: MacarronCMD.R [Inputs]
 ```
 In the command prompt, enter:
 ```
-Rscript MacarronCMD.R demo_abundances.csv \
-demo_annotations.csv \
-demo_metadata.csv \
-demo_taxonomy.csv
+Rscript MacarronCMD.R input/demo_abundances.csv \
+input/demo_annotations.csv \
+input/demo_metadata.csv \
+input/demo_taxonomy.csv
 ```
 If not on the VM, please provide the full path to the Macarron executable and the demo input files.
 
-- When Macarron is running successfully, you will see
+- When Macarron is running successfully, you will see:
 ```
 INFO::Creating output folder
 INFO::Writing function arguments to log file
