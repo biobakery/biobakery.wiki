@@ -40,7 +40,6 @@ Table of contents
 - [**Changing Defaults**](#changing-defaults)  
    * [Trimmomatic](#trimmomatic)
    * [BowTie2](#bowtie2)
-   * [BMTagger](#bmtagger)
    * [Contaminant Databases](#contaminant-databases)  
    * [Tandem Repeats Finder](#tandem-repeats-finder)
    * [Other KneadData options](#other-kneaddata-options)
@@ -189,7 +188,7 @@ KneadData produces at mininimum four primary output files when running a single-
 
 | Output File Name                                                      | Description                                                                         |
 |-------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| singleEnd_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2/BMTagger+ optional tools                   |
+| singleEnd_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2+ optional tools                   |
 | singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
 | singleEnd_kneaddata.log                          | Log file of the kneaddata run                                                       |
 | singleEnd_kneaddata.trimmed.fastq                | This file has trimmed reads after running Trimmomatic                                                        |
@@ -355,29 +354,10 @@ The full list and description of BowTie2 parameters is given in the [BowTie2 Man
 
 
 ---
-### BMTagger
-BMTagger can be used instead of Bowtie2.
-
-**Single end with BMTagger example:** 
-```
-$ kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
-```
-
-By default, this will create the same four files as when running with Bowtie2. The only differences are the contaminants file will have "bmtagger" in the name instead of "bowtie2" and the included $DATABASE name would differ.
-
-**Paired end with BMTagger example:** 
-```
-$ kneaddata --input input/seq1.fastq --input input/seq2.fastq -db input/demo_db --run-bmtagger --output kneaddataOutputBMTagger
-```
-
-Full list and description of BMTagger parameters can be found on the [BMTagger website](https://www.westgrid.ca/support/software/bmtagger).
-
----
 ### Contaminant Databases
-Several BowTie2 and BMTagger compatible contaminant databases are distributed with KneadData. These can be seen using `$ kneaddata_database`.
+Several BowTie2 compatible contaminant databases are distributed with KneadData. These can be seen using `$ kneaddata_database`.
 
 ```
-human_genome : bmtagger = http://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_BMTagger_v0.1.tar.gz
 human_genome : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg37_and_human_contamination_Bowtie2_v0.1.tar.gz
 mouse_C57BL : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz
 human_transcriptome : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz
