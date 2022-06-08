@@ -107,12 +107,7 @@ but we’ll examine it with some additional detail later.
 The chunk below derives the correlation matrix implied by the tree:
 
 ``` r
-cov_mat = ape::vcv.phylo(tr)
-s       = sqrt(diag(cov_mat))
-cor_mat = diag(1/s) %*% cov_mat %*% diag(1/s) 
-
-rownames(cor_mat) = rownames(cov_mat)
-colnames(cor_mat) = colnames(cov_mat)
+cor_mat = ape::vcv.phylo(tr, corr = TRUE)
 
 cor_mat[1:5,1:5]
 #>            t86       t39       t31      t112       t81
