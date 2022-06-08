@@ -267,7 +267,7 @@ fit_data2 = Maaslin2(
 
 * Question: how would I run the same analysis, but only on CD and nonIBD 
   subjects?
-  * Hint: try `?subset`
+  * Hint: try `?dplyr::filter()`
 
 ### 3.3 **MaAsLin 2** Output
 
