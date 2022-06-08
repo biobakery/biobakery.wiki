@@ -18,6 +18,8 @@ generalized linear mixed models [PGLMMs](#pglmms).
 
 # Libraries
 
+If you need installation instructions, please see [the readme on Github](https://github.com/biobakery/anpan#dependencies).
+
 We’ll start by loading the library in this code chunk:
 
 ``` r
