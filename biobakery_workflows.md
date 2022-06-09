@@ -847,26 +847,21 @@ For the purposes of this tutorial we will focus on running the workflows on the 
 
 We use the data from the [HMP2 data set](https://ibdmdb.org/tunnel/public/summary.html) for this tutorial instead of the demo files used for the prior sections of this tutorial because it includes a large enough set of points (samples and abundances) to identify significant associations and generate robust plots. The output files from prior sections of the tutorial can be used to run these demo sections. However, they will only generate a small number of plots and they will likely not include significant associations. The files used for the prior sections of the tutorial were created to be as small as possible because of runtime considerations for tutorial purposes while still exercising all tasks for their representative data products workflows.
 
-> NOTE: These files are located in the `Tutorials/workflows/input_vis_stats`
-> directory of the bioBakery VM image.
+To begin, download the necessary files into an input folder:
 
-To begin, if necessary, first create an input folder and then download the files into the folder:
-```
- mkdir input_vis_stats
- cd input_vis_stats
-```
-HMP2 tutorial input files:
 * [kneaddata_read_count_table.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/kneaddata_read_count_table.tsv)
 * [metaphlan_taxonomic_profiles.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/metaphlan_taxonomic_profiles.tsv)
 * [pathabundance_relab.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/pathabundance_relab.tsv)
 * [HMP2_metadata_subset.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/HMP2_metadata_subset.tsv) 
 * [anadama.log](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/anadama.log) 
 
+> NOTE: These files are located in the `Tutorials/workflows/input_vis_stats`
+> directory of the bioBakery VM image.
+
 Now let's examine the inputs, e.g.:
 
 ```
-ls
-less -S kneaddata_read_count_table.tsv
+less -S input_vis_stats/kneaddata_read_count_table.tsv
 ```
 
 ---
