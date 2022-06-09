@@ -136,7 +136,7 @@ linear_term = rnorm(n, mean = 1 * covariate, sd = sigma_resid)
 
 true_phylo_effects = sigma_phylo * MASS::mvrnorm(1, mu = rep(0, n), Sigma = cor_mat)
 
-metadata = tibble(sample_id = colnames(cov_mat),
+metadata = tibble(sample_id = colnames(cor_mat),
                   covariate = covariate,
                   outcome   = linear_term + true_phylo_effects)
 
