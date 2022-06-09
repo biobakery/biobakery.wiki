@@ -973,7 +973,7 @@ The output of the help command, in the input argument section, describes all of 
 To run the workflow, at a minimum, the user would need a taxonomic profile. To generate additional visualizations, include files for quality control and functional profiling. 
 
 ```
-biobakery_workflows vis --input input_vis_stats --project-name HMP2 --output HMP2_vis_no_metadata --author-name YOUR_NAME
+biobakery_workflows vis --input input_vis_stats --output HMP2_vis_no_metadata --project-name HMP2 --author-name YOUR_NAME
 ```
 In the command above replace `YOUR_NAME` with your name as you are the author on this report. You can also replace `HMP2` with a different project name and use a different output folder if you would like. 
 
@@ -984,7 +984,7 @@ The vis workflow command above, with or without the image file as this does not 
 Now run the workflow again but this time with metadata.
 
 ```
-biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --project-name HMP2 --output HMP2_vis_with_metadata --author-name YOUR_NAME
+biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --output HMP2_vis_with_metadata --project-name HMP2 --author-name YOUR_NAME
 ```
 
 This command will take about 10 minutes to finish running due to the large number of plots generated. Continue to read through the tutorial while the command finishes running. You can also download the final report right away if needed: [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
@@ -1050,7 +1050,7 @@ Running the stats workflow by default is similar to running the vis workflow. Mo
 To run the HMP2 tutorial example, run the stats workflow with the following options, replacing `AUTHOR_NAME` with your name.
 
 ```
-biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --random-effects="site,subject" --project-name HMP2 --output HMP2_stats --static-covariates="age" --permutations 10 --maaslin-options="reference='diagnosis,nonIBD'" --author-name AUTHOR_NAME
+biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --random-effects="site,subject" --output HMP2_stats --static-covariates="age" --permutations 10 --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
 ```
 
 The input folder, including the metadata within, remains the same as for the vis workflow. The output folder is changed so as to not overwrite files from the vis output.
@@ -1104,7 +1104,7 @@ If you would prefer to download the resulting files directly you can do so from 
 Now run the stats workflow on this subset of data which is no longer a longitudinal study because it only has a single time point.
 
 ```
-biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --project-name HMP2 --output HMP2_stats_subset_output --static-covariates="age" --maaslin-options="reference='diagnosis,nonIBD'" --author-name AUTHOR_NAME
+biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --output HMP2_stats_subset_output --static-covariates="age" --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
 ```
 
 This should take about a minute to run with a single core. You can download the resulting report: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output_subset/stats_report.pdf).
