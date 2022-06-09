@@ -1,3 +1,19 @@
+
+<!-- TOC -->
+
+- [Introduction](#introduction)
+- [Libraries](#libraries)
+- [PGLMMs](#pglmms)
+    - [Simulate data](#simulate-data)
+    - [Fit the PGLMM](#fit-the-pglmm)
+    - [Detailed interpretation](#detailed-interpretation)
+- [Element testing](#element-testing)
+- [References](#references)
+- [Session Info](#session-info)
+
+<!-- /TOC -->
+
+
 # Introduction
 
 It’s difficult to find associations between microbial strains and host
