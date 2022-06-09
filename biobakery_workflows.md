@@ -77,7 +77,7 @@ Table of Contents
 All of the core requirements for bioBakery workflows (including
 AnADAMA2) are automatically installed when installing bioBakery
 workflows. Depending on the workflows to be run additional software is
-required. For this tutorial, we will be running the whole metagenome
+required. For this tutorial, we will be focusing on the whole metagenome
 shotgun workflow. It requires the following software.
 
 1.  [Kneaddata](https://github.com/biobakery/kneaddata) (v0.6.1+)
@@ -292,62 +292,7 @@ will look something like the following:
     (Jul 18 13:53:26) [ 1/21 -   4.76%] **Started  ** Task  3: kneaddata_read_count_table
     (Jul 18 13:53:26) [ 2/21 -   9.52%] **Completed** Task  3: kneaddata_read_count_table
     (Jul 18 13:53:26) [ 2/21 -   9.52%] **Ready    ** Task  4: metaphlan____HD42R4_subsample
-    (Jul 18 13:53:26) [ 2/21 -   9.52%] **Started  ** Task  4: metaphlan____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Completed** Task  4: metaphlan____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Ready    ** Task  8: humann____HD42R4_subsample
-    (Jul 18 13:54:18) [ 3/21 -  14.29%] **Started  ** Task  8: humann____HD42R4_subsample
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Completed** Task  8: humann____HD42R4_subsample
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Ready    ** Task 10: humann_count_alignments_species
-    (Jul 18 13:58:39) [ 4/21 -  19.05%] **Started  ** Task 10: humann_count_alignments_species
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Completed** Task 10: humann_count_alignments_species
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Ready    ** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:39) [ 5/21 -  23.81%] **Started  ** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Completed** Task 11: humann_regroup_UniRef2EC____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Ready    ** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 6/21 -  28.57%] **Started  ** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Completed** Task 16: humann_renorm_ecs_relab____HD42R4_subsample
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Ready    ** Task 19: humann_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 7/21 -  33.33%] **Started  ** Task 19: humann_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Completed** Task 19: humann_join_tables_ecs_relab
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Ready    ** Task 22: humann_count_features_ecs
-    (Jul 18 13:58:40) [ 8/21 -  38.10%] **Started  ** Task 22: humann_count_features_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Completed** Task 22: humann_count_features_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Ready    ** Task 13: humann_join_tables_ecs
-    (Jul 18 13:58:41) [ 9/21 -  42.86%] **Started  ** Task 13: humann_join_tables_ecs
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Completed** Task 13: humann_join_tables_ecs
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Ready    ** Task 12: humann_join_tables_genefamilies
-    (Jul 18 13:58:41) [10/21 -  47.62%] **Started  ** Task 12: humann_join_tables_genefamilies
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Completed** Task 12: humann_join_tables_genefamilies
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Ready    ** Task 14: humann_join_tables_pathabundance
-    (Jul 18 13:58:41) [11/21 -  52.38%] **Started  ** Task 14: humann_join_tables_pathabundance
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Completed** Task 14: humann_join_tables_pathabundance
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Ready    ** Task 15: humann_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [12/21 -  57.14%] **Started  ** Task 15: humann_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Completed** Task 15: humann_renorm_genes_relab____HD42R4_subsample
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Ready    ** Task 18: humann_join_tables_genes_relab
-    (Jul 18 13:58:41) [13/21 -  61.90%] **Started  ** Task 18: humann_join_tables_genes_relab
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Completed** Task 18: humann_join_tables_genes_relab
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Ready    ** Task 21: humann_count_features_genes
-    (Jul 18 13:58:42) [14/21 -  66.67%] **Started  ** Task 21: humann_count_features_genes
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Completed** Task 21: humann_count_features_genes
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Ready    ** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [15/21 -  71.43%] **Started  ** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Completed** Task 17: humann_renorm_pathways_relab____HD42R4_subsample
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Ready    ** Task 20: humann_join_tables_pathways_relab
-    (Jul 18 13:58:42) [16/21 -  76.19%] **Started  ** Task 20: humann_join_tables_pathways_relab
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Completed** Task 20: humann_join_tables_pathways_relab
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Ready    ** Task 23: humann_count_features_pathways
-    (Jul 18 13:58:42) [17/21 -  80.95%] **Started  ** Task 23: humann_count_features_pathways
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Completed** Task 23: humann_count_features_pathways
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Ready    ** Task 24: humann_merge_feature_counts
-    (Jul 18 13:58:42) [18/21 -  85.71%] **Started  ** Task 24: humann_merge_feature_counts
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Completed** Task 24: humann_merge_feature_counts
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Ready    ** Task  6: metaphlan_join_taxonomic_profiles
-    (Jul 18 13:58:42) [19/21 -  90.48%] **Started  ** Task  6: metaphlan_join_taxonomic_profiles
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Completed** Task  6: metaphlan_join_taxonomic_profiles
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Ready    ** Task  7: metaphlan_count_species
-    (Jul 18 13:58:43) [20/21 -  95.24%] **Started  ** Task  7: metaphlan_count_species
-    (Jul 18 13:58:43) [21/21 - 100.00%] **Completed** Task  7: metaphlan_count_species
+    ...
     Run Finished
 
 The output contains the following information.
@@ -900,12 +845,12 @@ Two generic visualization workflows, named `vis` and `stats`, which are compatib
 
 For the purposes of this tutorial we will focus on running the workflows on the data products generated by the metagenome workflow. We will use data generated from running the samples from the [HMP2 project](https://www.nature.com/articles/s41586-019-1237-9) through the bioBakery v3 tools for quality control with Kneaddata, taxonomic profiling with MetaPhlAn, and functional profiling with HUMAnN plus a subset metadata file. 
 
-We use the [HMP2 data set](https://ibdmdb.org/tunnel/public/summary.html) for this tutorial instead of the demo files used for the prior sections of this tutorial because it includes a large enough set of data points (samples and abundances) to identify significant associations and to include robust plots. The output files from prior sections of the tutorial can be used to run these demo sections. However, they will only generate a small number of plots and they will likely not include significant associations due to the small number of data points. The files used for the prior sections of the tutorial were created to be as small as possible because of runtime considerations for tutorial purposes yet still exercise all tasks for their representative data products workflows.
+We use the data from the [HMP2 data set](https://ibdmdb.org/tunnel/public/summary.html) for this tutorial instead of the demo files used for the prior sections of this tutorial because it includes a large enough set of points (samples and abundances) to identify significant associations and generate robust plots. The output files from prior sections of the tutorial can be used to run these demo sections. However, they will only generate a small number of plots and they will likely not include significant associations. The files used for the prior sections of the tutorial were created to be as small as possible because of runtime considerations for tutorial purposes while still exercising all tasks for their representative data products workflows.
 
 > NOTE: These files are located in the `Tutorials/workflows/input_vis_stats`
 > directory of the bioBakery VM image.
 
-To begin, first create an input folder and then download the files into the folder:
+To begin, if necessary, first create an input folder and then download the files into the folder:
 ```
  mkdir input_vis_stats
  cd input_vis_stats
@@ -917,15 +862,25 @@ HMP2 tutorial input files:
 * [HMP2_metadata_subset.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/HMP2_metadata_subset.tsv) 
 * [anadama.log](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input/anadama.log) 
 
-Now let's look at each file to see what the format is and what the contents are. Run the following command first on the read count file and then again on each of the other files to see what they contain.
+Now let's examine the inputs, e.g.:
 
-``` head -n 5 kneaddata_read_count_table.tsv```
+```
+ls
+less -S kneaddata_read_count_table.tsv
+```
 
-* `kneaddata_read_count_table.tsv` : The read count table is a tab-delimited file with samples as rows and read counts at each step of the quality control filtering process as columns. 
+---
+- **How is each file formatted, and what does it contain?** Refer back to the help pages for each bioBakery tool if uncertain.
+<details>
+ <summary><b>Answer:</b></summary>
+ 
+ * `kneaddata_read_count_table.tsv` : The read count table is a tab-delimited file with samples as rows and read counts at each step of the quality control filtering process as columns. 
 * `metaphlan_taxonomic_profiles.tsv` : The taxonomic profiles file is another tab-delimited file with samples as columns and rows with taxonomic abundance information. The file was subset to only include the top 50 species based on significant associations from running MaAsLiN 2 plus the 15 most abundant species and genera using average abundance. 
 * `pathabundance_relab.tsv` : The pathway abundance file is tab-delimited with samples as columns and rows with pathway abundances. This file was subset to only include the top 50 pathways based on significant associations from running MaAsLiN 2.
 * `HMP2_metadata_subset.tsv` : The HMP2 metadata file is reduced from the original to just contain a few metadata variables. It includes some categorical and some continuous variables to illustrate different features of the visualization workflows. 
 * `anadama.log` : The Anadama2 log is reduced to just include the commands run for a couple of the samples. This log file is generated when running the data processing workflows, metagenomics and 16S, and it includes information about the workflow run. It captures the command line options, the versions of the software, and the exact commands run to generate the data products.
+</details>
+---
 
 ---
 - **Why do you think the HMP2 files were subset from the originals for the tutorials?**
@@ -939,7 +894,6 @@ The vis workflow is designed to take as input the output folder of data products
 ``` 
 biobakery_workflows vis --help
 ```
-
 ```
  --input INPUT         A folder containing the final products from the data workflow with at least one file containing the taxonomic profile or OTUs or ASVs.
                         
@@ -1006,7 +960,6 @@ biobakery_workflows vis --help
                         -- A file with maxee as columns and read lengths as rows.
 ```
 
-
 The output of the help command, in the input argument section, describes all of the files the workflow can use to generate the report.
 
 ---
@@ -1027,7 +980,7 @@ The workflow also allows you to include an image at the top of the report. If yo
 
 The vis workflow command above, with or without the image file as this does not add extra time, will take about 4 minutes to run. You can wait for it to finish running or you can start running the next command. We will look at the output files in a moment in the next section.
 
-Now lets run the workflow again but this time with metadata.
+Now run the workflow again but this time with metadata.
 
 ```
 biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --project-name HMP2 --output HMP2_vis_with_metadata --author-name YOUR_NAME
@@ -1037,7 +990,6 @@ This command will take about 10 minutes to finish running due to the large numbe
 
 ---
 - **How do you expect the vis with metadata will differ from the vis without metadata? What additional plots and/or plot modifications do you think there will be?**
-- **When do you think you would expect to use the workflow with metadata and without?**
 ---
 
 #### **4.2.2 Output files**
@@ -1066,7 +1018,7 @@ The next section includes the quality control data if provided. If no quality co
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_qc_barplot.png)
 
-The third section, which is always included because a taxonomic abundance file is required, plots the abundance of species and genera for metagenomic data. For 16S data, terminal taxa are plotted instead of species. The section begins with a table listing the total number of taxa after filtering for abundance and prevalence. Then if metadata is provided alpha diversity plots generated using the inverse Simpson index are included with box plots for categorical variables and scatter plots for continuous variables.
+The third section, which is always included because a taxonomic abundance file is required, plots the abundance of species and genera for metagenomic data. For 16S data, terminal taxa are plotted instead of species. The section begins with a table listing the total number of taxa after filtering for abundance and prevalence. Then if metadata is provided alpha diversity plots generated using the Inverse Simpson index are included with box plots for categorical variables and scatter plots for continuous variables.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_alpha_diversity.png)
 
@@ -1084,18 +1036,15 @@ Finally if a log file is provided, like the one generated by default with the me
 
 ### **4.3 Stats workflow**
 
-The stats workflow uses the same types of input files as the vis workflow. However, for the stats workflow a metadata file is required. The metadata file should be tab-delimited and can be of the format of samples as rows or columns. 
+Like the vis workflow, the stats workflow first identifies files based on file name. See the prior section on the vis workflow for all of the expected file names. These names are again shared with the profiling workflow's data products, so files generated by one workflow can be input easily into the next. Like the vis workflow, the stats workflow requires a taxonomic profile.  However, it additionally requires metadata, which should be tab-delimited and can be in the format of samples as rows or columns. 
 
-The metadata can describe a univariable, multivariable, or longitudinal study with a multivariable study the most common. For a longitudinal study a column or row with the `subject` name for each sample is required. The workflow will recognize a study is longitudinal by the presence of random variables one of which must be subject. For the purpose of this tutorial we will be using the longitudinal study from HMP2. We will run data from the HPM2 study it as a longitudinal design and also subset the data to select the first time point from each subject to create a demo multivariable study design.
-
-
-Like the vis workflow the stats workflow first identifies files based on file name. See the prior section in the vis workflow for all of the expected file names. These names are shared with the data product workflows so data files generated by one workflow can be used easily with the visualization workflow. Like the vis workflow the stats workflow also requires, at a minimum, a single taxonomic profile.
+The metadata can describe a univariable, multivariable, or repeat measures study. For a repeat measures study, a column or row with the `subject` name for each sample is required. The workflow will recognize this design by the presence of this metadata as well as additional random effects variable names supplied on the command line. For the purpose of this tutorial, we will be starting with longitudinal data from the HMP2. We will additionally subset the data to the first time point from each subject for comparison purposes.
 
 To allow for flexibility with input files, the stats workflow will work to identify and process any tab-delimited file, with sample and feature names, in the input folder. This allows for processing of a large variety of input files, for example, metabolomics data. However, this also requires the user to reduce the input files to not include any that they would not like to be included in the report. For example, a user would have to curate the output files from the metagenomics data processing workflow to just include the subset they would like included in the stats workflow prior to providing the folder to the stats workflow as input.
 
 #### **4.3.1 Run the workflow**
 
-Running the stats workflow by default is similar to running the vis workflow. More specifically the user is only required to provide the input folder, metadata file, project name, output folder, and author name. However, for the purpose of this tutorial we need to add a few additional parameters to specify how models should handle this project data set.
+Running the stats workflow by default is similar to running the vis workflow. More specifically the user is only required to provide the input folder, metadata file, project name, output folder, and author name. However, for the purpose of this tutorial, we need to add a few additional parameters to specify how models should handle this project data set.
 
 To run the HMP2 tutorial example, run the stats workflow with the following options, replacing `AUTHOR_NAME` with your name.
 
