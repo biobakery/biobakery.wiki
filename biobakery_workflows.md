@@ -8,7 +8,7 @@ community analyses using standardized, validated tools and parameters.
 Quality control and statistical summary reports are automatically
 generated for most data types, which include 16S amplicons, metagenomes,
 and metatranscriptomes. This tutorial walks through these steps in detail. For an 
-accelerated start-up and open-source code, see the [git page](http://huttenhower.sph.harvard.edu/biobakery_workflows).
+accelerated start-up and open-source code, see the [git page](https://github.com/biobakery/biobakery_workflows).
 
 ------------------------------------------------------------------------
 
