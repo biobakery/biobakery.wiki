@@ -880,6 +880,7 @@ less -S kneaddata_read_count_table.tsv
 * `HMP2_metadata_subset.tsv` : The HMP2 metadata file is reduced from the original to just contain a few metadata variables. It includes some categorical and some continuous variables to illustrate different features of the visualization workflows. 
 * `anadama.log` : The Anadama2 log is reduced to just include the commands run for a couple of the samples. This log file is generated when running the data processing workflows, metagenomics and 16S, and it includes information about the workflow run. It captures the command line options, the versions of the software, and the exact commands run to generate the data products.
 </details>
+
 ---
 
 ---
