@@ -11,12 +11,11 @@ connected via the [AnADAMA2](http://huttenhower.sph.harvard.edu/anadama2) framew
 The workflows generally fall into two categories: profiling, which take raw data to 
 usable data products, and analysis, which process data products into plots and statistics.
 
-![image](https://github.com/biobakery/biobakery/blob/master/images/314165127-biobakery_workflow_overview.png)
-
 ------------------------------------------------------------------------
 
 Table of Contents
 
+- [**Overview**](#overview)
 - [**1. Setup**](#1-setup)
   * [**1.1 Requirements**](#11-requirements)
   * [**1.2 Installation**](#12-installation)
@@ -61,9 +60,14 @@ Table of Contents
     + [**4.3.1 Run the workflow**](#431-run-the-workflow)
     + [**4.3.2 Output files**](#432-output-files)
 
-
 ------------------------------------------------------------------------
 
+## **Overview**
+----------------
+
+![image](https://github.com/biobakery/biobakery/blob/master/images/314165127-biobakery_workflow_overview.png)
+
+------------------------------------------------------------------------
 ## **1. Setup**
 ------------
 
