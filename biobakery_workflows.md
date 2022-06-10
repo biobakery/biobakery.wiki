@@ -13,7 +13,7 @@ usable data products, and analysis, which process data products into plots and s
 
 If you're using this tutorial as part of a workshop, or if you'd like to
 check your understanding, you'll occasionally 
-see "discussion questions", formatted like this:
+see discussion questions, formatted like this:
 
 -   **What is your quest?**
 ------------------------------------------------------------------------
