@@ -199,42 +199,25 @@ microbiome in liver cirrhosis. Nature. 2014 Sep
 -   [LV16R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/LV16R4_subsample.fastq.gz)
 -   [LV20R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/LV20R4_subsample.fastq.gz)
 
-Download all of the files to run the full tutorial. If you have limited
-time, only download one or two files. Place these files in a folder
-named `input` in your current working directory.
-
 > NOTE: These files are located in the `Tutorials/workflows/input`
 > directory of the bioBakery image. To work with them there, from the
 > home directory, type `cd Tutorials/workflows`.
 
-The sample names from the input files are used to differentiate tasks
-that are run for all samples along with their corresponding output
-files. For example, the sample name for input file
-`HD42R4_subsample.fastq.gz` is `HD42R4_subsample`. The name for the task
-to run MetaPhlAn on this input file is named
-`metaphlan____HD42R4_subsample` and the output files generated from
-MetaPhlAn for this input file are named `HD42R4_subsample_bowtie2.sam`
-and `HD42R4_subsample_taxonomic_profile.tsv`.
-
 ### **2.2 Run the workflow**
 
-Run the following command to start the workflow:
+Run the following command to start the workflow, substituting your input and output folder names as needed:
 
     biobakery_workflows wmgx --input input --output output_data --bypass-strain-profiling
 
-All input files are located in the folder `input` and all output files
-will be written to the folder `output_data`.
-
-The option to bypass strain profiling reduces the run time. If you have
-more time or cores to use to run the tutorial, see the sections that
-follow on different workflow options.
+The option to bypass strain profiling is used to substantially reduce the run time for demo purposes. 
+If you have more time or cores to use to run the tutorial, see the sections that follow for different options.
 
 #### **2.2.1 Scaling up**
 
 By default, the workflow will run a single task at a time and each task
 will be allowed a single core. If you have multiple cores or a grid
 computing environment, add the following options to your workflow to
-speed up the run.
+speed up the run:
 
 -   Add the option `--local-jobs 6` to run at most six tasks at once
     locally.
@@ -269,8 +252,7 @@ This will allow for strains to be identified with lower numbers of markers than 
 default to account for the subsampled file size.
 
 > NOTE: Putting all of this information together, if you want to get the
-> most out of a demo run and have the time to wait for it, use the
-> command
+> most out of a demo run and have the time to wait for it, use the command
 > `biobakery_workflows wmgx --input input --output output_data --strain-profiling-options="--sample_with_n_markers 1"`
 
 #### **2.2.3 Standard output**
@@ -286,23 +268,17 @@ will look something like the following:
     (Jul 18 13:53:26) [ 2/21 -   9.52%] **Completed** Task  3: kneaddata_read_count_table
     (Jul 18 13:53:26) [ 2/21 -   9.52%] **Ready    ** Task  4: metaphlan____HD42R4_subsample
     ...
-    Run Finished
 
-The output contains the following information.
+The output contains the following information:
 
--   Column 1: `(Jul 18 13:58:42)` : This is the time stamp for the
-    status message.
--   Column 2: `[19/21 -  90.48%]` : This is the status of the workflow.
-    The first number is the total tasks completed. The second number is
-    the total number of tasks in the workflow. The last number is the
-    percent of tasks completed.
--   Column 3: `**Started  **` : This is the current status for the task.
+-   Column 1: `(Jul 18 13:58:42)` : The time stamp.
+-   Column 2: `[19/21 -  90.48%]` : The status of the workflow in tasks and percent of tasks completed.
+-   Column 3: `**Started  **` : The current status for the task.
     Tasks that are ready have all dependencies available and are waiting
     for computing resources. Tasks that have started are beginning to
     run locally. Tasks that are completed have finished executing.
--   Column 4: `Task  6` : This is the task number associated with the
-    status.
--   Column 5: `metaphlan_join_taxonomic_profiles` : This is the name of
+-   Column 4: `Task  6` : The task number.
+-   Column 5: `metaphlan_join_taxonomic_profiles` : The name of
     the task. Tasks that are specific to a sample will include the
     sample name at the end of the task name.
 
@@ -315,9 +291,8 @@ All text written to standard output will also be written to the log.
 ### **2.3 Output files**
 
 All output files will be located in the output folder specified with
-`--output <folder>` when running the workflow. If you used the same
-command as included above, the output folder will be named
-`output_data`.
+`--output <folder>` when running the workflow. 
+If you would like to move forward without finishing the previous run, the results can be downloaded directly:
 
 -   Workflow output (\~155MB):
     [output\_data.tar.gz](http://huttenhower.sph.harvard.edu/biobakery_demo/biobakery_workflows/output_data.tar.gz)
@@ -326,8 +301,7 @@ command as included above, the output folder will be named
     [output\_data\_reduced.tar.gz](http://huttenhower.sph.harvard.edu/biobakery_demo/biobakery_workflows/output_data_reduced.tar.gz)
     (does not include any large intermediate files)
 
-Run the command to list the contents of the output folder to see four
-sub-folders along with the workflow log.
+Check the contents of the output folder:
 ```
 ls output_data/
 ```
@@ -338,62 +312,43 @@ metaphlan
 kneaddata
 strainphlan
 ```
+A subfolder was created for the outputs of each tool run. Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results will not be present.
 
-Each folder contains data files generated by the corresponding tool. The
-`main` sub-folders for each tool contain the core outputs from running
-each tool on all samples.
+The following sections describe the basic structure and content of these folders. Typically, a `main` folder contains the per-sample outputs and `merged` contains the collated final data products. The latter are what are usually passed as inputs for downstream analysis. For a detailed breakdown of these files and how they can be used, see the visualization and stats workflow portions of this tutorial.
 
 #### **2.3.1 Quality control data**
 
 [Kneaddata](http://huttenhower.sph.harvard.edu/kneaddata) is used for
-quality control. For more information on Kneaddata, see the [Kneaddata
-user manual](https://github.com/biobakery/kneaddata).
-
-The `kneaddata/main` folder contains all of the main outputs from
-running Kneaddata on all samples. The files named
-`kneaddata/main/sample_name.fastq`, for example
-`kneaddata/main/HD42R4_subsample.fastq` from this tutorial, are the
-reads for a specific sample that have passed quality control. These are
-the reads that are used for the next steps in the workflow. For more
-information on the core output files, see the [Kneaddata user
-manual](https://github.com/biobakery/kneaddata).
+quality control and generates the following outputs on the demo data:
 
 ```
-ls output_data/kneaddata/main/
+ls -R output_data/kneaddata
 ```
 ```
-HD42R4_subsample.fastq
-HD42R4_subsample_Homo_sapiens_demo_bowtie2_contam.fastq
-HD42R4_subsample.log
-HD42R4_subsample_SILVA_128_LSUParc_SSUParc_ribosomal_RNA_demo_bowtie2_contam.fastq
-HD42R4_subsample.trimmed.fastq
-HD48R4_subsample.fastq
-HD48R4_subsample_Homo_sapiens_demo_bowtie2_contam.fastq
-HD48R4_subsample.log
-HD48R4_subsample_SILVA_128_LSUParc_SSUParc_ribosomal_RNA_demo_bowtie2_contam.fastq
-HD48R4_subsample.trimmed.fastq
+./main:
+HD32R1_subsample.fastq.gz
+HD32R1_subsample.log
+HD32R1_subsample.repeats.removed.fastq
+HD32R1_subsample.trimmed.fastq
+HD32R1_subsample_Homo_sapiens_demo_bowtie2_contam.fastq
 ... ( a set of five files will be included in this folder for each input file )
+
+./merged:
+merged/kneaddata_read_count_table.tsv
 ```
 
-The `kneaddata/merged` folder contains a single merged data file
-containing read counts for each step of the quality control process for
-each input file.
+These are for the sample `HD32R1`, in order:
+1. The final reads passing QC
+2. The log file with parameters and debugging info
+3. The reads with tandem repeats removed
+4. The reads trimmed for poor quality bases and reads
+5. The contaminant sequences aligned to the Kneaddata human database
+6. A merged table of the read counts at each step
 
 #### **2.3.2 Taxonomic profiling data**
 
 [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan3) is used for
-taxonomic profiling. For more information on MetaPhlAn, see the
-[MetaPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan3).
-
-The `metaphlan/main` folder contains all of the main outputs from
-running MetaPhlAn on all samples. The files named
-`sample_name_taxonomic_profile.tsv` contain the taxonomic profile for
-each sample while the files named `sample_name_bowtie2.sam` contain the
-alignments of the reads for a specific sample to the MetaPhlAn marker
-database. The taxonomic profiles are used for the functional profiling
-steps while the marker alignments are used for the strain profiling
-steps. For more information on the core output files, see the
-[MetaPhlAn user manual](https://github.com/biobakery/MetaPhlAn).
+taxonomic profiling and 
 
 ```
 ls output_data/metaphlan/main/
@@ -401,8 +356,6 @@ ls output_data/metaphlan/main/
 ```
 HD42R4_subsample_bowtie2.sam
 HD42R4_subsample_taxonomic_profile.tsv
-HD48R4_subsample_bowtie2.sam
-HD48R4_subsample_taxonomic_profile.tsv
 ... ( a set of two files will be included in this folder for each input file )
 ```
 
@@ -417,12 +370,9 @@ functional profiling. For more information on HUMAnN, see the [HUMANn
 user manual](http://github.com/biobakery/humann) or the [HUMAnN
 tutorial](https://github.com/biobakery/biobakery/wiki/humann3).
 
-The `humann/main` folder contains all of the output files from running
-the core HUMAnN software. Each input file will generate a file of gene
+Each input file will generate a file of gene
 family and pathway abundances, pathway coverage, a log, and a folder of
-intermediate output files. For details on each of the main HUMAnN
-output files, see the [HUMAnN user manual section on output
-files](https://github.com/biobakery/humann#output-files).
+intermediate output files. 
 
 ```
 ls output_data/humann/main/
@@ -433,11 +383,6 @@ HD42R4_subsample_humann_temp
 HD42R4_subsample.log
 HD42R4_subsample_pathabundance.tsv
 HD42R4_subsample_pathcoverage.tsv
-HD48R4_subsample_genefamilies.tsv
-HD48R4_subsample_humann_temp
-HD48R4_subsample.log
-HD48R4_subsample_pathabundance.tsv
-HD48R4_subsample_pathcoverage.tsv
 ... ( a set of four files and a folder will be included in this folder for each input file )
 ```
 
@@ -487,8 +432,7 @@ of the command line options are captured in the log. The log appends so
 if you were to run the workflow twice you would see two log entries, one
 for each workflow run.
 
-The beginning of a log file includes the workflow settings. It looks
-like the following:
+The start of a log file includes the workflow settings, for example:
 
     2017-07-18 15:30:41,946 LoggerReporter  started INFO: Beginning AnADAMA run with 37 tasks.
     2017-07-18 15:30:41,946 LoggerReporter  started INFO: Workflow configuration options
@@ -496,21 +440,15 @@ like the following:
     2017-07-18 15:30:41,946 LoggerReporter  started INFO: grid_benchmark = off
     2017-07-18 15:30:41,946 LoggerReporter  started INFO: grid_partition =
     2017-07-18 15:30:41,946 LoggerReporter  started INFO: pair_identifier = .R1
-    2017-07-18 15:30:41,947 LoggerReporter  started INFO: log_level = INFO
-    2017-07-18 15:30:41,947 LoggerReporter  started INFO: input_extension = fastq.gz
-    2017-07-18 15:30:41,947 LoggerReporter  started INFO: dry_run = False
-    2017-07-18 15:30:41,947 LoggerReporter  started INFO: exclude_target = None
-    2017-07-18 15:30:41,947 LoggerReporter  started INFO: until_task = None
     ...
 
-Each log line includes a time stamp.
-
-Here are two additional log file lines. The first captures the version
-of software used by the workflow and the second prints the command run
-for a task.
+Later lines include task information, for example: 
 
     2017-07-18 15:30:42,988 LoggerReporter  task_command    INFO: Tracked executable version:  kneaddata v0.6.1
     2017-07-18 15:30:42,988 LoggerReporter  task_command    INFO: Executing with shell:  kneaddata --input /code/demo/HD42R4_subsample.fastq.gz --output /code/demo/output/kneaddata/main --threads 1 --output-prefix HD42R4_subsample   --reference-db /code/demo/kneaddata_demo_db/Homo_sapiens_demo/
+
+Here, the first line captures the version of software used by the workflow 
+and the second prints a command run.
 
 
 ## **3. 16S profiling**
