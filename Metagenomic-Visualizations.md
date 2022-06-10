@@ -308,7 +308,7 @@ ratio_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/ma
 
 ## Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
 ```
-MGX_pwy_lst_all = MGX_pwys |> 
+MGX_pwy_lst = MGX_pwys |> 
   separate(Pathway, 
            into = c("pwy", "taxa"),
            sep = "\\|") |> 
