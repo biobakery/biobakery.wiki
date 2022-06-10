@@ -11,6 +11,11 @@ connected via the [AnADAMA2](http://huttenhower.sph.harvard.edu/anadama2) framew
 The workflows generally fall into two categories: profiling, which take raw data to 
 usable data products, and analysis, which process data products into plots and statistics.
 
+If you're using this tutorial as part of a workshop, or if you'd like to
+check your understanding, you'll occasionally 
+see "discussion questions", formatted like this:
+
+-   **What is your quest?**
 ------------------------------------------------------------------------
 
 Table of Contents
@@ -216,6 +221,10 @@ Run the following command to start the workflow, substituting your input and out
 The option to bypass strain profiling is used to substantially reduce the run time for demo purposes. 
 If you have more time or cores to use to run the tutorial, see the sections that follow for different options.
 
+---
+- **What other steps can you bypass?** Hint: most bioBakery tools accept the --help argument.
+---
+
 #### **2.2.1 Scaling up**
 
 By default, the workflow will run a single task at a time and each task
@@ -253,7 +262,11 @@ When running the subsampled files with strain profiling it is
 recommended to add the option
 `--strain-profiling-options="--sample_with_n_markers 1"`. 
 This will allow for strains to be identified with lower numbers of markers than the
-default to account for the subsampled file size.
+default.
+
+---
+- **Why do we need to lower the number of required markers here?**
+---
 
 > NOTE: Putting all of this information together, if you want to get the
 > most out of a demo run and have the time to wait for it, use the command
@@ -291,6 +304,10 @@ When running on the grid, task status will be polled at minute intervals
 to track job progress in standard output.
 
 All text written to standard output will also be written to the log.
+
+---
+- **The output above was from a single core job. How might this look different running on multiple processors?**
+---
 
 ### **2.3 Output files**
 
@@ -396,6 +413,10 @@ ecs, and pathways for all samples. It also contains a file of total
 species identified after filtering and total reads aligning (for
 nucleotide and translated search) for each sample.
 
+---
+- **Can you list all of the output files for sample `HD32R1`?** Hint: try using the `*` wildcard with `ls`
+---
+
 #### **2.3.4 Strain profiling data**
 
 [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/) is
@@ -437,6 +458,9 @@ Later lines include task information, for example:
 Here, the first line captures the version of software used by the workflow 
 and the second prints a command run.
 
+---
+- **Other than diagnosing errors, why might you want to keep this log file?**
+---
 
 ## **3. 16S profiling**
 --------------------
