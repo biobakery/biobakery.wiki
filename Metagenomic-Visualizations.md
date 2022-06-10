@@ -230,6 +230,8 @@ ggsave(plot = p_time_course,
        height = 7)
 ```
 
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part2.png" width="50%" height="50%">
+
 **Biplots: Add species information to the PCoA**
 
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
