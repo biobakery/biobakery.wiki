@@ -186,9 +186,9 @@ To change the default for these parameters use the options
 
 ### **2.1 Input files**
 
-For this tutorial, we will be using a set of sub-sampled files to reduce
-run time. These files were generated using reads obtained from a set of
-six healthy and diseased samples ([Alterations of the human gut
+For this tutorial, we will be using a set of subsampled files to reduce
+run time. These files were generated using reads from a set of
+three healthy and three diseased samples in a liver cirrhosis study ([Alterations of the human gut
 microbiome in liver cirrhosis. Nature. 2014 Sep
 4;513(7516):59-64.](http://www.ncbi.nlm.nih.gov/pubmed/25079328))
 
