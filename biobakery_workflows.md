@@ -322,18 +322,18 @@ The following sections describe the basic structure and content of these folders
 quality control and generates the following outputs on the demo data:
 
 ```
-ls -R output_data/kneaddata
+ls -R1 output_data/kneaddata
 ```
 ```
-./main:
+output_data/kneaddata/main:
 HD32R1_subsample.fastq.gz
 HD32R1_subsample.log
 HD32R1_subsample.repeats.removed.fastq
 HD32R1_subsample.trimmed.fastq
 HD32R1_subsample_Homo_sapiens_demo_bowtie2_contam.fastq
-... ( a set of five files will be included in this folder for each input file )
+... ( a set of similar files will be included in this folder for each input file )
 
-./merged:
+output_data/kneaddata/merged:
 merged/kneaddata_read_count_table.tsv
 ```
 
@@ -348,31 +348,33 @@ These are for the sample `HD32R1`, in order:
 #### **2.3.2 Taxonomic profiling data**
 
 [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan3) is used for
-taxonomic profiling and 
+taxonomic profiling and generates the following outputs on the demo data: 
 
 ```
-ls output_data/metaphlan/main/
+ls -R1 output_data/metaphlan/
 ```
 ```
-HD42R4_subsample_bowtie2.sam
-HD42R4_subsample_taxonomic_profile.tsv
-... ( a set of two files will be included in this folder for each input file )
+output_data/metaphlan/main:
+HD32R1_subsample_bowtie2.sam
+HD32R1_subsample_taxonomic_profile.tsv
+... ( a set of similar files will be included in this folder for each input file )
+
+output_data/metaphlan/merged:
+metaphlan_species_counts_table.tsv
+metaphlan_taxonomic_profiles.tsv
 ```
 
-The `metaphlan/merged` folder contains a file of the merged taxonomic
-profiles for all samples. It also contains a file of the total number of
-species identified for each sample.
+These are for the sample `HD32R1`, in order:
+1. The mapping results to unique sequence markers
+2. The single sample taxonomic profile
+3. The counts of species identified in each sample
+4. A merged table of all of the sample's taxonomic profiles
 
 #### **2.3.3 Functional profiling data**
 
 [HUMAnN](http://huttenhower.sph.harvard.edu/humann3) is used for
-functional profiling. For more information on HUMAnN, see the [HUMANn
-user manual](http://github.com/biobakery/humann) or the [HUMAnN
-tutorial](https://github.com/biobakery/biobakery/wiki/humann3).
-
-Each input file will generate a file of gene
-family and pathway abundances, pathway coverage, a log, and a folder of
-intermediate output files. 
+functional profiling. 
+There is significantly more output than kneaddata or MetaPhlAn, but the `main` and `merged` folders are similar:
 
 ```
 ls output_data/humann/main/
@@ -383,8 +385,21 @@ HD42R4_subsample_humann_temp
 HD42R4_subsample.log
 HD42R4_subsample_pathabundance.tsv
 HD42R4_subsample_pathcoverage.tsv
-... ( a set of four files and a folder will be included in this folder for each input file )
+... ( a set of similar files and a folder will be included in this folder for each input file )
 ```
+```
+ls -1 merged
+ecs.tsv
+ecs_relab.tsv
+genefamilies.tsv
+genefamilies_relab.tsv
+pathabundance.tsv
+pathabundance_relab.tsv
+```
+
+Each input file will generate a file of gene
+family and pathway abundances, pathway coverage, a log, and a folder of
+intermediate output files. 
 
 The `humann/merged` folder contains the gene families, ecs, and
 pathways files for all samples merged into a single file. The data sets
