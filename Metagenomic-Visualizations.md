@@ -145,7 +145,7 @@ Once you're happy with a plot, you can save it with `ggsave()`:
 dir.create("~/meta_viz/outputs")
 ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png", 
        plot = p_final,
-       width = 6,
+       width = 5,
        height = 4)
 ```
 
@@ -197,9 +197,11 @@ p = p + labs(color = "Subject",
 
 ggsave(plot = p,
        filename = "biplot_part1.pdf",
-       width = 10,
-       height = 7)
+       width = 7,
+       height = 5)
 ```
+
+<img src="https://github.com/andrewGhazi/physalia/raw/main/outputs/biplot_part1.png" width="50%" height="50%">
 
 **Adding time course information for some subjects**
 
