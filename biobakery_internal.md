@@ -235,18 +235,18 @@ workshop that will allow for all three methods.
             Traffic settings are determined based on the access type required to the instance. Default settings are enough
             to allow students to access the instances through the Guacamole server by internal IP addresses.
 
-3.  Go to `Compute Engine -> Instance groups` to create one or more groups of instances for the workshop. *Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.* Select a stateless managed instance group, turn "off" auto-scaling, select the zone `us-central1-a` or `us-east1-b` (as these zones have unlimited CPUs currently for our quotas), and enter the total number of instances required, then click "create".
+3.  Go to `Compute Engine -> Instance groups` ( https://console.cloud.google.com/compute/instanceGroups ) to create one or more groups of instances for the workshop. **Make sure to name it something with "biobakery" so the automated configuration script will pick up these instances.** When creating the group, select a managed instance group (stateless), turn "off" auto-scaling, select the region + zone (see note), and enter the total number of instances required, then click "Create".
 
-       a.  **NOTE:** If a large number of instances are required, and our current quotas change, you will need
-            to create a couple groups of instances each in a different
-            region to not overload the max quotas or you can use multiple zones for a group. For information on
+       a.  **NOTE:** If a large number of instances are required ( > 10 ), you will need
+            to create a couple groups of instances **each in a different
+            region** to not overload the max quotas or you can use multiple zones for a group. For information on
             quotas, including max and use, go to
-            `Compute Engine -> Quotas`.
+            `IAM & Admin -> Quotas` ( https://console.cloud.google.com/iam-admin/quotas ) and filter by `CPUs`.
 
        b.  Once this step is complete, students can access the
             instances through SSH.
 
-4.  Go to `Compute Engine -> VM instances` and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server (name `instance-reverse-proxy`). The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
+4.  Go to `Compute Engine -> VM instances` ( https://console.cloud.google.com/compute/instances ) and start the guacamole server (name `instance-guacamole-server`) and also start the reverse proxy server (name `instance-reverse-proxy`). To start an instance, click the box on the left of the instance name in the list and then click on "Start / Restart" instance from the menu at the top. 
 
        a.  **NOTE:** An automated script will run on the guacamole
             server to find the group of student instances and update its
@@ -265,6 +265,9 @@ workshop that will allow for all three methods.
             used. This worked well and appeared to be more than enough
             computing resources. A machine of 4 cores and 15 GB could
             possibly be used for a workshop of 71 instances.
+
+        c. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
+
 
 5.  Login to the hutlab guacamole server as student:
     [<http://huttenhower.sph.harvard.edu/guacamole>](http://huttenhower.sph.harvard.edu/guacamole)
