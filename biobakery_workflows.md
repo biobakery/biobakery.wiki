@@ -862,21 +862,25 @@ The folder named `data` contains all of the files that were used to generate the
 
 #### **4.2.3 Vis report**
 
-The report begins with a header including an optional image if provided, the project name, author and date. Next, a table of contents is displayed including clickable links to each section.
+The report begins with a header including an optional image if provided, the project name, author and date. Next, a table of contents is displayed, including clickable links to each section.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_table_of_contents.png)
 
 The first section in the report contains an introduction. By default a diagram of the workflow corresponding to the type of data products is included in this section along with a short description. The user can modify this section to include a custom introduction by using the option `--introduction-text $TEXT`, replacing `$TEXT` with the custom introduction. 
 
-The next section includes the quality control data if provided. If no quality control data is provided in the input folder this section will simply not be included in the report. The metagenomic quality control section, much like the sections for 16S, describes the number of reads filtered at each step. If paired end, the results are broken down by paired and orphan reads. Data is shown with respect to the number of raw reads where raw reads are those included in the original input files which have not gone through any processing steps. Starting in this section and continuing through the following sections if any table is too large because of the number of samples included, a partial table is included in the document with a link to the full table which is included as a text file in the "data" folder.
+The next section includes the quality control data, if provided. This shows the number of reads filtered at each QC step, starting from the number of raw (unprocessed) reads. If paired end, the results are broken down by paired and orphan reads. Note that if any table is too large, a partial table is included in the document with a link to the full table as a text file in the "data" folder.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_qc_barplot.png)
 
-The third section, which is always included because a taxonomic abundance file is required, plots the abundance of species and genera for metagenomic data. For 16S data, terminal taxa are plotted instead of species. The section begins with a table listing the total number of taxa after filtering for abundance and prevalence. Then if metadata is provided alpha diversity plots generated using the Inverse Simpson index are included with box plots for categorical variables and scatter plots for continuous variables.
+The third section details the taxonomic composition of the samples in several ways. This is always included as a minimum in the report. Species and genus level information is compiled for metagenomic data. For 16S data, terminal taxa, OTUs or ASVs collapsed to highest known taxonomic order, are used in place of species, while genera are filtered for only those which have assignments at that level. 
+
+The section begins with a table listing the total number of taxa after standard filtering for abundance and prevalence. Then, if metadata is provided, alpha diversity plots are generated using the Inverse Simpson index, with box plots for categorical variables and scatter plots for continuous variables. Note that the alpha diversity is calculated on the unfiltered taxonomic table, but all subsequent visualizations and statistics are performed on filtered data.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_alpha_diversity.png)
 
-Next principal coordinate analysis (PCoA) is performed on Bray-Curtis dissimilarities, and variation among samples is visualized by plotting the top two axes. If metadata is included, these plots are replicated, one for each metadata variable, to show the dissimilarities annotated with the values for each metadata variable with continuous variables colored with a gradient and categorical variables colored individually. Next heatmaps are generated for the top N taxa, with N a variable setting for the workflow that defaults to 25 and is modifiable on the command line. These are annotated with categorical metadata if provided. Finally, stacked barplots show the abundance of the top N taxa, with N a variable setting for the workflow that is modifiable on the command line that defaults to 15. These plots are shown grouped by metadata if metadata is provided. Additionally if metadata is provided plots of average abundance are shown for each categorical metadata variable grouped by level.
+Next, principal coordinate analysis (PCoA) is performed on Bray-Curtis dissimilarities, and variation between samples is visualized by plotting the top two axes. If metadata is included, these plots are replicated, one for each metadata variable, with continuous metadata values colored with a gradient and categorical colored individually. 
+
+Then, heatmaps are generated for the top N taxa, with N a variable setting for the workflow that defaults to 25 and is modifiable on the command line. These are annotated with categorical metadata if provided. Finally, stacked barplots show the abundance of the top N taxa, with N a variable setting for the workflow that is modifiable on the command line that defaults to 15. These plots are shown grouped by metadata if metadata is provided. Additionally, if metadata is provided plots of average abundance are shown for each categorical metadata variable grouped by level.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_taxa_barplot.png)
 
