@@ -266,7 +266,7 @@ workshop that will allow for all three methods.
             computing resources. A machine of 4 cores and 15 GB could
             possibly be used for a workshop of 71 instances.
 
-        c. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
+       c. The proxy instance has a static external IP so it will always be at the IP of the huttenhower guacamole redirect.
 
 
 5.  Login to the hutlab guacamole server as student:
