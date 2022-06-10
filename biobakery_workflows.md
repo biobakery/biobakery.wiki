@@ -322,7 +322,7 @@ The following sections describe the basic structure and content of these folders
 quality control and generates the following outputs on the demo data:
 
 ```
-ls -R1 output_data/kneaddata
+ls -R output_data/kneaddata
 ```
 ```
 output_data/kneaddata/main:
@@ -351,7 +351,7 @@ These are for the sample `HD32R1`, in order:
 taxonomic profiling and generates the following outputs on the demo data: 
 
 ```
-ls -R1 output_data/metaphlan/
+ls -R output_data/metaphlan/
 ```
 ```
 output_data/metaphlan/main:
@@ -374,50 +374,18 @@ These are for the sample `HD32R1`, in order:
 
 [HUMAnN](http://huttenhower.sph.harvard.edu/humann3) is used for
 functional profiling. 
-There is significantly more output than kneaddata or MetaPhlAn, but the `main` and `merged` folders are similar:
-
-```
-ls output_data/humann/main/
-```
-```
-HD42R4_subsample_genefamilies.tsv
-HD42R4_subsample_humann_temp
-HD42R4_subsample.log
-HD42R4_subsample_pathabundance.tsv
-HD42R4_subsample_pathcoverage.tsv
-... ( a set of similar files and a folder will be included in this folder for each input file )
-```
-```
-ls -1 merged
-ecs.tsv
-ecs_relab.tsv
-genefamilies.tsv
-genefamilies_relab.tsv
-pathabundance.tsv
-pathabundance_relab.tsv
-```
+There is significantly more output than KneadData or MetaPhlAn, but the `main` and `merged` folders are similar.
 
 Each input file will generate a file of gene
-family and pathway abundances, pathway coverage, a log, and a folder of
-intermediate output files. 
+family abundances, pathway abundances, pathway coverage, a log, and a folder of
+intermediate output files into the `main` folder. 
 
-The `humann/merged` folder contains the gene families, ecs, and
-pathways files for all samples merged into a single file. The data sets
-normalized to relative abundance (relab) are included in this folder.
-The files for each individual sample are located in the
-`humann/regrouped` and `humann/relab` folders.
+Additionally, these files are regrouped into enzyme commission numbers (ecs) and 
+normalized to relative abundances in the `regrouped` and `relab` subfolders, respectively. 
 
-```
-ls output_data/humann/merged/
-```
-```
-ecs_relab.tsv
-ecs.tsv
-genefamilies_relab.tsv
-genefamilies.tsv
-pathabundance_relab.tsv
-pathabundance.tsv
-```
+The merged folder contains the gene families, ecs, and
+pathways files for all samples merged into single files for each output type. The raw and
+normalized to relative abundance (relab) versions are both included in this folder.
 
 The `humann/counts` folder contains feature counts of gene families,
 ecs, and pathways for all samples. It also contains a file of total
