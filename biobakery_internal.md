@@ -216,7 +216,7 @@ workshop that will allow for all three methods.
             in other windows you would like to remain in your personal
             google cloud account.
 
-2.  Go to `Compute Engine -> Instance templates` to create a new template that will capture the settings for all of the instances.
+2.  In most cases a template has already been created for the workshop. If you have been given a template, please skip this step. If you need to create a template, go to `Compute Engine -> Instance templates` to create a new template that will capture the settings for all of the instances.
 
        a.  In general instances should have at least 1 core, 6.5 GB of memory,
             and an image that includes a desktop with vncserver
