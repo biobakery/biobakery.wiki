@@ -387,7 +387,7 @@ The merged folder contains the gene families, ecs, and
 pathways files for all samples merged into single files for each output type. The raw and
 normalized to relative abundance (relab) versions are both included in this folder.
 
-The `humann/counts` folder contains feature counts of gene families,
+The `counts` folder contains feature counts of gene families,
 ecs, and pathways for all samples. It also contains a file of total
 species identified after filtering and total reads aligning (for
 nucleotide and translated search) for each sample.
