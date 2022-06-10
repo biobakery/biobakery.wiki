@@ -285,9 +285,11 @@ p_species
 
 ggsave(plot = p_species, 
        filename = "biplot_part3.pdf",
-       width = 10,
-       height = 7)
+       width = 7,
+       height = 5)
 ```
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part3.png" width="50%" height="50%">
+
 
 ------
 # Scatterplots and alpha diversity
@@ -296,30 +298,34 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 
 ## Set up
 
-Download and load the data
-```
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MGX_pwys.Rdata", 
-              "Data/MGX_pwys.Rdata")
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_MTX_pwys.Rdata", 
-              "Data/MTX_pwys.Rdata")
-download.file("https://github.com/MelanieSch/physalia-workshop/raw/master/data/labs/lab_7_ratio_pwys.Rdata", 
-              "Data/ratio_pwys.Rdata")
+Read in the data:
 
-load(file = "Data/MTX_pwys.Rdata", verbose = TRUE)
-load(file = "Data/MGX_pwys.Rdata", verbose = TRUE)
-load(file = "Data/ratio_pwys.Rdata", verbose = TRUE)
+```
+MGX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
+MTX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
+ratio_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
 ```
 
 ## Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
 ```
-MGX_pwy_lst_all = unique(gsub("\\|.*", "", MGX_pwys$Pathway)) #just the pathway names
-MGX_pwy_lst = MGX_pwy_lst_all[intersect(grep("UNMAPPED", MGX_pwy_lst_all, invert = TRUE), 
-                                        grep("UNINTEGRATED", MGX_pwy_lst_all, invert = TRUE))] 
+MGX_pwy_lst_all = MGX_pwys |> 
+  separate(Pathway, 
+           into = c("pwy", "taxa"),
+           sep = "\\|") |> 
+  filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
+  pull(pwy) |> 
+  unique()
+
 length(MGX_pwy_lst)
 
-MTX_pwy_lst_all = unique(gsub("\\|.*", "", MTX_pwys$Pathway))
-MTX_pwy_lst = MTX_pwy_lst_all[intersect(grep("UNMAPPED", MTX_pwy_lst_all, invert = TRUE), 
-                                        grep("UNINTEGRATED", MTX_pwy_lst_all, invert = TRUE))]
+MTX_pwy_lst = MTX_pwys |> 
+  separate(Pathway, 
+           into = c("pwy", "taxa"),
+           sep = "\\|") |> 
+  filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
+  pull(pwy) |> 
+  unique()
+
 length(MTX_pwy_lst)
 ```
 
