@@ -239,9 +239,9 @@ workshop that will allow for all three methods.
 
        a.  **NOTE:** If a large number of instances are required ( > 10 ), you will need
             to create a couple groups of instances **each in a different
-            region** to not overload the max quotas or you can use multiple zones for a group. For information on
+            region** to not overload the max quotas. For information on
             quotas, including max and use, go to
-            `IAM & Admin -> Quotas` ( https://console.cloud.google.com/iam-admin/quotas ) and filter by `CPUs`.
+            `IAM & Admin -> Quotas` ( https://console.cloud.google.com/iam-admin/quotas ). To select zones and regions for the new groups, filter the list by `CPUs`. Please note region limits and zone limits both apply.
 
        b.  Once this step is complete, students can access the
             instances through SSH.
