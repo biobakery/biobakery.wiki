@@ -3,18 +3,20 @@
 
 [bioBakery
 workflows](http://huttenhower.sph.harvard.edu/biobakery_workflows) is a
-collection of workflows and tasks for executing common microbial
-community analyses using standardized, validated tools and parameters.
-Quality control and statistical summary reports are automatically
-generated for most data types, which include 16S amplicons, metagenomes,
-and metatranscriptomes. This tutorial walks through these steps in detail. For an 
-accelerated start-up and open-source code, see the [git page](https://github.com/biobakery/biobakery_workflows).
+collection of workflows made up of tasks for executing common microbial
+community analyses using standardized, validated tools and parameters. 
+These tasks are typically bioBakery tools reproducibly and efficiently 
+connected via the [AnADAMA2](http://huttenhower.sph.harvard.edu/anadama2) framework.
+
+The workflows generally fall into two categories: profiling, which take raw data to 
+usable data products, and analysis, which process data products into plots and statistics.
+
+![image](https://github.com/biobakery/biobakery/blob/master/images/314165127-biobakery_workflow_overview.png)
 
 ------------------------------------------------------------------------
 
 Table of Contents
 
-- [**Overview**](#overview)
 - [**1. Setup**](#1-setup)
   * [**1.1 Requirements**](#11-requirements)
   * [**1.2 Installation**](#12-installation)
@@ -62,23 +64,14 @@ Table of Contents
 
 ------------------------------------------------------------------------
 
-**Overview**
-------------
-
-![image](https://github.com/biobakery/biobakery/blob/master/images/314165127-biobakery_workflow_overview.png)
-
-------------------------------------------------------------------------
-
 ## **1. Setup**
 ------------
 
 ### **1.1 Requirements**
 
-All of the core requirements for bioBakery workflows (including
-AnADAMA2) are automatically installed when installing bioBakery
-workflows. Depending on the workflows to be run additional software is
-required. For this tutorial, we will be focusing on the whole metagenome
-shotgun workflow. It requires the following software.
+All of the core requirements (including AnADAMA2) are 
+automatically installed when installing bioBakery
+workflows. This includes the following bioBakery tools:
 
 1.  [Kneaddata](https://github.com/biobakery/kneaddata) (v0.6.1+)
 2.  [MetaPhlAn](https://github.com/biobakery/MetaPhlAn)
@@ -227,7 +220,7 @@ and `HD42R4_subsample_taxonomic_profile.tsv`.
 
 Run the following command to start the workflow:
 
-     biobakery_workflows wmgx --input input --output output_data --bypass-strain-profiling
+    biobakery_workflows wmgx --input input --output output_data --bypass-strain-profiling
 
 All input files are located in the folder `input` and all output files
 will be written to the folder `output_data`.
@@ -271,8 +264,8 @@ single core.
 
 When running the subsampled files with strain profiling it is
 recommended to add the option
-`--strain-profiling-options="--sample_with_n_markers 1"`. This will allow
-for strains to be identified with lower numbers of markers than the
+`--strain-profiling-options="--sample_with_n_markers 1"`. 
+This will allow for strains to be identified with lower numbers of markers than the
 default to account for the subsampled file size.
 
 > NOTE: Putting all of this information together, if you want to get the
@@ -508,6 +501,7 @@ like the following:
     2017-07-18 15:30:41,947 LoggerReporter  started INFO: dry_run = False
     2017-07-18 15:30:41,947 LoggerReporter  started INFO: exclude_target = None
     2017-07-18 15:30:41,947 LoggerReporter  started INFO: until_task = None
+    ...
 
 Each log line includes a time stamp.
 
@@ -522,9 +516,9 @@ for a task.
 ## **3. 16S profiling**
 --------------------
 
-16S sequencing reads can be processed through the workflow with a single
+16S sequencing reads can also be processed through the workflow with a single
 command. The workflow will run quality control, taxonomic profiling, and
-functional profiling for the full set of samples.
+functional prediction for the full set of samples.
 
 There are two methods to select from for 16S data sets: UPARSE (VSEARCH
 or USEARCH) and DADA2. They both require the same type of input files
