@@ -56,7 +56,7 @@ Table of Contents
     + [**3.4.2 Taxonomic profiling data**](#342-taxonomic-profiling-data)
     + [**3.4.3 Phylogenetic tree**](#343-phylogenetic-tree)
     + [**3.4.4 RDS files**](#344-rds-files)
-- [**4. Visualization workflows**](#4-visualization-workflows)
+- [**4. Analysis workflows**](#4-analysis-workflows)
   * [**4.1 Input files**](#41-input-files)
   * [**4.2 Vis workflow**](#42-vis-workflow)
     + [**4.2.1 Run the workflow**](#421-run-the-workflow)
@@ -220,7 +220,7 @@ Run the following command to start the workflow, substituting your input and out
     biobakery_workflows wmgx --input input --output output_data --bypass-strain-profiling
 
 The option to bypass strain profiling is used to substantially reduce the run time for demo purposes. 
-If you have more time or cores to use to run the tutorial, see the sections that follow for different options.
+If you have more time or cores to use, see the sections that follow for different options.
 
 ---
 - **What other steps can you bypass?** Hint: most bioBakery tools accept the --help argument.
@@ -268,10 +268,6 @@ default.
 ---
 - **Why do we need to lower the number of required markers here?**
 ---
-
-> NOTE: Putting all of this information together, if you want to get the
-> most out of a demo run and have the time to wait for it, use the command
-> `biobakery_workflows wmgx --input input --output output_data --strain-profiling-options="--sample_with_n_markers 1"`
 
 #### **2.2.3 Standard output**
 
@@ -336,7 +332,7 @@ strainphlan
 ```
 A subfolder was created for the outputs of each tool run. Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results will not be present.
 
-The following sections describe the basic structure and content of these folders. Typically, a `main` folder contains the per-sample outputs and `merged` contains the collated final data products. The latter are what are usually passed as inputs for downstream analysis. For a detailed breakdown of these files and how they can be used, see the visualization and stats workflow portions of this tutorial.
+The following sections describe the basic structure and content of these folders. Typically, a `main` folder contains the per-sample outputs and `merged` contains the collated final data products. The latter are what are usually passed as inputs for downstream analysis. For a detailed breakdown of the final files and how they can be used, see the visualization and statistics workflow portions of this tutorial.
 
 #### **2.3.1 Quality control data**
 
@@ -434,11 +430,9 @@ these ten species, there might not be any trees included in this folder.
 
 #### **2.3.5 Log file**
 
-The workflow log contains all of the details of the workflow execution
-including software versions, commands run, and task benchmarking
-information if the workflow was run in a grid computing environment. All
-of the command line options are captured in the log. The log appends so
-if you were to run the workflow twice you would see two log entries, one
+The workflow log contains all of the details of that workflow's execution
+including software versions, commands run, and task benchmarking information. 
+This appends when writing, so if you were to run the workflow twice, you would see two log entries, one
 for each workflow run.
 
 The start of a log file includes the workflow settings, for example:
@@ -457,7 +451,7 @@ Later lines include task information, for example:
     2017-07-18 15:30:42,988 LoggerReporter  task_command    INFO: Executing with shell:  kneaddata --input /code/demo/HD42R4_subsample.fastq.gz --output /code/demo/output/kneaddata/main --threads 1 --output-prefix HD42R4_subsample   --reference-db /code/demo/kneaddata_demo_db/Homo_sapiens_demo/
 
 Here, the first line captures the version of software used by the workflow 
-and the second prints a command run.
+and the second prints a command run including command line parameters.
 
 ---
 - **Other than diagnosing errors, why might you want to keep this log file?**
@@ -780,10 +774,10 @@ folder:
     mergers.rds                merged pairs
     seqtab_final.rds           ASV table after merging, de-replicating and removing chimeras
 
-## **4. Visualization workflows**
+## **4. Analysis workflows**
 -----------------------------------------------------------------
 
-Two generic visualization workflows, named `vis` and `stats`, which are compatible with the data products from both the bioBakery metagenome and 16S workflows (USEARCH and DADA2) are provided. The methods for running these workflows are the same irrespective of the workflow type that generated the data products. In general, the user will provide the vis and stats workflow the "output" folder from the data products workflow as the "input" folder. The vis and stats workflows will use quality control, taxonomic profiles, and functional profiles plus sample metadata to generate initial exploratory reports.
+The AnADAMA framework can be additionally be utilized for [building downstream analysis pipelines](https://github.com/biobakery/Analysis-workflows-template). The bioBakery workflows installation provides two pre-built workflows of this type, named `vis` and `stats`. These are compatible with the data products from both the bioBakery metagenome and 16S workflows (USEARCH and DADA2), though any correctly formatted and named files can be processed. These visualization and statistics workflows can use quality control, taxonomic profiles, and functional profiles plus sample metadata to generate initial exploratory tables and figures as well as a summary pdf report.
 
 ### **4.1 Input files**
 
