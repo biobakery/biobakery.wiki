@@ -886,6 +886,11 @@ Finally, if a log file is provided, such as those generated with the metagenomic
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutoral_workflow_info.png)
 
+---
+- **What can you glean about the HM2 cohort from these visualizations?**
+- **Can you tell that these are subset data?**
+---
+
 ### **4.3 Stats workflow**
 
 To complement the visualization workflow, a `stats` workflow is provided which generates a number of standard summary statistics and plots suitable for a preliminary assessment of a dataset. It is designed primarily for use with data products from the bioBakery profiling workflows. 
