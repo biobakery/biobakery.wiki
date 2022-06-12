@@ -239,12 +239,14 @@ Regarding whether to use `LM`, `CPLM`, or other models, intuitively, `CPLM` or a
 The following command runs **MaAsLin 2** on the HMP2 data, running a multivariable
 regression model to test for the association between microbial species abundance 
 versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s41586-019-1237-9) 
-(`fixed_effects = c("diagnosis", "dysbiosis")`). For any categorical variable with more than 2 levels, you will also have to specify which variable should be the reference level by using (`reference = c("diagnosis,nonIBD")`). NOTE: adding a space between the variable and level might result in the wrong reference level being used. Output are generated in a folder called `demo_output` under the current working directory (`output = "demo_output"`).
+(`fixed_effects = c("diagnosis", "dysbiosis")`). For any categorical variable with more than 2 levels, you will also have to specify which variable should be the reference level by using (`reference = c("diagnosis,nonIBD")`). NOTE: adding a space between the variable and level might result in the wrong reference level being used. Output are generated in a folder called `demo_output` under the current working directory (`output = "demo_output"`). In this case, the example input data has been pre-normalized and pre-filtered, so we turn off the default normalization and prevalence filtering as well.
 
 ```R
 fit_data = Maaslin2(
     input_data = input_data, 
     input_metadata = input_metadata, 
+    min_prevalence = 0,
+    normalization = "NONE",
     output = "demo_output", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     reference = c("diagnosis,nonIBD"))
@@ -260,6 +262,8 @@ easily manipulate these input data within the R environment.
 fit_data2 = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
+    min_prevalence = 0,
+    normalization = "NONE",
     output = "demo_output2", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     reference = c("diagnosis,nonIBD"))
@@ -400,6 +404,8 @@ df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis == "UC") *
 fit_data_interaction = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
+    min_prevalence = 0,
+    normalization = "NONE",
     output = "demo_output_interaction", 
     fixed_effects = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
     reference = c("diagnosis,nonIBD"))
@@ -421,6 +427,8 @@ subject as its random effect grouping variable:
 fit_data_random = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
+    min_prevalence = 0,
+    normalization = "NONE",
     output = "demo_output_random", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     random_effects = c("subject"),
@@ -493,6 +501,7 @@ Putting these arguments together, we can run **MaAsLin 2** (and it'll go even fa
 fit_data_filter = Maaslin2(
     input_data = df_input_data, 
     input_metadata = df_input_metadata, 
+    normalization = "NONE",
     output = "demo_output_filter", 
     fixed_effects = c("diagnosis", "dysbiosis"),
     reference = c("diagnosis,nonIBD"),
