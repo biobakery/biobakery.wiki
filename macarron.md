@@ -22,13 +22,10 @@
   - [3.3 Macarron output files](#33-macarron-output-files)
       - [3.3.1 Prioritized bioactives](#331-prioritized-bioactives)
       - [3.3.2 Intermediate and accessory files](#332-intermediate-and-accessory-files)
-- [4. Visualizing bioactives](#4-visualizing-bioactives)
-- [5. Advanced topics](#5-advanced-topics)
-  - [5.1 Generating the taxonomy input file](#51-generating-the-taxonomy-input-file)
-  - [5.2 Choosing the prevalence threshold](#52-choosing-the-prevalence-threshold)
-  - [5.3 Differential abundance analysis](#53-differential-abundance-analysis)
-
-
+- [4. Advanced topics](#5-advanced-topics)
+  - [4.1 Generating the taxonomy input file](#41-generating-the-taxonomy-input-file)
+  - [4.2 Choosing the prevalence threshold](#42-choosing-the-prevalence-threshold)
+  - [4.3 Changing default MaAsLin2 options](#43-changing-default-maaslin2-options)
 
 -----
 
@@ -236,7 +233,7 @@ INFO::Metabolic features that passed prevalence threshold: 869
 If you are running this tutorial on the VM, pre-run output is stored in `~/Tutorials/macarron/demo_output/`. 
 #### 3.3.1 Prioritized bioactives
 Two main output files are provided to the user.
-1. **`prioritized_metabolites_all.csv`**: This file contains the complete list of potential bioactive metabolites associated with case phenotypes (IBD in this example) ordered by priority score where 1 represents highest priority. 
+1. **prioritized_metabolites_all.csv**: This file contains the complete list of potential bioactive metabolites associated with case phenotypes (IBD in this example) ordered by priority score where 1 represents highest priority. 
 ```
 column -t -s "," Macarron_output/prioritized_metabolites_all.csv | less -S
 ```
@@ -295,7 +292,37 @@ The columns are:
 * qvalue and effect size: Estimated from the multivariate linear model (in this example: feature ~ diagnosis + age + antibiotics) using [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin).
 * Remaining columns from the annotation table are appended.
 
-2. **`highly_prioritized_per_module_in_IBD.csv`**:
+2. **highly_prioritized_per_module_in_IBD.csv**: This file provides a "digested" view of the prioritization output and only shows the top-ranked prioritized metabolites in each module. Modules are listed according to the fraction of prioritized metabolites in them. Priority score cut-off (default: 0.9) and number of features to be displayed per module (default: 10) can be changed. This file will be generated for each case phenotype in the metadata.
+
+```
+column -t -s "," Macarron_output/highly_prioritized_per_module_in_IBD.csv| less -S
+```
+Output:
+```
+"Row"  "Feature_index"  "HMDB_ID"      "Metabolite"                 "mz"        "mz_vs_Anchor"  "Priority_score"  "Status"           "Module"  "Anchor"                     "Related_classes"                         "Covaries_with_standard"  "AVA"      "qvalue"                "effect_size"  "RT"     "Method"     "phenotype"
+1      "875"            "HMDB0000908"  "5alpha-Cholestanol"         "371.3656"  "0"             "0.9919"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "1"        "3.09981456651594e-06"  "8.3768"       "1.69"   "HILIC-pos"  "IBD"
+2      "829"            ""             ""                           "795.699"   "424.333"       "1"               "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "40.4382"  "3.47689090224283e-07"  "12.4852"      "7.49"   "C8-pos"     "IBD"
+3      "380"            ""             ""                           "401.378"   "30.012"        "0.9988"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "2.9028"   "3.47689090224283e-07"  "10.3464"      "7.5"    "C8-pos"     "IBD"
+4      "257"            ""             ""                           "773.7169"  "402.351"       "0.9977"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "15.7132"  "8.79853106959839e-07"  "11.5196"      "7.5"    "C8-pos"     "IBD"
+5      "197"            ""             ""                           "441.3705"  "70.005"        "0.9965"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "1.2267"   "3.47689090224283e-07"  "9.351"        "7.5"    "C8-pos"     "IBD"
+6      "93"             ""             ""                           "401.3779"  "30.012"        "0.9954"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "1.1977"   "4.32789652942172e-07"  "9.5287"       "8.58"   "C8-pos"     "IBD"
+7      "623"            ""             ""                           "427.3549"  "55.989"        "0.9942"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "2.4931"   "8.7755193308939e-07"   "9.0981"       "7.5"    "C8-pos"     "IBD"
+8      "15"             ""             ""                           "371.3583"  "-0.007"        "0.9931"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "0.9775"   "5.0047257375422e-07"   "9.3572"       "7.5"    "C8-pos"     "IBD"
+9      "420"            ""             ""                           "389.3688"  "18.003"        "0.9908"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "1.569"    "7.19582524474529e-06"  "7.3144"       "7.5"    "C8-pos"     "IBD"
+10     "394"            ""             ""                           "404.3889"  "33.023"        "0.9885"          "depleted in IBD"  "16"      "5alpha-Cholestanol"         "Steroids and steroid derivatives"        "1"                       "11.1613"  "0.000122289579678283"  "7.7957"       "7.5"    "C8-pos"     "IBD"
+11     ""               ""             ""                           ""          ""              ""                ""                 ""        ""                           ""                                        ""                        ""         ""                      ""             ""       ""           "IBD"
+12     "307"            "HMDB0002121"  "carnosol"                   "329.1756"  "0"             "0.9678"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "1"        "0.00104094741048206"   "5.5538"       "10.79"  "C18-neg"    "IBD"
+13     "671"            ""             ""                           "329.1756"  "0"             "0.9735"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "15.5505"  "0.00372642569730537"   "7.0985"       "1.68"   "HILIC-neg"  "IBD"
+14     "150"            ""             ""                           "345.1704"  "15.995"        "0.9712"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "1.2928"   "0.00202101100639083"   "6.46"         "4.23"   "HILIC-neg"  "IBD"
+15     "481"            ""             ""                           "345.1704"  "15.995"        "0.9597"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "5.5624"   "0.00874198844748742"   "6.2214"       "1.67"   "HILIC-neg"  "IBD"
+16     "345"            ""             ""                           "361.2018"  "32.026"        "0.954"           "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "0.8071"   "0.00415299665661071"   "5.4986"       "3.58"   "HILIC-neg"  "IBD"
+17     "174"            ""             ""                           "329.1756"  "0"             "0.9413"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "31.9902"  "0.0309443946766554"    "6.6436"       "3.04"   "HILIC-neg"  "IBD"
+18     "391"            ""             ""                           "345.2069"  "16.031"        "0.9367"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "0.8476"   "0.00779402690926328"   "4.4997"       "12.61"  "C18-neg"    "IBD"
+19     "700"            ""             ""                           "353.1725"  "23.997"        "0.9275"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "0.2758"   "0.0074165894505943"    "4.8305"       "3.88"   "C8-pos"     "IBD"
+20     "858"            ""             ""                           "566.2555"  "237.08"        "0.9241"          "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "0.1954"   "0.00637303794821807"   "4.9118"       "3.88"   "C8-pos"     "IBD"
+21     "293"            ""             ""                           "343.1549"  "13.979"        "0.916"           "depleted in IBD"  "11"      "carnosol"                   "Prenol lipids"                           "1"                       "0.464"    "0.0139268607287863"    "4.1754"       "10.34"  "C18-neg"    "IBD"
+22     ""               ""             ""                           ""          ""              ""                ""                 ""        ""           
+```
 ---------------------------------------------------------------------------
 
 **Interpretation of results**
@@ -309,123 +336,81 @@ Typically, based on the size of the dataset i.e. total number of features, it is
 
 
 #### 3.3.2 Intermediate and accessory files
-MACARRoN provides the use intermediate files to help understand the results better. Enter `ls MACARRoN_output` to view all files in the output folder. These include:
-1. **`measures_of_success_by_MMS`**: Covariation (of metabolites) likely indicates a similar source and trajectory in the ecosystem. To transfer biologically and functionally meaningful annotations to unannotated features, MACARRoN clusters features based on covarying abundances (correlated using `WGCNA::bicor`) into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. MACARRoN uses the `Minimal Module Size (MMS)` as a tunable parameter to optimize modules based on 9 `measures of success`. To view this file, enter:
+Macarron provides the use intermediate files to help understand the results better. Enter `ls Macarron_output` to view all files in the output folder. These include:
+1. **Macarron.log**: A record of all chosen parameters and steps that were followed during execution.
+2. **modules_measures_of_success.csv**: Covariation (of metabolic features) likely indicates a similar source and trajectory in the ecosystem. To transfer biologically and functionally meaningful annotations to unannotated features, Macarron clusters features based on covarying abundances into modules. This is based on a [previous study](https://pubmed.ncbi.nlm.nih.gov/30531976/) which found that covarying metabolites are 15x more likely to belong to the same chemical class. 
+Modules are generated using a minimum module size (MMS) equal to cube root of the total number of prevalent metabolic features. This choice is expected to work for most real world datasets. Macarron evaluates 9 measures of success that collectively capture the "correctness" and chemical homoegeneity of the modules. Additionally, Macarron also provides information on the properties of modules generated using MMS + 5, MMS + 10, MMS -5 and MMS - 10, allowing users to choose an MMS (arg = min_module_size) that is most appropriate for their dataset. The measures of success are as follows: 
+* Total modules: Total modules found using MMS.
+* Singletons: Total number of metabolic features that were not assigned to any module at MMS.
+* % Annotated modules: Percentage of modules that contained at least one annotated metabolic feature.
+* % Consistent assignments: Percentage of times the same metabolic feature was assigned to the same module e.g. if three metabolic features represent glucose, they must all be in the same module. This perentage must be high.
+* Max classes per module: The highest number of chemical classes observed in any module. This is evaluated using the chemical taxonomy of covarying annotated features.
+* 90p classes per module: 90th percentile of classes per module; captures the chemical homogeneity of the modules.
+* Max subclasses per module: The highest number of chemical subclasses observed in any module.
+* 90p subclasses per module: 90th percentile of subclasses per module; captures the chemical homogeneity of the modules.
+* % Features in HAM: MACARRoN first finds homogeneously annoted modules (HAMs). These are modules in which >75% annotated features have the same chemical class indicating that they are chemically homogeneous. It then calculates how many features the HAMs account for.
+
+To view this file, enter:
 ```
-column -t -s "," MACARRoN_output/measures_of_success_by_MMS.csv | less -S
+column -t -s "," Macarron_output/modules_measures_of_success.csv | less -S
 ```
 Output:
 ```
-"MMS"  "total modules"  "singletons"  "% annotated modules"  "% characterizable features"  "% successful classifications"  "Max classes/module"  "90p classes/module"  "Max subclasses/module"  "90p subclasses/module"
-5      71               8             7.04                   8.86                          100                             1                     0                     1                        0
-10     30               8             16.67                  12.08                         100                             1                     1                     1                        1
-15     21               8             23.81                  16.23                         100                             1                     1                     1                        1
-20     14               33            35.71                  19.33                         100                             1                     1                     1                        1
-25     13               33            38.46                  19.33                         100                             1                     1                     1                        1
-30     11               35            36.36                  30.03                         100                             2                     1                     2                        1
+""   "Minimum module size (min_module_size)"  "Total modules"  "Singletons"  "% Annotated modules"  "% Consistent assignments"  "Max classes per module"  "90p classes per module"  "Max subclasses per module"  "90p subclasses per module"  "% Features in HAM"
+"1"  5                                        71               8             7.04                   100                         1                         1                         1                            1                            10.36
+"2"  10                                       30               8             16.67                  100                         1                         1                         1                            1                            13
+"3"  15                                       21               8             23.81                  100                         1                         1                         1                            1                            17.49
+"4"  20                                       15               28            33.33                  100                         1                         1                         1                            1                            20.94
 ```
-Here, we can see how measures of success vary at different MMS:
-- Columns 2 and 3 show the `total number of modules` and unassigned features (`singletons`) respectively, at each MMS. 
-- Column 4 (`% annotated modules`) shows how many modules had at least one annotated metabolite and column 5 (% characterizable features), how many features these annotated modules contain. 
-- Column 6 (`% successful classifications`) is a "sanity-check" measure of success which shows in how many instances were replicate features of an annotated metabolite assigned to the same module. 
-- Columns 7-10 show the `maximum and 90th percentile chemical classes and subclasses per module`, which collectively control for functional heterogeneity of the modules. 
-
-In the absence of a user-provided MMS, MACARRoN picks the first MMS at which
-- \>= 25 % modules are annotated (i.e. contain at least one annotated metabolite) and contain >= 15% characterizable metabolic features (i.e. features in modules containing annotated metabolites)
-- \>= 80% successfully classified annotated metabolites. 
-
-However, the user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in MACARRoN. Note: You will be able to follow the module assignments of the metabolic features which passed the prevalence threshold in the terminal output as well as in the log file.
-
+The user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in Macarron. 
 ***
-* Why must we care about functional heterogeneity of the modules?
+* Why must we care about functional homogeneity of the modules?
 * Why is "number of singletons" a measure of success for module evaluation?
 ***
 
-2. **`Maaslin2_results`**: A folder containing the MaAsLin2 differential abundance analysis results which include
-* `all_results.tsv`: coef, std.err, p-value and q-value of all metabolic features estimated from the linear model
-* `significant_results.tsv`: subset of `all_results.tsv` containing only the significant features
-* `residual.rds`: residuals from the linear model
-* `maaslin2.log`: log file
+3. **Maaslin2_results**: A folder containing the MaAsLin2 differential abundance analysis results which include
+* all_results.tsv: coef, std.err, p-value and q-value of all metabolic features estimated from the linear model
+* significant_results.tsv: subset of all_results.tsv containing only the significant features
+* residual.rds: residuals from the linear model
+* maaslin2.log: log file
 
 
-3. **`metabolites_IBD_properties.csv`**: file containing the abundance relative to most abundant metabolite in the same module (relative abundance), differential abundance q-value and effect size for each metabolic feature which are used to calculate its final rank. Features are according to rank.
+## 4. Advanced topics
+### 4.1 Generating the taxonomy input file
+The chemical taxonomy table (see `demo_taxonomy.csv`) is one of the four required input files. The chemical taxonomy information is used by Macarron to evaluate covariance modules as discussed above. It is necessary to have PubChem CID OR HMDB ID annotations in Column 2 of the annotation table (see demo_annotations.csv) to generate this file. The annotation table can then be used to generate the chemical taxonomy table using the decorate_ID utility in Macarron.
+
 ```
-column -t -s "," MACARRoN_output/metabolites_IBD_properties.csv | less -S
-```
-Output:
-```
-"metabolic_feature"  "module"  "HMDB_ID"      "relative_abundance"  "effect_size"  "q-value"   "perturbation"     "rank"
-"F829"               "7"       ""             "40.44"               "12.49"        "3.48e-07"  "depleted in IBD"  "1"
-"F710"               "7"       ""             "19.46"               "11.3"         "8.78e-07"  "depleted in IBD"  "2"
-"F257"               "7"       ""             "15.71"               "11.52"        "8.8e-07"   "depleted in IBD"  "3"
-"F380"               "7"       ""             "2.9"                 "10.35"        "3.48e-07"  "depleted in IBD"  "4"
-"F584"               "7"       ""             "1.06"                "9.84"         "2.83e-07"  "depleted in IBD"  "5"
-"F197"               "7"       ""             "1.23"                "9.35"         "3.48e-07"  "depleted in IBD"  "6"
-"F93"                "7"       ""             "1.2"                 "9.53"         "4.33e-07"  "depleted in IBD"  "7"
-"F623"               "7"       ""             "2.49"                "9.1"          "8.78e-07"  "depleted in IBD"  "8"
-"F80"                "7"       ""             "3.52"                "9.17"         "1.61e-06"  "depleted in IBD"  "9"
-"F696"               "7"       ""             "1.59"                "8.93"         "8.8e-07"   "depleted in IBD"  "10"
+ # Import annotation table as a dataframe
+prism_annotations = system.file("extdata", "demo_annotations.csv", package="Macarron")
+annotations_df <- read.csv(file = prism_annotations, row.names = 1)
+
+ # Create taxonomy file
+met_taxonomy <- decorate_ID(annotations_df)
+write.csv(met_taxonomy, file="prism_taxonomy.csv")
 ```
 
-4. **`summarized_input.csv`**: accessory input; for **`macaHeatMap.R`**- the MACARRoN utility for visualizing top-ranked bioactives described below.
+**Note**: Macarron currently supports only HMDB ID and PubChem CID as inputs for creating the taxonomy file. Users that do not have an HMDB ID or a PubChem CID available for the annotated metabolites in their dataset may use [ClassyFire](http://classyfire.wishartlab.com/) to obtain taxonomy information. Select `Query type` as "Chemical" or "IUPAC Name" and proceed with SMILES, InChI or IUPAC name as inputs. 
 
-
-
-## 4. Visualizing bioactives
-The MACARRoN utility `macaHeatMap.R` can be used to generate a heatmap of abundances of prioritized features. Annotations such as perturbation status, module ID and rank are added. To see options, enter:
-```
-macaHeatMap.R --help
-```
-Output:
-```
-Usage: macaHeatMap.R [Inputs]  <summarized_input.csv>  <prioritized_features.csv>
-Options:
-	-h, --help
-		Show this help message and exit
-
-	-p TOP_PERCENT, --top_percent=TOP_PERCENT
-		Top-ranked p percent features to be shown [Default: 10]
-
-	-a FEATURE_ANNOTATION, --feature_annotation=FEATURE_ANNOTATION
-		Annotation to be added to features [Default: NULL]
-```
-Let us run this for the set of "characterizable bioactives" prioritized for IBD. We will add an extra annotation which is the name of the metabolite present in a column titled "Metabolite" in the `characterizable_bioactives_IBD.csv`. The output will be stored in `prioritized_features_heatmap.pdf` in the current directory. **Before** you run this command check which directory you are currently in by running `pwd`. If you doing this tutorial as part of a workshop, you should be in the directory `~/Tutorials/macarron/`. If you are doing this on your local computer you should run this command from the directory you ran the `MACARRoN.R` command from. 
-```
-macaHeatMap.R MACARRoN_output/summarized_input.csv MACARRoN_output/characterizable_bioactives_IBD.csv -a "Metabolite"
-```
-Output:
-
-<img src = "https://github.com/biobakery/biobakery/blob/master/images/MACARRoN_prioritized_features_heatmap.png" height="800" width="800">
-
-***
-* How will you display the mass of each metabolite feature in this heatmap?
-* Most top-ranked bioactive metabolites are depleted in IBD. What does that say about the IBD microbiome?
-***
-
-## 5. Advanced topics
-### 5.1 Generating the taxonomy input file
-MACARRoN uses chemical taxonomy of annotated metabolites to estimate the functional heterogeneity of modules. As described above, the chemical taxonomy input file must contain the sub-class (wherever available) and the class of a metabolite for which a public database identifier such as PubChem CID or HMDB ID is present in the second column of the annotation input file. If you have either the HMDB ID or the PubChem CID in the annotation input file, you can use `decorateID.R`, a utility script to generate the taxonomy input file. `decorateID.R` requires only the annotation input file as a positional argument. To generate the taxonomy input file, enter
-```
-decorateID.R input/demo_annotations.csv
-```
-
-Use `ls -ltr` to see the newly created taxonomy file- `HMDB_ID_taxonomy.csv` in your current directory. The header of the second column of the annotation input file i.e. `demo_annotations.csv` which in this case is `HMDB_ID` will be used to name the output taxonomy file. 
-
-**Note**: MACARRoN currently supports only HMDB ID and PubChem CID as inputs for creating the taxonomy file. Users that do not have an HMDB ID or a PubChem CID available for the annotated metabolites in their dataset may use [ClassyFire](http://classyfire.wishartlab.com/) to obtain taxonomy information. Select `Query type` as "Chemical" or "IUPAC Name" and proceed with SMILES, InChI or IUPAC name as inputs. 
-
-### 5.2 Choosing the prevalence threshold
-MACARRoN filters out metabolic features that are not prevalent in the dataset. The default prevalence threshold is 0.7 which means features that are observed in 70% samples of at least one phenotype or condition in the metadata variable (default: second column of the metadata input file) will be considered for further analyses. For example, in this demo, metabolic features that were "seen" in 70% IBD or 70% Control samples were retained. If you wish to use another column from the metadata input file that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it e.g `--metadata_variable "antibiotics"`.
+### 4.2 Choosing the prevalence threshold
+Macarron filters out metabolic features that are not prevalent in the dataset. The default prevalence threshold is 0.7 which means features that are observed in 70% samples of at least one phenotype or condition in the metadata variable of choice (default: second column of the metadata input file) will be considered for further analyses. For example, in this demo, metabolic features that were "seen" in 70% IBD or 70% Control samples were retained. If you wish to use another column from the metadata input file that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it e.g `--metadata_variable "antibiotics"`.
 
 The `--min_prevalence` option allows users to choose a prevalence threshold suitable for their dataset. For _richer_ metabolomes such as the stool metabolome, a higher prevalence threshold such as 0.7 may be used. For metabolomes with lower chemical diversity and abundance i.e. soil or water, a lower threshold is recommended to ensure the retention of sufficient number of metabolic features for prioritization. It is also a good idea to examine the prevalence of the annotated metabolites in their dataset before selecting the prevalence threshold.
 
-### 5.3 Differential abundance analysis
-MACARRoN uses differential abundance in a phenotype or condition to quantify the ecological relevance of a metabolic feature. q-value of differential abundance is calculated using [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) whereas effect-size is calculated as the difference in the means of log2 transformed abundances in case and control conditions. The default options that can be changed per user requirements are described below.
-* **Metadata variable**: By default, MACARRoN will use the second column of the metadata input file to identify the conditions in the dataset e.g. in this demo (where the goal was to find IBD-associated bioactives), the second column i.e. "diagnosis" with the conditions were "IBD" and "Control" is used. As described above, if you wish to use another column that has _categorical variables_ identifying phenotypes or conditions or groups of samples, use the `--metadata_variable` option followed by the name of that column to set it. 
-* **Reference condition**: It is important to let MACARRoN know the reference or control condition in the metadata variable. In this demo, the control condition was "Control" and case was "IBD". By default, MACARRoN will set the first category alphabetically as the reference, which happens to be "Control" in this case. To specify the reference category which is not alphabetically first in your dataset, use the `--control_condition` option e.g. `--control_condition "Control"`. If you need to specify additional references across metadata, use the MaAsLin2 parameter, `--reference`. See the [MaAsLin2](https://github.com/biobakery/biobakery/wiki/maaslin2) tutorial for details. Or, add an "A_" before your reference category so that it will picked automatically!
-* **Fixed effects** (MaAsLin2 parameter): MACARRoN runs a multi-variable regression model to test whether a metabolic feature is significantly perturbed in the case condition. By default, MACARRoN will use all columns in the metadata input file as regressors. You can see in the `maaslin2.log` file in the output folder (under Maaslin2 results) that the equation for the model for this demo was `expr ~ diagnosis + age + antibiotics`. This can be changed with the `--fixed_effects` option e.g. `--fixed_effects "diagnosis,age"`.
-* Additional MaAsLin2 options and notes:
-    * Random effects can be set with `--random_effects`.
-    * Number of cores used by MaAsLin2 can be set with `--cores`.
-    * By default, abundance data will be log2 transformed before q-value and effect size calculations.
-    * By default, the analysis method is LM. 
-    * For more information on other parameters used by MaAsLin2, see the `maaslin2.log` file.
+### 4.3 Changing default MaAsLin2 options
+Macarron uses [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin) for determining the q-value of differential abundance in a phenotype of interest. For default execution, the phenotype of interest must be a category in the Column 2 of the metadata table e.g. IBD in diagnosis in the demo. This is also the column that is picked by the `metadata_variable` for identifying the main phenotypes/conditions in any dataset (see Macarron.log file). Further, in the default execution, all columns in the metadata table are considered as fixed effects (covariates) and the alphabetically first categorical variable in each covariate with two categories is considered as the reference. MaAsLin2 requires reference categories to be explicitly defined for all categorical metadata with more than two categories.
+
+Defaults can be changed with the arguments `fixed_effects`, `random_effects` and `reference`. In the demo example, fixed effects and reference can be defined as follows:
+
+In R
+```
+prioritized_output = Macarron(
+    input_abundances = prism_abundances,
+    input_annotations = prism_annotations,
+    input_metadata = prism_metadata,
+    input_taxonomy = met_taxonomy,
+    metadata_variable = "diagnosis",
+    fixed_effects = c("diagnosis","age","antibiotics"),
+    reference = c("diagnosis,nonIBD";"antibiotics,No"))
+```
+
+
