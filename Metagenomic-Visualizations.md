@@ -224,7 +224,7 @@ ggsave(plot = p,
 Next we will connect all samples from a particular subject and add time point numbers to the plot. We choose a subject, create a smaller data frame dedicated to their time-course, then add a path connecting their points on the principal coordinates plot.
 
 ```
-subject1="H4009"
+subject1 = "H4009"
 
 subj_df = pcoa_meta |>
     filter(participant_id == "H4009") |>
