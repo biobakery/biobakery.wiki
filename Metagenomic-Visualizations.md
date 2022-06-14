@@ -377,7 +377,13 @@ alpha_div = function(pwy_data) {
                                         -1)))
   }
   
-  return(res)
+  all_null = all((res |> select(-pwy) |> unlist()) == -1)
+  
+  if (all_null) {
+    return(NULL)
+  } else {
+    return(res)
+  }
 }
 ```
 
