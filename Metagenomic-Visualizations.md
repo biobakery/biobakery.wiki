@@ -171,14 +171,14 @@ ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png",
 **Highlight inter-individual variation: Color by subject**
 
 This dataset contains multiple observations for some individuals over a period of time. How many subjects are there and how many time points does each subject have?
-```
+```r
 n_distinct(pcoa_meta$participant_id)
 occurrence = table(pcoa_meta$participant_id)
 print(occurrence)
 ```
 There are too many subjects to assign each one its own color. Therefore, we will only highlight samples from subjects with more than 10 time points, and bin everything else into a separate category. We'll do this by creating a new color variable and adding it to the tibble. First we determine who has enough observations gets a color. Then we flag each observation with either the subjects identifier or "short" to indicate which observations come from subjects with short longitudinal periods.
 
-```
+```r
 enough_timepoints = occurrence >= 10
 
 pcoa_meta = pcoa_meta |>
@@ -188,7 +188,7 @@ pcoa_meta = pcoa_meta |>
 ```
 
 Use the new color_id column to color points. 
-```
+```r
 p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) + 
         geom_point(aes(shape = diagnosis), size = 3) 
 
@@ -223,7 +223,7 @@ ggsave(plot = p,
 
 Next we will connect all samples from a particular subject and add time point numbers to the plot. We choose a subject, create a smaller data frame dedicated to their time-course, then add a path connecting their points on the principal coordinates plot.
 
-```
+```r
 subject1 = "H4009"
 
 subj_df = pcoa_meta |>
@@ -253,7 +253,8 @@ ggsave(plot = p_time_course,
 **Biplots: Add species information to the PCoA**
 
 Now we want to turn this into a biplot and indicate which species are driving the variation in the taxonomic composition by using the Weighted Averages Scores for Species: `wascores()`
-```
+
+```r
 ?wascores
 wa_data = wascores(cmd_res$points[,1:2], bug_mat) |>
     as_tibble(rownames = 'species')
@@ -267,7 +268,7 @@ There are too many to show on the plot all at once, so we'll select a subset of 
 
 We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected. We'll pick out the species of particular interest by name:
 
-```
+```r
 species_list = c("s__Collinsella_intestinalis",                     
                  "s__Eggerthella_lenta",                
                  "s__Bacteroides_thetaiotaomicron",      
@@ -321,14 +322,14 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 
 Read in the data:
 
-```
+```r
 MGX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
 MTX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
 ratio_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
 ```
 
 ## Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
-```
+```r
 MGX_pwy_lst = MGX_pwys |> 
   separate(Pathway, 
            into = c("pwy", "taxa"),
@@ -353,7 +354,7 @@ length(MTX_pwy_lst)
 ### Compute alpha diversity for each pathway in each sample
 
 We will define a function that we can apply to the metagenomic and metatranscriptomic data
-```
+```r
 filtered_alpha_div = function(p = 1, data_pwys = MGX_pwys, data_pwy_lst = MGX_pwy_lst) {
 
   ### extract the stratified output for this pathway
@@ -395,7 +396,7 @@ filtered_alpha_div = function(p = 1, data_pwys = MGX_pwys, data_pwy_lst = MGX_pw
 ```
 
 - **Apply the function to metagenomic data**
-```
+```r
 #create empty matrix to store alpha diversity values
 MGX_a_div = matrix(NA, 
                    nrow = length(MGX_pwy_lst), 
@@ -419,7 +420,7 @@ nrow(MGX_a_div)
 ```
 
 - **Now apply the function to metatranscriptomic data**
-```
+```r
 #create matrix
 MTX_a_div = matrix(NA, 
                    nrow = length(MTX_pwy_lst),
@@ -442,7 +443,8 @@ nrow(MTX_a_div)
 ```
 
 - **Now we will compute the mean alpha-diversity taking all samples into account where the pathway was detected in at least 20% of the samples**
-```
+
+```r
 my_presence_threshold = round(0.2 * ncol(MGX_a_div)) #set threshold
 
 #subset the dataframe and compute alpha diversity for the metagenomic data
@@ -468,7 +470,8 @@ summary_MTX_a_div = apply(MTX_a_div_sub, 1,
 We will compare the mean alpha-diversity for each pathway on the RNA level (y-axis) and DNA level (x-axis). Each point will represents one pathway.
 
 But first, which pathways are detected on DNA AND RNA level?
-```
+
+```r
 pwy_detected = intersect(names(summary_MTX_a_div), 
                          names(summary_MGX_a_div))
 
@@ -476,8 +479,9 @@ data_all = data.frame(RNA = summary_MTX_a_div[names(summary_MTX_a_div) %in% pwy_
                       DNA = summary_MGX_a_div[names(summary_MGX_a_div) %in% pwy_detected])
 ```
 
-Now, plot..
-```
+Now, plot.
+
+```r
 #basic
 g = ggplot(data_all, aes(x = DNA, y = RNA)) + 
         geom_point(color="dodgerblue", size = 3) + 
@@ -502,7 +506,7 @@ ggsave(plot = g,
 
 - **Now we want to color the points by the (mean) log RNA/DNA ratio of each pathway**
 
-```
+```r
 #subset ratio data frame
 ratio_pwys_sub = ratio_pwys[rownames(ratio_pwys) %in% pwy_detected, ]
 nrow(ratio_pwys_sub)
