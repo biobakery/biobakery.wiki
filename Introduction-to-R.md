@@ -688,6 +688,8 @@ baby.names %>%
 ```
 You can see that the command ends up looking similar to the English sentence describing what it does. The final result shows that Females in 1989 had the longest names on average.
 
+The base R language recently introduced its own pipe in version 4.1.0 that looks like this: `|>` . There are [some subtle differences in behavior](https://r4ds.hadley.nz/workflow-pipes.html#vs) but for the most part they are interchangeable. 
+
 ....
 
 Other tutorials using the baby names data: [rpub](https://rpubs.com/jalapic/babynames)
