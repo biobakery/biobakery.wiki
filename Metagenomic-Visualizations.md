@@ -323,123 +323,76 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 Read in the data:
 
 ```r
-MGX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
-MTX_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
-ratio_pwys = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
+MGX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
+MTX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
+ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
+
+MGX_pwys$Pathway[1:3]
 ```
 
-## Create a list of all pathways that were detected in the metagenomic and metatranscriptomic data
+Note that the taxonomic information is This code block removes rows without defined taxa and/or with unmapped/unintegrated pathways:
+
 ```r
-MGX_pwy_lst = MGX_pwys |> 
+MGX_pwys = MGX_pwys_raw |> 
   separate(Pathway, 
            into = c("pwy", "taxa"),
            sep = "\\|") |> 
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
-  pull(pwy) |> 
-  unique()
+  filter(!(is.na(taxa) || taxa == "unclassified"))
 
-length(MGX_pwy_lst)
-
-MTX_pwy_lst = MTX_pwys |> 
+MTX_pwys = MTX_pwys_raw |> 
   separate(Pathway, 
            into = c("pwy", "taxa"),
            sep = "\\|") |> 
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
-  pull(pwy) |> 
-  unique()
-
-length(MTX_pwy_lst)
+  filter(!(is.na(taxa) || taxa == "unclassified"))
 ```
+
+How many unique pathways, taxa, and pathway:taxa combinations do we have? 
 
 ### Compute alpha diversity for each pathway in each sample
 
-We will define a function that we can apply to the metagenomic and metatranscriptomic data
+We will define a function that we can apply to the metagenomic and metatranscriptomic data that calculates the alpha diversity of a pathway in a given sample:
+
 ```r
-filtered_alpha_div = function(p = 1, data_pwys = MGX_pwys, data_pwy_lst = MGX_pwy_lst) {
-
-  ### extract the stratified output for this pathway
-  ### take care of special characters in the pathway names
-  data_stratified = data_pwys[grep(gsub("\\-","\\.",gsub("\\+", "\\.", gsub("\\[","\\.",gsub("\\]","\\.",gsub("\\(","\\.", gsub("\\)","\\.",data_pwy_lst[p])))))), data_pwys$Pathway),]
-
-  # save the pathway name
-  pwy_name = as.character(data_stratified[1,1])
-
-  ### extract the stratified output for this pathway
-  rownames(data_stratified) = data_stratified[,1]
-  data_stratified = data_stratified[-1,-1]
-
-  ### The contribution by unclassified organisms is not considered for the alpha-diversity measurements. Exclude "unclassified".
-  data_stratified = data_stratified[grep("unclassified", rownames(data_stratified), invert=T),] 
-
-  ### Compute alpha diversity
-
-  # Are there other species contributing to this pathway (besides "unclassified")?
-  if(nrow(data_stratified) > 0) {
-    ### convert to relative abundances within this pathway
-    data_stratified_rel = apply(data_stratified, 2, function(x) x/sum(x))
-    data_stratified_rel[is.na(data_stratified_rel)] = 0
-
-    # if the pwy is contributed by one species: was the pwy present (>0) or not?
-    if(nrow(data_stratified) == 1) {
-      my_output = sapply(data_stratified_rel, function(x) if(sum(x)>0){ 0}else{-1})
-    }else{
-      # if pwy is contributed by multiple species
-      my_output = apply(data_stratified_rel, 2, function(x) if(sum(x)>0){ diversity(x, index="simpson")}else{-1})
-    }
-
-  }else{
-    my_output = as.vector(rep(-1, ncol(MGX_pwys)-1))   ## pathway entirely contributed by "unclassified"
+alpha_div = function(pwy_data) {
+  
+  relative_pwy = pwy_data |>
+    mutate(across(c(-pwy, -taxa), ~ .x / sum(.x))) |>
+    mutate(across(c(-pwy, -taxa), ~ replace_na(.x, 0)))
+  
+  if (nrow(relative_pwy) == 1) {
+    res = relative_pwy |>
+      select(-taxa) |>
+      group_by(pwy) |>
+      summarise(across(.fns = ~ if_else(sum(.x) > 0,
+                                        0,
+                                        -1)))
+  } else {
+    res = relative_pwy |>
+      select(-taxa) |>
+      group_by(pwy) |>
+      summarise(across(.fns = ~ if_else(sum(.x) > 0,
+                                        diversity(.x, index = 'simpson'),
+                                        -1)))
   }
-
-  return(my_output)
-}  
+  
+  return(res)
+}
 ```
 
-- **Apply the function to metagenomic data**
-```r
-#create empty matrix to store alpha diversity values
-MGX_a_div = matrix(NA, 
-                   nrow = length(MGX_pwy_lst), 
-                   ncol = ncol(MGX_pwys) - 1)
+Now we apply the function to the data:
 
-rownames(MGX_a_div) = seq(1,length(MGX_pwy_lst))
-colnames(MGX_a_div) = colnames(MGX_pwys)[-1]
+```r 
+MGX_a_div = MGX_pwys |> 
+  group_split(pwy) |> 
+  map(alpha_div) |> 
+  bind_rows()
 
-#populate the matrix
-MGX_a_div = t(sapply(seq(1,length(MGX_pwy_lst)), 
-                     function(p) filtered_alpha_div(p, data_pwys = MGX_pwys, data_pwy_lst = MGX_pwy_lst)))
-
-rownames(MGX_a_div) = sapply(seq(1,length(MGX_pwy_lst)), 
-                             function(p) as.character(MGX_pwy_lst[p]))
-nrow(MGX_a_div)
-
-#remove all rows that are all "-1" as that means that the pathway is entirely contributed by "unclassified"
-MGX_a_div = MGX_a_div[apply(MGX_a_div, 1, 
-                            function(x) sum(x==-1) != ncol(MGX_a_div)),]
-nrow(MGX_a_div)
-```
-
-- **Now apply the function to metatranscriptomic data**
-```r
-#create matrix
-MTX_a_div = matrix(NA, 
-                   nrow = length(MTX_pwy_lst),
-                   ncol = ncol(MTX_pwys) - 1)
-rownames(MTX_a_div) = seq(1, length(MTX_pwy_lst))
-colnames(MTX_a_div) = colnames(MTX_pwys)[-1]
-
-#populate matrix
-MTX_a_div = t(sapply(seq(1,length(MTX_pwy_lst)), 
-                     function(p) filtered_alpha_div(p, data_pwys = MTX_pwys, data_pwy_lst = MTX_pwy_lst)))
-
-rownames(MTX_a_div) = sapply(seq(1,length(MTX_pwy_lst)), 
-                             function(p) as.character(MTX_pwy_lst[p]))
-nrow(MTX_a_div)
-
-#remove all rows that are all "-1"
-MTX_a_div = MTX_a_div[apply(MTX_a_div, 1, 
-                            function(x) sum(x==-1) != ncol(MTX_a_div)),]
-nrow(MTX_a_div)
+MTX_a_div = MTX_pwys |> 
+  group_split(pwy) |> 
+  map(alpha_div) |> 
+  bind_rows()
 ```
 
 - **Now we will compute the mean alpha-diversity taking all samples into account where the pathway was detected in at least 20% of the samples**
