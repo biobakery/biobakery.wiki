@@ -87,7 +87,7 @@ p
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa1.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa1.png" width="60%" height="60%">
 </details>
 
 **Adding metadata to the plot**
@@ -113,7 +113,7 @@ p_diag
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa2.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa2.png" width="60%" height="60%">
 </details>
 
 **Color by age**
@@ -128,7 +128,7 @@ p_age
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa3.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa3.png" width="60%" height="60%">
 </details>
 
 **Plot customization**
@@ -150,7 +150,7 @@ p_final
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="60%" height="60%">
 </details>
 
 Once you're happy with a plot, you can save it with `ggsave()`:
@@ -216,7 +216,7 @@ ggsave(plot = p,
 ```
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/raw/main/outputs/biplot_part1.png" width="50%" height="50%">
+<img src="https://github.com/andrewGhazi/physalia/raw/main/outputs/biplot_part1.png" width="60%" height="60%">
 </details>
 
 **Adding time course information for some subjects**
@@ -247,7 +247,7 @@ ggsave(plot = p_time_course,
 ```
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part2.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part2.png" width="60%" height="60%">
 </details>
 
 **Biplots: Add species information to the PCoA**
@@ -309,7 +309,7 @@ ggsave(plot = p_species,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part3.png" width="50%" height="50%">
+<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part3.png" width="60%" height="60%">
 </details>
 
 ------
