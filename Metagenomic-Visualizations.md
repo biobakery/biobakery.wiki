@@ -360,19 +360,17 @@ alpha_div = function(pwy_data) {
   
   relative_pwy = pwy_data |>
     mutate(across(c(-pwy, -taxa), ~ .x / sum(.x))) |>
-    mutate(across(c(-pwy, -taxa), ~ replace_na(.x, 0)))
+    mutate(across(c(-pwy, -taxa), ~ replace_na(.x, 0))) |>
+    select(-taxa) |>
+    group_by(pwy)
   
   if (nrow(relative_pwy) == 1) {
     res = relative_pwy |>
-      select(-taxa) |>
-      group_by(pwy) |>
       summarise(across(.fns = ~ if_else(sum(.x) > 0,
                                         0,
                                         -1)))
   } else {
     res = relative_pwy |>
-      select(-taxa) |>
-      group_by(pwy) |>
       summarise(across(.fns = ~ if_else(sum(.x) > 0,
                                         diversity(.x, index = 'simpson'),
                                         -1)))
