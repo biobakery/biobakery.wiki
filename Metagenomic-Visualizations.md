@@ -443,14 +443,13 @@ mean_alpha_div_df = inner_join(summary_MGX_a_div,
 Now, plot.
 
 ```r
-#basic
+
 g = ggplot(mean_alpha_div_df, 
            aes(x = mean_alpha_div_mgx, 
                y = mean_alpha_div_mtx)) + 
-        geom_point(color="dodgerblue", size = 3) + 
+        geom_point() + 
         theme_bw()
 
-#formatting
 g = g +  
     geom_abline(intercept = 0, slope = 1, color = "grey") + 
     labs(x = "DNA", 
@@ -465,34 +464,41 @@ g
 
 ggsave(plot = g,
        filename = "AlphaDiv_DNA_vs_RNA_simple.pdf",
-       width = 5, height = 5)
+       width = 5,
+       height = 5)
 ```
 
 - **Now we want to color the points by the (mean) log RNA/DNA ratio of each pathway**
 
 ```r
-#subset ratio data frame
-ratio_pwys_sub = ratio_pwys[rownames(ratio_pwys) %in% pwy_detected, ]
-nrow(ratio_pwys_sub)
+mean_ratio_df = ratio_pwys_raw |> 
+  filter(pwy_species %in% mean_alpha_div_df$pwy) |> 
+  rename(pwy = pwy_species) |> 
+  pivot_longer(-pwy,
+               names_to = "sample_id", 
+               values_to = "ratio") |> 
+  group_by(pwy) |> 
+  summarise(log_mean_ratio = log(mean(ratio)))
 
-#Create a new column with the mean DNA/RNA ratio of each pathway.
-data_all$mean_ratio = sapply(rownames(data_all),
-                             function(x) mean(t(ratio_pwys_sub[which(rownames(ratio_pwys_sub) == x),])))
+mean_alpha_by_ratio = mean_alpha_div_df |> 
+  left_join(mean_ratio_df, by = "pwy")
 
-#log transform ratio
-data_all$log_mean_ratio = sapply(data_all$mean_ratio, 
-                                 function(x) log(mean(x)))
+g = ggplot(mean_alpha_by_ratio,
+           aes(x = mean_alpha_div_mgx, 
+               y = mean_alpha_div_mtx)) + 
+    geom_abline(intercept = 0, 
+                slope = 1,
+                color = "grey", 
+                lty = 2) + 
+    geom_point(aes(color = log_mean_ratio), 
+               size = 3) + 
+    scale_color_viridis_c(end = .9) + 
+    theme_bw()
 
-#add colors to the previous plot
-g = ggplot(data_all, aes(x = DNA, y = RNA, color = log_mean_ratio)) + 
-        geom_point(size = 3) + 
-        theme_bw() + 
-        scale_color_gradient(low = "blue", high = "red")
-
-g = g + geom_abline(intercept = 0, slope = 1, color = "grey")
 g = g + labs(x = "DNA", y = "RNA", 
              title = "Alpha-diversity of pathway stratification",
              color = "Log mean\nRNA/DNA ratio") 
+
 g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
               axis.title.x = element_text(size = 15), 
               axis.title.y = element_text(size = 15), 
@@ -504,9 +510,10 @@ g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
 
 g
 
-ggsave(plot = g,
+ggsave(plot     = g,
        filename = "AlphaDiv_DNA_vs_RNA.pdf", 
-       width = 5, height = 5)
+       width    = 7, 
+       height   = 5)
 ```
 
 ----
