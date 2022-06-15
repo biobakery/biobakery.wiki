@@ -468,7 +468,7 @@ ggsave(plot = g,
        height = 5)
 ```
 
-- **Now we want to color the points by the (mean) log RNA/DNA ratio of each pathway**
+- **Now we want to color the points by the log mean RNA/DNA ratio of each pathway**
 
 ```r
 mean_ratio_df = ratio_pwys_raw |> 
