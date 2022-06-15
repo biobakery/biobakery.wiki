@@ -824,10 +824,10 @@ The AnADAMA2 framework can be additionally be utilized for [building downstream 
 
 ### **4.1 Input files**
 
-For the visualization and statistics demos, we will use data generated from running metagenomic samples from the [HMP2 project](https://www.nature.com/articles/s41586-019-1237-9) through bioBakery tools, plus a subset metadata file. 
+For the visualization and statistics demos, we will use data generated from running metagenomic samples from the [HMP2 project](https://www.nature.com/articles/s41586-019-1237-9) through the bioBakery wmgx profiling workflow, plus a subset metadata file. 
 
 ---
-- **What would happen if you instead used the data processed in the profiling portion of this tutorial?**
+- **What would happen if you instead used the data processed previously in this tutorial?**
 ---
 
 To begin, download the demo files into an input folder:
@@ -849,6 +849,17 @@ less -S input_vis_stats/kneaddata_read_count_table.tsv
 
 ---
 - **How is each file formatted, and what does it contain?** Refer back to the help pages for each bioBakery tool if uncertain.
+
+<details>
+<summary><b>Answer:</b></summary>
+
+ * `kneaddata_read_count_table.tsv` : A tab-delimited file with samples as rows and read counts at each step of the quality control filtering process as columns. 
+* `metaphlan_taxonomic_profiles.tsv` : A tab-delimited file with samples as columns and rows with taxonomic abundance information. 
+* `pathabundance_relab.tsv` : A tab-delimited file with samples as columns and rows with pathway abundances. 
+* `HMP2_metadata_subset.tsv` : A file of information about the sources of the samples with matching sample IDs to the microbiome measurements. In this case, they are IBD patients and healthy controls from the Integrative Human Microbiome Project.
+* `anadama.log` : The log file from the profiling workflow that generated these data products. It captures the command line options, the versions of the software, and the exact commands run.
+</details>
+
 ---
 
 Again, these files were subset from the original study for tutorial purposes so that they take less time to view and process, while still showing some interesting behavior and associations. If you are interested in performing analyses on the full data, you can obtain it from the [public repository](https://ibdmdb.org/).
