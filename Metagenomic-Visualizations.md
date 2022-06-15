@@ -320,14 +320,14 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 
 ## Set up
 
-Read in the data:
+Read in the raw data:
 
 ```r
 MGX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
 MTX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
 ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
 
-MGX_pwys$Pathway[1:3]
+MGX_pwys_raw$Pathway[1:3]
 ```
 
 Note that the taxonomic information is This code block removes rows without defined taxa and/or with unmapped/unintegrated pathways:
@@ -338,17 +338,18 @@ MGX_pwys = MGX_pwys_raw |>
            into = c("pwy", "taxa"),
            sep = "\\|") |> 
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
-  filter(!(is.na(taxa) || taxa == "unclassified"))
+  filter(!(is.na(taxa) | taxa == "unclassified"))
 
 MTX_pwys = MTX_pwys_raw |> 
   separate(Pathway, 
            into = c("pwy", "taxa"),
            sep = "\\|") |> 
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
-  filter(!(is.na(taxa) || taxa == "unclassified"))
+  filter(!(is.na(taxa) | taxa == "unclassified"))
 ```
 
-How many unique pathways, taxa, and pathway:taxa combinations do we have? 
+* Note the warning message we get. Where does it come from? Is it okay?
+* How many unique pathways, taxa, and pathway:taxa combinations do we have? 
 
 ### Compute alpha diversity for each pathway in each sample
 
@@ -404,24 +405,25 @@ MTX_a_div = MTX_pwys |>
 - **Now we will compute the mean alpha-diversity taking all samples into account where the pathway was detected in at least 20% of the samples**
 
 ```r
-my_presence_threshold = round(0.2 * ncol(MGX_a_div)) #set threshold
+threshold = round(0.2 * (ncol(MGX_a_div) - 1))
 
-#subset the dataframe and compute alpha diversity for the metagenomic data
-MGX_a_div_sub = MGX_a_div[rowSums(!MGX_a_div < 0) > my_presence_threshold,]
+summary_MGX_a_div = MGX_a_div |> 
+  pivot_longer(-pwy, 
+               names_to = 'sample_id', 
+               values_to = 'alpha_div') |> 
+  group_by(pwy) |> 
+  mutate(n_detected = sum(alpha_div >= 0)) |> 
+  filter(n_detected > threshold) |> 
+  summarise(mean_alpha_div = mean(alpha_div[alpha_div >= 0]))
 
-#average alpha diversity computed over all dataset
-summary_MGX_a_div = 0
-summary_MGX_a_div = apply(MGX_a_div_sub, 1,
-                          function(x) mean(x[x >= 0]))
-
-
-#subset the dataframe and compute alpha diversity for the metatranscriptomic data
-MTX_a_div_sub = MTX_a_div[rowSums(!MTX_a_div < 0) > my_presence_threshold,]
-
-#### average alpha diversity computed over all dataset
-summary_MTX_a_div = 0
-summary_MTX_a_div = apply(MTX_a_div_sub, 1,
-                          function(x) mean(x[x >= 0]))
+summary_MTX_a_div = MTX_a_div |> 
+  pivot_longer(-pwy, 
+               names_to = 'sample_id', 
+               values_to = 'alpha_div') |> 
+  group_by(pwy) |> 
+  mutate(n_detected = sum(alpha_div >= 0)) |> 
+  filter(n_detected > threshold) |> 
+  summarise(mean_alpha_div = mean(alpha_div[alpha_div >= 0]))
 ```
 
 - **Alpha diversity plots**
@@ -431,30 +433,32 @@ We will compare the mean alpha-diversity for each pathway on the RNA level (y-ax
 But first, which pathways are detected on DNA AND RNA level?
 
 ```r
-pwy_detected = intersect(names(summary_MTX_a_div), 
-                         names(summary_MGX_a_div))
-
-data_all = data.frame(RNA = summary_MTX_a_div[names(summary_MTX_a_div) %in% pwy_detected], 
-                      DNA = summary_MGX_a_div[names(summary_MGX_a_div) %in% pwy_detected])
+mean_alpha_div_df = inner_join(summary_MGX_a_div,
+                               summary_MTX_a_div,
+                               by = "pwy",
+                               suffix = c("_mgx", "_mtx"))
 ```
 
 Now, plot.
 
 ```r
 #basic
-g = ggplot(data_all, aes(x = DNA, y = RNA)) + 
+g = ggplot(mean_alpha_div_df, 
+           aes(x = mean_alpha_div_mgx, 
+               y = mean_alpha_div_mtx)) + 
         geom_point(color="dodgerblue", size = 3) + 
         theme_bw()
 
 #formatting
-g = g +  geom_abline(intercept = 0, slope = 1, color = "grey")
-g = g + labs(x = "DNA", 
-             y = "RNA", 
-             title = "Alpha-diversity of pathway stratification",
-             size = "Log mean\nRNA/DNA ratio")
-g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-              axis.title.x = element_text(size = 15), 
-              axis.title.y = element_text(size = 15))
+g = g +  
+    geom_abline(intercept = 0, slope = 1, color = "grey") + 
+    labs(x = "DNA", 
+         y = "RNA", 
+         title = "Alpha-diversity of pathway stratification",
+         size = "Log mean\nRNA/DNA ratio") + 
+    theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+          axis.title.x = element_text(size = 15), 
+          axis.title.y = element_text(size = 15))
 
 g
 
