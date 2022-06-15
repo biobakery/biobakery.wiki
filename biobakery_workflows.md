@@ -11,11 +11,6 @@ connected via the [AnADAMA2](http://huttenhower.sph.harvard.edu/anadama2) framew
 The workflows generally fall into two categories: profiling, which take raw data to 
 usable data products, and analysis, which process data products into plots and statistics.
 
-If you're using this tutorial as part of a workshop, or if you'd like to
-check your understanding, you'll occasionally 
-see discussion questions, formatted like this:
-
--   **What is your quest?**
 ------------------------------------------------------------------------
 
 Table of Contents
@@ -198,9 +193,8 @@ To change the default for these parameters use the options
 
 For this tutorial, we will be using a set of subsampled files to reduce
 run time. These files were generated using reads from a set of
-three healthy and three diseased samples in a liver cirrhosis study ([Alterations of the human gut
-microbiome in liver cirrhosis. Nature. 2014 Sep
-4;513(7516):59-64.](http://www.ncbi.nlm.nih.gov/pubmed/25079328))
+three healthy and three diseased samples in a liver cirrhosis study: [Alterations of the human gut
+microbiome in liver cirrhosis.](http://www.ncbi.nlm.nih.gov/pubmed/25079328)
 
 -   [HD32R1\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/HD32R1_subsample.fastq.gz)
 -   [HD42R4\_subsample.fastq.gz](https://github.com/biobakery/biobakery_workflows/tree/master/examples/tutorial/input/HD42R4_subsample.fastq.gz)
@@ -285,14 +279,14 @@ will look something like the following:
 
 The output contains the following information:
 
--   Column 1: `(Jul 18 13:58:42)` : The time stamp.
--   Column 2: `[19/21 -  90.48%]` : The status of the workflow in tasks and percent of tasks completed.
--   Column 3: `**Started  **` : The current status for the task.
+-   Column 1: `(Jul 18 13:53:26)` : The time stamp.
+-   Column 2: `[ 2/21 -   9.52%]` : The status of the workflow in tasks and percent of tasks completed.
+-   Column 3: `**Ready    **` : The current status for the task.
     Tasks that are ready have all dependencies available and are waiting
     for computing resources. Tasks that have started are beginning to
     run locally. Tasks that are completed have finished executing.
--   Column 4: `Task  6` : The task number.
--   Column 5: `metaphlan_join_taxonomic_profiles` : The name of
+-   Column 4: `Task  4` : The task number.
+-   Column 5: `metaphlan____HD42R4_subsample` : The name of
     the task. Tasks that are specific to a sample will include the
     sample name at the end of the task name.
 
@@ -319,9 +313,13 @@ If you would like to move forward without finishing the previous run, the result
     [output\_data\_reduced.tar.gz](http://huttenhower.sph.harvard.edu/biobakery_demo/biobakery_workflows/output_data_reduced.tar.gz)
     (does not include any large intermediate files)
 
+> NOTE: Results of the demo run are located in the `Tutorials/workflows/backup_outputs/output_data`
+> directory of the bioBakery image if you would like to skip forward in that environment. 
+
 Check the contents of the output folder:
 ```
-ls output_data/
+cd output_data/
+ls
 ```
 ```
 anadama.log
@@ -330,63 +328,74 @@ metaphlan
 kneaddata
 strainphlan
 ```
-A subfolder was created for the outputs of each tool run. Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results will not be present.
+A subfolder was created for the outputs of each tool run. 
+Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results will not be present.
 
-The following sections describe the basic structure and content of these folders. Typically, a `main` folder contains the per-sample outputs and `merged` contains the collated final data products. The latter are what are usually passed as inputs for downstream analysis. For a detailed breakdown of the final files and how they can be used, see the visualization and statistics workflow portions of this tutorial.
+The following sections describe the basic structure and content of these folders. 
+For a detailed breakdown of the final data products and how they can be used, 
+see the visualization and statistics workflow portions of this tutorial.
 
 #### **2.3.1 Quality control data**
 
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is used for
-quality control and generates the following outputs on the demo data:
+quality control. Two folders are output, `main` which contains the per-sample results, 
+and `merged` which contains across sample summaries.
 
+Let's look at all of the outputs generated for a specific sample:
 ```
-ls -R output_data/kneaddata
+ls kneaddata/main | grep HD32R1
 ```
 ```
-output_data/kneaddata/main:
 HD32R1_subsample.fastq.gz
 HD32R1_subsample.log
 HD32R1_subsample.repeats.removed.fastq
 HD32R1_subsample.trimmed.fastq
 HD32R1_subsample_Homo_sapiens_demo_bowtie2_contam.fastq
-... ( a set of similar files will be included in this folder for each input file )
-
-output_data/kneaddata/merged:
-merged/kneaddata_read_count_table.tsv
 ```
 
-These are for the sample `HD32R1`, in order:
+These are, in order:
 1. The final reads passing QC
 2. The log file with parameters and debugging info
 3. The reads with tandem repeats removed
 4. The reads trimmed for poor quality bases and reads
 5. The contaminant sequences aligned to the KneadData human database
-6. A merged table of the read counts at each step
+
+Now look at the across sample summaries:
+```
+ls kneaddata/merged
+```
+```
+kneaddata_read_counts_table.tsv
+```
+
+This is a table of the read counts at each step for every sample, which we can use to examine the overall QC for the experiment.
+
 
 #### **2.3.2 Taxonomic profiling data**
 
 [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan3) is used for
-taxonomic profiling and generates the following outputs on the demo data: 
+taxonomic profiling and similarly to KneadData, generates `main` and `merged` folders as its output.
 
+Again, let's look at the types of files output for each input sample:
 ```
-ls -R output_data/metaphlan/
+ls metaphlan/main | grep HD32R1
 ```
 ```
-output_data/metaphlan/main:
 HD32R1_subsample_bowtie2.sam
 HD32R1_subsample_taxonomic_profile.tsv
-... ( a set of similar files will be included in this folder for each input file )
+```
+Each sample thus will generate mapping results to unique sequence markers and a single sample taxonomic profile.
 
-output_data/metaphlan/merged:
+And let's look at the merged outputs:
+```
+ls metaphlan/merged
+```
+```
 metaphlan_species_counts_table.tsv
 metaphlan_taxonomic_profiles.tsv
 ```
+These are the counts of species identified in each sample and a merged table of all of the sample's taxonomic profiles, respectively.
 
-These are for the sample `HD32R1`, in order:
-1. The mapping results to unique sequence markers
-2. The single sample taxonomic profile
-3. The counts of species identified in each sample
-4. A merged table of all of the sample's taxonomic profiles
 
 #### **2.3.3 Functional profiling data**
 
@@ -401,6 +410,21 @@ intermediate output files into the `main` folder.
 Additionally, these files are regrouped into enzyme commission numbers (ecs) and 
 normalized to relative abundances in the `regrouped` and `relab` subfolders, respectively. 
 
+To see this all for a single file (excluding intermediate files):
+```
+find humann/ -type f | grep HD32R1 | grep -v temp
+```
+```
+humann/regrouped/HD32R1_subsample_ecs.tsv
+humann/relab/genes/HD32R1_subsample_genefamilies_relab.tsv
+humann/relab/pathways/HD32R1_subsample_pathabundance_relab.tsv
+humann/relab/ecs/HD32R1_subsample_ecs_relab.tsv
+humann/main/HD32R1_subsample_genefamilies.tsv
+humann/main/HD32R1_subsample_pathcoverage.tsv
+humann/main/HD32R1_subsample_pathabundance.tsv
+humann/main/HD32R1_subsample.log
+```
+
 The merged folder contains the gene families, ecs, and
 pathways files for all samples merged into single files for each output type. The raw and
 normalized to relative abundance (relab) versions are both included in this folder.
@@ -409,10 +433,6 @@ The `counts` folder contains feature counts of gene families,
 ecs, and pathways for all samples. It also contains a file of total
 species identified after filtering and total reads aligning (for
 nucleotide and translated search) for each sample.
-
----
-- **Can you list all of the output files for sample `HD32R1`?** Hint: try using the `*` wildcard with `ls`
----
 
 #### **2.3.4 Strain profiling data**
 
