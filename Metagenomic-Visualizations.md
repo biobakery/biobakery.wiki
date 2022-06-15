@@ -85,6 +85,8 @@ p = ggplot(pcoa_df, aes(x = PC1, y = PC2)) +
 p
 ```
 
+Through the rest of these tutorials, we'll have the expected plot hidden under these little collapsible arrows. Even if you're not running all of the code as you go along, think about what the expected result should look like before you see the "answer":
+
 <details>
 <summary> Click to view plot </summary>
 <img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa1.png" width="60%" height="60%">
@@ -468,6 +470,12 @@ ggsave(plot = g,
        height = 5)
 ```
 
+
+<details>
+<summary> Click to view plot </summary>
+<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA_simple.png?raw=true" width="60%" height="60%">
+</details>
+
 - **Now we want to color the points by the log mean RNA/DNA ratio of each pathway**
 
 ```r
@@ -512,6 +520,12 @@ ggsave(plot     = g,
        width    = 7, 
        height   = 5)
 ```
+
+<details>
+<summary> Click to view plot </summary>
+<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA.png?raw=true" width="60%" height="60%">
+</details>
+
 
 ----
 
