@@ -473,7 +473,7 @@ ggsave(plot = g,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA_simple.png?raw=true" width="60%" height="60%">
+<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA_simple.png?raw=true" width="70%" height="70%">
 </details>
 
 - **Now we want to color the points by the log mean RNA/DNA ratio of each pathway**
@@ -523,7 +523,7 @@ ggsave(plot     = g,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA.png?raw=true" width="60%" height="60%">
+<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA.png?raw=true" width="70%" height="70%">
 </details>
 
 
