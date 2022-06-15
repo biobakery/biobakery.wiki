@@ -493,21 +493,18 @@ g = ggplot(mean_alpha_by_ratio,
     geom_point(aes(color = log_mean_ratio), 
                size = 3) + 
     scale_color_viridis_c(end = .9) + 
-    theme_bw()
-
-g = g + labs(x = "DNA", y = "RNA", 
-             title = "Alpha-diversity of pathway stratification",
-             color = "Log mean\nRNA/DNA ratio") 
-
-g = g + theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-              axis.title.x = element_text(size = 15), 
-              axis.title.y = element_text(size = 15), 
-              legend.position = c(0.2,0.75), 
-              legend.background = element_rect(color = "grey"), 
-              legend.title = element_text(size = 12), 
-              legend.text = element_text(size = 12), 
-              legend.text.align = 1)
-
+    theme_bw() + 
+    labs(x = "DNA", y = "RNA", 
+         title = "Alpha-diversity of pathway stratification",
+         color = "Log mean\nRNA/DNA ratio") +
+    theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+          axis.title.x = element_text(size = 15), 
+          axis.title.y = element_text(size = 15), 
+          legend.position = c(0.2,0.75), 
+          legend.background = element_rect(color = "grey"), 
+          legend.title = element_text(size = 12), 
+          legend.text = element_text(size = 12), 
+          legend.text.align = 1)
 g
 
 ggsave(plot     = g,
