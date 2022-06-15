@@ -410,7 +410,7 @@ intermediate output files into the `main` folder.
 Additionally, these files are regrouped into enzyme commission numbers (ecs) and 
 normalized to relative abundances in the `regrouped` and `relab` subfolders, respectively. 
 
-To see this all for a single file (excluding intermediate files):
+To see this all for a single sample (excluding intermediate files):
 ```
 find humann/ -type f | grep HD32R1 | grep -v temp
 ```
@@ -425,14 +425,37 @@ humann/main/HD32R1_subsample_pathabundance.tsv
 humann/main/HD32R1_subsample.log
 ```
 
-The merged folder contains the gene families, ecs, and
-pathways files for all samples merged into single files for each output type. The raw and
-normalized to relative abundance (relab) versions are both included in this folder.
+The `merged` folder contains the gene families, ecs, and
+pathways files for all samples merged into single files for each output type.
+
+```
+ls humann/merged
+```
+```
+ecs.tsv
+ecs_relab.tsv
+genefamilies.tsv
+genefamilies_relab.tsv
+pathabundance.tsv
+pathabundance_relab.tsv
+```
+Note that the raw and normalized to relative abundance (relab) versions are both included.
 
 The `counts` folder contains feature counts of gene families,
 ecs, and pathways for all samples. It also contains a file of total
 species identified after filtering and total reads aligning (for
-nucleotide and translated search) for each sample.
+nucleotide and translated search) for each sample:
+
+```
+ls humann/counts
+```
+```
+humann_ecs_relab_counts.tsv
+humann_feature_counts.tsv
+humann_genefamilies_relab_counts.tsv
+humann_pathabundance_relab_counts.tsv
+humann_read_and_species_count_table.tsv
+```
 
 #### **2.3.4 Strain profiling data**
 
