@@ -891,6 +891,9 @@ biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats
 
 This command will take about 10 minutes, or 4 minutes if the `--input-metadata` parameter is removed. You can also download the final report directly, though this does not include a number of important auxiliary files: [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
 
+> NOTE: This file is in the `Tutorials/workflows/backup_outputs/output_vis_stats`
+> directory of the bioBakery image. 
+
 #### **4.2.2 Output files**
 
 The vis workflow outputs a single folder with two subfolders, as well as a zip archived copy: 
@@ -941,7 +944,7 @@ Finally, if a log file is provided, such as those generated with the metagenomic
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutoral_workflow_info.png)
 
 ---
-- **What can you glean about the HM2 cohort from these visualizations?**
+- **What can you glean about the HMP2 cohort from these visualizations?**
 - **Can you tell that these are subset data?**
 ---
 
