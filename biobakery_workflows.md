@@ -924,6 +924,8 @@ The folder named `data` contains all of the files that were used to generate the
 
 #### **4.2.3 Vis report**
 
+A description of a typical report and some sample images follows. To view the full output, run or download the demo data from the previous section.
+
 The report begins with a header including an optional image if provided, the project name, author and date. Next, a table of contents is displayed, including clickable links to each section.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_table_of_contents.png)
