@@ -1074,8 +1074,8 @@ Let's check out the outputs in detail.
 ```
 ls HMP2_stats
 ```
-anadama.log  data  features  halla_taxonomy_pathways  maaslin2_pathways  maaslin2_taxa  mantel_test  permanova  stats_report.pdf  stratified_pathways
 ```
+anadama.log  data  features  halla_taxonomy_pathways  maaslin2_pathways  maaslin2_taxa  mantel_test  permanova  stats_report.pdf  stratified_pathways
 ```
 
 There are a few additional folders which contain the full results from running external bioBakery statistics tools. First is the `halla_taxonomy_pathways` folder which contains the results from running the taxonomy against pathways with HAllA. For each pair of input data files there will be a HAllA run evaluating the two feature sets. HAllA is a computationally intensive step so to speed up processing time users can run with the option to bypass these tasks with the setting `--bypass-halla`. These folders contain all of the data products output from the HAllA run while the report just includes the heatmap. Additionally the `anadama.log` in the output folder will contain the exact command run to generate these HAllA results along with the exact commands run to generate any other results like the MaAsLiN 2 runs.
