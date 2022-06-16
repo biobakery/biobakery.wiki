@@ -333,7 +333,8 @@ Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results 
 
 The following sections describe the basic structure and content of these folders. 
 For a detailed breakdown of the final data products and how they can be used, 
-see the visualization and statistics workflow portions of this tutorial.
+see the visualization and statistics workflow portions of this tutorial as well as 
+the user manuals and tutorials for included each tool.
 
 #### **2.3.1 Quality control data**
 
