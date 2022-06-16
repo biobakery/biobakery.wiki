@@ -211,13 +211,15 @@ microbiome in liver cirrhosis.](http://www.ncbi.nlm.nih.gov/pubmed/25079328)
 
 Run the following command to start the workflow, substituting your input and output folder names as needed:
 
-    biobakery_workflows wmgx --input input --output output_data --bypass-strain-profiling
+    biobakery_workflows wmgx --input input --output output_data
 
-The option to bypass strain profiling is used to substantially reduce the run time for demo purposes. 
-If you have more time or cores to use, see the sections that follow for different options.
+For demo purposes, we will bypass strain profiling with ```--bypass-strain-profiling``` and 
+run 2 tasks at once with ```--local-jobs 2``` to substantially reduce the run time.
+
+If you have more time to spend or cores to use, see the sections that follow for different options.
 
 ---
-- **What other steps can you bypass?** Hint: most bioBakery tools accept the --help argument.
+- **What other steps can you bypass?** Hint: bioBakery workflows can also accept the --help argument.
 ---
 
 #### **2.2.1 Scaling up**
@@ -329,7 +331,8 @@ kneaddata
 strainphlan
 ```
 A subfolder was created for the outputs of each tool run. 
-Therefore, if the `--bypass-strain-profiling` was used, the StrainPhlAn results will not be present.
+Therefore, if the `--bypass-strain-profiling` option was used, as it is in this demo, 
+the StrainPhlAn results will not be present.
 
 The following sections describe the basic structure and content of these folders. 
 For a detailed breakdown of the final data products and how they can be used, 
@@ -842,7 +845,7 @@ To begin, download the demo files into an input folder:
 > NOTE: These files are located in the `Tutorials/workflows/input_vis_stats`
 > directory of the bioBakery VM image.
 
-Now let's examine the inputs, e.g.:
+Now let's examine these inputs, e.g.:
 
 ```
 less -S input_vis_stats/kneaddata_read_count_table.tsv
@@ -884,13 +887,20 @@ If you would like to use this workflow with data files that have been generated 
 
 #### **4.2.1 Run the workflow**
 
-Once the desired input files are in one folder (subfolders will also be searched), only a single command is required to generate sensible output from most studies:
+Once the desired input files are in one folder (subfolders will also be searched), only a single command is required to get sensible output from most studies:
 
 ```
-biobakery_workflows vis --input input_vis_stats --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --output HMP2_vis --project-name HMP2 --author-name YOUR_NAME
+biobakery_workflows vis --input input_vis_stats --output HMP2_vis --project-name HMP2 --author-name YOUR_NAME
 ```
 
-This command will take about 10 minutes, or 4 minutes if the `--input-metadata` parameter is removed. You can also download the final report directly, though this does not include a number of important auxiliary files: [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
+Metadata can be included to generate additional relevant outputs:
+
+```
+biobakery_workflows vis --input input_vis_stats --output HMP2_vis --project-name HMP2 --author-name YOUR_NAME 
+--input-metadata input_vis_stats/HMP2_metadata_subset.tsv
+```
+
+This command will take either about 4 minutes or 10 minutes, if the `--input-metadata` parameter is included, to run. You can also download the final report directly, though this does not include a number of important auxiliary files: [wmgx_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/wmgx_report.pdf).
 
 > NOTE: This file is in the `Tutorials/workflows/backup_outputs/output_vis_stats`
 > directory of the bioBakery image. 
@@ -930,7 +940,9 @@ The section begins with a table listing the total number of taxa after standard 
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_alpha_diversity.png)
 
-Next, beta diversity is assessed via principal coordinate analysis (PCoA) performed on Bray-Curtis dissimilarities, visualized by plotting the top two axes. If metadata is included, these plots are replicated, one for each metadata variable, with continuous metadata values colored with a gradient and categorical colored individually. 
+Next, beta diversity is qualitatively assessed via principal coordinate analysis (PCoA) performed on Bray-Curtis dissimilarities, visualized by plotting the top two axes. If metadata is included, these plots are replicated, one for each metadata variable, with continuous metadata values colored with a gradient and categorical colored individually. 
+
+![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_pcoa.png)
 
 Finally, sample level taxonomic summary figures are displayed. Heatmaps containing the top 25 and stacked barplots containing the top 15 taxa by average relative abundance are generated. These plots are annotated with metadata when available. Note that both heatmaps and barplots can be set to show a different number of top taxa through command line arguments.
 
