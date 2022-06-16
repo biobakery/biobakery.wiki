@@ -23,7 +23,7 @@ library(vegan)
 ------------
 # **PCoAs and Biplots**
 
-**Download and save the data**
+**Get the data**
 
 We'll be using species abundance data (from MetaPhlAn) from subjects in the HMP cohort. The metadata lists has samples as rows, while the species abundance data has bugs and samples as rows and columns respectively. This code block reads them from a github repository into R as data frames:
 
