@@ -1039,25 +1039,21 @@ subset_file_by_sample_id.py --input input_vis_stats/metaphlan_taxonomic_profiles
 subset_file_by_sample_id.py --input input_vis_stats/pathabundance_relab.tsv --input-ids HMP2_samples_first_timepoint.txt --output input_vis_stats_subset/pathabundance_relab.tsv
 ```
 
-Let’s walk through the bash command the script uses to see how the utility script created the new files. 
+Let’s walk through the bash command the script uses to see how the utility script created the new files: 
 
 ```
 COLUMNS=$(head -n 1 input_vis_stats/metaphlan_taxonomic_profiles.tsv | tr '\t' '\n' | cat -n | grep -f HMP2_samples_first_timepoint.txt | awk -F' ' '{ print $1}' | tr '\t' ',' | sed 's/,$//' ) && cut -f '1,'$COLUMNS  input_vis_stats/metaphlan_taxonomic_profiles.tsv > input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv
 ```
 
-The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
+The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next, it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
 
----
-- **Check out the commands to generate the pathway abundance file. How do they differ from those to generate the taxonomic profile file and how are they similar?**
----
-
-If you would prefer to download the resulting files directly you can do so from these links.
+If you would prefer to download the resulting files directly you can do so from these links:
 
 * [HMP2_metadata_subset_multivariable.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input_subset/HMP2_metadata_subset_multivariable.tsv)
 * [metaphlan_taxonomic_profiles.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input_subset/metaphlan_taxonomic_profiles.tsv)
 * [pathabundance_relab.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input_subset/pathabundance_relab.tsv)
 
-Now, run the stats workflow on this subset of data, which is no longer a repeat measures study because it only has a single time point.
+Now run the stats workflow on this subset of data, which is no longer a repeat measures study because it only has a single time point:
 
 ```
 biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --output HMP2_stats_subset_output --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
@@ -1066,8 +1062,7 @@ biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input
 This should take about a minute to run with a single core. You can download the resulting report: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output_subset/stats_report.pdf).
 
 ---
-- **What options differ for this run?**
-- **Which plots differ in this report from the prior run?**
+- **What options differ for this run and why?**
 ---
 
 #### **4.3.2 Output files**
