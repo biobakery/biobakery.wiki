@@ -991,9 +991,11 @@ biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_st
 
 The tutorial input folder, including the metadata within, remains the same as for the vis workflow. The output folder is changed so as to not overwrite files from the vis output. Let's look at each of the additional new options in detail:
 
-First, we set the fixed effects and the random effects to indicate how these metadata variables will be treated in MaAsLin 2 models. Differentiating these are recommended in a study design with repeated, correlated measurements (ie, longitudinal, blocked, etc.). 
+First, we set the fixed effects and the random effects to indicate how these metadata variables will be treated in MaAsLin 2 models:
 
 `--fixed-effects="diagnosis,antibiotics,age,dysbiosis"` and `--random-effects="site,subject"`
+
+Differentiating these are recommended in a study design with repeated, correlated measurements (ie, longitudinal, blocked, etc.). 
 
 ---
 - **What is a fixed effect? How about a random effect?**
