@@ -991,7 +991,7 @@ biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_st
 
 The tutorial input folder, including the metadata within, remains the same as for the vis workflow. The output folder is changed so as to not overwrite files from the vis output. Let's look at each of the additional new options in detail:
 
-First, we set the fixed effects and the random effects to indicate how these metadata variables will be treated in MaAsLin2 models. Differentiating these are recommended in a study design with repeated, correlated measurements (ie, longitudinal, blocked, etc.). 
+First, we set the fixed effects and the random effects to indicate how these metadata variables will be treated in MaAsLin 2 models. Differentiating these are recommended in a study design with repeated, correlated measurements (ie, longitudinal, blocked, etc.). 
 
 `--fixed-effects="diagnosis,antibiotics,age,dysbiosis"` and `--random-effects="site,subject"`
 
@@ -1009,7 +1009,7 @@ Here we are not interested in directly comparing the microbiomes of individual s
 
 ---
 
-Next we set what are referred to here as static covariates. These are variables which do not change for subjects during the study. This is required for the repeat measures PERMANOVA, because it uses a permutation scheme which shuffles within subjects for variables that have more than one value per subject and between subjects in blocks for "static" values. This doesn't necessarily align with random vs. fixed effects, and `subject` is a privileged metadata variable name that is required for this to run correctly (i.e. define the blocking structure for permutations).
+Next, we set what are referred to here as static covariates. These are variables which do not change for subjects during the study. This is required for the repeat measures PERMANOVA, because it uses a permutation scheme which shuffles within subjects for variables that have more than one value per subject and between subjects in blocks for "static" values. This doesn't necessarily align with random vs. fixed effects, and `subject` is a privileged metadata variable name that is required for this to run correctly (i.e. define the blocking structure for permutations).
 
 `--static-covariates="diagnosis,age,site"`
 
@@ -1019,13 +1019,13 @@ As mentioned, PERMANOVA is a permutation based technique, so for the purposes of
 
 `--permutations 10`
 
-In practice you would likely want to use the default number of permutations, which is 4999 or at minimum 999. 
+In practice you would likely want to use the default number of permutations, which is 4999, or at minimum 999. 
 
 Finally, we set the reference level for the  diagnosis variable to nonIBD:
 
 `--maaslin-options="reference='diagnosis,nonIBD'"`
 
-This is required for MaAsLin2 factors with more than 2 levels, since comparisons are done with respect to a single reference level, rather than pairwise. Reported results are changes relative to this level and may vary if another is chosen.
+This is required for MaAsLin 2 factors with more than 2 levels, since comparisons are done with respect to a single reference level, rather than pairwise. Reported results are changes relative to this level and may vary if another is chosen.
 
 This run should take approximately 4 minutes with 4 cores. You can also download the generated report directly: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/stats_report.pdf).
 
@@ -1084,7 +1084,7 @@ This should take about a minute to run with a single core. You can download the 
 
 The output folder structure is similar to the vis output with a figures and data subfolder plus a pdf report. Additionally all the output from this workflow is compressed into a single zip archive.
 
-Let's check out the outputs in detail.
+Let's check out the outputs in detail:
 
 ```
 ls HMP2_stats
@@ -1093,15 +1093,9 @@ ls HMP2_stats
 anadama.log  data  features  halla_taxonomy_pathways  maaslin2_pathways  maaslin2_taxa  mantel_test  permanova  stats_report.pdf  stratified_pathways
 ```
 
-There are a few additional folders which contain the full results from running external bioBakery statistics tools. First is the `halla_taxonomy_pathways` folder which contains the results from running the taxonomy against pathways with HAllA. For each pair of input data files there will be a HAllA run evaluating the two feature sets. HAllA is a computationally intensive step so to speed up processing time users can run with the option to bypass these tasks with the setting `--bypass-halla`. These folders contain all of the data products output from the HAllA run while the report just includes the heatmap. Additionally the `anadama.log` in the output folder will contain the exact command run to generate these HAllA results along with the exact commands run to generate any other results like the MaAsLiN 2 runs.
+The `stats_report.pdf` contains a title page, like the vis report, with an optional image, title, author name, date, and dynamic table of contents. The table of contents varies based on the data provided by the user and the workflow run time settings. The next page includes the introduction which describes the four sections of the report. By default the workflow is broken into four sections with the contents varying based on the study type. 
 
-Next are the folders named `maaslin2_pathways` and `maaslin2_taxa` which contain the results from the MaAsLiN 2 runs. A MaAsLiN 2 run will be completed on each data set unless the user runs with the option `--bypass-maaslin`. The report contains the heatmap for each run plus a subset of the plots. The report is limited to showing the top nine plots for each of the metadata variables for each data set. If both taxonomy and pathways data are provided the top N, with N a variable set by default to 3 that can be changed on the command line, then pathways are plotted stratified by species taxonomy. High resolution images of these plots are stored in the `stratified_pathways` folder. 
-
-The next folder named `permanova` contains the high resolution images of the plots for the PERMANOVA results with repeated measures plus the univariable. This folder also contains tab-delimited files of the data points for each of these plots. The final folder named `mantel_test` also contains a tab-delimited file of the data points output from the mantel test plus the high resolution plot.
-
-The stats report contains a title page, like the vis report, with an optional image, title, author name, date, and dynamic table of contents. The table of contents varies based on the data provided by the user and the workflow run time settings. The next page includes the introduction which describes the four sections of the report. By default the workflow is broken into four sections with the contents varying based on the study type. 
-
-*Section 1:* All against all: This section includes correlations between pairs of data sets computed using a Mantel test with Bray-Curtis dissimilarities. Because the mantel test is a permutational method which addresses the dependence of distances (unlike a simple correlation coefficient) and does not make assumptions about the statistical distributions, it is appropriate for a wide variety of data that can be supplied by the user, so long as the matrices are the same shape (e.g. taxa and pathways). This section is included for all study types with a plot and corresponding data table, included as a text file, generated for the mantel test.
+*Section 1:* All against all: This section includes correlations between pairs of data sets computed using a Mantel test with Bray-Curtis dissimilarities. Because the Mantel test is a permutational method which addresses the dependence of distances (unlike a simple correlation coefficient) and does not make assumptions about the statistical distributions, it is appropriate for a wide variety of data that can be supplied by the user, so long as the matrices are the same shape (e.g. taxa and pathways). This section is included for all study types with a plot and corresponding data table, included as a text file, generated for the mantel test.
 
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_mantel_test.png)
 
@@ -1122,4 +1116,11 @@ The report contains for each input meta’omic data matrix a heatmap of all sign
 ![](https://github.com/biobakery/biobakery_workflows/raw/master/images/tutorial_halla_heatmap_metadata.png)
 
 Output from HAllA is visualized as a hallagram which resembles a typical pairwise correlation heatmap, with rows of features from the first input matrix and columns of features from the second, but with these features arranged by hierarchical clustering and densely associated blocks of features numbered to match output text files. For more information on HAllA and the interpretation of hallagrams, see the [HAllA documentation](http://huttenhower.sph.harvard.edu/halla).
+
+There are a few additional folders which contain the full results from running external bioBakery statistics tools. First is the `halla_taxonomy_pathways` folder which contains the results from running the taxonomy against pathways with HAllA. For each pair of input data files there will be a HAllA run evaluating the two feature sets. HAllA is a computationally intensive step so to speed up processing time users can run with the option to bypass these tasks with the setting `--bypass-halla`. These folders contain all of the data products output from the HAllA run while the report just includes the heatmap. Additionally the `anadama.log` in the output folder will contain the exact command run to generate these HAllA results along with the exact commands run to generate any other results like the MaAsLiN 2 runs.
+
+Next are the folders named `maaslin2_pathways` and `maaslin2_taxa` which contain the results from the MaAsLiN 2 runs. A MaAsLiN 2 run will be completed on each data set unless the user runs with the option `--bypass-maaslin`. The report contains the heatmap for each run plus a subset of the plots. The report is limited to showing the top nine plots for each of the metadata variables for each data set. If both taxonomy and pathways data are provided the top N, with N a variable set by default to 3 that can be changed on the command line, then pathways are plotted stratified by species taxonomy. High resolution images of these plots are stored in the `stratified_pathways` folder. 
+
+The next folder named `permanova` contains the high resolution images of the plots for the PERMANOVA results with repeated measures plus the univariable. This folder also contains tab-delimited files of the data points for each of these plots. The final folder named `mantel_test` also contains a tab-delimited file of the data points output from the mantel test plus the high resolution plot.
+
 
