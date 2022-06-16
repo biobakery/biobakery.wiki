@@ -188,7 +188,7 @@ Output:
 ### 3.2 Running Macarron ###
 We will now apply Macarron to the aforementioned PRISM metabolomes to prioritize IBD-associated bioactive metabolites using the demo input files. The order in which the inputs have to be provided and additional options can be seen with: 
 ```
-Rscript MacarronCMD.R --help
+MacarronCMD.R --help
 ```
 If not on the VM, please provide the full path to the Macarron executable.
 
