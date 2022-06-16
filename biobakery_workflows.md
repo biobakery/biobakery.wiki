@@ -982,7 +982,7 @@ First, we set the fixed effects and the random effects to indicate how these met
 
 ---
 - **What is a fixed effect? How about a random effect?**
-- **Why are we setting "site" (sampling location) and "subject" as random effects?***
+- **Why are we setting "site" (sampling location) and "subject" as random effects?**
 
 <details>
 <summary><b>Answer:</b></summary>
