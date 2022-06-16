@@ -384,7 +384,7 @@ ls metaphlan/main | grep HD32R1
 HD32R1_subsample_bowtie2.sam
 HD32R1_subsample_taxonomic_profile.tsv
 ```
-Each sample thus will generate mapping results to unique sequence markers and a single sample taxonomic profile.
+Each sample will generate mapping results to unique sequence markers and a single sample taxonomic profile.
 
 And let's look at the merged outputs:
 ```
@@ -412,7 +412,7 @@ normalized to relative abundances in the `regrouped` and `relab` subfolders, res
 
 To see this all for a single sample (excluding intermediate files):
 ```
-find humann/ -type f | grep HD32R1 | grep -v temp
+find humann/ | grep HD32R1 | grep -v temp
 ```
 ```
 humann/regrouped/HD32R1_subsample_ecs.tsv
