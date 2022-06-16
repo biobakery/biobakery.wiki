@@ -159,7 +159,7 @@ Once you're happy with a plot, you can save it with `ggsave()`:
 
 ```r
 dir.create("~/meta_viz/outputs")
-ggsave(filename = "~/meta_viz/outputs/pcoa_plot.png", 
+ggsave(filename = "outputs/pcoa_plot.png", 
        plot = p_final,
        width = 5,
        height = 4)
@@ -212,7 +212,7 @@ p = p + labs(color = "Subject",
         theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
 
 ggsave(plot = p,
-       filename = "biplot_part1.pdf",
+       filename = "outputs/biplot_part1.pdf",
        width = 7,
        height = 5)
 ```
@@ -243,7 +243,7 @@ p_time_course = p +
               color = 'black')
 
 ggsave(plot = p_time_course,
-       filename = "biplot_part2.pdf",
+       filename = "outputs/biplot_part2.pdf",
        width = 10,
        height = 7)
 ```
@@ -305,7 +305,7 @@ p_species = p +
 p_species
 
 ggsave(plot = p_species, 
-       filename = "biplot_part3.pdf",
+       filename = "outputs/biplot_part3.pdf",
        width = 7,
        height = 5)
 ```
@@ -465,7 +465,7 @@ g = g +
 g
 
 ggsave(plot = g,
-       filename = "AlphaDiv_DNA_vs_RNA_simple.pdf",
+       filename = "outputs/AlphaDiv_DNA_vs_RNA_simple.pdf",
        width = 5,
        height = 5)
 ```
@@ -516,7 +516,7 @@ g = ggplot(mean_alpha_by_ratio,
 g
 
 ggsave(plot     = g,
-       filename = "AlphaDiv_DNA_vs_RNA.pdf", 
+       filename = "outputs/AlphaDiv_DNA_vs_RNA.pdf", 
        width    = 7, 
        height   = 5)
 ```
