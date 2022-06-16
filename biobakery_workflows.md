@@ -954,7 +954,7 @@ To complement the visualization workflow, a `stats` workflow is provided which g
 
 However, it will work to identify and process any tab-delimited file that includes sample and feature names in the input folder. This allows for inclusion of a larger variety of data types, for example metabolomics measurements, with that caveat that the user must remove extraneous files from the input folder. The stats workflow, unlike the vis, always requires metadata, which should be tab-delimited and can be in the format of samples as rows or columns. 
 
-The metadata can describe a single point or repeat measures study. These are differentiated because within-subject correlations are often strong enough that different statistical approaches are required. For repeat measures studies, a column or row with the name `subject` is required, denoting which samples belong to the same set (have the same subject ID). Note that the presence of this metadata name is how the workflow identifies repeat measures, so `subject` should be removed from the input file if it exists but is unique for each sample. 
+The metadata can describe a single point or repeat measures study, with the latter being run if random effects are specified with the `--random-effects` flag. These are differentiated because within-subject correlations are often strong enough that different statistical approaches are required. For repeat measures studies, a column or row with the name `subject` in the metadata is required, denoting which samples belong to the same set (have the same subject ID). 
 
 For the purpose of this tutorial, we will be starting with longitudinal data from the HMP2. We will additionally subset the data to the first time point from each subject for comparison purposes.
 
@@ -974,22 +974,55 @@ For the tutorial data, we need to add a few optional parameters to specify how t
 biobakery_workflows stats --input input_vis_stats/ --input-metadata input_vis_stats/HMP2_metadata_subset.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --random-effects="site,subject" --output HMP2_stats --static-covariates="age" --permutations 10 --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
 ```
 
-The tutorial input folder, including the metadata within, remains the same as for the vis workflow. The output folder is changed so as to not overwrite files from the vis output.
+The tutorial input folder, including the metadata within, remains the same as for the vis workflow. The output folder is changed so as to not overwrite files from the vis output. Let's look at each of the additional new options in detail:
 
-Let's look at each of the additional new options in detail. 
+First, we set the fixed effects and the random effects to indicate how these metadata variables will be treated in MaAsLin2 models. Differentiating these are recommended in a study design with repeated, correlated measurements (ie, longitudinal, blocked, etc.). 
 
-We set the fixed effects and the random effects to indicate how these variables will be treated in the model. For longitudinal studies we always have subject as a random effect. In a study with repeated measurements (ie, longitudinal study, block/cluster study, etc.), fixed and random effects are often used in dealing with correlated data. A fixed effect is typically a fixed parameter estimate for each level of interest, so that we can investigate the differences in responses between levels. A random effect is used for a variable whose levels are regarded as a sample from some larger population of levels (e.g.: individuals in the longitudinal study or neighborhoods in a city) where we are not interested in difference between responses, but rather so that we can model the variance of the population that gave rise to the observed levels. Here we are not interested in comparing the microbiomes of individual subjects, which were sampled from a large population of possible subjects, so we treat this as a random effect. We however include it in the model because not accounting for these differences substantially obscures the fixed effects we are interested in here, such as the effect of diagnosis. Note that being treated as a fixed or random effect does not generally determine a variable’s relevance to the study and that the same variable can sometimes be modeled as either a fixed or a random effect.
+`--fixed-effects="diagnosis,antibiotics,age,dysbiosis"` and `--random-effects="site,subject"`
 
-Next we set the static covariates, these are variables that do not change for an individual during the course of the study, like gender or age. We reduce the total number of permutations for the PERMANOVA to only 10, which is in practice too small of a number for reliable p-values, but is done to reduce the overall run time for our workflow. In practice you would likely want to use the default number of permutations, which is 4999. Finally, we set the reference level for the diagnosis variable to nonIBD. This is required for MaAsLin 2 factors with more than 2 levels as part of the underlying general linear models. Reported results are changes relative to this level and may vary if another is chosen.
+---
+- **What is a fixed effect? How about a random effect?**
+- **Why are we setting "site" (sampling location) and "subject" as random effects?***
+
+<details>
+<summary><b>Answer:</b></summary>
+
+A fixed effect is typically a fixed parameter estimate for each level of interest, so that we can investigate the differences in responses between levels. A random effect is used for a variable whose levels are regarded as a sample from some larger population of levels (e.g.: individuals in the longitudinal study or neighborhoods in a city) where we are not interested in difference between responses, but rather so that we can model the variance of the population that gave rise to the observed levels. 
+
+Here we are not interested in directly comparing the microbiomes of individual subjects, which were sampled from a large population of possible subjects, so we treat this as a random effect. We however include it in the model because not accounting for these differences substantially obscures the fixed effects we are interested in here, such as the effect of diagnosis. Note that being treated as a fixed or random effect does not generally determine a variable’s relevance to the study and that the same variable can sometimes be modeled as either a fixed or a random effect. We could chose to specify site as a fixed effect if we were interested in the differences between sampling locations, but right now we aren't.
+</details>
+
+---
+
+Next we set what are referred to here as static covariates. These are variables which do not change for subjects during the study. This is required for the repeat measures PERMANOVA, because it uses a permutation scheme which shuffles within subjects for variables that have more than one value per subject and between subjects in blocks for "static" values. This doesn't necessarily align with random vs. fixed effects, and `subject` is a privileged metadata variable name that is required for this to run correctly (i.e. define the blocking structure for permutations).
+
+`--static-covariates="diagnosis,age,site"`
+
+In our demo data, diagnosis and sampling site do not change within any subjects. Age does not either, because it was recorded at the start of the study. Dysbiosis score and antibiotic usage, however, do vary across the study at the individual level.
+
+As mentioned, PERMANOVA is a permutation based technique, so for the purposes of speeding up demo calculations, we will set this very low:
+
+`--permutations 10`
+
+In practice you would likely want to use the default number of permutations, which is 4999 or at minimum 999. 
+
+Finally, we set the reference level for the  diagnosis variable to nonIBD:
+
+`--maaslin-options="reference='diagnosis,nonIBD'"`
+
+This is required for MaAsLin2 factors with more than 2 levels, since comparisons are done with respect to a single reference level, rather than pairwise. Reported results are changes relative to this level and may vary if another is chosen.
 
 This run should take approximately 4 minutes with 4 cores. You can also download the generated report directly: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output/stats_report.pdf).
+
+> NOTE: This file is in the `Tutorials/workflows/backup_outputs/output_vis_stats`
+> directory of the bioBakery image.
 
 Now let's modify the data set to remove the multiple time points. First download the list of samples that correspond to the first time point for each subject: [HMP2_sample_subset.txt](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/HMP2_samples_first_timepoint.txt).
 
 > NOTE: These files are located in the `Tutorials/workflows/input_vis_stats_subset`
 > directory of the bioBakery VM image.
 
-Next create a new folder and then generate a subset metadata file, taxonomic profile file, and pathway abundance file. 
+Next, create a new folder and then generate a subset metadata file, taxonomic profile file, and pathway abundance file. 
 
 We will use a workflows utility script named `subset_file_by_sample_id.py` to subset the files. The script will print out the bash command that it is running to generate the subset file.
 
@@ -1012,7 +1045,7 @@ Let’s walk through the bash command the script uses to see how the utility scr
 COLUMNS=$(head -n 1 input_vis_stats/metaphlan_taxonomic_profiles.tsv | tr '\t' '\n' | cat -n | grep -f HMP2_samples_first_timepoint.txt | awk -F' ' '{ print $1}' | tr '\t' ',' | sed 's/,$//' ) && cut -f '1,'$COLUMNS  input_vis_stats/metaphlan_taxonomic_profiles.tsv > input_vis_stats_subset/metaphlan_taxonomic_profiles.tsv
 ```
 
-Let's check out the commands to generate the subset taxonomic profile. The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
+The first command takes the first line of the taxonomic profile with `head -n 1` and then replaces all tabs with newlines with `tr '\t' '\n'` and then adds row numbers with `cat -n`. Next it excludes any rows that do not include the sample ids of interest with `grep -f` and then it captures just the row numbers remaining with `awk -F" " '{ print $1}'` and then it replaces all newlines with commas with `tr '\n' ','` and then removes the final trailing comma with `sed 's/,$//'. The comma-delimited results are captured in a single environment variable named `COLUMNS`. For the second command the column numbers, uses `$COLUMNS` plus the first column for the row names to cut from the original taxonomic profile to create a new taxonomic profile that just includes the subset of samples of interest.
 
 ---
 - **Check out the commands to generate the pathway abundance file. How do they differ from those to generate the taxonomic profile file and how are they similar?**
@@ -1024,10 +1057,10 @@ If you would prefer to download the resulting files directly you can do so from 
 * [metaphlan_taxonomic_profiles.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input_subset/metaphlan_taxonomic_profiles.tsv)
 * [pathabundance_relab.tsv](https://raw.githubusercontent.com/biobakery/biobakery_workflows/master/examples/tutorial/stats_vis/input_subset/pathabundance_relab.tsv)
 
-Now run the stats workflow on this subset of data which is no longer a longitudinal study because it only has a single time point.
+Now, run the stats workflow on this subset of data, which is no longer a repeat measures study because it only has a single time point.
 
 ```
-biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --output HMP2_stats_subset_output --static-covariates="age" --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
+biobakery_workflows stats --input input_vis_stats_subset/ --input-metadata input_vis_stats_subset/HMP2_metadata_subset_multivariable.tsv --fixed-effects="diagnosis,antibiotics,age,dysbiosis" --output HMP2_stats_subset_output --maaslin-options="reference='diagnosis,nonIBD'" --project-name HMP2 --author-name AUTHOR_NAME
 ```
 
 This should take about a minute to run with a single core. You can download the resulting report: [stats_report.pdf](https://github.com/biobakery/biobakery_workflows/raw/master/examples/tutorial/stats_vis/output_subset/stats_report.pdf).
