@@ -18,7 +18,6 @@ setwd("~/meta_viz")
 
 library(tidyverse)
 library(vegan)
-library(grid)
 ```
 
 ------------
