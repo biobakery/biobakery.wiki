@@ -202,7 +202,7 @@ Usage: MacarronCMD.R [Inputs]
 ```
 In the command prompt, enter:
 ```
-Rscript MacarronCMD.R input/demo_abundances.csv \
+MacarronCMD.R input/demo_abundances.csv \
 input/demo_annotations.csv \
 input/demo_metadata.csv \
 input/demo_taxonomy.csv
