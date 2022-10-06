@@ -42,7 +42,6 @@ Table of contents
 ### **1.1 Requirements**
 
 -   [R software](https://www.r-project.org/) ( version &gt;= 3.5.0)
--   Plus the following R packages: GenABEL, GenABEL.data
 
 ### **1.2 Installation**
 
@@ -52,8 +51,6 @@ install MelonnPan and its dependencies. :
 
     $ git clone https://github.com/biobakery/melonnpan.git 
     $ R -q -e "install.packages(c('devtools', 'glmnet', 'foreach', 'getopt', 'doParallel', 'vegan', 'data.table', 'ggplot2', 'AssocTests', 'optparse', 'tibble'), repos='http://cran.r-project.org')"
-    $ R -q -e "devtools::install_version("GenABEL.data", version = "1.0.0", repos = "http://cran.us.r-project.org")"
-    $ R -q -e "devtools::install_version("GenABEL", version = "1.8-0", repos = "http://cran.us.r-project.org")"
     $ R CMD INSTALL melonnpan
 
 ## **2. How to Run**
