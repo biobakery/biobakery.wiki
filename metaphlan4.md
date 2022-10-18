@@ -1,21 +1,19 @@
 
 <h1>Welcome to the MetaPhlAn 4.0 tutorial</h1>
 
-  
-
 [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/master) is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
-  - For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.0).
+- For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.0).
 
 - Please direct science and software support questions to the [MetaPhlAn bioBakery forum topic](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
 
 - Legacy tutorials for previous MetaPhlAn versions are also available:
 
-- [MetaPhlAn 1.0](https://github.com/biobakery/biobakery/wiki/metaphlan1)
+  - [MetaPhlAn 1.0](https://github.com/biobakery/biobakery/wiki/metaphlan1)
 
-- [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
+  - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
 
-- [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
+  - [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
 
 If you're using this tutorial as part of a workshop, or if you'd like to think about the algorithm and implementation details a bit, you'll occasionally see "discussion questions" at the end of tutorial sections, formatted like this:
 
@@ -39,37 +37,37 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 
 - [1. Creating taxonomic profiles](#1-creating-taxonomic-profiles)
 
-- [1.1 Input files](#11-input-files)
+  - [1.1 Input files](#11-input-files)
 
-- [1.2 Running a single FASTQ sample](#12-running-a-single-fastq-sample)
+  - [1.2 Running a single FASTQ sample](#12-running-a-single-fastq-sample)
 
-- [1.3 MetaPhlAn output files](#13-metaphlan-output-files)
+  - [1.3 MetaPhlAn output files](#13-metaphlan-output-files)
 
-- [1.3.1 Intermediate Bowtie 2 output](#131-intermediate-bowtie-2-output)
+    - [1.3.1 Intermediate Bowtie 2 output](#131-intermediate-bowtie-2-output)
 
-- [1.3.1 The MetaPhlAn taxonomic profile](#131-the-metaphlan-taxonomic-profile)
+    - [1.3.1 The MetaPhlAn taxonomic profile](#131-the-metaphlan-taxonomic-profile)
 
-- [1.3 Re-profiling a sample using its bowtie2out file](#13-re-profiling-a-sample-using-its-bowtie2out-file)
+  - [1.3 Re-profiling a sample using its bowtie2out file](#13-re-profiling-a-sample-using-its-bowtie2out-file)
 
-- [1.4 Profiling a sample using multiple cores](#14-profiling-a-sample-using-multiple-cores)
+  - [1.4 Profiling a sample using multiple cores](#14-profiling-a-sample-using-multiple-cores)
 
-- [1.5 Analyzing multiple samples](#15-analyzing-multiple-samples)
+  - [1.5 Analyzing multiple samples](#15-analyzing-multiple-samples)
 
-- [1.5.1 Links to profile output files](#151-links-to-profile-output-files)
+    - [1.5.1 Links to profile output files](#151-links-to-profile-output-files)
 
-- [1.5.2 Links to intermediate Bowtie 2 output files](#152-links-to-intermediate-bowtie-2-output-files)
+    - [1.5.2 Links to intermediate Bowtie 2 output files](#152-links-to-intermediate-bowtie-2-output-files)
 
-- [1.6 Merging MetaPhlAn profiles](#16-merging-metaphlan-profiles)
+  - [1.6 Merging MetaPhlAn profiles](#16-merging-metaphlan-profiles)
 
 - [2. Visualizing taxonomic profiles](#2-visualizing-taxonomic-profiles)
 
-- [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
+  - [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
 
-- [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
+    - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
 
-- [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
+    - [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
 
-- [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
+  - [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
 
   
 
@@ -115,46 +113,26 @@ To see all the input formats (and other arguments), type `metaphlan -h | less`. 
 ```
 
 usage: metaphlan --input_type {fastq,fasta,bowtie2out,sam} [--force]
-
 [--bowtie2db METAPHLAN_BOWTIE2_DB] [-x INDEX]
-
 [--bt2_ps BowTie2 presets] [--bowtie2_exe BOWTIE2_EXE]
-
 [--bowtie2_build BOWTIE2_BUILD] [--bowtie2out FILE_NAME]
-
 [--min_mapq_val MIN_MAPQ_VAL] [--no_map] [--tmp_dir]
-
 [--tax_lev TAXONOMIC_LEVEL] [--min_cu_len]
-
 [--min_alignment_len] [--add_viruses] [--ignore_eukaryotes]
-
 [--ignore_bacteria] [--ignore_archaea] [--ignore_ksgbs]
-
 [--ignore_usgbs] [--stat_q] [--perc_nonzero]
-
 [--ignore_markers IGNORE_MARKERS] [--avoid_disqm] [--stat]
-
 [-t ANALYSIS TYPE] [--nreads NUMBER_OF_READS]
-
 [--pres_th PRESENCE_THRESHOLD] [--clade] [--min_ab]
-
 [-o output file] [--sample_id_key name]
-
 [--use_group_representative] [--sample_id value]
-
 [-s sam_output_file] [--legacy-output] [--CAMI_format_output]
-
 [--unclassified_estimation] [--mpa3] [--biom biom_output]
-
 [--mdelim mdelim] [--nproc N] [--subsampling SUBSAMPLING]
-
 [--subsampling_seed SUBSAMPLING_SEED] [--install] [--offline]
-
 [--force_download] [--read_min_len READ_MIN_LEN] [-v] [-h]
 
-[INPUT_FILE] [OUTPUT_FILE]
-
-  
+[INPUT_FILE] [OUTPUT_FILE]  
 
 DESCRIPTION: MetaPhlAn version 4.0.2 (22 Sep 2022): [META]genomic [PH]y[L]ogenetic [AN]alysis for metagenomic taxonomic profiling.
 
@@ -199,19 +177,19 @@ The original files, and many others, can be downloaded from the [HMP DACC](http:
 -  **If you are running this tutorial as a part of short course** on a bioBakery cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
 
   
+```
+    cd Tutorials/metaphlan4
 
-cd Tutorials/metaphlan4
-
-ls input
-
+    ls input
+```
   
 
 - Copy the input files into the current working directory
 
   
-
-cp input/*.fasta.gz .
-
+```
+    cp input/*.fasta.gz .
+```
   
 
 - Use the `ls` command to check if the files have been correctly copied/downloaded.
@@ -229,31 +207,26 @@ cp input/*.fasta.gz .
 -  **IF you're running this tutorial locally (your PC/laptop)**, make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analyses in this tutorial.
 
   
-
-mkdir metaphlan_analysis
-
-cd metaphlan_analysis
-
+```
+    mkdir metaphlan_analysis
+    cd metaphlan_analysis
+```
   
 
-- Click on the links above to download each HMP file. **NOTE** that if you are using the Google Chrome browser, it may automatically decompress (gunzip) the gzip-ed files. The files
-
-should download to your default `Downloads/` folder location.
-
+- Click on the links above to download each HMP file. **NOTE** that if you are using the Google Chrome browser, it may automatically decompress (gunzip) the gzip-ed files. The files should download to your default `Downloads/` folder location.
 Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 
   
-
-cp ~/Downloads/SRS*.fasta.gz .
-
+```
+    cp ~/Downloads/SRS*.fasta.gz .
+```
   
 
 - Alternatively, you can use the `curl` or `wget` programs on MacOS / Linux to download each file directly into the folder you created. Confirm that you are working in the `metaphlan_analysis/` folder with `pwd`. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal type:
 
-  
-
-curl -LO $LINK (OR) wget $LINK
-
+```  
+    curl -LO $LINK (OR) wget $LINK
+```
   
 
 - Where `$LINK` is the link you copied to your clipboard.
@@ -358,7 +331,6 @@ HWUSI-EAS1568_102539179:1:100:10042:11703/1__1.260 SGB1457__GJPMNFFK_00117
 ----
 
 -  **What do the parts of the read identifiers in the 1st column indicate?**
-
 -  **What do the parts of the gene identifiers in the 2nd column indicate?**
 
 ----
