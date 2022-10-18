@@ -4,15 +4,10 @@
 [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/master) is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
 - For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.0).
-
 - Please direct science and software support questions to the [MetaPhlAn bioBakery forum topic](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
-
 - Legacy tutorials for previous MetaPhlAn versions are also available:
-
   - [MetaPhlAn 1.0](https://github.com/biobakery/biobakery/wiki/metaphlan1)
-
   - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
-
   - [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
 
 If you're using this tutorial as part of a workshop, or if you'd like to think about the algorithm and implementation details a bit, you'll occasionally see "discussion questions" at the end of tutorial sections, formatted like this:
@@ -20,7 +15,6 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 ----
 
 -  **What is your quest?**
-
 -  **What is your favorite color?**
 
 ----
@@ -29,48 +23,25 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 
 <h2>Table of Contents</h2>
 
-  
-
 <!-- TOC -->
-
-  
-
 - [1. Creating taxonomic profiles](#1-creating-taxonomic-profiles)
-
   - [1.1 Input files](#11-input-files)
-
   - [1.2 Running a single FASTQ sample](#12-running-a-single-fastq-sample)
-
   - [1.3 MetaPhlAn output files](#13-metaphlan-output-files)
-
     - [1.3.1 Intermediate Bowtie 2 output](#131-intermediate-bowtie-2-output)
-
     - [1.3.1 The MetaPhlAn taxonomic profile](#131-the-metaphlan-taxonomic-profile)
-
   - [1.3 Re-profiling a sample using its bowtie2out file](#13-re-profiling-a-sample-using-its-bowtie2out-file)
-
   - [1.4 Profiling a sample using multiple cores](#14-profiling-a-sample-using-multiple-cores)
-
   - [1.5 Analyzing multiple samples](#15-analyzing-multiple-samples)
-
     - [1.5.1 Links to profile output files](#151-links-to-profile-output-files)
-
     - [1.5.2 Links to intermediate Bowtie 2 output files](#152-links-to-intermediate-bowtie-2-output-files)
-
   - [1.6 Merging MetaPhlAn profiles](#16-merging-metaphlan-profiles)
-
 - [2. Visualizing taxonomic profiles](#2-visualizing-taxonomic-profiles)
-
   - [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
-
     - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
-
     - [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
-
   - [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
-
   
-
 <!-- /TOC -->
 
   
