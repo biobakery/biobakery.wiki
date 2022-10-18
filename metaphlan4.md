@@ -157,15 +157,10 @@ AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (f
 For the purpose of this tutorial, we will use the following set of six human metagenomes from the Human Microbiome Project (HMP) which have been downsampled for rapid analysis:
 
 - [SRS014476-Supragingival_plaque.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque.fasta.gz)
-
 - [SRS014494-Posterior_fornix.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014494-Posterior_fornix.fasta.gz)
-
 - [SRS014459-Stool.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool.fasta.gz)
-
 - [SRS014464-Anterior_nares.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares.fasta.gz)
-
 - [SRS014470-Tongue_dorsum.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum.fasta.gz)
-
 - [SRS014472-Buccal_mucosa.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa.fasta.gz)
 
   
@@ -305,23 +300,14 @@ Which yields:
 ```
 
 HWUSI-EAS1568_102539179:1:100:10005:18658/1__1.36 SGB17007__EJPKBJHC_00387
-
 HWUSI-EAS1568_102539179:1:100:10006:17495/1__1.42 SGB3587__IFDGDFGG_01954
-
 HWUSI-EAS1568_102539179:1:100:10001:9884/1__1.14 VDB|0021-0089-0-001A|M364-c1468-c0-c0
-
 HWUSI-EAS1568_102539179:1:100:10007:7282/1__1.50 SGB9649__MBDCNBIP_00545
-
 HWUSI-EAS1568_102539179:1:100:10015:15592/1__1.105 SGB6007__DMIBLHOP_01812
-
 HWUSI-EAS1568_102539179:1:100:10011:4213/1__1.77 SGB13164__JJAHKINA_02689
-
 HWUSI-EAS1568_102539179:1:100:10011:6241/1__1.79 SGB15899__EPOCILCF_00254
-
 HWUSI-EAS1568_102539179:1:100:10024:13157/1__1.141 SGB17007__JLLALEFD_00731
-
 HWUSI-EAS1568_102539179:1:100:10039:19275/1__1.235 SGB8245__BGGHHABG_00674
-
 HWUSI-EAS1568_102539179:1:100:10042:11703/1__1.260 SGB1457__GJPMNFFK_00117
 
 ```
@@ -358,25 +344,15 @@ Which yields:
 ```
 
 [1] # DATABASE VERSION
-
 [2] # COMMAND EXECUTED
-
 [3] # 19048 reads processed
-
 [4] # SampleID Metaphlan_Analysis
-
 [5] # clade_name NCBI_tax_id relative_abundance additional_species
-
 k__Bacteria 2 100.0
-
 k__Bacteria|p__Actinobacteria 2|201174 94.8922
-
 k__Bacteria|p__Proteobacteria 2|1224 5.1078
-
 k__Bacteria|p__Actinobacteria|c__Actinobacteria 2|201174|1760 94.8922
-
 k__Bacteria|p__Proteobacteria|c__Betaproteobacteria 2|1224|28216 5.1078
-
 ...
 
 ```
@@ -388,13 +364,9 @@ The file has a five line header (lines beginning with `#`). We've added `[i]`s (
   
 
 -  `[1]`: Indicates the version of the marker gene database that MetaPhlAn used in this run. There are currently ~1.1M unique clade-specific marker genes identified from ~100k reference genomes (~99,500 bacterial and archaeal and ~500 eukaryotic) included in the database.
-
 -  `[2]`: Provides a copy of the command that was run to produce this profile. This includes the path to the MetaPhlAn executable, the input file that was analyzed, and any custom parameters that were configured.
-
 -  `[3]`: Indicates the number of sample reads processed.
-
 -  `[4]`: Lists your sample name.
-
 -  `[5]`: Provides column headers from the profile data that follows.
 
   
@@ -434,17 +406,11 @@ This yields the taxonomy of the microbe _C. matruchotii_:
 ```
 
 k__Bacteria
-
 p__Actinobacteria
-
 c__Actinobacteria
-
 o__Corynebacteriales
-
 f__Corynebacteriaceae
-
 g__Corynebacterium
-
 s__Corynebacterium_matruchotii
 
 ```
@@ -472,11 +438,8 @@ Which yields:
 ```
 
 k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales 53.56955
-
 k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales 40.15913
-
 k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales 5.1078
-
 k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales 1.16352
 
 ```
@@ -506,11 +469,8 @@ Which yields:
 ```
 
 s__Corynebacterium_matruchotii 53.56955
-
 s__Rothia_dentocariosa 40.15913
-
 s__Lautropia_dentalis 5.1078
-
 s__Actinomyces_SGB15893 1.16352
 
 ```
@@ -604,11 +564,8 @@ Each MetaPhlAn execution processes exactly one sample, but the resulting single-
 ```
 
 metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
-
 metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
-
 metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
-
 metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
 
 ```
@@ -649,15 +606,10 @@ cp output/*_profile.txt .
 
 
 - [SRS014459-Stool_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool_profile.txt)
-
 - [SRS014464-Anterior_nares_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares_profile.txt)
-
 - [SRS014470-Tongue_dorsum_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum_profile.txt)
-
 - [SRS014472-Buccal_mucosa_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa_profile.txt)
-
 - [SRS014476-Supragingival_plaque_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque_profile.txt)
-
 - [SRS014494-Posterior_fornix_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014494-Posterior_fornix_profile.txt)
 
   
@@ -665,15 +617,10 @@ cp output/*_profile.txt .
 ### 1.5.2 Links to intermediate Bowtie 2 output files
 
 - [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool.fasta.gz.bowtie2out.txt)
-
 - [SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
-
 - [SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
-
 - [SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
-
 - [SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
-
 - [SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014494-Posterior_fornix.fasta.gz.bowtie2out.txt)
 
 ----
@@ -725,17 +672,11 @@ The first few lines look like:
 clade_name SRS014459-Stool SRS014464-Anterior_nares SRS014470-Tongue_dorsum SRS014472-Buccal_mucosa SRS014476-Supragingival_plaque SRS014494-Posterior_fornix
 
 k__Bacteria 100.0 100.0 100.0 100.0 100.0 100.0
-
 k__Bacteria|p__Bacteroidetes 85.78146 0.0 25.15934 0.0 0.0 0.0
-
 k__Bacteria|p__Firmicutes 14.21854 4.52305 53.98202 74.95835 0.0 100.0
-
 k__Bacteria|p__Bacteroidetes|c__Bacteroidia 85.78146 0.0 25.15934 0.0 0.0 0.0
-
 k__Bacteria|p__Firmicutes|c__Clostridia 14.21854 0.0 0.0 0.0 0.0 0.0
-
 k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales 85.78146 0.0 25.15934 0.0 0.0 0.0
-
 k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales 14.21854 0.0 0.0 0.0 0.0 0.0
 
 ```
@@ -793,15 +734,10 @@ Run the following command to create a species only abundance table, providing th
 ```
 
 grep -E "s__|clade" merged_abundance_table.txt \
-
 | grep -v "t__" \
-
 | sed "s/^.*|//g" \
-
 | sed "s/clade_name/body_site/g" \
-
 | sed "s/SRS[0-9]*-//g" \
-
 > merged_abundance_table_species.txt
 
 ```
@@ -824,21 +760,13 @@ The first few lines of the file will look like:
 body_site Stool Anterior_nares Tongue_dorsum Buccal_mucosa Supragingival_plaque Posterior_fornix
 
 s__Phocaeicola_vulgatus 51.09729 0.0 0.0 0.0 0.0 0.0
-
 s__Parabacteroides_distasonis 32.33775 0.0 0.0 0.0 0.0 0.0
-
 s__Eubacterium_rectale 14.21854 0.0 0.0 0.0 0.0 0.0
-
 s__Alistipes_putredinis 2.34642 0.0 0.0 0.0 0.0 0.0
-
 s__Moraxella_nonliquefaciens 0.0 72.59645 0.0 0.0 0.0 0.0
-
 s__Corynebacterium_pseudodiphtheriticum 0.0 22.88049 0.0 0.0 0.0 0.0
-
 s__Dolosigranulum_pigrum 0.0 4.52305 0.0 0.0 0.0 0.0
-
 s__Veillonella_dispar 0.0 0.0 49.51508 0.0 0.0 0.0
-
 s__Prevotella_histicola 0.0 0.0 22.95727 0.0 0.0 0.0
 
 ```
@@ -864,25 +792,15 @@ Next generate the species only heatmap by running the following command:
 ```
 
 hclust2.py \
-
 -i merged_abundance_table_species.txt \
-
 -o metaphlan4_abundance_heatmap_species.png \
-
 --f_dist_f braycurtis \
-
 --s_dist_f braycurtis \
-
 --cell_aspect_ratio 0.5 \
-
 --log_scale \
-
 --flabel_size 10 --slabel_size 10 \
-
 --max_flabel_len 100 --max_slabel_len 100 \
-
 --minv 0.1 \
-
 --dpi 300
 
 ```
@@ -908,7 +826,6 @@ Notice that due to the very large differences between body site communities in t
 ----
 
 -  **Which microbes are most abundant at each body site in these demonstration data?**
-
 -  **Under what circumstances is log-scaling the heatmap abundance colors good? When might it be bad (i.e. visually deceptive)?**
 
 ----
