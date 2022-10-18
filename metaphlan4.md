@@ -118,7 +118,6 @@ AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (f
 ----
 
 -  **Which command line arguments are required?**
-
 -  **Which optional command line arguments seem most important or most commonly used?**
 
 ----
@@ -145,7 +144,6 @@ The original files, and many others, can be downloaded from the [HMP DACC](http:
   
 ```
     cd Tutorials/metaphlan4
-
     ls input
 ```
   
@@ -206,7 +204,6 @@ Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 ----
 
 -  **If you're familiar with the command line and file structure, does it matter where you place MetaPhlAn's input files, or where you run it from?**
-
 -  **What about these input files might make them particularly appropriate for a short demonstration?**
 
 ----
@@ -239,13 +236,7 @@ metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476
 
 ## 1.3 MetaPhlAn output files
 
-  
-
-Running MetaPhlAn following the example in the prior section will
-
-create two output files. Check what files have been created with `ls`.
-
-  
+Running MetaPhlAn following the example in the prior section will create two output files. Check what files have been created with `ls`.
 
 ### 1.3.1 Intermediate Bowtie 2 output
 
