@@ -279,11 +279,11 @@ file for the steps that follow. :
 
 The dendrogram created will look like the following images:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/61221656-tree1.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan4-tree1.png)
 
 Here we are decorating the dendrogram with Country metadata.
 
-![](https://github.com/biobakery/biobakery/blob/master/images/2429369618-tree2.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan4-tree2.png)
 
 The second dendrogram is also decorated with a slice of the multiple
 sequence alignment of unique gene marker sequences, where colors in the
@@ -339,7 +339,7 @@ distance matrix: :
 
 The plot created will look like that below:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/3943173283-strainphlan2_concatenated.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/ordintion_strianphlan4_tutorial.png)
 
 ----
 
