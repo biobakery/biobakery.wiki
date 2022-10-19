@@ -245,11 +245,11 @@ First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt) ***Needs changed***
 file for the steps that follow, which should be run from within the output folder. :
 
-     add_metadata_tree.py --ifn_trees RAxML_bestTree.t__SGB4933_group.StrainPhlAn3.tre --ifn_metadata ../metadata.txt
+     add_metadata_tree.py --ifn_trees RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre --ifn_metadata ../metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
 
-     plot_tree_graphlan.py --ifn_tree RAxML_bestTree.t__SGB4933_group.StrainPhlAn3.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
+     plot_tree_graphlan.py --ifn_tree RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
 
 The resulting image is shown below:
 
@@ -275,7 +275,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-     strainphlan_ggtree_vis.R RAxML_bestTree.t__SGB4933_group.StrainPhlAn3.tre ../metadata.txt t__SGB4933_group.StrainPhlAn3_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
+     strainphlan_ggtree_vis.R RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre ../metadata.txt t__SGB4933_group.StrainPhlAn4_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
@@ -309,7 +309,7 @@ Enter this command from your terminal: :
 Following this command provide the MSA input file.
 
 -   `Create a distance matrix from a multiple sequence alignment`
--   `Input aligned sequence set: t__SGB4933_group.StrainPhlAn3_concatenated.aln`
+-   `Input aligned sequence set: t__SGB4933_group.StrainPhlAn4_concatenated.aln`
 
 When prompted for the correction method, enter `2` (Kimura 2-parameter).
 
