@@ -10,7 +10,7 @@
 - [ShortBRED](https://github.com/biobakery/biobakery/wiki/shortbred)
 - [PPANINI](https://github.com/biobakery/biobakery/wiki/ppanini)
 - [StrainPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/strainphlan3)
-- [StrainPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/strainphlan4)
+- [StrainPhlAn 4.0](https://github.com/biobakery/biobakery/wiki/strainphlan4)
 - [MelonnPan](https://github.com/biobakery/biobakery/wiki/melonnpan)
 - [WAAFLE](https://github.com/biobakery/biobakery/wiki/WAAFLE)
 - [MetaWIBELE](https://github.com/biobakery/biobakery/wiki/metawibele)
