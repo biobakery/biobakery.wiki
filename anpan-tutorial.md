@@ -16,21 +16,14 @@
 
 # Introduction
 
-It’s difficult to find associations between microbial strains and host
-health outcomes due to their fine resolution and non-recurrence across
-individuals. This package, anpan, aims to make inferring those
-relationships a bit easier by providing an interface to our strain
-analysis functionality. This functionality covers three main points:
+It's difficult to find associations between microbial strains and host health outcomes due to their fine resolution and non-recurrence across individuals. This package, anpan, aims to make inferring those relationships a bit easier by providing an interface to our strain analysis functionality. This functionality covers three main points:
 
--   Adaptive sample filtering of per-bug microbial gene profiles to
-    identify and discard samples in which the bug is not present
--   Modeling the association between outcome variables and microbial
-    gene presence while accounting for covariates
--   Modeling the association between outcome variables and the phylogeny
-    of strains within a given microbial species
+* Modeling the association between outcome variables and microbial gene presence while accounting for covariates
+  * Including adaptive sample filtering of per-bug microbial gene profiles to identify and discard samples in which the bug is not present
+* Modeling the association between outcome variables and the phylogeny of strains within a given microbial species
+* Modeling the difference in microbial pathways between experimental groups while controlling for species abundance.
 
-We’ll cover the last point first in the section on phylogenetic
-generalized linear mixed models [PGLMMs](#pglmms).
+We'll cover each of these points in a top-level section. There is also an [Advanced topics] section with some additional information on a handful of more complicated diagnostics/methods/techniques.
 
 # Libraries
 
@@ -49,14 +42,18 @@ library(anpan)
 The startup message points out that you can easily parallelize / show
 progress bars for most long-running computations in `anpan` by setting
 `plan()` and `handlers()` after loading the `furrr` and `progressr`
-packages. For most users `plan(multisession, workers = 4)` and
-`handlers(global = TRUE)` are probably close to what you want, though
-both the parallelization strategy and progress reporting are highly
-customizable.
+packages. For most users `plan(multisession, workers = 4)` and `handlers(global = TRUE)` are probably close to what you want, though both the [parallelization strategy](https://future.futureverse.org/reference/plan.html) and [progress reporting](https://progressr.futureverse.org/articles/progressr-intro.html#customizing-how-progress-is-reported) are highly customizable.
+
+A couple points to know about anpan function names:
+
+* All of the modeling functions in anpan are prefixed with `anpan_`, so if you type that into the RStudio console the auto-complete prompt should show a list of all the modeling functions. This can help you find the function you need quickly without having to dig through the documentation. 
+  * Several functions have a `_batch()` version, which applies a given model to each bug present in a user-specified input directory.
+* Same goes for the plotting functions and the `plot_` prefix. 
 
 This code chunk loads some other packages we’ll use:
 
 ``` r
+library(data.table)
 library(ggplot2)
 library(tibble)
 library(dplyr)
@@ -66,8 +63,7 @@ library(ape)
 # PGLMMs
 
 Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic
-models that account for phylogenetic structure. For a PGLMM with a
-simple linear regression as the base model, the model structure is as
+models that account for phylogenetic structure. For a PGLMM with a linear regression as the base model, the model structure is as
 follows:
 
 y = Xβ + (1\|leaf) + ϵ
@@ -86,19 +82,9 @@ pre-specified correlation structure *Ω*, which is derived from a tree.
 The variability of the phylogenetic term is scaled by the “phylogenetic
 noise” parameter *σ*<sub>*p**h**y**l**o*</sub>.
 
-To understand how a tree implies a correlation structure, consider the
-plot below showing a phylogenetic tree and the correlation matrix it
-implies. First consider a pair of two leaves that are deeply branched
-from the root node and very close together (red highlight). If the
-phylogeny is truly impacting the outcome, this pair of leaves would
-would show high correlation with each other. Now imagine a pair of
-leaves that are on opposite ends of the tree, only very distantly
-connected to one another through the root node (green highlight). This
-pair would show low correlation. By numerically quantifying the “higher
-inter-leaf distance → lower correlation” principle, we can repeat this
-process for every possible pair of leaves to fill out *Ω*.
+To understand how a tree implies a correlation structure, consider the plot below showing a phylogenetic tree and the lower triangle of the correlation matrix it implies. You can see that the clade on the left (with low inter-leaf distances between its members) forms a bright sub-block of high correlation in the matrix. The tiny clade on the far right has high inter-leaf distance between its members and the rest of the tree, so its members generally have low correlation with the rest of the leaves, exhibited by the dark band on the right of the triangle. Note that the matrix is derived solely from the structure of the tree -- it is not influenced by the colored outcome dots. The correlation matrix numerically quantifies the "higher inter-leaf distance → lower correlation" principle.
 
-![](https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/leaf_pairs.PNG)
+![](https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/tree_hcm.png) 
 
 ## Simulate data
 
