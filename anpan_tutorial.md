@@ -12,7 +12,7 @@ This online version of the tutorial is provided for convenience only. It is reco
 It's difficult to find associations between microbial strains and host health outcomes due to their fine resolution and non-recurrence across individuals. This package, `anpan`, aims to make inferring those relationships a bit easier by providing an interface to our strain analysis functionality. This functionality covers three main points:
 
 * Modeling the association between outcome variables and microbial gene presence while accounting for covariates - [Per-species gene models](https://github.com/biobakery/biobakery/wiki/anpan_gene_model)
-  * Including adaptive sample filtering of per-bug microbial gene profiles to identify and discard samples in which the bug is not present.
+  * Including adaptive sample filtering of per-bug microbial gene profiles to identify and discard samples in which the bug is poorly covered.
 * Modeling the association between outcome variables and the phylogeny of strains within a given microbial species - [Phylogenetic modeling]()
 * Modeling the difference in microbial pathways between experimental groups while controlling for species abundance - [Random effects gene model]()
 
