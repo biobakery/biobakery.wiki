@@ -18,6 +18,7 @@ To understand how a tree implies a correlation structure, consider the plot belo
 ```{r echo=FALSE}
 knitr::include_graphics("vignette_figs/tree_hcm.png")
 ```
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/tree_hcm.png?raw=true" width="60%"/>
 
 We can see in the synthetic example above that the tree clearly does impact the outcome: the two well-separated clades clearly show very different outcome values. A PGLMM evaluated on this data would easily detect such a blazing signal, so in the remainder of this section we'll simulate a tree with an outcome that's realistically noisier and less visually obvious. After that we'll fit the PGLMM with `anpan_pglmm()` then examine the results.
 
