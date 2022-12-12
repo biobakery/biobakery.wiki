@@ -1,8 +1,8 @@
-<h1>Welcome to the ANPAN tutorial</h1><img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/man/figures/logo_hi.png" width="75" height="75" />
+<h1>Welcome to the anpan tutorial</h1><img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/man/figures/logo_hi.png" width="75" height="75" />
 
-## Quantifying Bacterial Strain-Host Associations with ANPAN
+## Quantifying Bacterial Strain-Host Associations with anpan
 
-To get more information about [ANPAN](https://github.com/biobakery/anpan) please visit this website.   
+To get more information about [anpan](https://github.com/biobakery/anpan) please visit this website.   
 
 <h2>Overview</h2>
 
