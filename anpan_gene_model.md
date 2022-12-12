@@ -9,7 +9,7 @@ There are two key problems here:
 
 The gene model (implemented in the function `anpan()`) handles these issues respectively by:
 
-* applying adaptive sample filtering to classify samples as "bug present" and "bug absent", so that the modeling can be run only using samples where the bug is present
+* applying adaptive sample filtering to classify samples as having the bug's genes "well covered" or "poorly covered", so that the modeling can be run only using samples where there is data that can speak to the inferential goal
 * applying logistic regression models that use either FDR correction or a horseshoe prior to pick out the small number of "hit" genes that associate with the outcome
 
 In this section, you'll get some example data (either by reading the data included with the package or by simulating it yourself), run both steps with a single call to `anpan()` (or `anpan_batch()`), examine the filtering diagnostics, then examine the model results.
