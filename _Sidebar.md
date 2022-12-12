@@ -28,7 +28,7 @@
 - [SparseDOSSA](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
 - [SparseDOSSA2](https://github.com/biobakery/biobakery/wiki/SparseDOSSA2)
 - [BAnOCC](https://github.com/biobakery/biobakery/wiki/banocc)
-- [anpan](https://github.com/biobakery/biobakery/wiki/anpan-tutorial)
+- [anpan](https://github.com/biobakery/biobakery/wiki/anpan_tutorial)
 
 ##### Infrastructure and utilities
 - [GraPhlAn](https://github.com/biobakery/graphlan/wiki)
