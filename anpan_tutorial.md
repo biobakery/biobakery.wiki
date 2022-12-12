@@ -1,5 +1,3 @@
-<h1>Welcome to the anpan tutorial</h1><img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/man/figures/logo_hi.png" width="75" height="75" />
-
 <h2>Overview</h2>
 
 <img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/man/figures/1_overview.png" width="750" height="500"/>
