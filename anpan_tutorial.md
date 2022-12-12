@@ -68,12 +68,17 @@ Once you have the dependencies, you can install anpan from github with:
 ```R
 devtools::install_github("biobakery/anpan")
 ```
-# Running anpan 
+# Libraries
 
 We'll start by loading the library in this code chunk:
 
 ```R
 library(anpan)
+
+#> This is anpan version 0.3.0
+#> - Get help: Visit the biobakery help forum at https://forum.biobakery.org/
+#> - Parallelize: Before calling anpan, run future::plan() in a way that's appropriate for your system.
+#> - Show progress: Before calling anpan, run library(progressr); handlers(global=TRUE)
 ```
 
 The startup message points out that you can easily parallelize / show progress bars for most long-running computations in `anpan` by setting `plan()` and `handlers()` after loading the `furrr` and `progressr` packages. For most users `plan(multisession, workers = 4)` and `handlers(global = TRUE)` are probably close to what you want, though both the [parallelization strategy](https://future.futureverse.org/reference/plan.html) and [progress reporting](https://progressr.futureverse.org/articles/progressr-intro.html#customizing-how-progress-is-reported) are highly customizable.
