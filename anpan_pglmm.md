@@ -15,9 +15,6 @@ The outcome $y$ is modeled as a function of some familiar terms: covariates $X$,
 
 To understand how a tree implies a correlation structure, consider the plot below showing a phylogenetic tree and the lower triangle of the correlation matrix it implies. You can see that the clade on the left (with low inter-leaf distances between its members) forms a bright sub-block of high correlation in the matrix. The tiny clade on the far right has high inter-leaf distance between its members and the rest of the tree, so its members generally have low correlation with the rest of the leaves, exhibited by the dark band on the right of the triangle. Note that the matrix is derived solely from the structure of the tree (the black lines) -- it is not influenced by the colored outcome dots. The correlation matrix numerically quantifies the "higher inter-leaf distance → lower correlation" principle.
 
-```{r echo=FALSE}
-knitr::include_graphics("vignette_figs/tree_hcm.png")
-```
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/tree_hcm.png?raw=true" width="60%"/>
 
 We can see in the synthetic example above that the tree clearly does impact the outcome: the two well-separated clades clearly show very different outcome values. A PGLMM evaluated on this data would easily detect such a blazing signal, so in the remainder of this section we'll simulate a tree with an outcome that's realistically noisier and less visually obvious. After that we'll fit the PGLMM with `anpan_pglmm()` then examine the results.
@@ -28,7 +25,7 @@ To demonstrate the PGLMM functionality, we'll simulate a tree, a single covariat
 
 The code chunk below sets a randomization seed and the parameters we'll use, then generates a random tree:
 
-```{r eval = TRUE}
+```R
 set.seed(123)
 
 n = 120
@@ -41,17 +38,26 @@ tr = ape::rtree(n)
 You can try `plot(tr)` if you want to take a quick look at your tree, but we'll examine it with some additional detail later.
 
 The chunk below derives the correlation matrix implied by the tree:
-```{r}
+
+```R
 cor_mat = ape::vcv.phylo(tr, corr = TRUE)
 
 cor_mat[1:5,1:5]
+
+#>            t38       t36      t106       t75       t99
+#> t38  1.0000000 0.8103251 0.6633450 0.7033758 0.5650319
+#> t36  0.8103251 1.0000000 0.6347192 0.6730226 0.5406487
+#> t106 0.6633450 0.6347192 1.0000000 0.9359324 0.6441663
+#> t75  0.7033758 0.6730226 0.9359324 1.0000000 0.6830397
+#> t99  0.5650319 0.5406487 0.6441663 0.6830397 1.0000000
 ```
 
 The "t#" labels are the default sample IDs that `ape::rtree()` puts as tip labels.
 
 
 The chunk below generates a normally distributed covariate `covariate`, the linear term contribution, the true phylogenetic effects we'll use, and the outcome variable `outcome`, all stored in a tibble called `metadata`. Note that the effect size of the linear covariate is explicitly set to 1:
-```{r}
+
+```R
 covariate = rnorm(n)
 
 linear_term = rnorm(n, mean = 1 * covariate, sd = sigma_resid)
@@ -61,20 +67,25 @@ true_phylo_effects = sigma_phylo * MASS::mvrnorm(1, mu = rep(0, n), Sigma = cor_
 metadata = tibble(sample_id = colnames(cor_mat),
                   covariate = covariate,
                   outcome   = linear_term + true_phylo_effects)
-```
 
-```{r echo = FALSE}
-# For some reason, putting the PGLMM random data generation after the gene model section causes the
-# random number generation to not reproduce correctly. I think the future_map() call in anpan() is
-# messing with the R sessions Rmarkdown is using.
-
-# Just silently load the right objects as a hack.
-load('vignette_figs/pglmm_objects.RData')
-```
-
-
-```{r}
 metadata
+
+#> # A tibble: 120 × 3
+#>    sample_id covariate outcome
+#>    <chr>         <dbl>   <dbl>
+#>  1 t86         2.45      1.89 
+#>  2 t39        -1.65      0.948
+#>  3 t31         0.796    -2.43 
+#>  4 t112       -0.341    -2.29 
+#>  5 t81        -1.41     -2.07 
+#>  6 t50        -0.923    -1.38 
+#>  7 t113        0.00990  -0.669
+#>  8 t34        -0.409     1.64 
+#>  9 t4         -1.39     -1.01 
+#> 10 t13        -0.265    -0.704
+#> # … with 110 more rows
+#> # ℹ Use `print(n = ...)` to see more rows
+
 ```
 
 
