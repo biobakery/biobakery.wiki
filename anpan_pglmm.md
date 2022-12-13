@@ -98,6 +98,8 @@ ggplot(metadata, aes(covariate, outcome)) +
   theme_light()
 ```
 
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_covariate_outcome.png" width="700" height="500"/>
+
 We can use the function `anpan::plot_outcome_tree()` to visually inspect the tree and confirm that it also appears related to the outcome. The dot on each leaf is shaded according to the outcome:
 
 ```{r fig.retina=3, out.width="120%"}
@@ -106,6 +108,7 @@ plot_outcome_tree(tr,
                   covariates = NULL,
                   outcome    = "outcome")
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/plot_outcome_tree.png" width="700" height="500"/>
 
 You can sort of see by eye that the phylogeny correlates with the outcome. The middle clade is generally brighter, and close neighbors usually have about the same shade of color.
 
@@ -129,6 +132,7 @@ result = anpan_pglmm(meta_file       = metadata,
                      show_plot_tree  = FALSE,
                      show_post       = FALSE)
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_comat.png" width="500" height="500"/>
 
 Aside from fitting the model, this command prints a plot (and a lot of console output with messages about the progression of the MCMC sampler). This plots shows the correlation matrix implied by the tree. This is how the PGLMM sees the correlation structure of the leaves. (Side note: the randomized tree name shows up because we didn’t provide one explicitly and the function wasn’t able to pull one from the tree input either).
 
@@ -136,6 +140,9 @@ If you want to tl;dr the rest of the PGLMMs section, look at the model compariso
 
 ```{r}
 result$loo$comparison
+#>           elpd_diff se_diff
+#> pglmm_fit   0.0       0.0  
+#> base_fit  -24.6       6.2
 ```
 
 The PGLMM is the best fitting model, the difference in ELPD (predictive performance score) is relatively large (> -4), and the difference in ELPD for the base model is more than two standard errors below zero. So in this case you can say the phylogeny clearly contributes to the outcome. Given that we simulated the tree with $\sigma_{phylo} > 0$, that is the correct conclusion.
@@ -151,6 +158,7 @@ p = plot_tree_with_post(tree_file  = tr,
                         labels     = metadata$sample_id)
 p
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_tree_result.png" width="700" height="500"/>
 
 You can see that the model fit confirms what we observed visually earlier: the phylogenetic effect generally shifts the outcome up in the middle clade and tightly correlated neighbors generally have very similar phylogenetic effects.
 
@@ -280,6 +288,7 @@ post_summary[-c(4:113),] |>
        title = 'Posterior mean & 90% interval in black, true values in red') + 
   theme_light()
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_post_summary.png" width="700" height="500"/>
 
 Most of the phylogenetic effects are cut from the plot for the sake of visibility. We can see that the posterior mean for beta[1] (the effect of the covariate) is fairly close to the true value (1), as are the intercept (0) and noise terms (1 and 1). Importantly, the 90% posterior intervals capture the true values.
 
@@ -296,6 +305,8 @@ anpan::plot_tree_with_post_pred(tree_file  = tr,
                                 labels     = metadata$sample_id,
                                 verbose    = FALSE)
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_tree_result_wpost.png" width="700" height="500"/>
+
 So when observations (the colored dots) are held out, the posterior predictive distribution for each leaf (the boxplots) generally capture the true value, showing that our model generally fits the data well. 
 
 What about the posterior on the linear model component? We can visualize that by taking some of the posterior draws (with `cmdstanr::draws()`) of the line (the parameters `beta[1]` and `centered_cov_intercept`) and overlay those onto the `outcome ~ covariate` scatterplot. The covariate is centered with `scale(scale=FALSE)` since that is how the Stan model uses the data:
@@ -315,6 +326,7 @@ result$model_input |>
               alpha = .2) + 
   theme_light()
 ```
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_slope.png" width="700" height="500"/>
 
 There's a bit more uncertainty in the slope and intercept than you might expect given how visually clear the relationship is. This is because the model has to assess this relationship in the context of the very flexible phylogenetic component. If $\sigma_{phylo}$ is high and the phylogenetic component if explaining most of the residual variation here, the linear component is free to relax toward the prior distribution. Vice versa if the phylogenetic component explains the variation poorly.
 
@@ -324,6 +336,23 @@ Let's look at the `pglmm_loo` result:
 
 ```{r}
 result$loo$pglmm_loo
+#> 
+#> Computed from 4000 by 120 log-likelihood matrix
+#> 
+#>          Estimate   SE
+#> elpd_loo   -190.9  7.3
+#> p_loo        15.5  2.0
+#> looic       381.7 14.7
+#> ------
+#> Monte Carlo SE of elpd_loo is NA.
+#> 
+#> Pareto k diagnostic values:
+#>                          Count Pct.    Min. n_eff
+#> (-Inf, 0.5]   (good)     119   99.2%   810       
+#>  (0.5, 0.7]   (ok)         0    0.0%   <NA>      
+#>    (0.7, 1]   (bad)        1    0.8%   375       
+#>    (1, Inf)   (very bad)   0    0.0%   <NA>      
+#> See help('pareto-k-diagnostic') for details.
 ```
 
 PGLMM models are very flexible because they have a parameter for every leaf. In some cases, this can cause the naive leave-one-out importance weights calculated from raw log-likelihood values to be unstable. `anpan` generates importance weights for each observation by integrating the conditional likelihood for each observation at each posterior iteration as described in section 3.6.1 of @vehtari_glvm. This produces stable importance weights that we can use for model comparison. Note that unstable importance weights can still occur if the posterior on phylogenetic effects are poorly constrained by the tree (i.e. the correlation matrix is close to the identity matrix) and/or data (i.e. n is low, typically <50 for continuous outcomes or <100 for binary outcomes, though these cutoffs depend heavily on the tree as well).
@@ -336,6 +365,9 @@ Let's look at the model comparison:
 
 ```{r}
 result$loo$comparison
+#>           elpd_diff se_diff
+#> pglmm_fit   0.0       0.0  
+#> base_fit  -24.6       6.2
 ```
 
 The `loo` package prints model comparison objects by placing the model with the best leave-one-out predictive performance on the first row, in this case the PGLMM fit. The difference in expected log pointwise predictive density (ELPD) compared to the other model is shown in the first column along with a standard error of the difference in the second column. Here the ELPD difference is about `r round(result$loo$comparison[2,1], digits = 1)` with a SE around +/- `r round(result$loo$comparison[2,2], digits = 1)`, which is both large and clearly non-zero. So here we would conclude that the phylogenetic component of the PGLMM clearly fits better than the base linear model. Given that we simulated the outcome based on the tree with $\sigma_{phylo} \neq 0$, that is the correct conclusion.
