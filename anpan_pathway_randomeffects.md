@@ -1,3 +1,4 @@
+Make sure you have loaded the libraries from [the main anpan_tutorial page](https://github.com/biobakery/biobakery/wiki/anpan_tutorial)!
 
 # Pathway random effects model
 
