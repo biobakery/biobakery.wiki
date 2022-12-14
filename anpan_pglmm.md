@@ -360,22 +360,24 @@ Let's look at the `pglmm_loo` result:
 
 ```{r}
 result$loo$pglmm_loo
-#> 
+
 #> Computed from 4000 by 120 log-likelihood matrix
 #> 
 #>          Estimate   SE
-#> elpd_loo   -190.9  7.3
-#> p_loo        15.5  2.0
-#> looic       381.7 14.7
+#> elpd_loo   -191.1  7.3
+#> p_loo        15.7  2.0
+#> looic       382.1 14.7
 #> ------
-#> Monte Carlo SE of elpd_loo is NA.
+#> Monte Carlo SE of elpd_loo is 0.1.
 #> 
 #> Pareto k diagnostic values:
 #>                          Count Pct.    Min. n_eff
-#> (-Inf, 0.5]   (good)     119   99.2%   810       
-#>  (0.5, 0.7]   (ok)         0    0.0%   <NA>      
-#>    (0.7, 1]   (bad)        1    0.8%   375       
+#> (-Inf, 0.5]   (good)     118   98.3%   771       
+#>  (0.5, 0.7]   (ok)         2    1.7%   493       
+#>    (0.7, 1]   (bad)        0    0.0%   <NA>      
 #>    (1, Inf)   (very bad)   0    0.0%   <NA>      
+#> 
+#> All Pareto k estimates are ok (k < 0.7).
 #> See help('pareto-k-diagnostic') for details.
 ```
 
