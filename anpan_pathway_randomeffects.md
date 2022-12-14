@@ -51,22 +51,23 @@ species_abd_df = data.table(log10_species_abd = rnorm(n),
                             sample_id         = paste0("sample", 1:n))
 ```
 
-Here we generate the true effects of the pathway intercepts/effects. We apply a true pathway effect of +/-0.5 to the first two pathways (these will be the effects we try to detect) and 0 to everything else.
+Here we generate the true effects of the pathway intercepts/effects. We apply a true pathway effect of +/-0.67 to the first two pathways (these will be the effects we try to detect) and 0 to everything else.
 
 ```R
 pwy_true_params = data.table(pwy              = paste0("pwy", 1:n_pwy),
                              pwy_intercept    = rnorm(n_pwy),
-                             pwy_group_effect = c(c(0.5, -0.5),
+                             pwy_group_effect = c(c(0.67, -0.67),
                                                   rep(0, n_pwy - 2)))
 pwy_true_params
 
-#>     pwy pwy_intercept pwy_group_effect
-#> 1: pwy1     1.2203937              0.5
-#> 2: pwy2     0.2036604             -0.5
-#> 3: pwy3    -0.7341300              0.0
-#> 4: pwy4     1.2589782              0.0
-#> 5: pwy5     1.3953866              0.0
-#> 6: pwy6    -1.4200627              0.0
+#>       pwy pwy_intercept pwy_group_effect
+#>    <char>         <num>            <num>
+#> 1:   pwy1     1.2203937             0.67
+#> 2:   pwy2     0.2036604            -0.67
+#> 3:   pwy3    -0.7341300             0.00
+#> 4:   pwy4     1.2589782             0.00
+#> 5:   pwy5     1.3953866             0.00
+#> 6:   pwy6    -1.4200627             0.00
 ```
 
 
@@ -119,7 +120,7 @@ pwy_result = anpan_pwy_ranef(bug_pwy_dat = bug_pwy_dat,
                              group_ind = "group01")
 ```
 
-Our result is a data frame with columns containing the fit and the summary. Let's look at the summary:
+Our result is a tibble with columns containing the fit and the summary. Let's look at the summary:
 
 ```R
 pwy_result$summary_df[[1]]
