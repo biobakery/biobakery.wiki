@@ -15,11 +15,11 @@ Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models t
     - [Simulate data](#simulate-data)
     - [Fit the PGLMM](#fit-the-pglmm)
     - [Detailed interpretation](#detailed-interpretation)  
-        -[messages](#messages)  
-        -[Elements of the result value](#elements-of-the-result-value)  
-        -[Check diagnostics](#check-diagnostics)  
-        -[Inspect model fit](#inspect-model-fit)  
-        -[loo interpretation](#loo-interpretation)  
+        - [Messages](#messages)  
+        - [Elements of the result value](#elements-of-the-result-value)  
+        - [Check diagnostics](#check-diagnostics)  
+        - [Inspect model fit](#inspect-model-fit)  
+        - [loo interpretation](#loo-interpretation)  
 
 <!-- /TOC -->
 
