@@ -14,7 +14,7 @@ It's difficult to find associations between microbial strains and host health ou
 * Modeling the association between outcome variables and microbial gene presence while accounting for covariates - [Per-species gene models](https://github.com/biobakery/biobakery/wiki/anpan_gene_model)
   * Including adaptive sample filtering of per-bug microbial gene profiles to identify and discard samples in which the bug is poorly covered.
 * Modeling the association between outcome variables and the phylogeny of strains within a given microbial species - [Phylogenetic modeling](https://github.com/biobakery/biobakery/wiki/anpan_pglmm)
-* Modeling the difference in microbial pathways between experimental groups while controlling for species abundance - [Random effects gene model](https://github.com/biobakery/biobakery/wiki/ANPAN_pathway_randomeffects)
+* Modeling the difference in microbial pathways between experimental groups while controlling for species abundance - [Random effects gene model](https://github.com/biobakery/biobakery/wiki/anpan_pathway_randomeffects)
 
 We'll cover each of these points in a top-level section. There is also an [Advanced topics](https://github.com/biobakery/biobakery/wiki/ANPAN_advanced) section with some additional information on a handful of more complicated diagnostics/methods/techniques.
 
