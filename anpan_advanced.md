@@ -120,13 +120,19 @@ The method in the code block above can sometimes yield trees that in turn yield 
 
 ```{r eval = FALSE}
 sample_labels = fread("filter_stats/labels/sample_labels_bug.tsv.gz")
+
 select_cols = sample_labels[bug_present == TRUE]$sample_id
+
 abd_mat = fread("path/to/bug.genefamilies.tsv.gz")[ , ..select_cols] |>
   as.matrix() |>
   t()
+
 half_min = min(abd_mat[abd_mat != 0]) / 2
+
 abd_mat[abd_mat == 0] = half_min
+
 labd_mat = log(abd_mat)
+
 labd_phylo = labd_mat |>
   dist(method = "euclidean") |>
   ape::nj() |>
