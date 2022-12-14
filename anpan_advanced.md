@@ -14,7 +14,6 @@ The devil is in the details.
     - [Horseshoe gene model](#horseshoe-gene-model)
     - [Repeated measures models](#repeated-measures-models)  
     - [Estimating phylogenies from gene matrices](#estimating-phylogenies-from-gene-matrices)  
-    - [Picking out clade members]
     - [Tweaking patchwork plots](#tweaking-patchwork-plots)  
     - [Configuring parallelization and progress reporting](#configuring-parallelization-and-progress-reporting)  
         - [furrr](#furrr)  
@@ -59,7 +58,7 @@ The default model type for the gene model runs a simple glm for every gene in ev
 * the gene coefficients are unregularized
 * the coefficients for additional covariates (e.g. age, gender) get estimated repeatedly separately estimated for each gene, increasing the chances of identifying non-impactful genes as hits because they're confounded with one of the covariates
 
-By setting `model_type = "horseshoe"` in a call to `anpan()`, it is possible to use a "regularized horseshoe" model instead. This type of model is described in detail in @piironen_sparsity_2017. Basically, instead of running many small models then FDR correcting, it fits a single model per bug. This has a number of advantages:
+By setting `model_type = "horseshoe"` in a call to `anpan()`, it is possible to use a "regularized horseshoe" model instead. This type of model is described in detail in Piironen and Vehtari (2017). Basically, instead of running many small models then FDR correcting, it fits a single model per bug. This has a number of advantages:
 
 * the coefficients for additional covariates (e.g. age, gender) are only estimated once, reducing the chance of finding genes that are confounded with covariates
 * the horseshoe incorporates the strong prior knowledge that only a very small proportion of bacterial genes will affect the outcome
@@ -67,7 +66,7 @@ By setting `model_type = "horseshoe"` in a call to `anpan()`, it is possible to 
 
 The horseshoe model does this by fitting a single regression model that includes all genes as predictors (as well as any additional covariates like age and gender), with a regularized horseshoe prior on the gene coefficients.
 
-A full explanation of the regularized horseshoe is available in @piironen_sparsity_2017. The coefficients for the genes $\beta_j$ use the following model:
+A full explanation of the regularized horseshoe is available in Piironen and Vehtari (2017). The coefficients for the genes $\beta_j$ use the following model:
 
 $$\beta_j \vert \lambda_j, \tau , c  \sim N\left(0 , \tau^2 \tilde{\lambda}^2_j \right) \\
 \tilde{\lambda}^2_j = \frac{c^2 \lambda^2_j}{c^2 + \tau^2\lambda^2_j} \\
@@ -77,7 +76,7 @@ $$\beta_j \vert \lambda_j, \tau , c  \sim N\left(0 , \tau^2 \tilde{\lambda}^2_j 
 * $\tau$ is a global shrinkage parameter
 * $c$ controls the degree of regularization on non-zero coefficients
 
-The Stan code used under the hood is adapted from code originally produced by the `brms` package (@burkner_brms).
+The Stan code used under the hood is adapted from code originally produced by the `brms` package (Bürkner (2018)).
 
 ```{r eval = FALSE}
 anpan(model_type = "horseshoe")
@@ -254,7 +253,8 @@ getNamespaceExports("anpan") |> sort()
 
 # References
 
-<div id="refs"></div>
+* Bürkner, Paul-Christian. 2018. “Advanced Bayesian Multilevel Modeling with the R Package brms.” The R Journal 10 (1): 395–411. https://doi.org/10.32614/RJ-2018-017. 
+* Piironen, Juho, and Aki Vehtari. 2017. “Sparsity Information and Regularization in the Horseshoe and Other Shrinkage Priors.” Electronic Journal of Statistics 11 (2): 5018–51. https://doi.org/10.1214/17-EJS1337SI.
 
 # Session Info
 
