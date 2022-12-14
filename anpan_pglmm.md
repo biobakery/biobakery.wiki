@@ -3,7 +3,31 @@ Make sure you have loaded the libraries from [the main anpan_tutorial page](http
 
 # PGLMMs
 
-Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models that account for phylogenetic structure. For a PGLMM with a linear regression as the base model, the model structure is as follows:
+Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models that account for phylogenetic structure. 
+
+---
+
+<h2>Table of Contents</h2>
+
+<!-- TOC -->
+
+- [PGLMMs](#PGLMMs)
+    - [Simulate data](#simulate-data)
+    - [Fit the PGLMM](#fit-the-pglmm)
+    - [Detailed interpretation](#detailed-interpretation)  
+        -[messages](#messages)  
+        -[Elements of the result value](#elements-of-the-result-value)  
+        -[Check diagnostics](#check-diagnostics)  
+        -[Inspect model fit](#inspect-model-fit)  
+        -[loo interpretation](#loo-interpretation)  
+
+<!-- /TOC -->
+
+-----
+
+
+
+For a PGLMM with a linear regression as the base model, the model structure is as follows:
 
 $$ y = X \beta + (1|\text{leaf}) + \epsilon $$
             
