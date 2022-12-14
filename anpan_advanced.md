@@ -68,9 +68,11 @@ The horseshoe model does this by fitting a single regression model that includes
 
 A full explanation of the regularized horseshoe is available in Piironen and Vehtari (2017). The coefficients for the genes $\beta_j$ use the following model:
 
-$$\beta_j \vert \lambda_j, \tau , c  \sim N\left(0 , \tau^2 \tilde{\lambda}^2_j \right) \\
-\tilde{\lambda}^2_j = \frac{c^2 \lambda^2_j}{c^2 + \tau^2\lambda^2_j} \\
-\lambda_j \sim Cauchy^+(0,1)$$
+$$\beta_j \vert \lambda_j, \tau , c  \sim N\left(0 , \tau^2 \tilde{\lambda}^2_j \right)$$
+
+$$\tilde{\lambda}^2_j = \frac{c^2 \lambda^2_j}{c^2 + \tau^2\lambda^2_j}$$
+
+$$\lambda_j \sim Cauchy^+(0,1)$$
 
 * $\lambda_j$ are gene-wise (local) shrinkage parameters
 * $\tau$ is a global shrinkage parameter
