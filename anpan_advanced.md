@@ -150,19 +150,21 @@ The labels are a bit too small. Another common problem with these plots is that 
 These can mostly be addressed after the fact with the usal means of altering ggplot. However, many of the plots produced by anpan are composite figures produced by the [patchwork](https://patchwork.data-imaginist.com/index.html) package. This adds an additional step to tweaking the plots and making them publication ready. `patchwork` plots can essentially be accessed as a list with the sub-plots as elements. So the code block below shows three common modifications:
 
 * make the lines thinner on the tree (first sub-plot)
-* make the labels bigger and right-justified on the posterior box plots (second sub-plot)
+* make the labels bigger and left-justified on the posterior box plots (second sub-plot)
 * make the points bigger on the tree
 
 ```R
 # Thinner lines on the tree
 p[[1]]$layers[[1]]$aes_params$size = .2
-# Make the sample labels smaller
-p[[2]]$theme$axis.text.x = element_text(size = 4.5, angle = 90, hjust = 1)
+
+# Make the sample labels bigger
+p[[2]]$theme$axis.text.x = element_text(size = 4.5, angle = 90, hjust = 0)
+
 # Make the points bigger
 p[[1]]$layers[[2]]$aes_params$size = 3
 p
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/advanced_pglmm_tree_result.png" width="750" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/advanced_pglmm_tree_result.png" width="750" height="500"/>
 
 The details of finding which theme/aes parameters that are needed for additional tweaks are left as an exercise for the reader, but generally typing a dollar sign `p[[2]]$` then looking at the names suggested by RStudio auto-complete can get you pretty far.
 
