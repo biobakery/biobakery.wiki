@@ -105,7 +105,7 @@ bug_pwy_dat |>
   theme_bw()
 ```
 
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/sim_data_path_rand.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_data.png" width="700" height="500"/>
 
 By chance the positive effect in the first pathway is fairly visually obvious. The negative effect in pwy2 is a bit harder to see. We'll see how well the model can detect these effects in the next section.
 
@@ -124,25 +124,25 @@ Our result is a data frame with columns containing the fit and the summary. Let'
 ```R
 pwy_result$summary_df[[1]]
 #> # A tibble: 17 × 14
-#>    pwy   hit   variable      mean   median     sd    mad       q5    q95      q1
-#>    <chr> <lgl> <chr>        <dbl>    <dbl>  <dbl>  <dbl>    <dbl>  <dbl>   <dbl>
-#>  1 <NA>  NA    species_…  0.830    0.830   0.0298 0.0306  0.781    0.878  0.761 
-#>  2 <NA>  NA    sigma      1.02     1.02    0.0206 0.0204  0.992    1.06   0.977 
-#>  3 <NA>  NA    sd_pwy_i…  1.49     1.37    0.564  0.444   0.849    2.45   0.708 
-#>  4 <NA>  NA    sd_pwy_e…  0.295    0.279   0.114  0.101   0.145    0.505  0.101 
-#>  5 pwy1  NA    pwy_inte…  1.09     1.11    0.604  0.551   0.126    2.06  -0.483 
-#>  6 pwy2  NA    pwy_inte… -0.0559  -0.0516  0.607  0.557  -1.06     0.892 -1.65  
-#>  7 pwy3  NA    pwy_inte… -1.18    -1.17    0.604  0.557  -2.17    -0.229 -2.73  
-#>  8 pwy4  NA    pwy_inte…  0.917    0.925   0.606  0.545  -0.0938   1.89  -0.635 
-#>  9 pwy5  NA    pwy_inte…  0.930    0.941   0.603  0.549  -0.0532   1.87  -0.670 
-#> 10 pwy6  NA    pwy_inte… -1.77    -1.76    0.608  0.550  -2.76    -0.834 -3.34  
-#> 11 pwy1  FALSE pwy_effe…  0.222    0.219   0.135  0.132   0.00604  0.448 -0.0818
-#> 12 pwy2  TRUE  pwy_effe… -0.521   -0.521   0.161  0.160  -0.783   -0.253 -0.890 
-#> 13 pwy3  FALSE pwy_effe…  0.00249  0.00272 0.127  0.128  -0.205    0.211 -0.296 
-#> 14 pwy4  FALSE pwy_effe… -0.0641  -0.0644  0.128  0.130  -0.273    0.147 -0.365 
-#> 15 pwy5  FALSE pwy_effe… -0.103   -0.100   0.129  0.128  -0.319    0.103 -0.409 
-#> 16 pwy6  FALSE pwy_effe… -0.00946 -0.0111  0.129  0.129  -0.222    0.205 -0.307 
-#> 17 <NA>  NA    global_i… -2.58    -2.59    0.599  0.544  -3.50    -1.60  -4.09  
+#>    pwy   hit   variable       mean   median     sd    mad      q5    q95      q1
+#>    <chr> <lgl> <chr>         <dbl>    <dbl>  <dbl>  <dbl>   <dbl>  <dbl>   <dbl>
+#>  1 <NA>  NA    species_b…  0.829    0.829   0.0301 0.0303  0.781   0.879  0.759 
+#>  2 <NA>  NA    sigma       1.02     1.02    0.0208 0.0204  0.991   1.06   0.977 
+#>  3 <NA>  NA    sd_pwy_int  1.52     1.40    0.573  0.461   0.851   2.64   0.708 
+#>  4 <NA>  NA    sd_pwy_ef…  0.404    0.381   0.137  0.122   0.230   0.657  0.184 
+#>  5 pwy1  NA    pwy_inter…  1.08     1.07    0.643  0.571   0.0747  2.16  -0.475 
+#>  6 pwy2  NA    pwy_inter… -0.0416  -0.0563  0.643  0.579  -1.03    1.01  -1.64  
+#>  7 pwy3  NA    pwy_inter… -1.18    -1.19    0.640  0.567  -2.19   -0.125 -2.84  
+#>  8 pwy4  NA    pwy_inter…  0.916    0.899   0.642  0.565  -0.0778  1.98  -0.739 
+#>  9 pwy5  NA    pwy_inter…  0.926    0.904   0.641  0.570  -0.0662  2.00  -0.704 
+#> 10 pwy6  NA    pwy_inter… -1.78    -1.78    0.642  0.569  -2.79   -0.731 -3.43  
+#> 11 pwy1  TRUE  pwy_effec…  0.396    0.394   0.139  0.140   0.170   0.624  0.0824
+#> 12 pwy2  TRUE  pwy_effec… -0.733   -0.733   0.150  0.153  -0.979  -0.486 -1.08  
+#> 13 pwy3  FALSE pwy_effec…  0.00258  0.00278 0.136  0.134  -0.220   0.233 -0.312 
+#> 14 pwy4  FALSE pwy_effec… -0.0778  -0.0783  0.134  0.132  -0.301   0.148 -0.392 
+#> 15 pwy5  FALSE pwy_effec… -0.115   -0.113   0.135  0.133  -0.338   0.104 -0.439 
+#> 16 pwy6  FALSE pwy_effec… -0.00898 -0.00852 0.137  0.134  -0.237   0.220 -0.334 
+#> 17 <NA>  NA    global_in… -2.57    -2.55    0.636  0.557  -3.62   -1.58  -4.16  
 #> # … with 4 more variables: q99 <dbl>, rhat <dbl>, ess_bulk <dbl>,
 #> #   ess_tail <dbl>
 #> # ℹ Use `colnames()` to see all variable names
@@ -158,7 +158,7 @@ There are two functions for plotting the results of the pathway model. `plot_pwy
 plot_pwy_ranef_intervals(pwy_result)
 ```
 
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/random_pwy_ranef_intervals.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_ints.png" width="700" height="500"/>
 
 The next plotting function is `plot_pwy_ranef()`. This creates a plot of the data overlaid with posterior draws of the estimated species:pwy relationship by pathway.
 
@@ -171,6 +171,6 @@ plot_pwy_ranef(bug_pwy_dat   = bug_pwy_dat,
 #> pwy_result, : Couldn't determine the bug name from inputs, setting a
 #> placeholder.
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/random_pwy_ranef.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_plots.png" width="700" height="500"/>
 
 You can see the clear visual separation between the two groups in the first two bugs, while the draws from the other four pathways tend to overlap.
