@@ -214,18 +214,9 @@ anpan_res = anpan(bug_file          = bug_path,
 You can see from the first set of messages that it seems to have identified most of the ~50 samples that didn't have the bug present in the simulation.
 
 ```R
-#> (1/3) Preparing the mise en place (checking inputs)...
-#> * Creating output directory.
-#> * Creating the filter stats directory in the output directory.
-#> * Creating output plots directory.
-#> (2/3) Reading and filtering /private/var/folders/fv/1s431jxj4bv4v9mmjffggt6r0000gn/T/RtmpAA4Hiz/Rinst31492ed28967/anpan/extdata/g__Madeuppy.s__Madeuppy_Fakerii.genefamilies.tsv.gz
-#> * Reading /private/var/folders/fv/1s431jxj4bv4v9mmjffggt6r0000gn/T/RtmpAA4Hiz/Rinst31492ed28967/anpan/extdata/g__Madeuppy.s__Madeuppy_Fakerii.genefamilies.tsv.gz
-#> * Initial prevalence filter dropped 0 genes out of 500 present in the input file.
-#> * Computing sample statistics...
+#> ...
 #> * 49 samples out of 200 had poor coverage of the genes of g__Madeuppy.s__Madeuppy_Fakerii
-#> * Samples with g__Madeuppy.s__Madeuppy_Fakerii poorly covered have been discarded.
-#> * Saving filtered data in wide format.
-#> (3/3) Fitting models to filtered data
+#> ...
 ```
 
 A lot of stuff gets written out to `out_dir`, but let's look at the result that we get in R:
