@@ -40,6 +40,7 @@ In this section we'll obtain a small simulated dataset for a single bug. If you 
 ```R
 meta_path = system.file("extdata", "fake_metadata.tsv", 
                         package = "anpan", mustWork = TRUE)
+
 bug_path  = system.file("extdata", "g__Madeuppy.s__Madeuppy_Fakerii.genefamilies.tsv.gz", 
                         package = "anpan", mustWork = TRUE)
 ```
@@ -53,7 +54,9 @@ First we set some of the simulation parameters and a random seed:
 ```R
 n_per_group = 100
 n_gene      = 500
+
 out_dir = tempdir()
+
 set.seed(123)
 ```
 
@@ -67,7 +70,9 @@ sim_meta = data.table(sample_id = paste0('sample_', 1:(2 * n_per_group)),
                                          prob    = c(.75, .25), 
                                          size    = 2 * n_per_group,
                                          replace = TRUE))
+
 meta_path = file.path(out_dir, "fake_metadata.tsv")
+
 fwrite(sim_meta,
        file = meta_path,
        sep = "\t")
@@ -85,6 +90,7 @@ First we create the simulated metadata:
 true_effects = data.table(gene   = paste0("UniRef90_ABC", 1:(n_gene)),
                           effect = c(rnorm(5, sd = 2), 
                                      rep(0, (n_gene - 5))))
+
 sim_grid = sim_dat = expand.grid(gene      = paste0("UniRef90_ABC", 1:(n_gene)),
                                  sample_id = paste0(     "sample_", 1:(2*n_per_group))) |>
   as.data.table()
@@ -107,15 +113,19 @@ rskewnormal = function(n, location = 0, scale = 1, skew = 0) {
   z = delta * chi + sqrt(1 - delta^2) * nrv
   return(location + scale * z)
 }
+
 sim_meta[, bug_labd := rskewnormal(n        = nrow(sim_meta),
                                    location = -2,
                                    skew     = -3) +
                        -2.5 * (!has_bug)]
+
 sim_df = sim_grid[sim_meta, on = 'sample_id'][true_effects, on = 'gene']
+
 sim_df[, gene_labd := rskewnormal(n        = nrow(sim_df),
                                   location = -1 + 0.5 * bug_labd + is_case * effect,
                                   skew     = -3,
                                   scale    = 3)]
+
 sim_df$gene_labd[sim_df$gene_labd < quantile(sim_df$gene_labd,
                                              probs = .333)] = -Inf
 ```
@@ -129,10 +139,13 @@ The block below performs a bit of formatting to make the simulated data look lik
 
 ```R
 sim_df[, gene_abd := exp(gene_labd)]
+
 sim_wide = dcast(sim_df[, .(gene, sample_id, gene_abd)],
                  gene ~ sample_id,
                  value.var = "gene_abd")
+
 sim_wide[, gene := paste0(gene, "|g__Madeuppy.s__Madeuppy_Fakerii")]
+
 names(sim_wide)[1] = "# Gene Family"
 ```
 
@@ -140,6 +153,7 @@ Then we write out the simulated data. The name of the file isn't important, but 
 
 ```R
 bug_path = file.path(out_dir, "g__Madeuppy.s__Madeuppy_Fakerii.genefamilies.tsv.gz")
+
 fwrite(sim_wide,
        file = bug_path,
        sep  = "\t")
@@ -149,6 +163,7 @@ Let's take a peek at the top of the metadata and the top-left corner of the gene
 
 ```R
 fread(meta_path, nrows = 5)
+
 #>     sample_id is_case has_bug  bug_labd
 #> 1: sample_001   FALSE    TRUE -1.937989
 #> 2: sample_002   FALSE   FALSE -5.881575
@@ -163,6 +178,7 @@ Now let's look at the gene data:
 
 ```R
 fread(bug_path, nrows = 5, select = 1:4)
+
 #>                                         # Gene Family sample_001 sample_002
 #> 1: UniRef90_ABC000001|g__Madeuppy.s__Madeuppy_Fakerii 0.11347885 0.00000000
 #> 2: UniRef90_ABC000002|g__Madeuppy.s__Madeuppy_Fakerii 0.02897063 0.00634467
@@ -198,7 +214,6 @@ anpan_res = anpan(bug_file          = bug_path,
 You can see from the first set of messages that it seems to have identified most of the ~50 samples that didn't have the bug present in the simulation.
 
 ```R
-#> 
 #> (1/3) Preparing the mise en place (checking inputs)...
 #> * Creating output directory.
 #> * Creating the filter stats directory in the output directory.
@@ -211,17 +226,13 @@ You can see from the first set of messages that it seems to have identified most
 #> * Samples with g__Madeuppy.s__Madeuppy_Fakerii poorly covered have been discarded.
 #> * Saving filtered data in wide format.
 #> (3/3) Fitting models to filtered data
-#> 
-#> Attaching package: 'purrr'
-#> The following object is masked from 'package:data.table':
-#> 
-#>     transpose
 ```
 
 A lot of stuff gets written out to `out_dir`, but let's look at the result that we get in R:
 
 ```R
 head(anpan_res)
+
 #>                  gene   estimate std.error statistic      p.value   q_bug_wise
 #> 1: UniRef90_ABC000001 -1.8057974 0.3757611 -4.805706 1.542064e-06 0.0007710318
 #> 2: UniRef90_ABC000005 -1.5910888 0.3520979 -4.518881 6.216728e-06 0.0015541821
@@ -271,7 +282,9 @@ We can visualize the results with `plot_results()` as in the code block below. T
 input_path = file.path(tempdir(), 
                        "anpan_output", "filter_stats",
                        "filtered_g__Madeuppy.s__Madeuppy_Fakerii.tsv.gz")
+
 model_input = fread(input_path)
+
 plot_results(res         = anpan_res,
              model_input = model_input,
              covariates  = NULL, 
