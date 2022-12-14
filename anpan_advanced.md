@@ -1,7 +1,7 @@
 
 # Advanced topics
 
-The devil is in the details.
+The devil is in the details. This page provides some additional guidance on some of the details from [the main anpan_tutorial](https://github.com/biobakery/biobakery/wiki/anpan_tutorial).
 
 ---
 
