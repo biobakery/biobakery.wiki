@@ -107,7 +107,7 @@ bug_pwy_dat |>
 
 <img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_data.png" width="700" height="500"/>
 
-By chance the positive effect in the first pathway is fairly visually obvious. The negative effect in pwy2 is a bit harder to see. We'll see how well the model can detect these effects in the next section.
+Both effects are fairly visually obvious. We'll see how well the model can detect these effects in the next section. 
 
 ## Fit the pathway model
 
