@@ -106,7 +106,7 @@ bug_pwy_dat |>
   theme_bw()
 ```
 
-<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_data.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_data.png" width="70%"/>
 
 Both effects are fairly visually obvious. We'll see how well the model can detect these effects in the next section. 
 
@@ -157,7 +157,7 @@ There are two functions for plotting the results of the pathway model. `plot_pwy
 plot_pwy_ranef_intervals(pwy_result)
 ```
 
-<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_ints.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_ints.png" width="70%"/>
 
 The next plotting function is `plot_pwy_ranef()`. This creates a plot of the data overlaid with posterior draws of the estimated species:pwy relationship by pathway.
 
@@ -170,6 +170,6 @@ plot_pwy_ranef(bug_pwy_dat   = bug_pwy_dat,
 #> pwy_result, : Couldn't determine the bug name from inputs, setting a
 #> placeholder.
 ```
-<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_plots.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/ranef_plots.png" width="70%"/>
 
 You can see the clear visual separation between the two groups in the first two bugs, while the draws from the other four pathways tend to overlap.
