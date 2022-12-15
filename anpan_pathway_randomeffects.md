@@ -124,29 +124,27 @@ Our result is a tibble with columns containing the fit and the summary. Let's lo
 
 ```R
 pwy_result$summary_df[[1]]
+
 #> # A tibble: 17 × 14
-#>    pwy   hit   variable       mean   median     sd    mad      q5    q95      q1
-#>    <chr> <lgl> <chr>         <dbl>    <dbl>  <dbl>  <dbl>   <dbl>  <dbl>   <dbl>
-#>  1 <NA>  NA    species_b…  0.829    0.829   0.0301 0.0303  0.781   0.879  0.759 
-#>  2 <NA>  NA    sigma       1.02     1.02    0.0208 0.0204  0.991   1.06   0.977 
-#>  3 <NA>  NA    sd_pwy_int  1.52     1.40    0.573  0.461   0.851   2.64   0.708 
-#>  4 <NA>  NA    sd_pwy_ef…  0.404    0.381   0.137  0.122   0.230   0.657  0.184 
-#>  5 pwy1  NA    pwy_inter…  1.08     1.07    0.643  0.571   0.0747  2.16  -0.475 
-#>  6 pwy2  NA    pwy_inter… -0.0416  -0.0563  0.643  0.579  -1.03    1.01  -1.64  
-#>  7 pwy3  NA    pwy_inter… -1.18    -1.19    0.640  0.567  -2.19   -0.125 -2.84  
-#>  8 pwy4  NA    pwy_inter…  0.916    0.899   0.642  0.565  -0.0778  1.98  -0.739 
-#>  9 pwy5  NA    pwy_inter…  0.926    0.904   0.641  0.570  -0.0662  2.00  -0.704 
-#> 10 pwy6  NA    pwy_inter… -1.78    -1.78    0.642  0.569  -2.79   -0.731 -3.43  
-#> 11 pwy1  TRUE  pwy_effec…  0.396    0.394   0.139  0.140   0.170   0.624  0.0824
-#> 12 pwy2  TRUE  pwy_effec… -0.733   -0.733   0.150  0.153  -0.979  -0.486 -1.08  
-#> 13 pwy3  FALSE pwy_effec…  0.00258  0.00278 0.136  0.134  -0.220   0.233 -0.312 
-#> 14 pwy4  FALSE pwy_effec… -0.0778  -0.0783  0.134  0.132  -0.301   0.148 -0.392 
-#> 15 pwy5  FALSE pwy_effec… -0.115   -0.113   0.135  0.133  -0.338   0.104 -0.439 
-#> 16 pwy6  FALSE pwy_effec… -0.00898 -0.00852 0.137  0.134  -0.237   0.220 -0.334 
-#> 17 <NA>  NA    global_in… -2.57    -2.55    0.636  0.557  -3.62   -1.58  -4.16  
-#> # … with 4 more variables: q99 <dbl>, rhat <dbl>, ess_bulk <dbl>,
-#> #   ess_tail <dbl>
-#> # ℹ Use `colnames()` to see all variable names
+#>    pwy   hit   variable             mean  median     sd    mad     q5     q95     q1    q99  rhat ess_bulk ess_tail
+#>    <chr> <lgl> <chr>               <dbl>   <dbl>  <dbl>  <dbl>  <dbl>   <dbl>  <dbl>  <dbl> <dbl>    <dbl>    <dbl>
+#>  1 NA    NA    species_beta[1]    0.855   0.855  0.0313 0.0315  0.804  0.905   0.779  0.926  1.00    4563.    2481.
+#>  2 NA    NA    sigma              1.01    1.01   0.0205 0.0201  0.975  1.04    0.962  1.06   1.00    4515.    2646.
+#>  3 NA    NA    sd_pwy_int         0.698   0.626  0.293  0.224   0.365  1.25    0.306  1.78   1.00    1124.    1625.
+#>  4 NA    NA    sd_pwy_effects     0.420   0.396  0.138  0.119   0.245  0.678   0.204  0.851  1.00    1495.    2143.
+#>  5 pwy1  NA    pwy_intercepts[1] -0.111  -0.117  0.312  0.283  -0.599  0.399  -0.847  0.723  1.00    1122.    1515.
+#>  6 pwy2  NA    pwy_intercepts[2] -0.354  -0.362  0.314  0.289  -0.858  0.164  -1.08   0.508  1.00    1088.    1457.
+#>  7 pwy3  NA    pwy_intercepts[3] -0.277  -0.280  0.312  0.279  -0.774  0.222  -1.02   0.568  1.00    1097.    1463.
+#>  8 pwy4  NA    pwy_intercepts[4] -0.406  -0.409  0.310  0.281  -0.894  0.0922 -1.14   0.427  1.00    1109.    1415.
+#>  9 pwy5  NA    pwy_intercepts[5]  0.174   0.167  0.313  0.287  -0.310  0.690  -0.543  1.01   1.00    1012.    1477.
+#> 10 pwy6  NA    pwy_intercepts[6]  0.958   0.949  0.311  0.284   0.484  1.48    0.207  1.80   1.00    1038.    1586.
+#> 11 pwy1  TRUE  pwy_effects[1]     0.680   0.682  0.145  0.145   0.435  0.910   0.338  1.00   1.00    5474.    2922.
+#> 12 pwy2  TRUE  pwy_effects[2]    -0.542  -0.539  0.144  0.143  -0.780 -0.306  -0.887 -0.209  1.00    5507.    3055.
+#> 13 pwy3  FALSE pwy_effects[3]     0.0540  0.0540 0.135  0.139  -0.167  0.278  -0.264  0.361  1.00    5260.    3233.
+#> 14 pwy4  FALSE pwy_effects[4]    -0.0762 -0.0732 0.130  0.130  -0.292  0.136  -0.380  0.225  1.00    4646.    3242.
+#> 15 pwy5  FALSE pwy_effects[5]    -0.138  -0.138  0.136  0.138  -0.361  0.0789 -0.452  0.169  1.00    4376.    2467.
+#> 16 pwy6  FALSE pwy_effects[6]    -0.107  -0.107  0.130  0.126  -0.326  0.102  -0.425  0.197  1.00    5770.    3093.
+#> 17 NA    NA    global_intercept  -3.56   -3.55   0.301  0.270  -4.05  -3.09   -4.39  -2.86   1.00    1038.    1461.
 ```
 
 We can see in the `hit` column that pwy1 and pwy2 were both correctly called as hits.
