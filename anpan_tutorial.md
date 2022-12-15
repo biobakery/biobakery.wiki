@@ -1,6 +1,6 @@
 <h2>Overview</h2>
 
-<img src="https://github.com/biobakery/anpan/blob/main/vignettes/wiki_figs/1_overview.png?raw=true" width="750" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/wiki_figs/1_overview.png" width="750" height="500"/>
 
 -----
 
