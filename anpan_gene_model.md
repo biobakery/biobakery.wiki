@@ -252,14 +252,14 @@ Before interpreting the model results, it's important to ensure that the filteri
 
 The outputs of the filtering step goes into the `filter_stats/` directory inside the specified `out_dir`. The final filtered data (which is the input to the modeling step) is in `filter_stats/filtered_*.tsv.gz` where * represents the bug name. The `filter_stats/labels/` directory contains the calls of which samples contained the bug. The `filter_stats/plots/` directory contains diagnostic plots from the filtering step. For a given bug, there are two plots to inspect: the gene profile lines plot and the k-means filtering dot plot. We'll look at the dot plot first:
 
-<img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/vignettes/vignette_figs/g__Madeuppy.s__Madeuppy_Fakerii_kmeans.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/vignette_figs/g__Madeuppy.s__Madeuppy_Fakerii_kmeans.png" width="60%" />
 
 
 Recall the original input file: genes are rows and columns are samples. Here, each dot represents a sample, meaning a column in the original input. The x axis is the number of non-zero entries in that column, and the y axis is the median log abundance of the non-zero entries. Meaning if a sample has many non-zero entries and high median log abundance, the bug in question is probably well-covered in the sample. A simple k-means clustering is applied to the dots on this scatterplot, which is used to define the presence/absence calls (i.e. provide the coloring of the dots). In this particular example, only two samples are misclassified. If the dot plot doesn't show two well separated populations, it might make sense to do some initial manual curation of the data as appropriate and then set `filtering_method = "none"` when calling anpan() to turn off the kmeans filtering.
 
 Next we'll look at the gene profile lines plot:
 
-<img src="https://github.com/biobakery/anpan/blob/bd9b6e95f4e8a4270e340cc6417a023819a88587/vignettes/vignette_figs/g__Madeuppy.s__Madeuppy_Fakerii_labelled_lines.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/vignette_figs/g__Madeuppy.s__Madeuppy_Fakerii_labelled_lines.png" width="60%"/>
 
 This shows a monotonic decreasing line for each sample. The x-axis is the rank of genes in that sample, while the y-axis is the log-abundance value of the ith-ranked gene in that sample. Ideally there should be good separation between red and blue lines. In this simulated data they seem to decrease linearly, but in more realistic data it usually looks more like a plateau. If a particular sample contains a mixture of strains, there may even be multiple plateau steps as the profile decreases, representing different groups of genes dropping out between strains.  
 
@@ -284,7 +284,7 @@ plot_results(res         = anpan_res,
              cluster     = "both",
              show_trees  = TRUE)
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/anpan_gene_model.png" width="700" height="500"/>
+<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/anpan_gene_model.png" width="60%"/>
 
 Things to know about the results plot: 
 
