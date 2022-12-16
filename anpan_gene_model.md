@@ -164,12 +164,12 @@ Let's take a peek at the top of the metadata and the top-left corner of the gene
 ```R
 fread(meta_path, nrows = 5)
 
-#>     sample_id is_case has_bug  bug_labd
-#> 1: sample_001   FALSE    TRUE -1.937989
-#> 2: sample_002   FALSE   FALSE -5.881575
-#> 3: sample_003   FALSE    TRUE -3.515315
-#> 4: sample_004   FALSE   FALSE -4.469644
-#> 5: sample_005   FALSE   FALSE -4.727499
+#>     sample_id is_case has_bug 
+#> 1: sample_001   FALSE    TRUE
+#> 2: sample_002   FALSE   FALSE
+#> 3: sample_003   FALSE    TRUE
+#> 4: sample_004   FALSE   FALSE
+#> 5: sample_005   FALSE   FALSE
 ```
 
 Notably, the metadata needs to have a column called "sample_id" that matches the column names of the gene file and any outcome / covariate information we might use. Later we will be using only `is_case` as the outcome and no additional covariates, but you might as want to include age, gender, etc. in which case they need to be present in this file.
