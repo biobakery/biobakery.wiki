@@ -107,4 +107,4 @@ Now that you have all the required libraries loaded, you can progress to any of 
 * [Pathway random effects model](https://github.com/biobakery/biobakery/wiki/anpan_pathway_randomeffects)
 * [Advanced topics](https://github.com/biobakery/biobakery/wiki/ANPAN_advanced)
 
-Working with this package requires some background statistical knowledge, specifically on HMC and probability models. If you'd like some background on this material, I recommend [Richard McElreath's fantastical Statistical Rethinking course](https://youtu.be/Qqz5AJjyugM?t=1436).
+Working with this package requires some background statistical knowledge, specifically on HMC and probability models. If you'd like some background on this material, I recommend [Richard McElreath's fantastic Statistical Rethinking course](https://youtu.be/Qqz5AJjyugM?t=1436).
