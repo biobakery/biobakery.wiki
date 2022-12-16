@@ -46,6 +46,7 @@ install.packages(c("ape",
                    "stringr",
                    "tibble",
                    "tidyselect")) # add Ncpus = 4 to go faster
+
 install.packages("cmdstanr", repos = c("https://mc-stan.org/r-packages/", getOption("repos")))
 ```
 
