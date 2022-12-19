@@ -35,7 +35,7 @@ In this section, you'll get some example data (either by reading the data includ
 
 ## Get example data
 
-In this section we'll obtain a small simulated dataset for a single bug. If you have your own data or would like to use the example data built into the package, you can skip this section and go straight to [Run the gene model]. If not, the next sub-section will show how to simulate the data from scratch. You can get the paths to the data included with the package with these two commands:
+In this section we'll obtain a small simulated dataset for a single bug. If you have your own data or would like to use the example data built into the package, you can skip this section and go straight to [Run the gene model](#run-the-gene-model). If not, the next sub-section will show how to simulate the data from scratch. You can get the paths to the data included with the package with these two commands:
 
 ```R
 meta_path = system.file("extdata", "fake_metadata.tsv", 
