@@ -28,8 +28,7 @@ anpan depends on R ≥4.1.0 and the following R packages, most of which are avai
 
 ```R
 install.packages(c("ape", 
-                   "data.table", 
-                   "devtools",
+                   "data.table",
                    "dplyr", 
                    "fastglm",
                    "furrr", 
@@ -43,6 +42,7 @@ install.packages(c("ape",
                    "progressr",
                    "purrr", 
                    "R.utils",
+                   "remotes",
                    "stringr",
                    "tibble",
                    "tidyselect")) # add Ncpus = 4 to go faster
@@ -67,7 +67,7 @@ On some servers it may also be necessary to install / load the GNU MPFR library 
 Once you have the dependencies, you can install anpan from github with:
 
 ```R
-devtools::install_github("biobakery/anpan")
+remotes::install_github("biobakery/anpan")
 ```
 # Libraries
 
