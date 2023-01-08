@@ -81,10 +81,10 @@ see:
 
 Assuming that the downloaded file is saved in the Downloads directory,
 let’s run MelonnPan-Predict on this demo input file, placing the output
-files in your current working directory under `Output`:
+files in your current working directory:
 
     $ cd ~/Downloads
-    $ Rscript predict_metabolites.R -i melonnpan.test.data.txt -o Output/ 
+    $ Rscript predict_metabolites.R -i melonnpan.test.data.txt
 
 The command above creates two primary output files:
 
@@ -123,7 +123,7 @@ see the following:
 
 > ![Train\_input\_1.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/Train_input_1.png)
 
-We also need to supply the corresponding metagenomes for the same
+We also need to supply the corresponding [metagenomes](https://raw.githubusercontent.com/biobakery/melonnpan/master/data/melonnpan.training.data.txt) for the same
 subjects. Here we use a preprocessed table of UniRef90 gene families
 from the same cohort, functionally profiled
 by [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) (similar to the
@@ -140,11 +140,9 @@ let’s run MelonnPan-Train on these demo input files, placing the output
 files in your current working directory under `Output`:
 
     $ cd ~/Downloads
-    $ Rscript train_metabolites.R —i melonnpan.training.compounds.txt -g melonnpan.training.data.txt -o Output/
+    $ Rscript train_metabolites.R -i melonnpan.training.compounds.txt -g melonnpan.training.data.txt -o Output/
 
-The command above creates three primary output files (**note that this
-step is computationally intensive and we recommend running with multiple
-cores for best results**):
+The command above creates three primary output files (**note that this step is computationally intensive and we recommend running with multiple cores for best results**):
 
 -   *MelonnPan\_Trained\_Metabolites.txt*
 -   *MelonnPan\_Trained\_Weights.txt*
