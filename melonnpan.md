@@ -47,7 +47,7 @@ Table of contents
 
 Install MelonnPan by first obtaining the source code. Then install the
 dependencies and install the software. Run the following commands to
-install MelonnPan and its dependencies. :
+install MelonnPan and its dependencies:
 
     $ git clone https://github.com/biobakery/melonnpan.git 
     $ R -q -e "install.packages(c('devtools', 'glmnet', 'foreach', 'getopt', 'doParallel', 'vegan', 'data.table', 'ggplot2', 'AssocTests', 'optparse', 'tibble'), repos='http://cran.r-project.org')"
@@ -80,11 +80,11 @@ see:
 > ![Predict\_output\_1.png](https://raw.githubusercontent.com/biobakery/melonnpan/master/vignettes/Predict_input_1.png)
 
 Assuming that the downloaded file is saved in the Downloads directory,
-let’s run MelonnPan-Predict on this demo input file, placing the output
-files in your current working directory:
+let’s run MelonnPan-Predict on this demo input file, pplacing the output
+files in the `Output` folder within your current working directory:
 
     $ cd ~/Downloads
-    $ Rscript predict_metabolites.R -i melonnpan.test.data.txt
+    $ Rscript predict_metabolites.R -i melonnpan.test.data.txt -o Output/
 
 The command above creates two primary output files:
 
@@ -137,10 +137,10 @@ column.**
 
 Assuming that the downloaded files are saved in the Downloads directory,
 let’s run MelonnPan-Train on these demo input files, placing the output
-files in your current working directory:
+files in the `Output` folder within your current working directory:
 
     $ cd ~/Downloads
-    $ Rscript train_metabolites.R -i melonnpan.training.compounds.txt -g melonnpan.training.data.txt
+    $ Rscript train_metabolites.R -i melonnpan.training.compounds.txt -g melonnpan.training.data.txt -o Output/
 
 The command above creates three primary output files (**note that this step is computationally intensive and we recommend running with multiple cores for best results**):
 
