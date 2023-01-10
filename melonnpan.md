@@ -14,9 +14,9 @@ Manual](http://github.com/biobakery/melonnpan).
 
 Himel Mallick, Eric A. Franzosa, Lauren J. McIver, Soumya Banerjee,
 Alexandra Sirota-Madi, Aleksandar D. Kostic, Clary B. Clish, Hera
-Vlamakis, Ramnik Xavier, Curtis Huttenhower (2019). Predictive
+Vlamakis, Ramnik Xavier, Curtis Huttenhower (2019). [Predictive
 metabolomic profiling of microbial communities using amplicon or
-metagenomic sequences. Nature Communications 10(1):3136-3146.
+metagenomic sequences](https://www.nature.com/articles/s41467-019-10927-1). _Nature Communications_ 10(1):3136-3146.
 
 ------------------------------------------------------------------------
 
