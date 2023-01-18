@@ -140,10 +140,9 @@ This is a place-holder right now.
 
 **Set up**
 
-Launch R and in the R script window:
+Launch a fresh R session and in the R script window:
 
 ```R
-rm(list=ls())
 getwd()
 setwd("~/Desktop")
 dir.create("R_Maaslin_tutorial") # Create a new directory
@@ -205,13 +204,24 @@ species abundances for all samples.
 **Saving inputs as data frames**
 
 ```R
-df_input_data = read.table(file = input_data, header = TRUE, sep = "\t", row.names = 1, stringsAsFactors = FALSE)
+df_input_data = read.table(file             = input_data,
+                           header           = TRUE,
+                           sep              = "\t", 
+                           row.names        = 1,
+                           stringsAsFactors = FALSE)
 df_input_data[1:5, 1:5]
 
-df_input_metadata = read.table(file = input_metadata, header = TRUE, sep = "\t", row.names = 1, stringsAsFactors = FALSE)
+df_input_metadata = read.table(file             = input_metadata, 
+                               header           = TRUE, 
+                               sep              = "\t", 
+                               row.names        = 1,
+                               stringsAsFactors = FALSE)
 df_input_metadata[1:5, ]
 
-df_input_path = data.frame(read.csv("./pathabundance_relab.tsv", sep = "\t", stringsAsFactors = F, row.names = 1))
+df_input_path = read.csv("./pathabundance_relab.tsv", 
+                         sep              = "\t", 
+                         stringsAsFactors = FALSE, 
+                         row.names        = 1)
 df_input_path[1:5, 1:5]
 ```
 
@@ -242,14 +252,13 @@ versus IBD diagnosis and [dysbiosis scores](https://www.nature.com/articles/s415
 (`fixed_effects = c("diagnosis", "dysbiosis")`). For any categorical variable with more than 2 levels, you will also have to specify which variable should be the reference level by using (`reference = c("diagnosis,nonIBD")`). NOTE: adding a space between the variable and level might result in the wrong reference level being used. Output are generated in a folder called `demo_output` under the current working directory (`output = "demo_output"`). In this case, the example input data has been pre-normalized and pre-filtered, so we turn off the default normalization and prevalence filtering as well.
 
 ```R
-fit_data = Maaslin2(
-    input_data = input_data, 
-    input_metadata = input_metadata, 
-    min_prevalence = 0,
-    normalization = "NONE",
-    output = "demo_output", 
-    fixed_effects = c("diagnosis", "dysbiosis"),
-    reference = c("diagnosis,nonIBD"))
+fit_data = Maaslin2(input_data     = input_data, 
+                    input_metadata = input_metadata, 
+                    min_prevalence = 0,
+                    normalization  = "NONE",
+                    output         = "demo_output", 
+                    fixed_effects  = c("diagnosis", "dysbiosis"),
+                    reference      = c("diagnosis,nonIBD"))
 ```
 
 #### Providing data frames as input
@@ -259,14 +268,13 @@ file names. One potential benefit of this approach is that it allows you to
 easily manipulate these input data within the R environment.
 
 ```R
-fit_data2 = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    min_prevalence = 0,
-    normalization = "NONE",
-    output = "demo_output2", 
-    fixed_effects = c("diagnosis", "dysbiosis"),
-    reference = c("diagnosis,nonIBD"))
+fit_data2 = Maaslin2(input_data     = df_input_data, 
+                     input_metadata = df_input_metadata, 
+                     min_prevalence = 0,
+                     normalization  = "NONE",
+                     output         = "demo_output2", 
+                     fixed_effects  = c("diagnosis", "dysbiosis"),
+                     reference      = c("diagnosis,nonIBD"))
 ```
 
 * Question: how would I run the same analysis, but only on CD and nonIBD 
@@ -358,14 +366,13 @@ df_input_path = unstrat_pathways(df_input_path)
 Run the same model as above on the MetaCyc pathway table generated from the [bioBakery workflows](https://github.com/biobakery/biobakery/wiki/biobakery_workflows). 
 
 ```R
-fit_func = Maaslin2(
-  input_data = df_input_path, 
-  input_metadata = df_input_metadata, 
-  output = "demo_functional", 
-  fixed_effects = c("diagnosis", "dysbiosis"),
-  reference = c("diagnosis,nonIBD"),
-  min_abundance = 0.0001,
-  min_prevalence = 0.1)
+fit_func = Maaslin2(input_data     = df_input_path, 
+                    input_metadata = df_input_metadata, 
+                    output         = "demo_functional", 
+                    fixed_effects  = c("diagnosis", "dysbiosis"),
+                    reference      = c("diagnosis,nonIBD"),
+                    min_abundance  = 0.0001,
+                    min_prevalence = 0.1)
 ```
 
 **Note:** Here we have the samples in the columns and the features in the rows and **MaAsLin 2** correctly identified this and was able to match the samples. 
@@ -401,14 +408,14 @@ df_input_metadata$CD_dysbiosis = (df_input_metadata$diagnosis == "CD") *
                                  df_input_metadata$dysbiosis
 df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis == "UC") *
                                  df_input_metadata$dysbiosis
-fit_data_interaction = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    min_prevalence = 0,
-    normalization = "NONE",
-    output = "demo_output_interaction", 
-    fixed_effects = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
-    reference = c("diagnosis,nonIBD"))
+
+fit_data_interaction = Maaslin2(input_data     = df_input_data, 
+                                input_metadata = df_input_metadata, 
+                                min_prevalence = 0,
+                                normalization  = "NONE",
+                                output         = "demo_output_interaction", 
+                                fixed_effects  = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
+                                reference      = c("diagnosis,nonIBD"))
 ```
 
 ### 4.2 Random Effects
@@ -424,15 +431,14 @@ example, we note that HMP2 is a longitudinal design where the same subject
 subject as its random effect grouping variable:
 
 ```R
-fit_data_random = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    min_prevalence = 0,
-    normalization = "NONE",
-    output = "demo_output_random", 
-    fixed_effects = c("diagnosis", "dysbiosis"),
-    random_effects = c("subject"),
-    reference = c("diagnosis,nonIBD"))
+fit_data_random = Maaslin2(input_data     = df_input_data, 
+                           input_metadata = df_input_metadata, 
+                           min_prevalence = 0,
+                           normalization  = "NONE",
+                           output         = "demo_output_random", 
+                           fixed_effects  = c("diagnosis", "dysbiosis"),
+                           random_effects = c("subject"),
+                           reference      = c("diagnosis,nonIBD"))
 ```
 
 If you are interested in testing the effect of time in a longitudinal study,
@@ -498,16 +504,15 @@ Similarly, it's often desirable to test only features that reach a minimum abund
 Putting these arguments together, we can run **MaAsLin 2** (and it'll go even faster!) using both:
 
 ```R
-fit_data_filter = Maaslin2(
-    input_data = df_input_data, 
-    input_metadata = df_input_metadata, 
-    normalization = "NONE",
-    output = "demo_output_filter", 
-    fixed_effects = c("diagnosis", "dysbiosis"),
-    reference = c("diagnosis,nonIBD"),
-    random_effects = c("subject"),
-    min_prevalence = 0.1,
-    min_abundance = 0.0001)
+fit_data_filter = Maaslin2(input_data     = df_input_data, 
+                           input_metadata = df_input_metadata, 
+                           normalization  = "NONE",
+                           output         = "demo_output_filter", 
+                           fixed_effects  = c("diagnosis", "dysbiosis"),
+                           reference      = c("diagnosis,nonIBD"),
+                           random_effects = c("subject"),
+                           min_prevalence = 0.1,
+                           min_abundance  = 0.0001)
 ```
 
 
