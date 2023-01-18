@@ -409,13 +409,13 @@ df_input_metadata$CD_dysbiosis = (df_input_metadata$diagnosis == "CD") *
 df_input_metadata$UC_dysbiosis = (df_input_metadata$diagnosis == "UC") *
                                  df_input_metadata$dysbiosis
 
-fit_data_interaction = Maaslin2(input_data     = df_input_data, 
-                                input_metadata = df_input_metadata, 
-                                min_prevalence = 0,
-                                normalization  = "NONE",
-                                output         = "demo_output_interaction", 
-                                fixed_effects  = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
-                                reference      = c("diagnosis,nonIBD"))
+fit_data_ixn = Maaslin2(input_data     = df_input_data, 
+                        input_metadata = df_input_metadata, 
+                        min_prevalence = 0,
+                        normalization  = "NONE",
+                        output         = "demo_output_interaction", 
+                        fixed_effects  = c("diagnosis", "dysbiosis", "CD_dysbiosis", "UC_dysbiosis"), 
+                        reference      = c("diagnosis,nonIBD"))
 ```
 
 ### 4.2 Random Effects
