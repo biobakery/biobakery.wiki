@@ -26,10 +26,10 @@ If you have questions, please direct it to :
   * [3.3 MaAsLin 2 Output](#33-maaslin-2-output)
   * [3.4 MaAsLin 2 on functional profiles](#34-maaslin-2-on-functional-profiles)
 * [4. Advanced Topics](#4-advanced-topics)
-  * [4.1 Interactions](#42-interactions)
-  * [4.2 Random Effects](#43-random-effects)
-  * [4.3 Additional Options](#44-additional-options)
-     * [4.3.1 Prevalence and abundance filtering in MaAsLin2](#441-prevalence-and-abundance-filtering-in-maaslin2)
+  * [4.1 Interactions](#41-interactions)
+  * [4.2 Random Effects](#42-random-effects)
+  * [4.3 Additional Options](#43-additional-options)
+     * [4.3.1 Prevalence and abundance filtering in MaAsLin2](#431-prevalence-and-abundance-filtering-in-maaslin2)
 * [5. Command Line Interface](#5-command-line-interface)
 
 ## 1. Installing R  
