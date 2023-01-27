@@ -16,7 +16,7 @@ It's difficult to find associations between microbial strains and host health ou
 * Modeling the association between outcome variables and the phylogeny of strains within a given microbial species - [Phylogenetic modeling](https://github.com/biobakery/biobakery/wiki/anpan_pglmm)
 * Modeling the difference in microbial pathways between experimental groups while controlling for species abundance - [Pathway random effects model](https://github.com/biobakery/biobakery/wiki/anpan_pathway_randomeffects)
 
-We'll cover each of these points in a top-level section. There is also an [Advanced topics](https://github.com/biobakery/biobakery/wiki/ANPAN_advanced) section with some additional information on a handful of more complicated diagnostics/methods/techniques.
+Each bullet above contains a link to the relevant section of the tutorial. There libraries needed to run them are given below. There is also an [Advanced topics](https://github.com/biobakery/biobakery/wiki/ANPAN_advanced) section with some additional information on a handful of more complicated diagnostics/methods/techniques.
 
 # Install anpan
 
