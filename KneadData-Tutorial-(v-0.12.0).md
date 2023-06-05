@@ -329,7 +329,7 @@ Sample               raw single  trimmed single  decontaminated demo_db single  
 singleEnd_kneaddata  16902.0       15819.0           15331.0                          15331.0
 ```
 
-Now, inclusion of the 'MINLEN:90' argument did make the QC more stringent, as we remove 1083 reads at the QC step. Without providing the Illumina adaptors to Trimmomatic to trim correctly, all of the reads were longer than our specified minimum of 90 bases. Once we provided all of the information necessary for Trimmomatic, we get the accurate quality control step to occur.
+Originally, inclusion of the `--trimmomatic-options"MINLEN:90"` argument overrode the default `--trimmomatic-options`, which included information to trim adapters correctly. By including this info with our changed `MINLEN`, we make the QC more stringent as we originally intended: we remove 1083 reads at the QC step. Without providing the Illumina adaptors to Trimmomatic to trim correctly, as in the previous attempt, all of the reads were longer than our specified minimum of 90 bases and all reads passed the QC filter step, incorrectly.
 
 
 The full list and description of Trimmomatic parameters is given in the [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf).   
