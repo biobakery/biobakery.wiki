@@ -1,4 +1,4 @@
-**KneadData Tutorial(<=v0.10.0)** 
+**KneadData Tutorial** 
 ===================
 
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is a tool designed to perform quality control on metagenomic sequencing data, especially data from microbiome experiments. This tool aims to perform principled _in silico_ separation of bacterial reads from these "contaminant" reads, be they from the host, from bacterial 16S sequences, or other user-defined sources.
@@ -7,21 +7,7 @@ For more information, see [here](https://github.com/biobakery/kneaddata).
 
 Please direct your questions to [KneadData bioBakery Support Forum](https://forum.biobakery.org/c/Infrastructure-and-utilities/KneadData/8).
 
-
-------------------------------------------------------------------------
-### Update note: Please note the input parameter change in the new version:   
-**KneadData Tutorial (v0.11.0)**   
-- Pair1: --input1 (-i1)
-- Pair2: --input2 (-i2)
-- Unpaired: --unpaired (-un)
-[KneadData Tutorial (v0.11.0)](https://github.com/biobakery/biobakery/wiki/KneadData-Tutorial-(v-0.11.0))
-
-**KneadData Tutorial (v0.10.0)**   
-- Pair1: --input(-i)
-- Pair2: --input (-i)
-- Unpaired: --input (-i)
-KneadData Tutorial (v0.10.0))
-
+### NOTE: This tutorial corresponds to Kneaddata v0.12.0
 ------------------------------------------------------------------------
 Table of contents
 ============
