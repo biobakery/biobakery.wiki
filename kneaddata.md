@@ -1,4 +1,4 @@
-**KneadData Tutorial** 
+**KneadData Tutorial** [![Badge](https://badgen.net/badge/:kneaddata/v0.12.0/:color?icon=github)](badge-link-url)
 ===================
 
 [KneadData](http://huttenhower.sph.harvard.edu/kneaddata) is a tool designed to perform quality control on metagenomic sequencing data, especially data from microbiome experiments. This tool aims to perform principled _in silico_ separation of bacterial reads from these "contaminant" reads, be they from the host, from bacterial 16S sequences, or other user-defined sources.
