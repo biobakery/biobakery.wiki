@@ -636,6 +636,7 @@ Cluster_1001    demo    UniRef90_characterized  high_confidence high_confidence 
 	
 * This file provides detailed information about taxonomic annotation (TSV format file).
 * `demo_proteinfamilies_annotation.taxonomy.all.tsv` shows the taxonomic information at each taxonomic level.
+* **Main columns:** `taxa_id`: the finalized the taxon ID of this protein family (either taxon for LCA or representative based on parameter setting, default representative taxon); `taxa_name`: the finalized the taxon name of this protein family;` taxa_rank`: the finalized the taxonomic level of this protein family; `taxa_lineage`: the finalized the taxonomic lineage of this protein family.
 	
 	
 ##### demo\_proteinfamilies\_nrm.tsv
