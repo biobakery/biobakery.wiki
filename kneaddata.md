@@ -9,6 +9,7 @@ Please direct your questions to [KneadData bioBakery Support Forum](https://foru
 
 ### NOTE: This tutorial corresponds to Kneaddata v0.12.0
 ------------------------------------------------------------------------
+
 Table of contents
 ============
 - [**Overview**](#overview)    
@@ -49,7 +50,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 `$ pip install kneaddata`    
 
 **Requirements:**   
-- [Python 2.7](https://www.python.org/downloads/release/python-2718/) 
+- [Python 3.7](https://www.python.org/downloads/release/python-2718/) 
 - [Pip](https://pip.pypa.io/en/stable/installing/)
  
 
@@ -60,7 +61,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 `$ conda install -c biobakery kneaddata`  
   
 **Requirements :**   
-- [Python 2.7](https://www.python.org/downloads/release/python-2718/)  
+- [Python 3.7](https://www.python.org/downloads/release/python-2718/)  
 - [Conda](https://docs.conda.io/en/latest/miniconda.html)
 
 ----
@@ -91,7 +92,8 @@ Please make sure that you have the latest version of KneadData installed before 
 
 To view all options, type `kneaddata --help | less`. Use the arrow key to move up and down. Type `q` to quit back to the prompt.
 ```
-usage: kneaddata [-h] [--version] [-v] -i INPUT -o OUTPUT_DIR
+usage: kneaddata [-h] [--version] [-v] [-i1 INPUT1] [-i2 INPUT2]
+                 [-un UNPAIRED] -o OUTPUT_DIR
                  [-db REFERENCE_DB] [--bypass-trim]
                  [--output-prefix OUTPUT_PREFIX] [-t <1>] [-p <1>]
                  [-q {phred33,phred64}] [--run-bmtagger] [--run-trf]
@@ -148,24 +150,24 @@ Let us run KneadData on both types of reads.
 ### Single End Reads
 
 ```
-$ kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputSingleEnd
+$ kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputSingleEnd
 ```  
 The progress is displayed on the terminal. Also, peek the `log file` in the output folder to see KneadData default parameters, values and workflow.
 
 ```
-Initial number of reads ( /home/hutlab_public/Desktop/kneaddata_analysis/input/singleEnd.fastq ): 16902
+Initial number of reads ( /home/hutlab_public/Desktop/kneaddata_analysis/input/singleEnd.fastq ): 16902.0
 Running Trimmomatic ... 
-Total reads after trimming ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.trimmed.fastq ): 16457
+Total reads after trimming ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.trimmed.fastq ): 16457.0
 Decontaminating ...
 Running bowtie2 ... 
-Total reads after removing those found in reference database ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata_demo_db_bowtie2_clean.fastq ): 16453
-Total reads after merging results from multiple databases ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq ): 16453
+Total reads after removing those found in reference database ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata_demo_db_bowtie2_clean.fastq ): 15907.0
+Total reads after merging results from multiple databases ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq ): 15907.0
 Final output file created: 
 /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq
 ```
 
 
-The above command takes three arguments (`--input`, `--reference-db`, `--output`). 
+The above command takes three arguments (`--unpaired`, `--reference-db`, `--output`). 
 **Please note that all of the three arguments are required.** 
 The output from this command is stored in the `kneaddataOutputSingleEnd` which is automatically created.
 
@@ -196,10 +198,10 @@ Output:
 
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902       16457           16453                          16453
+singleEnd_kneaddata  16902.0       16457.0           15907.0                          15907.0
 ```
 
-The input file contained `16902 raw reads` of which 355 were removed post-trimming, hence `16457 trimmed reads`. Of these `4 were contaminant reads` (check this using `$ wc -l kneaddataOutputSingleEnd/singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq`; remember that fastq files have 4 lines per read) and hence we have `16543 final high-quality reads` which passed contamination.
+The input file contained `16902 raw reads` of which 455 were removed post-trimming, hence `16457 trimmed reads`. Of these `550 were contaminant reads` (check this using `$ wc -l kneaddataOutputSingleEnd/singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq`; remember that fastq files have 4 lines per read) and hence we have `15907 final high-quality reads` which passed contamination.
 
 
 
@@ -220,7 +222,7 @@ It is a good idea to take a look at the QC scores for reads before and after cle
 **Using FastQC**
 - We can invoke FastQC from within KneadData in two ways: `--run-fastqc-start` and `--run-fastqc-end` to check the quality of our reads before and after KneadData has trimmed them. You can even do any one of those which is of interest to you. We will use another single-end read file for this called `SE_extra.fastq`.
 ```
-    kneaddata --input input/SE_extra.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --run-fastqc-start --run-fastqc-end
+    kneaddata --unpaired input/SE_extra.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --run-fastqc-start --run-fastqc-end
 ```
 
 **Output**
@@ -247,7 +249,7 @@ width=400>
 For paired end reads, we have to provide the forward and reverse reads for all sequences which are stored in 2 files. 
 
 ``` 
-$ kneaddata --input input/seq1.fastq --input input/seq2.fastq --reference-db input/demo_db --output kneaddataOutputPairedEnd 
+$ kneaddata --input1 input/seq1.fastq --input2 input/seq2.fastq --reference-db input/demo_db --output kneaddataOutputPairedEnd 
 ```
 
 Note that the output is twice as much because we now have information for 2 files. You can get a consolidated report with `kneaddata_read_count_table` like we saw earlier. The final files (in bold) are the files with high-quality decontaminated reads.
@@ -292,89 +294,47 @@ Kneaddata runs Trimmomatic as default for the first quality control step in the 
   --trimmomatic-options TRIMMOMATIC_OPTIONS
                         options for trimmomatic
                         [ DEFAULT : ILLUMINACLIP:/TruSeq3-SE.fa:2:30:10 SLIDINGWINDOW:4:20 MINLEN:50 ]
-                        MINLEN is set to 50 percent of total input read length
+                        MINLEN is set to 50 bases
 ```
 
 Let us change the `MINLEN` parameter to `90` using the `--trimmomatic-options=` and observe how it changes our results.
 
 ```
-$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="MINLEN:90"
+$ kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="MINLEN:90"
 $ kneaddata_read_count_table --input kneaddataOutputTrimmomatic/ --output kneaddata_read_count_table2.tsv
 $ column -t -s $'\t' kneaddata_read_count_table2.tsv | less -S
 ```
 Before(MINLEN:50):
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902       16457           16453                          16453
+singleEnd_kneaddata  16902.0       16457.0           15907.0                          15907.0
 ```
 After:
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902       16902           16899                          16899                        
+singleEnd_kneaddata  16902.0       16902.0           16304.0                          16304.0                        
 ``` 
+
+Using the 'MINLEN:90' parameter let us change the minimum length of reads passing QC from the default 50 bases to 90 bases. However, this more stringent parameter didn't result in a more stringent QC result, as we can see by all '16902' of the reads passing QC.
+Let's try again, this time keeping the default KneadData parameters with only the 'MINLEN' value changed: 
+
+```
+$ kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic2 --reference-db input/demo_db --trimmomatic-options="ILLUMINACLIP:/TruSeq3-SE.fa:2:30:10 SLIDINGWINDOW:4:20 MINLEN:90"
+$ kneaddata_read_count_table --input kneaddataOutputTrimmomatic2/ --output kneaddata_read_count_table3.tsv
+$ column -t -s $'\t' kneaddata_read_count_table3.tsv | less -S
+```
+That looks better:
+```
+Sample               raw single  trimmed single  decontaminated demo_db single  final single
+singleEnd_kneaddata  16902.0       15819.0           15331.0                          15331.0
+```
+
+Originally, inclusion of the `--trimmomatic-options"MINLEN:90"` argument overrode the default `--trimmomatic-options`, which included information to trim adapters correctly. By including this info with our changed `MINLEN`, we make the QC more stringent as we originally intended: we remove 1083 reads at the QC step. Without providing the Illumina adaptors to Trimmomatic to trim correctly, as in the previous attempt, all of the reads were longer than our specified minimum of 90 bases and all reads passed the QC filter step, incorrectly.
+
+
 The full list and description of Trimmomatic parameters is given in the [Trimmomatic Manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf).   
-                   
----
-### BowTie2
-
-Kneaddata uses Bowtie2 as its default mapper. The default values for Bowtie2 parameters are as follows:
-```
-bowtie2 arguments:
-  --bowtie2 BOWTIE2_PATH
-                        path to bowtie2
-                        [ DEFAULT : $PATH ]
-  --bowtie2-options BOWTIE2_OPTIONS
-                        options for bowtie2
-                        [ DEFAULT : --very-sensitive ]
-  --no-discordant       do not include discordant alignments for pairs (ie one of the two pairs aligns)
-                        [ DEFAULT : Discordant alignments are included ]
-  --reorder             order the sequences in the same order as the input
-                        [ DEFAULT : With discordant paired alignments sequences are not ordered ]
-  --serial              filter the input in serial for multiple databases so a subset of reads are processed in each database search
-```
-You may change these using the `--bowtie2-options="<parameter-new value>"` flag. For example: 
-```
-$ kneaddata --input input/singleEnd.fastq --output kneaddataOutputBowtie2 --reference-db input/demo_db --bowtie2-options="--very-fast" --bowtie2-options="-p 2"
-```
-The full list and description of BowTie2 parameters is given in the [BowTie2 Manual](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml).
-
-
----
-### Contaminant Databases
-Several BowTie2 compatible contaminant databases are distributed with KneadData. These can be seen using `$ kneaddata_database`.
-
-```
-human_genome : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg37_and_human_contamination_Bowtie2_v0.1.tar.gz
-mouse_C57BL : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz
-human_transcriptome : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz
-ribosomal_RNA : bowtie2 = http://huttenhower.sph.harvard.edu/kneadData_databases/SILVA_128_LSUParc_SSUParc_ribosomal_RNA_v0.2.tar.gz
-```
-
-You can also build and use a custom database with the `kneaddata_build_database` utility.
-
-```
-usage: kneaddata_build_database [-h] [-o OUTPUT_PREFIX] [-b BMTOOL_PATH]
-                                [-s SRPRISM_PATH] [-m MAKEBLASTDB_PATH]
-                                [-l LOGDIR]
-                                fasta
-
-positional arguments:
-  fasta                 input FASTA file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTPUT_PREFIX, --output-prefix OUTPUT_PREFIX
-                        prefix for all output files
-  -b BMTOOL_PATH, --bmtool-path BMTOOL_PATH
-                        path to bmtool executable
-  -s SRPRISM_PATH, --srprism-path SRPRISM_PATH
-                        path to srprism executable
-  -m MAKEBLASTDB_PATH, --makeblastdb-path MAKEBLASTDB_PATH
-                        path to makeblastdb executable
-  -l LOGDIR, --logdir LOGDIR
-                        location to store log files
-```
-
+   
+                
 ---
 
 ### Tandem Repeats Finder
@@ -401,13 +361,8 @@ trf arguments:
                         maximum period size to report
                         [ DEFAULT : 500 ]
 ```
-
-By default, KneadData does not run TRF but this can be changed with the `--run-trf` argument.
-```
-$ kneaddata --input input/singleEnd.fastq -db input/demo_db --output kneaddataOutputTRF --run-trf
-```
-
-Full list and description of TRF parameters can be found in the [TRF Manual](https://tandem.bu.edu/trf/trf.unix.help.html).
+In KneadData 0.12.0, TRF is run automatically. Inclusion of the flag `--run-trf` will turn off TRF. In previous versions of KneadData, TRF did not run automatically and `--run-trf` was used to turn on TRF. For compatibility, the flag associated with TRF is maintained as `--run-trf` even though in KneadData 0.12.0 it functions opposite of previous versions. 
+A full list and description of TRF parameters can be found in the [TRF Manual](https://tandem.bu.edu/trf/trf.unix.help.html).
 
                        
 ---
@@ -420,8 +375,16 @@ Full list and description of TRF parameters can be found in the [TRF Manual](htt
 Example:
 
 ``` 
-  kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores phred64
+  kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores phred64
 ```
+
+- **Produce a Single Output File:**
+```
+--cat-final-output
+```
+
+Downstream analysis steps with bioBakery tools use a single input fastq file. This can be created by combining reads from forward and reverse fastq files together manually with `cat`. Alternatively, the flag `--cat-final-output` will create a single output for all results. This file will be named `seq1.fastq.gz` and contain final paired forward and reverse reads as well as forward and reverse QC'd orphan reads. (seq1_kneaddata_paired_1.fastq, seq1_kneaddata_paired_2.fastq, seq1_kneaddata_unmatched_1.fastq, seq1_kneaddata_unmatched_2.fastq) 
+
 
 - **Threads and Processes:** 
 `--threads <1> [ Default : 1 ]`;`--processes <1> [ Default : 1 ]`
@@ -429,9 +392,8 @@ Example:
 Example: 
 
 ``` 
-kneaddata --input input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --threads 4 --processes 4
+kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --threads 4 --processes 4
 ```
 
 ---
-    
 
