@@ -776,7 +776,7 @@ hclust2.py \
 
   
 
-We have only 15 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command 1) uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species), 2) sets the ratio between the width/height of cells to 0.5, 3) uses a log scale for assigning heatmap colors, 4) sets the sample and feature label size to 10, 5) sets the max sample and feature label length to 100, 6) selects the minimum value to display as 0.1, and 7) selects an image resolution of 300 (in that order!). You can learn more about these options by executing `hclust2.py --help`.
+We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command 1) uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species), 2) sets the ratio between the width/height of cells to 0.5, 3) uses a log scale for assigning heatmap colors, 4) sets the sample and feature label size to 10, 5) sets the max sample and feature label length to 100, 6) selects the minimum value to display as 0.1, and 7) selects an image resolution of 300 (in that order!). You can learn more about these options by executing `hclust2.py --help`.
 
   
 
