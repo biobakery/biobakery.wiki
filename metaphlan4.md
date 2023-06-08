@@ -3,6 +3,8 @@
 
 [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/master) is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
+This tutorial has been updated to work with version 4.0.2
+
 - For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4).
 - Please direct science and software support questions to the [MetaPhlAn bioBakery forum topic](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
 - Legacy tutorials for previous MetaPhlAn versions are also available:
