@@ -695,18 +695,18 @@ Run the following command to create a species only abundance table, providing th
 
 ```
 
-grep -E "s__|clade" merged_abundance_table.txt \
+grep -E "s__|SRS" merged_abundance_table.txt \
 | grep -v "t__" \
 | sed "s/^.*|//g" \
-| sed "s/clade_name/body_site/g" \
 | sed "s/SRS[0-9]*-//g" \
 > merged_abundance_table_species.txt
+
 
 ```
 
   
 
-(**Command explained:**  _The initial `grep` command is isolating the header row, which matches `clade`, or any species-resolved row containing `s__`; the second `grep` command then excludes rows that are also resolved to the SGB level, matching `t__`; the first `sed` command removes everything up to the `s__` prefix from the species' taxonomies; the second `sed` command simply replaces the description of the samples with "body site"; and the final `sed` command simplifies the sample names._)
+(**Command explained:**  _The initial `grep` command is isolating the header row, which matches `SRS`, or any species-resolved row containing `s__`; the second `grep` command then excludes rows that are also resolved to the SGB level, matching `t__`; the first `sed` command removes everything up to the `s__` prefix from the species' taxonomies; the second `sed` command simplifies the sample names._)
 
   
 The new abundance table ([merged_abundance_table_species.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/merged_abundance_table_species.txt)) will contain only the species abundances with just the species names as the row headers (instead of their full taxonomy) and just the body site names as the column headers (removing the specific `SRS` sample numbers).
@@ -719,17 +719,24 @@ The first few lines of the file will look like:
 
 ```
 
-body_site Stool Anterior_nares Tongue_dorsum Buccal_mucosa Supragingival_plaque Posterior_fornix
+        Stool   Anterior_nares  Tongue_dorsum   Buccal_mucosa   Supragingival_plaque    Posterior_fornix
+s__Faecalibacterium_prausnitzii 54.81779        0.0     0.0     0.0     0.0     0.0
+s__Bacteroides_stercoris        31.62003        0.0     0.0     0.0     0.0     0.0
+s__Eubacterium_rectale  13.56219        0.0     0.0     0.0     0.0     0.0
+s__Moraxella_nonliquefaciens    0.0     97.23649        0.0     0.0     0.0     0.0
+s__Dolosigranulum_pigrum        0.0     2.7635099999999997      0.0     0.0     0.0     0.0
+s__Prevotella_histicola 0.0     0.0     51.36481        0.0     0.0     0.0
+s__Veillonella_dispar   0.0     0.0     40.54233        0.0     0.0     0.0
+s__Prevotella_pallens   0.0     0.0     5.10895 0.0     0.0     0.0
+s__Streptococcus_parasanguinis  0.0     0.0     2.98391 0.0     0.0     0.0
+s__Streptococcus_mitis  0.0     0.0     0.0     79.51796999999999       0.0     0.0
+s__Gemella_haemolysans  0.0     0.0     0.0     19.17145        0.0     0.0
+s__Haemophilus_haemolyticus     0.0     0.0     0.0     1.3105799999999999      0.0     0.0
+s__Corynebacterium_matruchotii  0.0     0.0     0.0     0.0     65.25681        0.0
+s__Rothia_dentocariosa  0.0     0.0     0.0     0.0     34.743190000000006      0.0
+s__Lactobacillus_crispatus      0.0     0.0     0.0     0.0     0.0     80.56118000000001
+s__Lactobacillus_iners  0.0     0.0     0.0     0.0     0.0     19.43882
 
-s__Phocaeicola_vulgatus 51.09729 0.0 0.0 0.0 0.0 0.0
-s__Parabacteroides_distasonis 32.33775 0.0 0.0 0.0 0.0 0.0
-s__Eubacterium_rectale 14.21854 0.0 0.0 0.0 0.0 0.0
-s__Alistipes_putredinis 2.34642 0.0 0.0 0.0 0.0 0.0
-s__Moraxella_nonliquefaciens 0.0 72.59645 0.0 0.0 0.0 0.0
-s__Corynebacterium_pseudodiphtheriticum 0.0 22.88049 0.0 0.0 0.0 0.0
-s__Dolosigranulum_pigrum 0.0 4.52305 0.0 0.0 0.0 0.0
-s__Veillonella_dispar 0.0 0.0 49.51508 0.0 0.0 0.0
-s__Prevotella_histicola 0.0 0.0 22.95727 0.0 0.0 0.0
 
 ```
 
@@ -769,7 +776,7 @@ hclust2.py \
 
   
 
-We have only 21 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command 1) uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species), 2) sets the ratio between the width/height of cells to 0.5, 3) uses a log scale for assigning heatmap colors, 4) sets the sample and feature label size to 10, 5) sets the max sample and feature label length to 100, 6) selects the minimum value to display as 0.1, and 7) selects an image resolution of 300 (in that order!). You can learn more about these options by executing `hclust2.py --help`.
+We have only 15 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command 1) uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species), 2) sets the ratio between the width/height of cells to 0.5, 3) uses a log scale for assigning heatmap colors, 4) sets the sample and feature label size to 10, 5) sets the max sample and feature label length to 100, 6) selects the minimum value to display as 0.1, and 7) selects an image resolution of 300 (in that order!). You can learn more about these options by executing `hclust2.py --help`.
 
   
 
@@ -777,7 +784,8 @@ Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://h
 
   
 
-![metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)
+![metaphlan4_abundance_heatmap_species](https://github.com/biobakery/biobakery/assets/31660222/05e6799d-cff6-4cdc-873c-753538ddab7c)
+
 
   
 
