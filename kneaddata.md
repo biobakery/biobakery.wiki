@@ -58,7 +58,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 
 
 ##### Install with Conda: 
-`$ conda install -c biobakery kneaddata`  
+`conda install -c biobakery kneaddata`  
   
 **Requirements :**   
 - [Python 3.7](https://www.python.org/downloads/release/python-2718/)  
@@ -67,7 +67,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 ----
 
 ##### Install with Docker: 
-`$ docker run -it biobakery/kneaddata bash`  
+`docker run -it biobakery/kneaddata bash`  
 
 **Requirements :**   
 - [Docker](https://docs.docker.com/get-docker/) 
@@ -88,7 +88,7 @@ KneadData can be installed with Conda, PyPi,run from a Docker image or can be ma
 **Running KneadData**
 =======================
 Please make sure that you have the latest version of KneadData installed before proceeding. 
-`$ kneaddata --version`.
+`kneaddata --version`.
 
 To view all options, type `kneaddata --help | less`. Use the arrow key to move up and down. Type `q` to quit back to the prompt.
 ```
@@ -116,27 +116,27 @@ usage: kneaddata [-h] [--version] [-v] [-i1 INPUT1] [-i2 INPUT2]
 Open a new terminal and type:
 
 ```
-$ cd Desktop
-$ mkdir kneaddata_analysis
+cd Desktop
+mkdir kneaddata_analysis
 ```
  
 **Step 2: Downloading demo input files** 
 As input, KneadData can use FASTQ files. Please [click here](https://github.com/biobakery/kneaddata/files/4703820/input.zip) to download the 6 demo input fastq files. Save this at the correct location i.e. the folder we just created. Alternatively you can navigate to the folder and use `wget` or `curl -LO` to download.
 
 ```
-$ cd kneaddata_analysis
-$ wget https://github.com/biobakery/kneaddata/files/4703820/input.zip
+cd kneaddata_analysis 
+wget https://github.com/biobakery/kneaddata/files/4703820/input.zip
 
 OR 
 
-$ curl -LO https://github.com/biobakery/kneaddata/files/4703820/input.zip
+curl -LO https://github.com/biobakery/kneaddata/files/4703820/input.zip
 ```
 Use `ls` to check if `input.zip` is present in the working directory.
 
 **Step 2: Unzip the folder and list its contents** 
 ```
-$ unzip input.zip
-$ ls input
+unzip input.zip
+ls input
 ```
 You should see
 ```
@@ -150,7 +150,7 @@ Let us run KneadData on both types of reads.
 ### Single End Reads
 
 ```
-$ kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputSingleEnd
+kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutputSingleEnd
 ```  
 The progress is displayed on the terminal. Also, peek the `log file` in the output folder to see KneadData default parameters, values and workflow.
 
@@ -187,12 +187,12 @@ KneadData produces at mininimum four primary output files when running a single-
 
 The `kneaddata_read_count_table` utility generates the summary report of all the fastq files in the output folder. Notice that the `input` to this utility is the output folder from the `kneaddata` command where all output fastqs live.
 ```
-$  kneaddata_read_count_table --input kneaddataOutputSingleEnd --output kneaddata_read_count_table.tsv
+kneaddata_read_count_table --input kneaddataOutputSingleEnd --output kneaddata_read_count_table.tsv
 ```
 Open this file with Libre Office Calc or type
 
 ```
-$ column -t -s $'\t' kneaddata_read_count_table.tsv | less -S
+column -t -s $'\t' kneaddata_read_count_table.tsv | less -S
 ```
 Output:
 
@@ -249,7 +249,7 @@ width=400>
 For paired end reads, we have to provide the forward and reverse reads for all sequences which are stored in 2 files. 
 
 ``` 
-$ kneaddata --input1 input/seq1.fastq --input2 input/seq2.fastq --reference-db input/demo_db --output kneaddataOutputPairedEnd 
+kneaddata --input1 input/seq1.fastq --input2 input/seq2.fastq --reference-db input/demo_db --output kneaddataOutputPairedEnd 
 ```
 
 Note that the output is twice as much because we now have information for 2 files. You can get a consolidated report with `kneaddata_read_count_table` like we saw earlier. The final files (in bold) are the files with high-quality decontaminated reads.
@@ -300,9 +300,9 @@ Kneaddata runs Trimmomatic as default for the first quality control step in the 
 Let us change the `MINLEN` parameter to `90` using the `--trimmomatic-options=` and observe how it changes our results.
 
 ```
-$ kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="MINLEN:90"
-$ kneaddata_read_count_table --input kneaddataOutputTrimmomatic/ --output kneaddata_read_count_table2.tsv
-$ column -t -s $'\t' kneaddata_read_count_table2.tsv | less -S
+kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic --reference-db input/demo_db --trimmomatic-options="MINLEN:90"
+kneaddata_read_count_table --input kneaddataOutputTrimmomatic/ --output kneaddata_read_count_table2.tsv
+column -t -s $'\t' kneaddata_read_count_table2.tsv | less -S
 ```
 Before(MINLEN:50):
 ```
@@ -319,9 +319,9 @@ Using the 'MINLEN:90' parameter let us change the minimum length of reads passin
 Let's try again, this time keeping the default KneadData parameters with only the 'MINLEN' value changed: 
 
 ```
-$ kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic2 --reference-db input/demo_db --trimmomatic-options="ILLUMINACLIP:/TruSeq3-SE.fa:2:30:10 SLIDINGWINDOW:4:20 MINLEN:90"
-$ kneaddata_read_count_table --input kneaddataOutputTrimmomatic2/ --output kneaddata_read_count_table3.tsv
-$ column -t -s $'\t' kneaddata_read_count_table3.tsv | less -S
+kneaddata --unpaired input/singleEnd.fastq --output kneaddataOutputTrimmomatic2 --reference-db input/demo_db --trimmomatic-options="ILLUMINACLIP:/TruSeq3-SE.fa:2:30:10 SLIDINGWINDOW:4:20 MINLEN:90"
+kneaddata_read_count_table --input kneaddataOutputTrimmomatic2/ --output kneaddata_read_count_table3.tsv
+column -t -s $'\t' kneaddata_read_count_table3.tsv | less -S
 ```
 That looks better:
 ```
