@@ -240,8 +240,8 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 		[interproscan]
 		# Interproscan executable file, e.g. /my/path/interproscan/interproscan.sh [ Default: interproscan.sh ]
 		interproscan_cmmd = interproscan.sh
-		# The appls used by interroiscan: [appls] comma separated list of analyses, [ Choices: CDD,COILS,Gene3D,HAMAP,MobiDBLite,PANTHER,Pfam,PIRSF,PRINTS,ProDom,PROSITEPATTERNS,PROSITEPROFILES,SFLD,SMART,SUPERFAMILY,TIGRFAM,Phobius,SignalP,TMHMM ]; [all] use all all analyses for running. [ Default: all ]
-		interproscan_appl = all
+		# The appls used by interroiscan: [appls] comma separated list of analyses, [ Choices: CDD,COILS,Gene3D,HAMAP,MobiDBLite,PANTHER,Pfam,PIRSF,PRINTS,ProDom,PROSITEPATTERNS,PROSITEPROFILES,SFLD,SMART,SUPERFAMILY,TIGRFAM,Phobius,SignalP,TMHMM ]; [all] use all all analyses for running. [ Default: Pfam ]
+		interproscan_appl = Pfam
 		# The number of spliting files which can be annotated in parallel. [ Default: 1 ]
 		split_number = 1
 		```
@@ -330,11 +330,14 @@ metawibele preprocess --input raw_reads/ --output output/preprocess/ \
 
 On the terminal, you will notice tasks being initiated and completed.
 ```
-(May 26 00:04:46) [ 2/28 -   7.14%] **Started  ** Task 13: sample1__prodigal
-(May 26 00:04:47) [ 5/28 -  17.86%] **Started  ** Task 18: ln__sample1.faa
-(May 26 00:04:47) [ 9/28 -  32.14%] **Started  ** Task 14: ln__sample2.faa
-(May 26 00:04:47) [12/28 -  42.86%] **Started  ** Task 22: format_protein_sequences
-(May 26 00:04:47) [16/28 -  57.14%] **Started  ** Task 26: extract_protein_coding_genes
+(Jun 10 15:33:56) [ 2/28 -   7.14%] **Started  ** Task  7: ln__sample2.contigs.fa
+(Jun 10 15:33:57) [ 4/28 -  14.29%] **Started  ** Task  9: format_contig_table
+(Jun 10 15:33:58) [16/28 -  57.14%] **Started  ** Task 26: extract_protein_coding_genes
+(Jun 10 15:33:59) [20/28 -  71.43%] **Started  ** Task 33: extract_cluster_CD-hit
+(Jun 10 15:34:04) [24/28 -  85.71%] **Started  ** Task 43: ln__sample1.sort.bed
+(Jun 10 15:33:36) [ 0/28 -   0.00%] **Started  ** Task  0: sample2__megahit
+(Jun 10 15:33:57) [ 3/28 -  10.71%] **Started  ** Task  8: ln__sample1.contigs.fa
+...
 ```
 
 **Note:**
@@ -360,7 +363,7 @@ output/preprocess/finalized/demo_genecatalogs_counts.all.tsv
 The pre-generated demo files can be directly downloaded here:
 
 - [demo\_genecatalogs.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs.centroid.faa) 
-- [demo\_genecatalogs\_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs_counts.all.tsv.gz)
+- [demo\_genecatalogs\_counts.all.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/preprocess/finalized/demo_genecatalogs_counts.all.tsv)
 
 
 
@@ -373,16 +376,16 @@ less output/preprocess/finalized/demo_genecatalogs.centroid.faa
 which yields:
 
 ```
->sample1_14-1
+>sample1_10-1
 MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVS
 KSSLARANQDRDYHIFEEYAYYLVSEAREKRVTHIFKLGGNVYAFDSTTIDLCLSVFWWAKFRKKKGGIKVHTLYDIETQ
 IPAFFHITEASVHDSKVMNEIPYEPGSYYIFDRGYNNFKMLYKIHQIEAYFVVRAKKNLQYKSIKWKRRLPKNVFSDASI
 LLTGFYPKQYYPEPLRLVKYWDEEQEREFTFITNAMHISALQVAELYKNRWQVELFFKWLKQHLKIKRFWGTTENAVRIQ
-IYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFNF
+IYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFN
 ```
 	
 * This file provides the amino acid sequences for each gene identified as the representative of its gene family (Fasta format file).
-* Each gene is given a MetaWIBELE-specific ID (i.e. sample1_11-1) based on the sample and order in which it was identified.
+* Each gene is given a MetaWIBELE-specific ID (i.e. sample1_10-1) based on the sample and order in which it was identified.
 
 ##### demo\_genecatalogs\_counts.all.tsv
 
@@ -392,8 +395,8 @@ less output/preprocess/finalized/demo_genecatalogs_counts.all.tsv
 ```
 which yields:
 ```
-ID	sample1	sample2
-sample1_14-1	67	5
+ID      sample1 sample2
+sample1_10-1    67      5
 ```
 
 * This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns) (TSV format file).
@@ -419,9 +422,7 @@ sample1_14-1	67	5
 3. Gene families:
 	
 	* `output/preprocess/finalized/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (Fasta format file).
-	* `output/preprocess/finalized/demo_genecatalogs_counts.all.tsv`: read counts of gene families across samples (TSV format file).
 	* `output/preprocess/finalized/demo_genecatalogs.centroid.fna`: nucleotide sequences of gene family representatives (Fasta format file).
-	* `output/preprocess/finalized/demo_genecatalogs.centroid.faa`: protein sequences of gene family representatives (Fasta format file).
 	* All mapping outputs for each sample are in the `output/preprocess/mapping/` folder. 
 
 
@@ -455,7 +456,7 @@ This tutorial will use the demo input files distributed with the MetaWIBELE inst
 
 Let's see the contents of these files.
 
-#### demo_mgx_metadata.tsv
+#### demo\_mgx\_metadata.tsv
 
 ```
 column -t -s $'\t' input/demo_mgx_metadata.tsv | less -S
@@ -467,12 +468,13 @@ PRISM_7122  PRISM  Female  38           No          No          No        Yes   
 PRISM_7147  PRISM  Male    50           No          Yes         No        No                 CD
 PRISM_7150  PRISM  Male    41           No          No          No        Yes                CD
 PRISM_7153  PRISM  Male    51           No          Yes         No        No                 CD
-PRISM_7184  PRISM  Male    68           No          No          No        No                 CD
 ```
 The first column is the sample ID of a stool donor in the PRISM cohort which contains Crohn's disease (CD) patients and healthy controls (nonIBD). Other relevant metadata is also listed for these individuals. There are 102 samples (68 CD). In this tutorial, we are interested in prioritizing gene families associated with CD. Some of the relevant lines in the `metawibele.cfg` file (under [maaslin2] options) are:
+
 ```
+# The factor to use as a reference for a variable with more than two levels provided as a string of 'variable,reference' semi-colon delimited for multiple variables. NOTE: A space between the variable and reference will not error but will cause an inaccurate result. [ Default: NA ]
 reference = diagnosis,nonIBD
-# The minimum percent of case-control samples used for comparison in which a feature is detected [ Default: 0.1 ]
+# The statistic used as effect size [ Choices: coef, mean(log) ]. [coef] represents the coefficient from the model; [mean(log)] represents the difference of mean values between case and control conditions. [  Default: mean(log) ]
 effect_size = mean(log)
 # The main phenotype metadata used for prioritization, e.g. metadata1. [ Default: none ]: skip the association with environmental/phenoty
 phenotype = diagnosis
@@ -481,30 +483,40 @@ phenotype = diagnosis
 #### demo_genecatalogs.centroid.faa
 
 To view this file, type:
+
 ```
 less -S input/demo_genecatalogs.centroid.faa
 ```
+
 Let's count the number of genes (centroids):
+
 ```
 grep ">" input/demo_genecatalogs.centroid.faa | wc -l
 ```
-which yields `1899` genes.
+
+which yields `604` genes.
 
 
 ####  demo_genecatalogs_counts.all.tsv 
 
 To view this file, type:
+
 ```
 less -S input/demo_genecatalogs_counts.all.tsv 
+
 ```
+
 which yields:
+
 ```
-ID      PRISM_7122      PRISM_7147      PRISM_7150      PRISM_7153      PRISM_7184      PRISM_7238
-PRISM_7122_03545        42      2       0       4       2       22      1098    117     16      26
-PRISM_7122_03875        197     16      2       15      87      0       0       80      92      0
-PRISM_7122_12067        216     20      6       28      2       12      2006    258     17      102
-PRISM_7122_131770       36      6       6       2       0       70      2274    24      22      58
+ID      PRISM_7122      PRISM_7147      PRISM_7150      PRISM_7153      PRISM_7184      PRISM_7238      PRISM_7406      PRISM_7408
+PRISM_7122_03875        197     16      2       15      87      0       0       80      92      0       33      0       1       90
+PRISM_7122_38863        16      3       2       8       2       34      905     62      12      38      5       6       0       0
+PRISM_7147_05905        0       1934    2       11      0       0       0       16      129     1       18      0       84      83
+PRISM_7147_105078       0       2304    132     506     0       8       3       123     718     1       952     1       646     240
+PRISM_7147_276043       0       2611    126     944     4       32      2       183     1108    3       1740    5       1037    352
 ```
+
 
 ### 3.2 Running MetaWIBELE: characterization module
 
@@ -515,7 +527,8 @@ If you're on the VM, use the files from `metawibele/input/`. If you installed wi
 
 ```
 metawibele characterize --input-sequence input/demo_genecatalogs.centroid.faa \
---input-count input/demo_genecatalogs_counts.all.tsv --input-metadata input/demo_mgx_metadata.tsv \
+--input-count input/demo_genecatalogs_counts.all.tsv \
+--input-metadata input/demo_mgx_metadata.tsv \
 --output output/characterization/ --local-jobs 4 --bypass-psortb
 ```
 
@@ -573,19 +586,26 @@ Let's inspect the contents of the finalized annotation files (in the sub-folder 
 ##### demo\_proteinfamilies\_annotation.tsv
 		
 ```
-familyID    annotation  feature category    method  AID
-Cluster_1   good    quality note    Quality_control NA
-Cluster_1   demo    study   project Shotgun NA
-Cluster_1   Cluster_1   protein_family  Denovo_clustering   CD-hit  Cluster_1__Denovo_clustering
-Cluster_1   UniRef90_A7B522 strong_homology UniRef90_homology   UniRef90    Cluster_1__UniRef90_homology
-Cluster_1   Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  Terminal    Taxonomy_characterization   Taxonomy_annotation Cluster_1__Taxonomy_characterization
-Cluster_1   3505.6086774509786  DNA_abundance   Denovo_characterization DNA Cluster_1__DNA_abundance
-Cluster_1   0.9509803921568627  DNA_prevalence  Denovo_characterization DNA Cluster_1__DNA_prevalence
-Cluster_1   PF01176:PF00164;PF01176:PF11987 DOMINE_interaction  Denovo_characterization DOMINE  Cluster_1__DOMINE_interaction
-Cluster_1   PF01176:PF00164;PF01176:PF11987 ExpAtlas_interaction    Denovo_characterization ExpAtlas    Cluster_1__ExpAtlas_interaction
-Cluster_1   PF01176 InterProScan_PfamDomain Denovo_characterization InterProScan    Cluster_1__InterProScan_PfamDomain
-Cluster_1   msp_1   MSPminer_MSP    Denovo_characterization MSPminer    Cluster_1__MSPminer_MSP
-Cluster_1   up(CD_vs_nonIBD)    MaAsLin2_DA Denovo_characterization MaAsLin2    Cluster_1__MaAsLin2_DA
+familyID	annotation	feature	category	method	AID
+Cluster_1	good	quality	note	Quality_control	NA
+Cluster_1	demo	study	project	Shotgun	NA
+Cluster_1	Cluster_1	protein_family	Denovo_clustering	CD-hit	Cluster_1__Denovo_clustering
+Cluster_1	UniRef90_A7B522	strong_homology	UniRef90_homology	UniRef90	Cluster_1__UniRef90_homology
+Cluster_1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	Taxonomy_characterization	Taxonomy_annotation	Cluster_1__Taxonomy_characterization
+Cluster_1	23863.237926470596	DNA-CD_abundance	Denovo_characterization	DNA	Cluster_1__DNA-CD_abundance
+Cluster_1	0.9264705882352942	DNA-CD_prevalence	Denovo_characterization	DNA	Cluster_1__DNA-CD_prevalence
+Cluster_1	2429.2891764705887	DNA-nonIBD_abundance	Denovo_characterization	DNA	Cluster_1__DNA-nonIBD_abundance
+Cluster_1	1.0	DNA-nonIBD_prevalence	Denovo_characterization	DNA	Cluster_1__DNA-nonIBD_prevalence
+Cluster_1	23863.237926470596	DNA-within-phenotype_abundance	Denovo_characterization	DNA	Cluster_1__DNA-within-phenotype_abundance
+Cluster_1	1.0	DNA-within-phenotype_prevalence	Denovo_characterization	DNA	Cluster_1__DNA-within-phenotype_prevalence
+Cluster_1	16718.588343137264	DNA_abundance	Denovo_characterization	DNA	Cluster_1__DNA_abundance
+Cluster_1	0.9509803921568627	DNA_prevalence	Denovo_characterization	DNA	Cluster_1__DNA_prevalence
+Cluster_1	PF01176:PF00164;PF01176:PF11987	DOMINE_interaction	Denovo_characterization	DOMINE	Cluster_1__DOMINE_interaction
+Cluster_1	PF01176:PF00164;PF01176:PF11987	DOMINE_interaction-human	Denovo_characterization	DOMINE	Cluster_1__DOMINE_interaction-human
+Cluster_1	PF01176:PF00164;PF01176:PF11987	ExpAtlas_interaction	Denovo_characterization	ExpAtlas	Cluster_1__ExpAtlas_interaction
+Cluster_1	PF01176	InterProScan_PfamDomain	Denovo_characterization	InterProScan	Cluster_1__InterProScan_PfamDomain
+Cluster_1	msp_unknown	MSPminer_MSP	Denovo_characterization	MSPminer	Cluster_1__MSPminer_MSP
+Cluster_1	up(CD_vs_nonIBD)	MaAsLin2_DA	Denovo_characterization	MaAsLin2	Cluster_1__MaAsLin2_DA
 ...
 ```
 	
@@ -598,23 +618,13 @@ Cluster_1   up(CD_vs_nonIBD)    MaAsLin2_DA Denovo_characterization MaAsLin2    
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
 	
 ```
-TID AID key value
-1   Cluster_1__Denovo_clustering    repID   PRISM_7861_211956
-2   Cluster_1__Denovo_clustering    rep_length  85
-3   Cluster_1__Denovo_clustering    cluster_size    24
-4   Cluster_1__UniRef90_homology    UniProtKB   A7B522 
-5   Cluster_1__UniRef90_homology    Protein_names   Translation initiation factor IF-1
-6   Cluster_1__UniRef90_homology    query_cov_type  high_confidence
-7   Cluster_1__UniRef90_homology    mutual_cov_type high_confidence
-8   Cluster_1__UniRef90_homology    identity    100.0  
-9   Cluster_1__UniRef90_homology    query_coverage  1.0
-10  Cluster_1__UniRef90_homology    mutual_coverage 1.0
-11  Cluster_1__UniRef90_homology    taxa_id 1
-12  Cluster_1__UniRef90_homology    taxa_name   Unclassified
-13  Cluster_1__Taxonomy_characterization    taxa_id 411470 
-14  Cluster_1__Taxonomy_characterization    taxa_lineage    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
-15  Cluster_1__Taxonomy_characterization    LCA_Tax Lachnospiraceae
-16  Cluster_1__Taxonomy_characterization    LCA_TaxID   186803
+TID	AID	key	value
+1	Cluster_1__Denovo_clustering	repID	PRISM_7861_211956
+2	Cluster_1__Denovo_clustering	rep_length	85
+3	Cluster_1__Denovo_clustering	cluster_size	24
+4	Cluster_1__UniRef90_homology	UniProtKB	A7B522
+5	Cluster_1__UniRef90_homology	Protein_names	Translation initiation factor IF-1
+6	Cluster_1__UniRef90_homology	query_cov_type	high_confidence
 ...
 ```
 	
@@ -625,12 +635,11 @@ TID AID key value
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 	
 ```
-familyID    study   map_type    query_type  mutual_type identity    query_coverage  mutual_coverage detail  Tax TaxID   Rep_Tax Rep_TaxID   UniProtKB   unirefID    note    msp_name    msp_taxa_name   msp_taxa_id MSP_Tax MSP_TaxID   MSP_Rep_Tax MSP_Rep_TaxID   taxa_id taxa_name   taxa_rank   taxa_lineage   
-Cluster_1   demo    UniRef90_characterized  high_confidence high_confidence 100.0   1.0 1.0 Translation initiation factor IF-1  root    1   Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  411470  A7B522  UniRef90_A7B522 good    msp_1   Ruminococcus gnavus 33038   Lachnospiraceae 186803  Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  411470  411470  Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)  Terminal    k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
-Cluster_10  demo    UniRef90_uncharacterized    high_confidence high_confidence 97.2    0.8294573643410853  0.8294573643410853  Uncharacterized protein Clostridiales   186802  [Eubacterium] rectale   39491   A0A0M6W8Q5  UniRef90_A0A0M6W8Q5 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_100 demo    UniRef90_characterized  high_confidence high_confidence 99.7    1.0 1.0 S-adenosylmethionine:tRNA ribosyltransferase-isomerase  Clostridiales   186802  [Eubacterium] rectale   39491   A0A0M6WLI9  UniRef90_A0A0M6WLI9 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_1000    demo    UniRef90_uncharacterized    high_confidence high_confidence 99.5    1.0 1.0 Domain of uncharacterized function (DUF1836)    Clostridiales   186802  [Eubacterium] rectale   39491   A0A174GTW6  UniRef90_A0A174GTW6 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_1001    demo    UniRef90_characterized  high_confidence high_confidence 97.7    1.0 1.0 DUF624 domain-containing protein    Clostridiales   186802  [Eubacterium] rectale   39491   A0A173U990  UniRef90_A0A173U990 good    msp_2   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   [Eubacterium] rectale   39491   39491   [Eubacterium] rectale   Species k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
+Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	good	msp_unknownNA	NA	Lachnospiraceae	186803	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.1	1.0	1.0	Phenylalanine--tRNA ligase beta subunit	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395ZH25	UniRef90_A0A395ZH25	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_100	demo	UniRef90_uncharacterized	high_confidence	high_confidence	98.9	1.0	1.0	PTS fructose transporter subunit IIC	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395UVP7	UniRef90_A0A395UVP7	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_101	demo	UniRef90_uncharacterized	high_confidence	high_confidence	93.6	1.0	1.0	RecQ family ATP-dependent DNA helicase	Bacteria	2	[Eubacterium] rectale	39491	A0A396FK20	UniRef90_A0A396FK20	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
 ...
 ```
 	
@@ -642,13 +651,11 @@ Cluster_1001    demo    UniRef90_characterized  high_confidence high_confidence 
 ##### demo\_proteinfamilies\_nrm.tsv
 
 ```
-ID            PRISM_7122  PRISM_7147  PRISM_7150  PRISM_7153  PRISM_7184  PRISM_7238  
-Cluster_1     1628.57     344.191     1779.04     361.815     21274.3     2531.96     
-Cluster_10    0           1775.32     1406.68     1703.73     1168.16     61.7906     
-Cluster_100   0           1787.4      1288.79     1809.2      0           203.804     
-Cluster_1000  0           1726.58     4340.43     1776.75     0           385.693     
-Cluster_1001  0           1742.53     1174.7      1638.48     0           293.861     
-Cluster_1002  0           0           0           0           0           1597.87     
+ID	PRISM_7122	PRISM_7147	PRISM_7150	PRISM_7153	PRISM_7184	PRISM_7238	PRISM_7406	PRISM_7408	PRISM_7421
+Cluster_1	9165.52	562.073	3127.42	592.641	91252.4	17300.3	25623.1	8615.57	180.455
+Cluster_10	80.549	2873.28	2402.93	3313.99	801.949	1655.54	5.23934	1639.27	2993.25
+Cluster_100	202.251	1817.23	1632.6	2618.05	503.404	933.184	4.93331	925.316	1612.71
+Cluster_101	206.759	1736.68	1729.47	1543.63	0	1084.08	8.40548	1068.26	1638.2
 ...
 ```
 		
@@ -663,7 +670,7 @@ The `clustering` folder contains the outputs of clustering proteins into **prote
 The pre-generated demo files can be directly downloaded here:
 
 - [demo\_proteinfamilies.clstr](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.clstr)
-- [demo\_proteinfamilies.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa)
+- [demo\_proteinfamilies.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa.gz)
 
 ##### demo\_proteinfamilies.clstr
 
@@ -673,20 +680,12 @@ PRISM_7861_211956
 PRISM_7791_142577
 PRISM_8794_132719
 PRISM_7910_97769
-PRISM_8774_132255
-PRISM_8496_12696
-PRISM_7847_96543
-PRISM_9126_111168
 ...
 >PRISM_7855_54982;Cluster_2;length=559;size=12;cluster=2
 PRISM_7855_54982
 PRISM_8776_12844
 PRISM_8467_139927
 PRISM_9148_54414
-PRISM_8475_22744
-PRISM_7122_03875
-PRISM_8589_39036
-PRISM_8776_341235
 ...
 ```
 
@@ -697,11 +696,12 @@ PRISM_8776_341235
 ##### demo\_proteinfamilies.centroid.faa
 
 ```
->PRISM_7938_21108
-MKTRRKKQTKRVLAGTLAALMTVSAVPVSNSVVHAEESQDRSELKLRYSSAAPDSYAGWEKWSLPIGNSGIGASVFGGVQTERIQLNEKSLWSGGPSDSRPNYNGGNLEEKGKNGQTVKEIQQLFANGDNDAASSKCGELVGLSDDAGVNGYGY
+>PRISM_7861_211956
+MRSGSVKSAGGFSMSKADVIEIEGVVVEKLPNAMFKVELENGHIVLAHISGKLRMNFIKILPGDKVTLEMSPYDLSKGRI
 ...
->PRISM_8496_61239
-MKKGKKGLALAMTLAVTMTSVPTAFALDGNAQPTKQPDNQLGQRDTKAISYKYTKLDQAPMKESVQASSENTPMQWSEGPANLAFDGDVNTGWHTDYNTHQGPYTIEWNLGGTYKIGKVEYTRKKTGAAGIWKEIKIEVKNGETGSWQTAYNGT
+>PRISM_7855_54982
+MISDNARAGMQQAPARSLFNALGFTPEEMKKPMVGIVSSFNEIVPGHMNIDKIVEAVKLGVAEAGGVPVVFPAIAVCDGI
+AMGHVGMKYSLVTRDLIADSTECMAIAHQFDALVMVPNCDKNVPGLLMAAARLNLPTVFVSGGPMLAGHVKGRKRSLSSM
 ...
 ```
 
@@ -720,12 +720,11 @@ The pre-generated demo files can be directly downloaded here:
 ##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
 
 ```
-familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
-Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100.0	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)	good
-Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	97.2	0.8294573643410853	0.8294573643410853	Uncharacterized protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_100	demo	UniRef90_characterized	high_confidence	high_confidence	99.7	1.0	1.0	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1000	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	1.0	1.0	Domain of uncharacterized function (DUF1836)	Clostridiales	186802	[Eubacterium] rectale	39491	A0A174GTW6	UniRef90_A0A174GTW6	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.0	1.0	DUF624 domain-containing protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A173U990	UniRef90_A0A173U990	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
+Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)	good
+Cluster_100	demo	UniRef90_uncharacterized	high_confidence	high_confidence	98.9	1.0	1.0	PTS fructose transporter subunit IIC	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395UVP7	UniRef90_A0A395UVP7	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_106	demo	UniRef90_weak_homology	low_confidence	low_confidence	97.4	0.5571895424836601	0.5571895424836601	NA	NA	NA	NA	NA	NA	UniRef90_R6U3V8	NA	NA	Unclassified	NA	good
+Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.7584269662921348	0.14594594594594595UniRef90_unknown	NA	NA	NA	NA	NA	NA	39491	NA	Unclassified	NA	good
 ...
 ```
 
@@ -741,21 +740,19 @@ Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.
 
 ```
 familyID	type	detail	Protein_names	Gene_names	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID
-Cluster_1	UniRef90_GO	GO:0003743;GO:0005737;GO:0019843;GO:0043022	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
-Cluster_1	UniRef90_PfamDomain	PF01176	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
-Cluster_1	UniRef90_eggNOG	COG0361;ENOG4105K9U	Translation initiation factor IF-1	infA{ECO:0000256|HAMAP-Rule:MF_00075,;RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
-Cluster_10	UniRef90_uncharacterized	UniRef90_uncharacterized	Uncharacterized protein	T1815_02191{ECO:0000313|EMBL:CRL31850.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5
-Cluster_100	UniRef90_GO	GO:0005737;GO:0008616;GO:0016740;GO:0016853	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	queA{ECO:0000256|HAMAP-Rule:MF_00113,;T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
-Cluster_100	UniRef90_PfamDomain	PF02547	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	queA{ECO:0000256|HAMAP-Rule:MF_00113,;T1815_15831{ECO:0000313|EMBL:CRL37473.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9
+Cluster_1	UniRef90_GO	GO:0003743;GO:0005737;GO:0019843;GO:0043022	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_PfamDomain	PF01176	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_1	UniRef90_eggNOG	COG0361;ENOG4105K9U	Translation initiation factor IF-1	RUMGNA_02659{ECO:0000313|EMBL:EDN77045.1}	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522
+Cluster_10	UniRef90_uncharacterized	UniRef90_uncharacterized	Phenylalanine--tRNA ligase beta subunit	DW951_09675{ECO:0000313|EMBL:RHA03586.1}	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395ZH25	UniRef90_A0A395ZH25
+Cluster_106	UniRef90_unknown	UniRef90_unknown	UniRef90_unknown	NA	NA	NA	NA	NA	NA	NA
 ...
 ```
 
 * This file details the annotations of the UniRef90s to other groupings, including GO terms, KEGG Orthogroups, EggNOG (including COGs), and Pfams (TSV format file).
 * Protein families may also be labeled as:
-    * **UniRef90\_characterized**: proteins with strong homology to known characterized proteins
-    * **UniRef90\_uncharacterized**: proteins with strong homology to proteins of uncharacterized function (i.e. lacking a GO term assignment)
-    * **UniRef90\_weak\_homology**: potentially novel proteins that only had weak homology to any UniRef90 family
-    * **UniRef90\_worse\_homology**: completely novel proteins without any significant homology 
+    * **UniRef90\_XYZ**: proteins with strong homology to known characterized proteins and annotated with specific type of functions
+    * **UniRef90\_uncharacterized**: proteins with strong homology to proteins of uncharacterized function (i.e. lacking GO annotation)
+    * **UniRef90\_unknown**: potentially novel proteins that lacked functional annotations and only had weak homology or without any significant homology to any UniRef90 family
 
 
 #### 3.3.4 domain-motif annotations
@@ -772,76 +769,62 @@ The pre-generated demo files can be directly downloaded here:
 
 ```
 familyID	type	detail	consistency
-Cluster_1012	Denovo_signaling	signaling	1.0;1.0
-Cluster_1021	Denovo_signaling	signaling	1.0;1.0
-Cluster_1051	Denovo_signaling	signaling	1.0;1.0
-Cluster_1089	Denovo_signaling	signaling	1.0;1.0
-Cluster_1153	Denovo_signaling	signaling	1.0;1.0
-Cluster_1205	Denovo_signaling	signaling	1.0;1.0
-Cluster_1259	Denovo_signaling	signaling	1.0;1.0
-Cluster_1279	Denovo_signaling	signaling	1.0;1.0
+Cluster_108	Denovo_signaling	signaling	1.0
+Cluster_11	Denovo_signaling	signaling	1.0
+Cluster_111	Denovo_signaling	signaling	1.0
+Cluster_114	Denovo_signaling	signaling	1.0
 ...
 ```
 
 * This file lists potential signaling proteins based on de novo prediction of function (TSV format file). 
 * Proteins that are not predicted to be signaling proteins are excluded from the file.  
-* The consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included in this file. 
+* If signal peptides were predicted by both SignalP and Phobius, the consistency score (column 4) contains the consistency scores from SignalP and Phobius predictions. When both SignalP and Phobius predict the same type of signal and have high consistency scores the prediction is believed to be true and the protein family is included. 
 
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
 
 ```
 familyID	type	detail	consistency
-Cluster_1001	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1002	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1005	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1008	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1011	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1015	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1018	Denovo_transmembrane	transmembrane	1.0;1.0
-Cluster_1020	Denovo_transmembrane	transmembrane	1.0;1.0
+Cluster_100	Denovo_transmembrane	transmembrane	1.0
+Cluster_102	Denovo_transmembrane	transmembrane	1.0
+Cluster_105	Denovo_transmembrane	transmembrane	1.0
+Cluster_108	Denovo_transmembrane	transmembrane	1.0
 ...
 ```
 
 * Similar to the above, this file lists potential transmembrane proteins based on de novo prediction of function (TSV format file). 
 
+
 ##### demo\_InterProScan\_proteinfamilies.detail.tsv
 
 ```
 familyID	type	detail	description	InterPro_accession	consistency
-Cluster_860	InterProScan_PfamDomain	PF01226	Formate/nitrite transporter	IPR000292	1.0
-Cluster_328	InterProScan_PfamDomain	PF01293	Phosphoenolpyruvate carboxykinase, ATP-utilising	IPR001272	1.0
-Cluster_1523	InterProScan_PfamDomain	PF00301	Rubredoxin domain	IPR024935	1.0
-Cluster_1201	InterProScan_PfamDomain	PF00583	GNAT domain	IPR000182	1.0
-Cluster_1068	InterProScan_PfamDomain	PF00005;PF02518	ABC transporter-like;Histidine kinase/HSP90-like ATPase	IPR003439;IPR003594	1.0;1.0
-Cluster_1249	InterProScan_PfamDomain	PF13782	Stage V sporulation protein AB	IPR020144	1.0
-Cluster_784	InterProScan_PfamDomain	PF00005	ABC transporter-like	IPR003439	1.0
-Cluster_200	InterProScan_PfamDomain	PF01797	Transposase IS200-like	IPR002686	1.0
+Cluster_257	InterProScan_PfamDomain	PF00005;PF02518	ABC transporter-like;Histidine kinase/HSP90-like ATPase	IPR003439;IPR0035941.0;1.0
+Cluster_191	InterProScan_PfamDomain	PF07005;PF17042	Four-carbon acid sugar kinase, N-terminal domain;Four-carbon acid sugar kinase, C-terminal domain	IPR010737;IPR031475	1.0;1.0
+Cluster_130	InterProScan_PfamDomain	PF13437;PF13533	HlyD family secretion protein;Membrane fusion protein, biotin-lipoyl like domain	NA;IPR039562	1.0;1.0
+Cluster_71	InterProScan_PfamDomain	PF00343	Glycosyl transferase, family 35	IPR000811	1.0
 ...
 ```
 
 * This file lists the results of using InterProScan to predict Pfam IDs or other domain signatures for each protein family (TSV format file). 
 * The consistency score is calculated as the proportion of members within the cluster that receive the same predicted Pfam ID as the protein family representative.
 
+
 ##### demo\_DOMINE\_proteinfamilies.detail.tsv
 
 ```
 familyID	type	detail	description	consistency
-Cluster_328	DOMINE_interaction	PF01293:PF00342	Phosphoenolpyruvate carboxykinase:Phosphoglucose isomerase	1.0
-Cluster_1523	DOMINE_interaction	PF00301:PF07992	Rubredoxin:Pyridine nucleotide-disulphide oxidoreductase	1.0
-Cluster_1201	DOMINE_interaction	PF00583:PF00439;PF00583:PF00514;PF00583:PF00696;PF00583:PF02629;PF00583:PF04055;PF00583:PF04112;PF00583:PF07479;PF00583:PF00244	Acetyltransferase (GNAT) family:Bromodomain;Acetyltransferase (GNAT) family:Armadillo/beta-catenin-like repeat;Acetyltransferase (GNAT) family:Amino acid kinase family;Acetyltransferase (GNAT) family:CoA binding domain;Acetyltransferase (GNAT) family:Radical SAM superfamily;Acetyltransferase (GNAT) family:Mak10 subunit, NatC N(alpha)-terminal acetyltransferase;Acetyltransferase (GNAT) family:NAD-dependent glycerol-3-phosphate dehydrogenase C-terminus;Acetyltransferase (GNAT) family:14-3-3 protein	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
-Cluster_1068	DOMINE_interaction	PF00005:PF00009;PF00005:PF00037;PF00005:PF00571;PF00005:PF00664;PF02518:PF00012;PF02518:PF00072;PF02518:PF00183;PF02518:PF00204;PF02518:PF00240;PF02518:PF00515;PF02518:PF00989;PF02518:PF01119;PF02518:PF01590;PF02518:PF01624;PF02518:PF01740;PF02518:PF01751;PF02518:PF00512;PF02518:PF04968;PF02518:PF04969;PF02518:PF08565;PF02518:PF10436	ABC transporter:Elongation factor Tu GTP binding domain;ABC transporter:4Fe-4S binding domain;ABC transporter:CBS domain;ABC transporter:ABC transporter transmembrane region;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp70 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Response regulator receiver domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp90 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA gyrase B;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Ubiquitin family;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Tetratricopeptide repeat;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:PAS fold;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA mismatch repair protein, C-terminal domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:GAF domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:MutS domain I;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:STAS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Toprim domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:His Kinase A (phospho-acceptor) domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CHORD;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Cdc37 Hsp90 binding domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Mitochondrial branched-chain alpha-ketoacid dehydrogenase kinase	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
-Cluster_784	DOMINE_interaction	PF00005:PF00009;PF00005:PF00037;PF00005:PF00571;PF00005:PF00664	ABC transporter:Elongation factor Tu GTP binding domain;ABC transporter:4Fe-4S binding domain;ABC transporter:CBS domain;ABC transporter:ABC transporter transmembrane region	1.0;1.0;1.0;1.0
-Cluster_533	DOMINE_interaction	PF00589:PF02022	Phage integrase family:Integrase Zinc binding domain	1.0
-Cluster_908	DOMINE_interaction	PF00528:PF00005	Binding-protein-dependent transport system inner membrane component:ABC transporter	1.0
-Cluster_1067	DOMINE_interaction	PF00293:PF00300;PF00293:PF05026;PF00293:PF09296	NUDIX domain:Histidine phosphatase superfamily (branch 1);NUDIX domain:Dcp2, box A domain;NUDIX domain:NADH pyrophosphatase-like rudimentary NUDIX domain	1.0;1.0;1.0
+Cluster_257	DOMINE_interaction	PF00005:PF00009;PF00005:PF00037;PF00005:PF00571;PF00005:PF00664;PF00005:PF03459;PF02518:PF00012;PF02518:PF00072;PF02518:PF00165;PF02518:PF00183;PF02518:PF00204;PF02518:PF00240;PF02518:PF00515;PF02518:PF00582;PF02518:PF00672;PF02518:PF00785;PF02518:PF00989;PF02518:PF01119;PF02518:PF01584;PF02518:PF01590;PF02518:PF01624;PF02518:PF01627;PF02518:PF01740;PF02518:PF01751;PF02518:PF02895;PF00005:PF00528;PF00005:PF01458;PF00005:PF08402;PF02518:PF00512;PF02518:PF04539;PF02518:PF04542;PF02518:PF04968;PF02518:PF04969;PF02518:PF05833;PF02518:PF07730;PF02518:PF08565;PF02518:PF09239;PF02518:PF10436	ABC transporter:Elongation factor Tu GTP binding domain;ABC transporter:4Fe-4S binding domain;ABC transporter:CBS domain;ABC transporter:ABC transporter transmembrane region;ABC transporter:TOBE domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp70 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Response regulator receiver domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Bacterial regulatory helix-turn-helix proteins, AraC family;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hsp90 protein;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA gyrase B;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Ubiquitin family;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Tetratricopeptide repeat;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Universal stress protein family;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:HAMP domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:NA;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:PAS fold;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:DNA mismatch repair protein, C-terminal domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CheW-like domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:GAF domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:MutS domain I;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Hpt domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:STAS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Toprim domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Signal transducing histidine kinase, homodimeric domain;ABC transporter:Binding-protein-dependent transport system inner membrane component;ABC transporter:Uncharacterized protein family (UPF0051);ABC transporter:TOBE domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:His Kinase A (phospho-acceptor) domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Sigma-70 region 3;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Sigma-70 region 2;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CHORD;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:CS domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Fibronectin-binding protein A N-terminus (FbpA);Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Histidine kinase;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Cdc37 Hsp90 binding domain;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Topoisomerase VI B subunit, transducer;Histidine kinase-, DNA gyrase B-, and HSP90-like ATPase:Mitochondrial branched-chain alpha-ketoacid dehydrogenase kinase	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
+Cluster_256	DOMINE_interaction	PF00293:PF00300;PF00293:PF05026;PF00293:PF09296	NUDIX domain:Histidine phosphatase superfamily (branch 1);NUDIX domain:Dcp2, box A domain;NUDIX domain:NADH pyrophosphatase-like rudimentary NUDIX domain	1.0;1.0;1.0
+Cluster_16	DOMINE_interaction	PF00009:PF00005;PF00009:PF00679;PF00009:PF01008;PF00009:PF01423;PF00009:PF01583;PF00009:PF03143;PF00009:PF03144;PF00009:PF03764;PF03144:PF00679;PF03144:PF01583;PF03144:PF03143;PF03144:PF03764;PF00009:PF00129;PF00009:PF00736;PF00009:PF01507;PF00009:PF01926;PF00009:PF03431;PF00009:PF06421;PF00009:PF07686;PF00009:PF09173;PF00009:PF11987;PF03144:PF00736;PF03144:PF01507;PF03144:PF01873;PF03144:PF03431;PF03144:PF07541;PF03144:PF09173;PF03144:PF11987	Elongation factor Tu GTP binding domain:ABC transporter;Elongation factor Tu GTP binding domain:Elongation factor G C-terminus;Elongation factor Tu GTP binding domain:Initiation factor 2 subunit family;Elongation factor Tu GTP binding domain:LSM domain;Elongation factor Tu GTP binding domain:Adenylylsulphate kinase;Elongation factor Tu GTP binding domain:Elongation factor Tu C-terminal domain;Elongation factor Tu GTP binding domain:Elongation factor Tu domain 2;Elongation factor Tu GTP binding domain:Elongation factor G, domain IV;Elongation factor Tu domain 2:Elongation factor G C-terminus;Elongation factor Tu domain 2:Adenylylsulphate kinase;Elongation factor Tu domain 2:Elongation factor Tu C-terminal domain;Elongation factor Tu domain 2:Elongation factor G, domain IV;Elongation factor Tu GTP binding domain:Class I Histocompatibility antigen, domains alpha 1 and 2;Elongation factor Tu GTP binding domain:EF-1 guanine nucleotide exchange domain;Elongation factor Tu GTP binding domain:Phosphoadenosine phosphosulfate reductase family;Elongation factor Tu GTP binding domain:50S ribosome-binding GTPase;Elongation factor Tu GTP binding domain:RNA replicase, beta-chain;Elongation factor Tu GTP binding domain:GTP-binding protein LepA C-terminus;Elongation factor Tu GTP binding domain:Immunoglobulin V-set domain;Elongation factor Tu GTP binding domain:Initiation factor eIF2 gamma, C terminal;Elongation factor Tu GTP binding domain:Translation-initiation factor 2;Elongation factor Tu domain 2:EF-1 guanine nucleotide exchange domain;Elongation factor Tu domain 2:Phosphoadenosine phosphosulfate reductase family;Elongation factor Tu domain 2:Domain found in IF2B/IF5;Elongation factor Tu domain 2:RNA replicase, beta-chain;Elongation factor Tu domain 2:Eukaryotic translation initiation factor 2 alpha subunit;Elongation factor Tu domain 2:Initiation factor eIF2 gamma, C terminal;Elongation factor Tu domain 2:Translation-initiation factor 2	1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0;1.0
+Cluster_298	DOMINE_interaction	PF07963:PF00114	Prokaryotic N-terminal methylation motif:Pilin (bacterial filament)	1.0
 ...
 ```
 
 * This file lists the results of using DOMINE to predict domain-domain interactions for each protein (TSV format file). 
 * In this step, MetaWIBELE searches the DOMINE database of known and predicted protein domain (domain-domain) interactions in order to identify microbial proteins that interact with other microbial proteins or host proteins.
-* Looking at the first row for protein family Cluster\_328, the details column contains "PF01293:PF00342". The first value is the Pfam ID for this protein family, and the second value is the Pfam ID of the protein it is known or predicted to interact with.
-* Protein families can interact with multiple other proteins and multiple interactions are separated by ";" in the details column. For example, the third row for protein family Cluster\_1201 has Pfam ID PF00583 and interacts with multiple other proteins including PF00439, PF00514, PF00696, and many others. 
+* Looking at the first row for protein family Cluster_298, the details column contains "PF07963:PF00114". The first value is the Pfam ID for this protein family, and the second value is the Pfam ID of the protein it is known or predicted to interact with.
+* Protein families can interact with multiple other proteins and multiple interactions are separated by ";" in the details column. For example, the third row for protein family Cluster_257 has Pfam ID PF00005 and interacts with multiple other proteins including PF00009, PF00037, PF00571, and many others. 
 
 
 #### 3.3.5 abundance annotations
@@ -859,14 +842,14 @@ The pre-generated demo files can be directly downloaded here:
 
 ```
 familyID	type	detail	mean_abundance	mean_prevalent_abundance	prevalence	total_abundance	total_samples
-Cluster_1	DNA-CD_abundance	4734.313442647057	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
-Cluster_1	DNA-CD_prevalence	0.9264705882352942	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
-Cluster_1	DNA_abundance	3505.6086774509786	3505.6086774509786	3686.310155670101	0.9509803921568627	357572.0850999998	102
-Cluster_1	DNA_prevalence	0.9509803921568627	3505.6086774509786	3686.310155670101	0.9509803921568627	357572.0850999998	102
-Cluster_1	DNA-nonIBD_abundance	1048.1991470588237	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
-Cluster_1	DNA-nonIBD_prevalence	1.0	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
-Cluster_1	DNA-within-phenotype_abundance	4734.313442647057	4734.313442647057	5110.052604761903	0.9264705882352942	321933.3140999999	68
-Cluster_1	DNA-within-phenotype_prevalence	1.0	1048.1991470588237	1048.1991470588237	1.0	35638.771	34
+Cluster_1	DNA-CD_abundance	23863.237926470596	23863.237926470596	25757.145698412707	0.9264705882352942	1622700.1790000005	68
+Cluster_1	DNA-CD_prevalence	0.9264705882352942	23863.237926470596	25757.145698412707	0.9264705882352942	1622700.1790000005	68
+Cluster_1	DNA_abundance	16718.588343137264	16718.588343137264	17580.37124742269	0.9509803921568627	1705296.0110000009	102
+Cluster_1	DNA_prevalence	0.9509803921568627	16718.588343137264	17580.37124742269	0.9509803921568627	1705296.0110000009	102
+Cluster_1	DNA-nonIBD_abundance	2429.2891764705887	2429.2891764705887	2429.2891764705887	1.0	82595.83200000001	34
+Cluster_1	DNA-nonIBD_prevalence	1.0	2429.2891764705887	2429.2891764705887	1.0	82595.83200000001	34
+Cluster_1	DNA-within-phenotype_abundance	23863.237926470596	23863.237926470596	25757.145698412707	0.9264705882352942	1622700.1790000005	68
+Cluster_1	DNA-within-phenotype_prevalence	1.0	2429.2891764705887	2429.2891764705887	1.0	82595.83200000001	34
 ...
 
 ```
@@ -881,15 +864,10 @@ Cluster_1	DNA-within-phenotype_prevalence	1.0	1048.1991470588237	1048.1991470588
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
-Cluster_501	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-5.58372315590506	1.5310181090399	0.000441653383784318	0.000831504617354514	-1.204565604476706	-1.9886542663994446	-4.5777634174796376	959.4644850392153	539.4822569705882	1799.428941176471	1238.8022465063286	797.4955103043478	1853.9570909090912
-Cluster_1250	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-7.1718818072073	1.40264174413871	1.74393840488004e-06	1.87992698862794e-05	-1.0859781754829547	-1.7675293091074744	-4.52091979609633	870.8175474705881	526.3853064999998	1559.6820294117651	1268.9055691714284	967.4108335675674	1606.9451212121216
-Cluster_1320	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6274509803921569	0.4411764705882353	1.0	-6.20349834654513	1.15147197796565	5.56499760870556e-07	9.83186205942098e-06	-1.0694276667956981	-1.3164688998078924	-4.430593814114001	283.20678581372556	172.8054846029412	504.0093882352942	451.3608148906251	391.69243176666674	504.0093882352942
-Cluster_1418	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.28435889075268	1.34243910968233	9.90530740415313e-06	5.13580581611423e-05	-1.0969135855462964	-1.781512985703419	-4.3588123134077055	894.3034949607845	537.0061542058824	1608.8981764705882	1341.4552424411768	1043.3262424571428	1657.6526666666666
-Cluster_1463	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.58191770300358	1.32440076206318	3.13169816154589e-06	2.62153442877793e-05	-1.1512547063916818	-1.8899914209991773	-4.337871755508877	870.681370784314	505.8497326470589	1600.344647058824	1306.0220561764709	982.7937662857144	1648.8399393939399
-Cluster_1109	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7156862745098039	0.5882352941176471	0.9705882352941176	-6.68871156016538	1.47548693289107	1.76343110261956e-05	7.66082133675763e-05	-0.9897351577021917	-1.610820456043556	-4.3292683292822165	1023.5636736960785	654.6116723088236	1761.4676764705882	1430.1848591369865	1112.839842925	1814.8454848484848
-Cluster_851	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.5784313725490197	0.7647058823529411	0.20588235294117646	6.72808441059811	1.36985906524513	3.96243685449574e-06	2.95192066145927e-05	3.7032921337370386	1.1561240497664915	4.325883574007152	448.4572443137256	664.6057397058825	16.16025352941177	775.2989647457629	869.0998134615386	78.49266000000001
-Cluster_1357	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5686274509803921	0.39705882352941174	0.9117647058823529	-6.63240896014994	1.3998488401409	7.92308869232625e-06	4.45867408129641e-05	-1.1277371583077196	-1.1938428944361867	-4.317084302332613	617.8856939019607	364.1507633529411	1125.355555	1086.626565137931	917.1204410370368	1234.2609312903226
-Cluster_1252	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.4852941176470588	0.9411764705882353	-5.64000231000308	1.44856135617507	0.000188164992197779	0.000419131463307499	-1.0050544474555525	-1.2973343785212454	-4.292311085975335	662.4116687058823	419.8753118823529	1147.484382352941	1039.4767724307692	865.1976123636363	1219.20215625
+Cluster_253	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.8382352941176471	0.38235294117647056	6.59932556080405	1.48799879543361	2.57037708535903e-05	0.000176053225024591	2.48608582454593	1.0766611399179797	4.492591935109035	4587.649978039216	6606.8036835294115	549.3425670588235	6684.861396571429	7881.800885614034	1436.7420984615385
+Cluster_247	MaAsLin2_DA	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.7450980392156863	0.8676470588235294	0.5	8.09168252755146	1.46613110483452	3.18585281861428e-07	3.5953503081526e-05	2.4377401279384125	1.1489923257331105	4.4243947777191845	5935.187654901962	8530.409459705887	744.7440452941177	7965.646589473685	9831.658360338986	1489.4880905882353
+Cluster_180	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-3.90013337098607	1.23666141445333	0.00218410898383837	0.00392204763002695	-0.991862676094047	-1.7721309728447108	-3.367940610001413	1749.8750674509804	1117.6126011764707	3014.4	2259.3323655696204	1652.122975652174	3105.745454545455
+Cluster_350	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5588235294117647	0.35294117647058826	0.9705882352941176	-4.75903577867273	1.1075387800714	4.3319531983299e-05	0.000230423042464356	-0.8122942236778397	-0.8528331522324818	-3.3593555733277167	600.700306862745	422.7958808823529	956.5091588235292	1074.93739122807	1197.9216625	985.4942848484847
 ...
 ```
 
@@ -900,12 +878,10 @@ Cluster_1252	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6372549019607843	0.48
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
-Cluster_501	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-5.58372315590506	1.5310181090399	0.000441653383784318	0.000831504617354514	-1.204565604476706	-1.9886542663994446	-4.5777634174796376	959.4644850392153	539.4822569705882	1799.428941176471	1238.8022465063286	797.4955103043478	1853.9570909090912
-Cluster_1250	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.5441176470588235	0.9705882352941176	-7.1718818072073	1.40264174413871	1.74393840488004e-06	1.87992698862794e-05	-1.0859781754829547	-1.7675293091074744	-4.52091979609633	870.8175474705881	526.3853064999998	1559.6820294117651	1268.9055691714284	967.4108335675674	1606.9451212121216
-Cluster_1320	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6274509803921569	0.4411764705882353	1.0	-6.20349834654513	1.15147197796565	5.56499760870556e-07	9.83186205942098e-06	-1.0694276667956981	-1.3164688998078924	-4.430593814114001	283.20678581372556	172.8054846029412	504.0093882352942	451.3608148906251	391.69243176666674	504.0093882352942
-Cluster_1418	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.28435889075268	1.34243910968233	9.90530740415313e-06	5.13580581611423e-05	-1.0969135855462964	-1.781512985703419	-4.3588123134077055	894.3034949607845	537.0061542058824	1608.8981764705882	1341.4552424411768	1043.3262424571428	1657.6526666666666
-Cluster_1463	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.6666666666666666	0.5147058823529411	0.9705882352941176	-6.58191770300358	1.32440076206318	3.13169816154589e-06	2.62153442877793e-05	-1.1512547063916818	-1.8899914209991773	-4.337871755508877	870.681370784314	505.8497326470589	1600.344647058824	1306.0220561764709	982.7937662857144	1648.8399393939399
-Cluster_1109	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7156862745098039	0.5882352941176471	0.9705882352941176	-6.68871156016538	1.47548693289107	1.76343110261956e-05	7.66082133675763e-05	-0.9897351577021917	-1.610820456043556	-4.3292683292822165	1023.5636736960785	654.6116723088236	1761.4676764705882	1430.1848591369865	1112.839842925	1814.8454848484848
+Cluster_253	MaAsLin2_DA-sig	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.6862745098039216	0.8382352941176471	0.38235294117647056	6.59932556080405	1.48799879543361	2.57037708535903e-05	0.000176053225024591	2.48608582454593	1.0766611399179797	4.492591935109035	4587.649978039216	6606.8036835294115	549.3425670588235	6684.861396571429	7881.800885614034	1436.7420984615385
+Cluster_247	MaAsLin2_DA-sig	up(CD_vs_nonIBD)	CD_vs_nonIBD	0.7450980392156863	0.8676470588235294	0.5	8.09168252755146	1.46613110483452	3.18585281861428e-07	3.5953503081526e-05	2.4377401279384125	1.1489923257331105	4.4243947777191845	5935.187654901962	8530.409459705887	744.7440452941177	7965.646589473685	9831.658360338986	1489.4880905882353
+Cluster_252	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5	0.35294117647058826	0.7941176470588235	-5.94413824963104	1.30440935252719	1.60881176921761e-05	0.00013494033537789	-1.7040901947843266	-1.230317145260927	-3.8803544049272	703.886934117647	281.32940911764706	1549.001984117647	1407.773868235294	797.0999925	1950.595091111111
+Cluster_180	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0.6764705882352942	0.9705882352941176	-3.90013337098607	1.23666141445333	0.00218410898383837	0.00392204763002695	-0.991862676094047	-1.7721309728447108	-3.367940610001413	1749.8750674509804	1117.6126011764707	3014.4	2259.3323655696204	1652.122975652174	3105.745454545455
 ...
 ```
 
@@ -922,11 +898,10 @@ Cluster_1109	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7156862745098039	
 
 ```
 familyID	type	detail	gene_class	module_name	msp_description	msp_component	multi_msp	total_member	core_gene	accessory_gene	module_compoment	multi_module	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
-Cluster_1	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(742),num_unclassified_genes(102),num_hit_genes(563)	msp_1;msp_unknown	2	24	0.08333333333333333	0	msp_1__core	1	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus	good
-Cluster_10	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2;msp_unknown	2	5	0.2	0.2	msp_2__accessory_module_067;msp_2__core	2	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_100	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2;msp_unknown	2	2	0.5	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1000	MSPminer_MSP	msp_2	msp_2__core	msp_2__core	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2	1	1	1.0	0	msp_2__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
-Cluster_1001	MSPminer_MSP	msp_2	msp_2__accessory	msp_2__accessory_module_101	num_genes(686),num_unclassified_genes(107),num_hit_genes(522)	msp_2	1	1	0	1.0	msp_2__accessory_module_101	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_1	MSPminer_MSP	msp_unknown	NA	NA	NA	msp_unknown	1	24	0	0	NA	0	NA	NA	Unclassified	NA	good
+Cluster_10	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(460),num_unclassified_genes(91),num_hit_genes(334msp_1;msp_unknown	2	2	0.5	0	msp_1__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_100	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(460),num_unclassified_genes(91),num_hit_genes(334msp_1	1	1	1.0	0	msp_1__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
+Cluster_101	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(460),num_unclassified_genes(91),num_hit_genes(334msp_1	1	1	1.0	0	msp_1__core	1	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
 ...
 ```
 
@@ -937,20 +912,16 @@ Cluster_1001	MSPminer_MSP	msp_2	msp_2__accessory	msp_2__accessory_module_101	num
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
 
 ```
-familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
-Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100.0	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	good	msp_1	Ruminococcus gnavus	33038	Lachnospiraceae	186803	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
-Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	97.2	0.8294573643410853	0.8294573643410853	Uncharacterized protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6W8Q5	UniRef90_A0A0M6W8Q5	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_100	demo	UniRef90_characterized	high_confidence	high_confidence	99.7	1.0	1.0	S-adenosylmethionine:tRNA ribosyltransferase-isomerase	Clostridiales	186802	[Eubacterium] rectale	39491	A0A0M6WLI9	UniRef90_A0A0M6WLI9	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_1000	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.5	1.0	1.0	Domain of uncharacterized function (DUF1836)	Clostridiales	186802	[Eubacterium] rectale	39491	A0A174GTW6	UniRef90_A0A174GTW6	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_1001	demo	UniRef90_characterized	high_confidence	high_confidence	97.7	1.0	1.0	DUF624 domain-containing protein	Clostridiales	186802	[Eubacterium] rectale	39491	A0A173U990	UniRef90_A0A173U990	good	msp_2	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
-Cluster_1002	demo	UniRef90_characterized	high_confidence	high_confidence	93.5	1.0	0.9819004524886877	Proton-coupled thiamine transporter YuaJ	Clostridiales	186802	Ruminococcus gnavus	33038	A0A2N5PZR6	UniRef90_A0A2N5PZR6	good	msp_unknown	NA	NA	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
-Cluster_1003	demo	UniRef90_characterized	high_confidence	high_confidence	98.6	1.0	1.0	HAD hydrolase, family IA, variant 1	Clostridiales	186802	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B2S9	UniRef90_A7B2S9	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
-Cluster_1068	demo	UniRef90_weak_homology	low_confidence	low_confidence	98.5	0.7083333333333334	0.2982456140350877	Histidine kinase	Clostridiales	186802	Ruminococcus gnavus	33038	A0A396G387	UniRef90_A0A396G387	good	msp_1	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	Ruminococcus gnavus	33038	33038	Ruminococcus gnavus	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus
+familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
+Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	good	msp_unknownNA	NA	Lachnospiraceae	186803	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)
+Cluster_10	demo	UniRef90_uncharacterized	high_confidence	high_confidence	99.1	1.0	1.0	Phenylalanine--tRNA ligase beta subunit	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395ZH25	UniRef90_A0A395ZH25	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_106	demo	UniRef90_weak_homology	low_confidence	low_confidence	97.4	0.5571895424836601	0.5571895424836601	NA	NA	NA	NA	NA	NA	UniRef90_R6U3V8	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
+Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.7584269662921348	0.14594594594594595UniRef90_unknown	NA	NA	NA	NA	NA	NA	good	msp_1	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	[Eubacterium] rectale	39491	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale
 ...
 ```
 
 * In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations (TSV format file). 
-* For example, in row 8 protein family Cluster\_1068 had only weak homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Ruminococcus gnavus*. 
+* For example, protein family Cluster_106 and Cluster_285 had only weak or lacked homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Eubacterium rectale*. 
 * **Main columns:** `taxa_id`: the finalized the taxon ID of this protein family (either taxon for LCA or representative based on parameter setting, default representative taxon); `taxa_name`: the finalized the taxon name of this protein family;` taxa_rank`: the finalized the taxonomic level of this protein family; `taxa_lineage`: the finalized the taxonomic lineage of this protein family.
 	
 
@@ -997,30 +968,13 @@ metawibele prioritize --input-annotation output/characterization/finalized/demo_
 This command yields:
 
 ```
-(May 09 14:24:50) [0/8 -   0.00%] **Ready    ** Task 5: quantify_prioritization__supervised
-(May 09 14:24:50) [0/8 -   0.00%] **Started  ** Task 5: quantify_prioritization__supervised
-(May 09 14:24:56) [1/8 -  12.50%] **Completed** Task 5: quantify_prioritization__supervised
-(May 09 14:24:56) [1/8 -  12.50%] **Ready    ** Task 12: finalize_prioritization__supervised_rank
-(May 09 14:24:56) [1/8 -  12.50%] **Started  ** Task 12: finalize_prioritization__supervised_rank
-(May 09 14:24:57) [2/8 -  25.00%] **Completed** Task 12: finalize_prioritization__supervised_rank
-(May 09 14:24:57) [2/8 -  25.00%] **Ready    ** Task 8: filter_prioritization
-(May 09 14:24:57) [2/8 -  25.00%] **Started  ** Task 8: filter_prioritization
-(May 09 14:25:00) [3/8 -  37.50%] **Completed** Task 8: filter_prioritization
-(May 09 14:25:00) [3/8 -  37.50%] **Ready    ** Task 13: finalize_prioritization__selected_supervised_priority
-(May 09 14:25:00) [3/8 -  37.50%] **Started  ** Task 13: finalize_prioritization__selected_supervised_priority
-(May 09 14:25:01) [4/8 -  50.00%] **Completed** Task 13: finalize_prioritization__selected_supervised_priority
-(May 09 14:25:01) [4/8 -  50.00%] **Ready    ** Task 0: quantify_prioritization__unsupervised
-(May 09 14:25:01) [4/8 -  50.00%] **Started  ** Task 0: quantify_prioritization__unsupervised
-(May 09 14:25:07) [5/8 -  62.50%] **Completed** Task 0: quantify_prioritization__unsupervised
-(May 09 14:25:07) [5/8 -  62.50%] **Ready    ** Task 6: filter_prioritization
-(May 09 14:25:07) [5/8 -  62.50%] **Started  ** Task 6: filter_prioritization
-(May 09 14:25:11) [6/8 -  75.00%] **Completed** Task 6: filter_prioritization
-(May 09 14:25:11) [6/8 -  75.00%] **Ready    ** Task 11: finalize_prioritization__selected_unsupervised_priority
-(May 09 14:25:11) [6/8 -  75.00%] **Started  ** Task 11: finalize_prioritization__selected_unsupervised_priority
-(May 09 14:25:11) [7/8 -  87.50%] **Completed** Task 11: finalize_prioritization__selected_unsupervised_priority
-(May 09 14:25:11) [7/8 -  87.50%] **Ready    ** Task 9: finalize_prioritization__unsupervised_rank
-(May 09 14:25:11) [7/8 -  87.50%] **Started  ** Task 9: finalize_prioritization__unsupervised_rank
-(May 09 14:25:12) [8/8 - 100.00%] **Completed** Task 9: finalize_prioritization__unsupervised_rank
+(Jun 10 15:43:28) [0/8 -   0.00%] **Started  ** Task 0: quantify_prioritization__unsupervised
+(Jun 10 15:43:32) [4/8 -  50.00%] **Started  ** Task 13: finalize_prioritization__selected_supervised_priority
+(Jun 10 15:43:28) [0/8 -   0.00%] **Started  ** Task 5: quantify_prioritization__supervised
+(Jun 10 15:43:31) [3/8 -  37.50%] **Started  ** Task 6: filter_prioritization
+(Jun 10 15:43:30) [1/8 -  12.50%] **Started  ** Task 8: filter_prioritization
+...
+(Jun 10 15:43:33) [8/8 - 100.00%] **Completed** Task 11: finalize_prioritization__selected_unsupervised_priority
 Run Finished
 ```
 
@@ -1045,16 +999,16 @@ The pre-generated demo files can be directly downloaded here:
 **demo\_unsupervised\_prioritization.rank.table.tsv**
 	
 ```
-TID familyID    evidence    value   rank    description note 
-1   Cluster_2   DNA_abundance   3976.7752878431365  0.9974747474747475  ranking based on single evidence    
-2   Cluster_2   DNA_prevalence  0.9803921568627451  0.9987373737373737  ranking based on single evidence
-3   Cluster_2   priority_score  0.998105661293517   0.998105661293517   meta ranking based on multiple evidences    
-4   Cluster_1385    DNA_abundance   7579.266326862749   0.9993686868686869  ranking based on single evidence    5   Cluster_1385    DNA_prevalence  0.9607843137254902  0.9943181818181818  ranking based on single evidence
-6   Cluster_1385    priority_score  0.9968370372502734  0.9968370372502734  meta ranking based on multiple evidences  
-7   Cluster_4   DNA_abundance   3528.144675490197   0.9936868686868687  ranking based on single evidence    
-8   Cluster_4   DNA_prevalence  0.9803921568627451  0.9987373737373737  ranking based on single evidence
-9   Cluster_4   priority_score  0.9962057200650358  0.9962057200650358  meta ranking based on multiple evidences    
-10  Cluster_1175    DNA_abundance   3682.0759901960787  0.9943181818181818  ranking based on single evidence
+TID	familyID	evidence	value	rank	description	note
+1	Cluster_2	DNA_abundance	13143.781063725488	0.992	ranking based on single evidence	
+2	Cluster_2	DNA_prevalence	0.9803921568627451	0.997	ranking based on single evidence	
+3	Cluster_2	priority_score	0.994493715434892	0.994493715434892	meta ranking based on multiple evidences	
+4	Cluster_412	DNA_abundance	20994.94988235294	0.998	ranking based on single evidence	
+5	Cluster_412	DNA_prevalence	0.9607843137254902	0.988	ranking based on single evidence	
+6	Cluster_412	priority_score	0.9929748237663647	0.9929748237663647	meta ranking based on multiple evidences	
+7	Cluster_1	DNA_abundance	16718.588343137264	0.996	ranking based on single evidence	
+8	Cluster_1	DNA_prevalence	0.9509803921568627	0.982	ranking based on single evidence	
+9	Cluster_1	priority_score	0.9889504550050557	0.9889504550050557	meta ranking based on multiple evidences
 ...
 ```
 	
@@ -1067,17 +1021,17 @@ TID familyID    evidence    value   rank    description note
 **demo\_supervised\_prioritization.rank.table.tsv**
 
 ```
-TID familyID    evidence    value   rank    description note 
-1   Cluster_459 DNA_within_phenotype_abundance  2006.0490676470586  0.9428387925497752  ranking based on single evidence    CD_vs_nonIBD
-2   Cluster_459 DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-3   Cluster_459 MaAsLin2_DA__mean_log   -3.558855750108834  0.892742453436095   ranking based on single evidence    CD_vs_nonIBD
-4   Cluster_459 MaAsLin2_DA__qvalue 1.00258968598421e-05    0.9421221864951769  ranking based on single evidence    CD_vs_nonIBD
-5   Cluster_459 priority_score  0.9429060853766776  0.9429060853766776  meta ranking based on multiple evidences    CD_vs_nonIBD
-6   Cluster_1254    DNA_within_phenotype_abundance  1716.5679205882354  0.8464996788696211  ranking based on single evidence    CD_vs_nonIBD
-7   Cluster_1254    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-8   Cluster_1254    MaAsLin2_DA__mean_log   -3.944110406138527  0.9743095696852923  ranking based on single evidence    CD_vs_nonIBD
-9   Cluster_1254    MaAsLin2_DA__qvalue 7.56033011277545e-06    0.9546623794212219  ranking based on single evidence    CD_vs_nonIBD
-10  Cluster_1254    priority_score  0.9400276626779672  0.9400276626779672  meta ranking based on multiple evidences    CD_vs_nonIBD
+TID	familyID	evidence	value	rank	description	note
+1	Cluster_162	DNA_within_phenotype_abundance	3360.590970588234	0.82	ranking based on single evidence	CD_vs_nonIBD
+2	Cluster_162	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
+3	Cluster_162	MaAsLin2_DA__mean_log	-2.4957861926317024	0.744	ranking based on single evidence	CD_vs_nonIBD
+4	Cluster_162	MaAsLin2_DA__qvalue	5.77786226411476e-05	0.957	ranking based on single evidence	CD_vs_nonIBD
+5	Cluster_162	priority_score	0.8679556698228121	0.8679556698228121	meta ranking based on multiple evidences	CD_vs_nonIBD
+6	Cluster_349	DNA_within_phenotype_abundance	2890.855411764706	0.646	ranking based on single evidence	CD_vs_nonIBD
+7	Cluster_349	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
+8	Cluster_349	MaAsLin2_DA__mean_log	-2.7772748787138024	0.848	ranking based on single evidence	CD_vs_nonIBD
+9	Cluster_349	MaAsLin2_DA__qvalue	4.91142235527697e-05	0.969	ranking based on single evidence	CD_vs_nonIBD
+10	Cluster_349	priority_score	0.8404730391805891	0.8404730391805891	meta ranking based on multiple evidences	CD_vs_nonIBD
 ...
 ```
 	
@@ -1091,17 +1045,17 @@ TID familyID    evidence    value   rank    description note
 **demo\_supervised\_prioritization.rank.selected.table.tsv**
 
 ```
-TID familyID    evidence    value   rank    description note 
-1   Cluster_459 DNA_within_phenotype_abundance  2006.0490676470586  0.9428387925497752  ranking based on single evidence    CD_vs_nonIBD
-2   Cluster_459 DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-3   Cluster_459 MaAsLin2_DA__mean_log   -3.558855750108834  0.892742453436095   ranking based on single evidence    CD_vs_nonIBD
-4   Cluster_459 MaAsLin2_DA__qvalue 1.00258968598421e-05    0.9421221864951769  ranking based on single evidence    CD_vs_nonIBD
-5   Cluster_459 priority_score  0.9429060853766776  0.9429060853766776  meta ranking based on multiple evidences    CD_vs_nonIBD
-6   Cluster_1254    DNA_within_phenotype_abundance  1716.5679205882354  0.8464996788696211  ranking based on single evidence    CD_vs_nonIBD
-7   Cluster_1254    DNA_within_phenotype_prevalence 1.0 1.0 ranking based on single evidence    CD_vs_nonIBD
-8   Cluster_1254    MaAsLin2_DA__mean_log   -3.944110406138527  0.9743095696852923  ranking based on single evidence    CD_vs_nonIBD
-9   Cluster_1254    MaAsLin2_DA__qvalue 7.56033011277545e-06    0.9546623794212219  ranking based on single evidence    CD_vs_nonIBD
-10  Cluster_1254    priority_score  0.9400276626779672  0.9400276626779672  meta ranking based on multiple evidences    CD_vs_nonIBD
+TID	familyID	evidence	value	rank	description	note
+1	Cluster_197	DNA_within_phenotype_abundance	3540.796235294117	0.866	ranking based on single evidence	CD_vs_nonIBD
+2	Cluster_197	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
+3	Cluster_197	MaAsLin2_DA__mean_log	-2.317348408740017	0.672	ranking based on single evidence	CD_vs_nonIBD
+4	Cluster_197	MaAsLin2_DA__qvalue	0.000783512050628084	0.659	ranking based on single evidence	CD_vs_nonIBD
+5	Cluster_197	priority_score	0.7751516860758866	0.7751516860758866	meta ranking based on multiple evidences	CD_vs_nonIBD
+6	Cluster_42	DNA_within_phenotype_abundance	3127.4102941176475	0.722	ranking based on single evidence	CD_vs_nonIBD
+7	Cluster_42	DNA_within_phenotype_prevalence	0.9705882352941176	0.7047120418848167	ranking based on single evidence	CD_vs_nonIBD
+8	Cluster_42	MaAsLin2_DA__mean_log	-2.5611076578004637	0.77	ranking based on single evidence	CD_vs_nonIBD
+9	Cluster_42	MaAsLin2_DA__qvalue	0.000366143186526455	0.755	ranking based on single evidence	CD_vs_nonIBD
+10	Cluster_42	priority_score	0.737019409947045	0.737019409947045	meta ranking based on multiple evidences	CD_vs_nonIBD
 ```
 
 * This file is the result of binary filtering of the protein families based on biochemical annotations (TSV format file).
@@ -1172,7 +1126,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized.selected.tsv`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --input-annotation output/characterization/finalized/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized.selected.tsv`
 * Output file name: `$OUTPUT_DIR/prioritization demo_prioritized.selected.tsv`
 * This file is the results of binary filtering of the protein families based on biochemical annotations.
 * These settings require that each of prioritized protein family should 1) significantly associated with the main phenotype, 2) be annotated to domain-domain interaction with the host, 3) predicted as signal peptides, and 4) have at least one of the following features: extracellular, cellWall, outerMembrane, transmembrane 
@@ -1222,7 +1176,7 @@ Setting `$PRIORITIZE_CONF` as following:
 	```
 	
 * Re-run prioritization workflow for filtering:
-* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config my_vignette_function_file --input-annotation output/characterization/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized_pilin.tsv`
+* `$ metawibele prioritize --prioritization-config $PRIORITIZE_CONF --bypass-mandatory --vignette-config $my_vignette_function_file --input-annotation output/characterization/finalized/demo_proteinfamilies_annotation.tsv --input-attribute output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv --output output/prioritization/ --selected-output demo_prioritized_pilin.tsv`
 * Provide your own vignette function file for filtering specific functions.
 * Output file name: `$OUTPUT_DIR/prioritization/demo_prioritized_pilin.tsv`
 * This file is the result of binary filtering of the protein families based on pilin related functions (TSV format file).
