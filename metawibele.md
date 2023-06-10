@@ -690,7 +690,7 @@ PRISM_9148_54414
 ```
 
 * This file shows the clustered proteins (Fasta format file). 
-* The top ID (ex. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
+* The top ID (e.g. PRISM\_7861\_211956) is the representative of the cluster and it is followed by a list of cluster members.
 * Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_54982) based on the sample and order in which it was identified.
 
 ##### demo\_proteinfamilies.centroid.faa
@@ -724,7 +724,7 @@ familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_co
 Cluster_1	demo	UniRef90_characterized	high_confidence	high_confidence	100	1.0	1.0	Translation initiation factor IF-1	root	1	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	411470	A7B522	UniRef90_A7B522	411470	Ruminococcus gnavus (strain ATCC 29149 / VPI C7-9)	Terminal	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|g__Blautia|s__Ruminococcus_gnavus|t__Ruminococcus_gnavus_(strain_ATCC_29149_/_VPI_C7-9)	good
 Cluster_100	demo	UniRef90_uncharacterized	high_confidence	high_confidence	98.9	1.0	1.0	PTS fructose transporter subunit IIC	Clostridiales	186802	[Eubacterium] rectale	39491	A0A395UVP7	UniRef90_A0A395UVP7	39491	[Eubacterium] rectale	Species	k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales|f__Lachnospiraceae|unclassified_Lachnospiraceae|s__[Eubacterium]_rectale	good
 Cluster_106	demo	UniRef90_weak_homology	low_confidence	low_confidence	97.4	0.5571895424836601	0.5571895424836601	NA	NA	NA	NA	NA	NA	UniRef90_R6U3V8	NA	NA	Unclassified	NA	good
-Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.7584269662921348	0.14594594594594595UniRef90_unknown	NA	NA	NA	NA	NA	NA	39491	NA	Unclassified	NA	good
+Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.7584269662921348	0.14594594594594595	UniRef90_unknown	NA	NA	NA	NA	NA	NA	39491	NA	Unclassified	NA	good
 ...
 ```
 
@@ -920,7 +920,7 @@ Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.75
 ...
 ```
 
-* In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.2 global-homology based annotations (TSV format file). 
+* In this step, MetaWIBELE uses Metagenomic Species Pan-genomes (MSPs) to assign taxonomy to protein families that were not able to be identified through step 3.3.3 global-homology based annotations (TSV format file). 
 * For example, protein family Cluster_106 and Cluster_285 had only weak or lacked homology with UniRef90s at the sequence level. However, using co-abundance data it was assigned to msp\_1, which we know from other protein family information corresponds to *Eubacterium rectale*. 
 * **Main columns:** `taxa_id`: the finalized the taxon ID of this protein family (either taxon for LCA or representative based on parameter setting, default representative taxon); `taxa_name`: the finalized the taxon name of this protein family;` taxa_rank`: the finalized the taxonomic level of this protein family; `taxa_lineage`: the finalized the taxonomic lineage of this protein family.
 	
