@@ -224,14 +224,14 @@ To run MetaWIBELE, you are **required** to customize the global configuration fi
 
 		```
 		[abundance]
-		# The absolute path of the config file used by MSPminer. [config_file] provide the mspminer config file; [none] use the dedault config files installed in the metawibele package. [ Default: none ]
-		mspminer = none
 		# The method for normalization [Choices: cpm, relab]. [cpm] copies per million units (sum to 1 million); [relab] relative abundance (sum to 1). [ Default: cpm ]  
 		normalize = cpm
 		# The minimum abundance for each feature [ Default: 0 ]   
 		abundance_detection_level = 0
 
 		[msp]
+		# The absolute path of the config file used by MSPminer. [config_file] provide the mspminer config file; [none] use the dedault config files installed in the metawibele package. [ Default: none ]
+		mspminer = none
 		# The minimum fraction of taxonomy classified genes in each MSP [0-1]. [Default: 0.10]
 		tshld_classified = 0.10 
 		# The minimum percent differences between the most and second dominant taxon for each MSP [0-1]. [Default: 0.50] 
