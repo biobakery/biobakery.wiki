@@ -371,7 +371,7 @@ The pre-generated demo files can be directly downloaded here:
 
 To view this file, enter:
 ```
-less output/preprocess/finalized/demo_genecatalogs.centroid.faa		
+less -S output/preprocess/finalized/demo_genecatalogs.centroid.faa		
 ```
 which yields:
 
@@ -391,7 +391,7 @@ IYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFN
 
 To view this file, enter:
 ```
-less output/preprocess/finalized/demo_genecatalogs_counts.all.tsv		
+less -S output/preprocess/finalized/demo_genecatalogs_counts.all.tsv		
 ```
 which yields:
 ```
@@ -529,7 +529,8 @@ If you're on the VM, use the files from `metawibele/input/`. If you installed wi
 metawibele characterize --input-sequence input/demo_genecatalogs.centroid.faa \
 --input-count input/demo_genecatalogs_counts.all.tsv \
 --input-metadata input/demo_mgx_metadata.tsv \
---output output/characterization/ --local-jobs 4 --bypass-psortb
+--output output/characterization/ --local-jobs 4 --bypass-psortb \
+>characterize.log 2>characterize.err &
 ```
 
 
@@ -580,6 +581,7 @@ The pre-generated demo files can be directly downloaded here:
 
 
 Let's inspect the contents of the finalized annotation files (in the sub-folder `finalized`) and the intermediate subfolders for each annotation step:
+
 
 #### 3.3.1 finalized annotations
 
@@ -673,6 +675,12 @@ The pre-generated demo files can be directly downloaded here:
 - [demo\_proteinfamilies.centroid.faa](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/clustering/demo_proteinfamilies.centroid.faa.gz)
 
 ##### demo\_proteinfamilies.clstr
+To view this file, enter:
+
+```
+less -S output/characterization/clustering/demo_proteinfamilies.clstr		
+```
+which yields:
 
 ```
 >PRISM_7861_211956;Cluster_1;length=85;size=24;cluster=1
@@ -694,6 +702,12 @@ PRISM_9148_54414
 * Each protein is given a MetaWIBELE-specific ID (i.e. PRISM\_7861\_211956 and PRISM\_7861\_54982) based on the sample and order in which it was identified.
 
 ##### demo\_proteinfamilies.centroid.faa
+To view this file, enter:
+
+```
+less -S output/characterization/clustering/demo_proteinfamilies.centroid.faa		
+```
+which yields:
 
 ```
 >PRISM_7861_211956
@@ -718,6 +732,12 @@ The pre-generated demo files can be directly downloaded here:
 - [demo\_UniRef90\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv.gz)
 
 ##### demo\_proteinfamilies\_annotation.uniref90\_annotation.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/global_homology_annotation/demo_proteinfamilies_annotation.uniref90_annotation.tsv	
+```
+which yields:
 
 ```
 familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
@@ -737,6 +757,12 @@ Cluster_285	demo	UniRef90_worse_homology	low_confidence	low_confidence	94.8	0.75
 
 
 ##### demo\_UniRef90\_proteinfamilies.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/global_homology_annotation/demo_UniRef90_proteinfamilies.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	Protein_names	Gene_names	Tax	TaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID
@@ -766,6 +792,12 @@ The pre-generated demo files can be directly downloaded here:
 - [demo\_DOMINE\_proteinfamilies.detail.tsv](https://raw.githubusercontent.com/biobakery/metawibele/master/examples/output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv.gz)
 
 ##### demo\_Denovo\_proteinfamilies.signaling.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.signaling.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	consistency
@@ -782,6 +814,12 @@ Cluster_114	Denovo_signaling	signaling	1.0
 
 
 ##### demo\_Denovo\_proteinfamilies.transmembrane.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/domain_motif_annotation/demo_Denovo_proteinfamilies.transmembrane.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	consistency
@@ -796,6 +834,12 @@ Cluster_108	Denovo_transmembrane	transmembrane	1.0
 
 
 ##### demo\_InterProScan\_proteinfamilies.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/domain_motif_annotation/demo_InterProScan_proteinfamilies.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	description	InterPro_accession	consistency
@@ -811,6 +855,12 @@ Cluster_71	InterProScan_PfamDomain	PF00343	Glycosyl transferase, family 35	IPR00
 
 
 ##### demo\_DOMINE\_proteinfamilies.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/domain_motif_annotation/demo_DOMINE_proteinfamilies.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	description	consistency
@@ -839,6 +889,12 @@ The pre-generated demo files can be directly downloaded here:
 - [demo\_proteinfamilies\_annotation.taxonomy.tsv](https://github.com/biobakery/metawibele/raw/master/examples/output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv.gz)
 
 ##### demo\_DNA\_proteinfamilies.abundance.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/abundance_annotation/demo_DNA_proteinfamilies.abundance.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	mean_abundance	mean_prevalent_abundance	prevalence	total_abundance	total_samples
@@ -861,6 +917,12 @@ Cluster_1	DNA-within-phenotype_prevalence	1.0	2429.2891764705887	2429.2891764705
  
 
 ##### demo\_MaAsLin2\_proteinfamilies.DA.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
@@ -875,6 +937,12 @@ Cluster_350	MaAsLin2_DA	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.5588235294117647	0.352
 * The detail type of "down" indicates that the abundance of the protein family was lower in CD compared to the non-IBD control, while a detail type of "up" indicates that the abundance of the protein family was higher in CD compared to the non-IBD control. 
 
 ##### demo\_MaAsLin2\_proteinfamilies.DA-sig.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/abundance_annotation/demo_MaAsLin2_proteinfamilies.DA-sig.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	cmp_type	prevalence	prevalence_case	prevalence_control	coef	stderr	pvalue	qvalue	log(FC)	Cohen's_d	mean(log)	mean_abundance	mean_abundance_case	mean_abundance_control	mean_prevalent_abundance	mean_prevalent_abundance_case	mean_prevalent_abundance_control
@@ -895,6 +963,12 @@ Cluster_180	MaAsLin2_DA-sig	down(CD_vs_nonIBD)	CD_vs_nonIBD	0.7745098039215687	0
 
 
 ##### demo\_MSPminer\_proteinfamilies.detail.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/abundance_annotation/demo_MSPminer_proteinfamilies.detail.tsv	
+```
+which yields:
 
 ```
 familyID	type	detail	gene_class	module_name	msp_description	msp_component	multi_msp	total_member	core_gene	accessory_gene	module_compoment	multi_module	taxa_id	taxa_name	taxa_rank	taxa_lineage	note
@@ -910,6 +984,12 @@ Cluster_101	MSPminer_MSP	msp_1	msp_1__core	msp_1__core	num_genes(460),num_unclas
 
 
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
+To view this file, enter:
+
+```
+less -S output/characterization/abundance_annotation/demo_proteinfamilies_annotation.taxonomy.tsv	
+```
+which yields:
 
 ```
 familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
@@ -997,6 +1077,12 @@ The pre-generated demo files can be directly downloaded here:
 
 
 **demo\_unsupervised\_prioritization.rank.table.tsv**
+To view this file, enter:
+
+```
+less -S output/prioritization/demo_unsupervised_prioritization.rank.table.tsv	
+```
+which yields:
 	
 ```
 TID	familyID	evidence	value	rank	description	note
@@ -1019,6 +1105,12 @@ TID	familyID	evidence	value	rank	description	note
 	
 
 **demo\_supervised\_prioritization.rank.table.tsv**
+To view this file, enter:
+
+```
+less -S output/prioritization/demo_supervised_prioritization.rank.table.tsv	
+```
+which yields:
 
 ```
 TID	familyID	evidence	value	rank	description	note
@@ -1043,6 +1135,12 @@ TID	familyID	evidence	value	rank	description	note
 
 
 **demo\_supervised\_prioritization.rank.selected.table.tsv**
+To view this file, enter:
+
+```
+less -S output/prioritization/demo_supervised_prioritization.rank.selected.table.tsv	
+```
+which yields:
 
 ```
 TID	familyID	evidence	value	rank	description	note
