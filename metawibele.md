@@ -419,11 +419,14 @@ sample1_10-1    67      5
 	* The gene-calling outputs from prodigal are in the `output/preprocess/gene_calls/` folder. 
 	* The gene-annotation outputs from prokka are in the `output/preprocess/gene_annotation/` folder.
 	
+3. Mapping results:
+
+	* All mapping outputs for each sample are in the `output/preprocess/mapping/` folder. 
+
 3. Gene families:
 	
 	* `output/preprocess/finalized/demo_genecatalogs.clstr`: clustering information for non-redudant gene families (Fasta format file).
 	* `output/preprocess/finalized/demo_genecatalogs.centroid.fna`: nucleotide sequences of gene family representatives (Fasta format file).
-	* All mapping outputs for each sample are in the `output/preprocess/mapping/` folder. 
 
 
 ---
@@ -494,7 +497,7 @@ Let's count the number of genes (centroids):
 grep ">" input/demo_genecatalogs.centroid.faa | wc -l
 ```
 
-which yields `604` genes.
+which yields `604` gene families.
 
 
 ####  demo_genecatalogs_counts.all.tsv 
@@ -586,6 +589,14 @@ Let's inspect the contents of the finalized annotation files (in the sub-folder 
 #### 3.3.1 finalized annotations
 
 ##### demo\_proteinfamilies\_annotation.tsv
+To view this file, type:
+
+```
+less -S output/characterization/finalized/demo_proteinfamilies_annotation.tsv
+
+```
+
+which yields:
 		
 ```
 familyID	annotation	feature	category	method	AID
@@ -618,6 +629,14 @@ Cluster_1	up(CD_vs_nonIBD)	MaAsLin2_DA	Denovo_characterization	MaAsLin2	Cluster_
 
 
 ##### demo\_proteinfamilies\_annotation.attribute.tsv
+To view this file, type:
+
+```
+less -S output/characterization/finalized/demo_proteinfamilies_annotation.attribute.tsv
+
+```
+
+which yields:
 	
 ```
 TID	AID	key	value
@@ -635,6 +654,14 @@ TID	AID	key	value
 	
 	
 ##### demo\_proteinfamilies\_annotation.taxonomy.tsv
+To view this file, type:
+
+```
+less -S output/characterization/finalized/demo_proteinfamilies_annotation.taxonomy.tsv
+
+```
+
+which yields:
 	
 ```
 familyID	study	map_type	query_type	mutual_type	identity	query_coverage	mutual_coverage	detail	TaxTaxID	Rep_Tax	Rep_TaxID	UniProtKB	unirefID	note	msp_name	msp_taxa_name	msp_taxa_id	MSP_Tax	MSP_TaxID	MSP_Rep_Tax	MSP_Rep_TaxID	taxa_id	taxa_name	taxa_rank	taxa_lineage
@@ -651,6 +678,14 @@ Cluster_101	demo	UniRef90_uncharacterized	high_confidence	high_confidence	93.6	1
 	
 	
 ##### demo\_proteinfamilies\_nrm.tsv
+To view this file, type:
+
+```
+less -S output/characterization/finalized/demo_proteinfamilies_nrm.tsv
+
+```
+
+which yields:
 
 ```
 ID	PRISM_7122	PRISM_7147	PRISM_7150	PRISM_7153	PRISM_7184	PRISM_7238	PRISM_7406	PRISM_7408	PRISM_7421
