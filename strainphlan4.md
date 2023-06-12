@@ -141,8 +141,8 @@ species found in the sample, which will be used for SNP profiling. Run
 the command below to generate the marker files in your current working
 directory:
 
-     mkdir consensus_markers
-     sample2markers.py -i sams_simplified/*.sam.bz2 -o consensus_markers --nproc 4
+     mkdir consensus_markers_out
+     sample2markers.py -i sams/*.sam.bz2 -o consensus_markers_out --nproc 4
 
 If you would like to run with multiple cores, add the option `--nproc`.
 
