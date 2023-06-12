@@ -164,10 +164,10 @@ some genome sequence for *E. rectale* (SGB4933_group), for comparative purposes,
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
 
-     mkdir clade_markers
-     mkdir output
-     extract_markers.py -c t__SGB4933_group -o clade_markers
-     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933_group.fna -r reference_genomes/*.fna -o output -c t__SGB4933_group --phylophlan_mode fast --nproc 4
+     mkdir clade_markers_out
+     mkdir output_out
+     extract_markers.py -c t__SGB4933_group -o clade_markers_out
+     strainphlan -s consensus_markers_out/*.pkl -m clade_markers_out/t__SGB4933_group.fna -r reference_genomes/*.fna -o output_out -c t__SGB4933_group --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
 
