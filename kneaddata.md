@@ -361,7 +361,7 @@ trf arguments:
                         maximum period size to report
                         [ DEFAULT : 500 ]
 ```
-In KneadData 0.12.0, TRF is run automatically. Inclusion of the flag `--run-trf` will turn off TRF. In previous versions of KneadData, TRF did not run automatically and `--run-trf` was used to turn on TRF. For compatibility, the flag associated with TRF is maintained as `--run-trf` even though in KneadData 0.12.0 it functions opposite of previous versions. 
+In KneadData 0.12.0, TRF is run automatically. Inclusion of the flag `--bypass-trf` will turn off TRF. 
 A full list and description of TRF parameters can be found in the [TRF Manual](https://tandem.bu.edu/trf/trf.unix.help.html).
 
                        
