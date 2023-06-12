@@ -167,7 +167,7 @@ which can be downloaded
      mkdir clade_markers
      mkdir output
      extract_markers.py -c t__SGB4933_group -o clade_markers
-     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933_group.fna -r reference_genomes/*.fna -o output -c t__SGB4933_group --phylophlan_mode fast --nproc 4
+     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933_group.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933_group --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
 
