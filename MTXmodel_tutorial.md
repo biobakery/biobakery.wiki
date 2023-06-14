@@ -14,18 +14,20 @@ And feel free to link it to your Methods: https://github.com/biobakery/MTX_model
 ## Contents ##
 * [1. Description](#1-description)
 * [2. Install the library](#2-install-the-library)
-    * [2.1 Requirements](##2-1-requirements)
-    * [2.2 Installation](##2-1-installation)
+    * [2.1 Requirements](#2-1-requirements)
+    * [2.2 Installation](#2-1-installation)
 * [3. Running the MTXmodel](#3-running-the-mtxmodel)
-    * [3.1 Input Files](##3-1-input-files)
-         * [3.2.1 Output files](###-3-2-1-output-files)
-         * [3.2.2 Input files](###-3-2-2-Input-files)
-    * [3.3 Setting up environment](##-3-3-setting-up-environment)
-    * [3.4 Raw RNA Abundances MaAsLin 2](##-3-4-raw-rna-abundances-maaslin-2)
-    * [3.5 RNA/DNA Ratios MaAsLin 2](##-3-5-rna-dna-ratios-maaslin-2)
-    * [3.6 RNA abundance adjusted by DNA abundance MTXmodel](##-3-6-rna-abundance-adjusted-by-dna-abundance-mtxmodel)
-    * [3.7 Compare output](##-3-7-compare-output)
-* [4. Running on command line](#-4-running-on-command-line)
+    * [3.1 Input Files](#3-1-input-files)
+         * [3.1.1 Required inputs](#3-1-1-required-inputs)
+         * [3.1.2 Examples of input files](#3-1-2-examples-of-input-files)
+    * [3.2 Output files](#3-2-output-files)
+    * [3.3 Setting up environment](#3-3-setting-up-environment)
+    * [3.4 Running models in R](#3-4-running-models-in-R)
+    	* [3.4.1 Raw RNA Abundances with MaAsLin 2](#3-4-1-raw-rna-abundances-with-maaslin-2)
+    	* [3.4.2 RNA/DNA Ratios with MaAsLin 2](#3-4-2-rna-dna-ratios-with-maaslin-2)
+    	* [3.4.3 RNA abundance adjusted by DNA abundance with MTXmodel](#3-4-3-rna-abundance-adjusted-by-dna-abundance-with-mtxmodel)
+    * [3.5 Compare output](#3-5-compare-output)
+* [4. Running on command line](#4-running-on-command-line)
 * [5. Session Info](#5-session-info)
 
 ## 1. Description
@@ -73,28 +75,24 @@ MTXmodel can be run from the command line or as an R function. Both methods requ
 
 ## 3.1 Input Files
 
-MTXmodel requires three input files.
+### 3.1.1 Required inputs
+MTXmodel requires three input files:
 
-1. Data (or features) file
+1. RNA data of features file
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
     * The transpose of this format is also okay.
-    * Possible features in this file include taxonomy or genes or pathways.
-1. Pre-normalized Data (or features) file - features are ratio of RNA data compared to underlying DNA abundance 
-    * This file is tab-delimited.
-    * Formatted with features as columns and samples as rows.
-    * The transpose of this format is also okay.
-    * Possible features in this file include taxonomy or genes or pathways.
-2. Metadata file
-    * This file is tab-delimited.
-    * Formatted with features as columns and samples as rows.
-    * The transpose of this format is also okay.
-    * Possible metadata in this file include gender or age.
-3. Covariate data of features file
+    * Possible features in this file include RNA abundance of genes or pathways.
+2. Covariate DNA data of features file
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
     * The transpose of this format is also okay.
     * Possible data in this file include DNA abundance of genes or pathways.
+3. Metadata file
+    * This file is tab-delimited.
+    * Formatted with features as columns and samples as rows.
+    * The transpose of this format is also okay.
+    * Possible metadata in this file include gender or age.
 
 The data file can contain samples not included in the metadata file
 (as true for the reverse case more samples in the metadata). For both cases, those samples are not 
@@ -104,11 +102,7 @@ The samples order within the files does not need to match.
 _NOTE: If running MTXmodel as an ``R`` function, the data and metadata 
 inputs can be of type ``data.frame`` instead of a path to a file._
 
-### 3.2.1 Output files
-
-MTXmodel generates the same types of output files with MaAsLin2: data and visualization. See more details in [MaAsLin2 manual](https://github.com/biobakery/Maaslin2#output-files). For this tutorial we also will run two models using `MaAsLin 2' instead of the wrapper. 
-
-### 3.2.2 Input files
+### 3.1.2 Examples of input files
 
 In this first example run on MTX data we will run MaAsLin 2 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples.  
 
@@ -118,13 +112,17 @@ the HMP2 data which can be downloaded from https://ibdmdb.org/ .
 
 ``HMP2_pwyRNA.tsv``: is a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples.
 
-``HMP2_pwy.RNA_DNA_ratio.tsv``: is a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples and it has been normalized as a ratio of the underlying (matched) DNA abundances. 
-
 ``HMP2_pwyDNA.tsv``: is a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway DNA abundances for all samples.
 
-``HMP2_ratioDNA.tsv``: is a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway DNA abundances for all samples.
+``HMP2_pwy.RNA_DNA_ratio.tsv``: is a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples and it has been normalized as a ratio of the underlying (matched) DNA abundances. 
 
 ``HMP2_metadata.tsv``: is a tab-delimited file with samples as rows and metadata as columns. It is a subset of the metadata file so that it just includes some of the fields.
+
+
+## 3.2 Output files
+
+MTXmodel generates the same types of output files with MaAsLin2: data and visualization. See more details in [MaAsLin2 manual](https://github.com/biobakery/Maaslin2#output-files). For this tutorial we also will run two models using `MaAsLin 2' instead of the wrapper. 
+
 
 ## 3.3 Setting up environment
 
@@ -193,7 +191,8 @@ Next we are going to run the model in three different ways:
   2. The RNA/DNA ratios - which were created using a helper script from HUMAnN on paired MGX/MTX data 
   3. Using the MTXmodel library to futher adjust the raw RNA abundance by the underlying DNA abundances
 
-## 3.4 Raw RNA Abundances MaAsLin 2
+## 3.4 Running models in R
+### 3.4.1 Raw RNA Abundances with MaAsLin 2
 
 ```{r}
 library(Maaslin2)
@@ -207,7 +206,8 @@ fit_rna <- Maaslin2(
 ```
 ---ADD heatmap from run 
 
-## 3.5 RNA/DNA Ratios MaAsLin 2 
+
+### 3.4.2 RNA/DNA Ratios with MaAsLin 2 
 
 ```{r}
 fit_rna_ratio <- Maaslin2(
@@ -220,7 +220,8 @@ fit_rna_ratio <- Maaslin2(
 ```
 --- ADD heatmap from run 
 
-## 3.6 RNA abundance adjusted by DNA abundance MTXmodel
+
+### 3.4.3 RNA abundance adjusted by DNA abundance with MTXmodel
 
 ```{r}
 library(MTXmodel)
@@ -236,7 +237,8 @@ fit_rna_dna <- MTXmodel(
 ```
 --- Add heatmap from run  
 
-## 3.7 Compare output
+
+## 3.5 Compare output
 
 Finally let's use some simple R scripts to compare the results from each model
 
@@ -315,6 +317,7 @@ ggsave("model_comparison.png", height = 5, width = 5)
 ```
 ---insert plot
 
+
 # 4. Running on command line
 
 ``$ MTXmodel.R inst/extdata/HMP2_pwyRNA.tsv inst/extdata/HMP2_metadata.tsv demo_output --min_abundance 0 --min_prevalence 0.0 --max_significance 0.25 --min_variance 0.0 --correction BH --standardize TRUE --normalization NONE --transform LOG --analysis_method LM --cores 1 --fixed_effects diagnosis,dysbiosisCD,dysbiosisUC,dysbiosisnonIBD,antibiotics,age --random_effects subject,site --plot_heatmap FALSE --plot_scatter FALSE --reference diagnosis,nonIBD --rna_dna_flt semi_strict --input_dnadata inst/extdata/HMP2_pwyDNA.tsv
@@ -326,6 +329,7 @@ ggsave("model_comparison.png", height = 5, width = 5)
     * ``HMP2_pwyDNA.tsv`` is the path to your paired MGX-feature data file
     * ``HMP2_metadata.tsv`` is the path to your metadata file
     * ``demo_output`` is the path to the folder to write the output
+
 
 # 5. Session Info
 
