@@ -896,7 +896,7 @@ biobakery_workflows vis --input input_vis_stats --output HMP2_vis --project-name
 Metadata can be included to generate additional relevant outputs:
 
 ```
-biobakery_workflows vis --input input_vis_stats --output HMP2_vis --project-name HMP2 --author-name YOUR_NAME 
+biobakery_workflows vis --input input_vis_stats --output HMP2_vis --project-name HMP2 --author-name YOUR_NAME \
 --input-metadata input_vis_stats/HMP2_metadata_subset.tsv
 ```
 
