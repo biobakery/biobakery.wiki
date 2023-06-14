@@ -97,6 +97,7 @@ With the following command, we will use the SGB release of January 2020 to assig
 phylophlan_metagenomic \
 -i tutorial_ethiopia/ethiopian_mags/ \
 -d tutorial_ethiopia \
+-e .fna \
 --how_many 1 --nproc 4 \
 --verbose 2>&1 | tee phylophlan_metagenomic.log
 ```
