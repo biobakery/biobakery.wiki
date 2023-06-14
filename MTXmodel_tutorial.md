@@ -205,7 +205,7 @@ fit_rna <- Maaslin2(
   normalization = 'NONE'
 )
 ```
-<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rawRNA.png" width="40%" />
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rawRNA.png" width="60%" />
 
 
 ### 3.4.2 RNA/DNA Ratios with MaAsLin 2 
@@ -219,7 +219,7 @@ fit_rna_ratio <- Maaslin2(
   normalization = 'NONE'
 )
 ```
-<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_ratio.png" width="40%" />
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_ratio.png" width="60%" />
 
 
 ### 3.4.3 RNA abundance adjusted by DNA abundance with MTXmodel
@@ -236,7 +236,7 @@ fit_rna_dna <- MTXmodel(
   input_dnadata = input_dnadata
 )
 ```
-<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_dna.png" width="40%" />
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_dna.png" width="60%" />
 
 
 ## 3.5 Compare output
