@@ -44,8 +44,6 @@ R is a language and environment for statistical computing and graphics. R and it
 * Start the RStudio program
 * Open a new document and save the file.
 
-**ADD IMAGE - RSTUDIO Interface
-
 * The window in the upper-left is your R script. This is where you will write instructions for R to carry out.
 * The window in the lower-left is the R console. This is where results will be displayed.
 
