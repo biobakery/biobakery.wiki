@@ -89,7 +89,7 @@ sh setup.sh
 
 ## 2.1 Assign a taxonomic label to each bin
 
-With the following command, we will use the SGB release of January 2019 (MetaRefSGB, *[Pasolli E, et al. Cell 176.3 (2019)](https://www.cell.com/cell/fulltext/S0092-8674(19)30001-7?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867419300017%3Fshowall%3Dtrue)*) to assign to each genome bin its closest SGB.
+With the following command, we will use the SGB release of January 2020 to assign to each genome bin its closest SGB.
 
 **Reminder this is a reduced sized database - if you are trying to run against the full database please use the lastest full-size edition located [here](https://opendata.lifebit.ai/table/SGB).**
 
