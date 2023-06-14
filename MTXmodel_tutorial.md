@@ -34,7 +34,8 @@ And feel free to link it to your Methods: https://github.com/biobakery/MTX_model
 
 MTXmodel keeps all the features and functions of [MaAsLin2](https://github.com/biobakery/Maaslin2) and additionally adds new functions which can be used for adjusting feature-specific covariates. In this tutorial, we will walk through most of the steps from the manuscript and compare the output of the unadjusted MaAsLin runs of MTX data, ratio adjusted RNA compared DNA copies, and then use the MTXmodel library to adjust for the underlying DNA abundance.  
 
---- Add Fig. 1 from the manuscript 
+<img src="https://github.com/biobakery/biobakery/blob/master/images/Figure_MTXmodel.png" width="70%" />
+
 
 # 2. Install the library 
 
@@ -204,7 +205,7 @@ fit_rna <- Maaslin2(
   normalization = 'NONE'
 )
 ```
----ADD heatmap from run 
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rawRNA.png" width="40%" />
 
 
 ### 3.4.2 RNA/DNA Ratios with MaAsLin 2 
@@ -218,7 +219,7 @@ fit_rna_ratio <- Maaslin2(
   normalization = 'NONE'
 )
 ```
---- ADD heatmap from run 
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_ratio.png" width="40%" />
 
 
 ### 3.4.3 RNA abundance adjusted by DNA abundance with MTXmodel
@@ -235,7 +236,7 @@ fit_rna_dna <- MTXmodel(
   input_dnadata = input_dnadata
 )
 ```
---- Add heatmap from run  
+<img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_dna.png" width="40%" />
 
 
 ## 3.5 Compare output
@@ -315,7 +316,8 @@ results = results[results$feature %in% list, ]
 ggplot(results, aes(x = coef, y = feature, color = model)) + geom_point(aes(shape = value)) + theme_classic()
 ggsave("model_comparison.png", height = 5, width = 5)
 ```
----insert plot
+<img src="https://github.com/biobakery/biobakery/blob/master/images/model_comparisons.png" width="70%" />
+
 
 
 # 4. Running on command line
