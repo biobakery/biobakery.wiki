@@ -237,7 +237,7 @@ fit_rna_dna <- MTXmodel(
   reference = "diagnosis,nonIBD",
   normalization = 'NONE',
   standardize = FALSE,
-  df_input_dnadata = input_dnadata
+  input_dnadata = df_input_dnadata
 )
 ```
 <img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_dna.png" width="60%" />
