@@ -156,8 +156,8 @@ df_input_data[1:5, 1:5]
 
 # RNA/DNA ratio data 
 #input_dataratio <- system.file(
-  'extdata','HMP2_pwy.RNA_DNA_ratio.tsv', package="MTXmodel")
-df_input_dataratio = read.table(file             = "~/Tutorials/MTX_model/inst/extdata/HMP2_pwy.RNA_DNA_ratio.tsv),
+#  'extdata','HMP2_pwy.RNA_DNA_ratio.tsv', package="MTXmodel")
+df_input_dataratio = read.table(file             = "~/Tutorials/MTX_model/inst/extdata/HMP2_pwy.RNA_DNA_ratio.tsv",
                                 header           = TRUE,
                                 sep              = "\t", 
                                 row.names        = 1,
