@@ -155,9 +155,9 @@ df_input_data = read.table(file             = input_data,
 df_input_data[1:5, 1:5]
 
 # RNA/DNA ratio data 
-#input_dataratio <- system.file(
+input_dataratio <- system.file(
   'extdata','HMP2_pwy.RNA_DNA_ratio.tsv', package="MTXmodel")
-df_input_dataratio = read.table(file             = "~/Tutorials/MTX_model/inst/extdata/HMP2_pwy.RNA_DNA_ratio.tsv",
+df_input_dataratio = read.table(file             = input_dataratio,
                                 header           = TRUE,
                                 sep              = "\t", 
                                 row.names        = 1,
@@ -198,7 +198,7 @@ In this first example run on MTX data, we will run MaAsLin 2 on the RNA pathway 
 ```r
 library(Maaslin2)
 fit_rna <- Maaslin2(
-  input_data, input_metadata, 'demo_output_rna', transform = "LOG",
+  df_input_data, df_input_metadata, 'demo_output_rna', transform = "LOG",
   fixed_effects = c('diagnosis', 'dysbiosisnonIBD','dysbiosisUC','dysbiosisCD', 'antibiotics', 'age'),
   random_effects = c('site', 'subject'),
   reference = "diagnosis,nonIBD",
@@ -214,7 +214,7 @@ Next, we will run the same model changing the input to the RNA/DNA ratio `data.f
 
 ```r
 fit_rna_ratio <- Maaslin2(
-  input_dataratio, input_metadata, 'demo_output_rna_ratio', transform = "LOG",
+  df_input_dataratio, df_input_metadata, 'demo_output_rna_ratio', transform = "LOG",
   fixed_effects = c('diagnosis', 'dysbiosisnonIBD','dysbiosisUC','dysbiosisCD', 'antibiotics', 'age'),
   random_effects = c('site', 'subject'),
   reference = "diagnosis,nonIBD",
@@ -231,13 +231,13 @@ Finally, we run the MTXmodel. Here we will switch the `input_data` back to the r
 ```r
 library(MTXmodel)
 fit_rna_dna <- MTXmodel(
-  input_data, input_metadata, 'demo_output_rna_dna', transform = "LOG",
+  df_input_data, df_input_metadata, 'demo_output_rna_dna', transform = "LOG",
   fixed_effects = c('diagnosis', 'dysbiosisnonIBD','dysbiosisUC','dysbiosisCD', 'antibiotics', 'age'),
   random_effects = c('site', 'subject'),
   reference = "diagnosis,nonIBD",
   normalization = 'NONE',
   standardize = FALSE,
-  input_dnadata = input_dnadata
+  df_input_dnadata = input_dnadata
 )
 ```
 <img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_dna.png" width="60%" />
