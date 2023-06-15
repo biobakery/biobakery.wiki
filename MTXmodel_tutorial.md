@@ -129,9 +129,9 @@ Set up the working directory - **this example is specific to the Huttenhower VMs
 
 ```r
 getwd()
-setwd("./Tuorials/MTX_model/") # change this line to your specific environment
+setwd("./Tutorials/MTX_model/") # change this line to your specific environment
 dir.create("R_MTXmodel_Tuorial") # Create a new directory
-setwd("./R_Maaslin_tutorial") # Change the current working directory 
+setwd("./R_MTXmodel_Tuorial") # Change the current working directory 
 getwd() #check if the directory has been successfully changed
 ```
 
