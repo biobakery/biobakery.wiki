@@ -32,7 +32,7 @@ And feel free to link it to your Methods: https://github.com/biobakery/MTX_model
 
 ## 1. Description
 
-The R library MTXmodel keeps all the features and functions of [MaAsLin2](https://github.com/biobakery/Maaslin2) and adds new functionality which can be used for adjusting feature-specific covariates. In this tutorial, we will walk through most of the steps from the manuscript and compare the output of the unadjusted MaAsLin 2 runs of MTX data and ratio-adjusted RNA compared DNA copies, and finally use the MTXmodel library to adjust for the underlying DNA abundance.  
+The R library MTXmodel keeps all the features and functions of [MaAsLin2](https://github.com/biobakery/Maaslin2) and adds new functionality which can be used for adjusting feature-specific covariates. In this tutorial, we will walk through most of the steps from the manuscript. We will compare the output of unadjusted MaAsLin2 runs of MTX data with ratio-adjusted MTX data using DNA copy number or MTX abundance data adjusted with DNA abundances. 
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/Figure_MTXmodel.png" width="70%" />
 
@@ -97,8 +97,8 @@ MTXmodel requires three input files:
 
 The data file can contain samples not included in the metadata file
 (as true for the reverse case of more samples in the metadata). For both cases, those samples that are not 
-included in both files will be removed prior to constructing the model analysis. 
-Additionally, The sample order within the files does not need to match. 
+included in both files will be removed prior to model construction.
+Additionally, The sample order within the files does not need to match as MTXModel will double check this for us. 
 
 _NOTE: If running MTXmodel as an ``R`` function, the data and metadata 
 inputs can be of type ``data.frame`` instead of a path to a file._
