@@ -1,7 +1,7 @@
 
 # MTXmodel Tutorial #
 
-This R package is built for metatranscriptomics (MTX) modeling based on [MaAsLin2](http://huttenhower.sph.harvard.edu/maaslin2). It integrates feature-specific covariates to determine multivariable association between metadata and microbial MTX features. MTX abundance changes are highly affected by underlying differences in metagenomic abundances (i.e. gene copy number). This package can adjust the DNA abundance as a continuous covariate for a given feature in the models for differential expression analysis in microbial communities. 
+The MTXmodel R package was built for metatranscriptomics (MTX) differential gene expression analysis using [MaAsLin2](http://huttenhower.sph.harvard.edu/maaslin2) (Microbiome Multivariable Association with Linear Models). It integrates feature-specific covariates to determine multivariable associations between metadata and microbial MTX features. RNA expression changes within a microbial community are highly affected by the underlying differences in metagenomic abundances (i.e. gene copy number or the abundance of a given microbe). This package can adjust for the community DNA abundance as a continuous covariate for a given feature in the model, allowing for robust differential expression analysis in microbial communities. 
 
 
 If you use the MTXmodel package, please cite our manuscript:
@@ -32,7 +32,7 @@ And feel free to link it to your Methods: https://github.com/biobakery/MTX_model
 
 ## 1. Description
 
-MTXmodel keeps all the features and functions of [MaAsLin2](https://github.com/biobakery/Maaslin2) and additionally adds new functions which can be used for adjusting feature-specific covariates. In this tutorial, we will walk through most of the steps from the manuscript and compare the output of the unadjusted MaAsLin runs of MTX data, ratio adjusted RNA compared DNA copies, and then use the MTXmodel library to adjust for the underlying DNA abundance.  
+The R library MTXmodel keeps all the features and functions of [MaAsLin2](https://github.com/biobakery/Maaslin2) and adds new functionality which can be used for adjusting feature-specific covariates. In this tutorial, we will walk through most of the steps from the manuscript and compare the output of the unadjusted MaAsLin 2 runs of MTX data and ratio-adjusted RNA compared DNA copies, and finally use the MTXmodel library to adjust for the underlying DNA abundance.  
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/Figure_MTXmodel.png" width="70%" />
 
@@ -49,10 +49,10 @@ MTXmodel is an R package that can be run on the command line or as an R function
 
 If only running from the command line, you do not need to install the MTXmodel package but you will need to install the MTXmodel dependencies.
 
-You only need to do **one** of the following options to install the MTX_model package. 	
+_NOTE: You only need to do **one** of the following options to install the MTX_model package._	
 
  
-**Option 1: Installing from command line**
+### **Option 1: Installing from command line**
 
 1. Download the source: [MTX_model.master.zip](https://github.com/biobakery/MTX_model/archive/master.zip)
 2. Decompress the download: 
@@ -63,7 +63,7 @@ You only need to do **one** of the following options to install the MTX_model pa
 5. Install the MTXmodel package (only required if running as an R function): 
     * ``$ R CMD INSTALL MTX_model-master``
 
- **Option 2: Installing using devtools**
+### **Option 2: Installing using devtools**
 
 ```
 library(devtools)
@@ -79,33 +79,31 @@ MTXmodel can be run from the command line or as an R function. Both methods requ
 ### 3.1.1 Required inputs
 MTXmodel requires three input files:
 
-1. RNA data of features file
+1. A feature table of RNA abundances - we generated this with [HUMAnN 2](https://huttenhower.sph.harvard.edu/humann2/)
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
-    * The transpose of this format is also okay.
-    * Possible features in this file include RNA abundance of genes or pathways.
+    * The transposition of this format is also okay.
+    * Possible features in this file include RNA abundance of genes, enzymes, or pathways.
 2. Covariate DNA data of features file
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
-    * The transpose of this format is also okay.
-    * Possible data in this file include DNA abundance of genes or pathways.
+    * The transposition of this format is also okay.
+    * Possible data in this file include DNA abundance of genes, enzymes, or pathways.
 3. Metadata file
     * This file is tab-delimited.
     * Formatted with features as columns and samples as rows.
-    * The transpose of this format is also okay.
-    * Possible metadata in this file include gender or age.
+    * The transposition of this format is also okay.
+    * Possible metadata in this file include pH, disease status, or age.
 
 The data file can contain samples not included in the metadata file
-(as true for the reverse case more samples in the metadata). For both cases, those samples are not 
+(as true for the reverse case of more samples in the metadata). For both cases, those samples that are not 
 included in both files will be removed prior to constructing the model analysis. 
-The samples order within the files does not need to match. 
+Additionally, The sample order within the files does not need to match. 
 
 _NOTE: If running MTXmodel as an ``R`` function, the data and metadata 
 inputs can be of type ``data.frame`` instead of a path to a file._
 
 ### 3.1.2 Examples of input files
-
-In this first example run on MTX data we will run MaAsLin 2 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples.  
 
 Example input files can be found in the ``inst/extdata`` folder 
 of the MTXmodel source. The files provided were generated from
@@ -122,29 +120,29 @@ the HMP2 data which can be downloaded from https://ibdmdb.org/ .
 
 ## 3.2 Output files
 
-MTXmodel generates the same types of output files with MaAsLin2: data and visualization. See more details in [MaAsLin2 manual](https://github.com/biobakery/Maaslin2#output-files). For this tutorial we also will run two models using `MaAsLin 2' instead of the wrapper. 
+MTXmodel generates the same types of output files with MaAsLin2: data and visualization. See more details in [MaAsLin2 manual](https://github.com/biobakery/Maaslin2#output-files). For this tutorial, we also will run two models using `MaAsLin 2` instead of the wrapper. 
 
 
-## 3.3 Setting up environment
+## 3.3 Setting up the environment
 
-Set up the working directory - this is specific to the Huttenhower VMs - if you are running this somewhere else try `setwd("./Desktop")` or similar in your own environment
+Set up the working directory - **this example is specific to the Huttenhower VMs** - if you are running this somewhere else try `setwd("./Desktop")` or similar in your own environment
 
-```{r}
+```r
 getwd()
-setwd("./Tuorials/MTX_model/")
+setwd("./Tuorials/MTX_model/") # change this line to your specific environment
 dir.create("R_MTXmodel_Tuorial") # Create a new directory
 setwd("./R_Maaslin_tutorial") # Change the current working directory 
-getwd() #check if directory has been successfully changed
+getwd() #check if the directory has been successfully changed
 ```
 
-Next we will read in the files downloaded with MTXmodel library in R. 
-Here we are are first setting their path and then reading them in as data.frames for MaAsLin 2 
-alternatively you can use the path to the file natively.
+Next, we will read-in the files downloaded with MTXmodel library in R. 
+Here we are first setting their path to an object and then reading them in as data.frames for MaAsLin 2 
+alternatively, you can use the path to the file natively.
 
-```{r}
-library(MTXmodel) #add library to working path
+```r
+library(MTXmodel) #add the library to the working path
 
-#read in each file from the package then convert to a data.frame
+#read-in each file from the package then convert it to a data.frame
 ### RNA abundances
 input_data <- system.file(
   'extdata','HMP2_pwyRNA.tsv', package="MTXmodel")
@@ -187,44 +185,50 @@ df_input_dnadata = read.table(file             = input_dnadata,
 df_input_dnadata[1:5, 1:5]
 ```
 
-Next we are going to run the model in three different ways: 
-  1. The raw RNA abundances from HUMAnN
-  2. The RNA/DNA ratios - which were created using a helper script from HUMAnN on paired MGX/MTX data 
-  3. Using the MTXmodel library to futher adjust the raw RNA abundance by the underlying DNA abundances
+Next, we are going to run the model in three different ways: 
+  1. The raw RNA abundances from HUMAnN with MaAsLin 2
+  2. The RNA/DNA ratios - which were created using a helper script from HUMAnN on paired MGX/MTX data with MaAsLin 2
+  3. Using the MTXmodel library to further adjust the raw RNA abundance by the underlying DNA abundances
 
 ## 3.4 Running models in R
 ### 3.4.1 Raw RNA Abundances with MaAsLin 2
 
-```{r}
+In this first example run on MTX data, we will run MaAsLin 2 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples.  
+
+```r
 library(Maaslin2)
 fit_rna <- Maaslin2(
   input_data, input_metadata, 'demo_output_rna', transform = "LOG",
   fixed_effects = c('diagnosis', 'dysbiosisnonIBD','dysbiosisUC','dysbiosisCD', 'antibiotics', 'age'),
   random_effects = c('site', 'subject'),
   reference = "diagnosis,nonIBD",
-  normalization = 'NONE'
+  normalization = 'NONE',
+  standardize = FALSE
 )
 ```
 <img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rawRNA.png" width="60%" />
 
 
 ### 3.4.2 RNA/DNA Ratios with MaAsLin 2 
+Next, we will run the same model changing the input to the RNA/DNA ratio `data.frame`. 
 
-```{r}
+```r
 fit_rna_ratio <- Maaslin2(
   input_dataratio, input_metadata, 'demo_output_rna_ratio', transform = "LOG",
   fixed_effects = c('diagnosis', 'dysbiosisnonIBD','dysbiosisUC','dysbiosisCD', 'antibiotics', 'age'),
   random_effects = c('site', 'subject'),
   reference = "diagnosis,nonIBD",
-  normalization = 'NONE'
+  normalization = 'NONE',
+  standardize = FALSE
 )
 ```
 <img src="https://github.com/biobakery/biobakery/blob/master/images/heatmap_rna_ratio.png" width="60%" />
 
+Finally, we run the MTXmodel. Here we will switch the `input_data` back to the raw RNA abundance file (CPM normalized), and add a flag for the DNA abundance file, `input_dnadata = input_dnadata`, which will add the covariate of the DNA abundance to the linear model as it runs within MaAsLin 2. The other MTXmodel specific flag is `--rna_dna_flt=lenient` which applies different levels of filtering for the zeros in the data. This flag can be tuned depending on how zero-inflated your data is,  the default is lenient which filters out any features that are absent in either the DNA or the RNA (must have at least one sample with some abundance in the RNA and DNA).  
 
 ### 3.4.3 RNA abundance adjusted by DNA abundance with MTXmodel
 
-```{r}
+```r
 library(MTXmodel)
 fit_rna_dna <- MTXmodel(
   input_data, input_metadata, 'demo_output_rna_dna', transform = "LOG",
@@ -241,12 +245,12 @@ fit_rna_dna <- MTXmodel(
 
 ## 3.5 Compare output
 
-Finally let's use some simple R scripts to compare the results from each model
+Finally, let's use some simple R scripts to compare the results from each model:
 
-Frist we will just look at the raw counts of features assocaited with the CD term in the diagnosis variable. To do this we will use the base R functions ``subset`` to subset the results to just the ones from the daignosis comparisons and ``table`` to counts the number of pathways that were assocaited with UC/CD in each model. 
+First, we will just look at the raw counts of features associated with the CD term in the diagnosis variable. To do this we will use the base R function ``subset`` to subset the results to just the ones from the diagnosis comparisons and ``table`` to count the number of pathways that were associated with UC/CD in each model. 
 
 ```{r}
-#compare the raw counts of features associted with CD
+#compare the raw counts of features associated with CD
 results_rna = subset(fit_rna$results, metadata == "diagnosis")
 table(results_rna$value)
 #CD/UC = 186
@@ -259,9 +263,9 @@ results_rna_dna = subset(fit_rna_dna$results, metadata == "diagnosis")
 table(results_rna_dna$value)
 #CD/UC = 178
 ```
-As you can tell, this number was highly dependent on the model, withe most results coming from the raw RNA abundances through MaAsLin and the least results from the RNA/DNA ratio data once again with the MaAsLin function. 
+As you can tell, this number was highly dependent on the model, with most results coming from the raw RNA abundances through MaAsLin and the least results from the RNA/DNA ratio data once again with the MaAsLin function. 
 
-Next, let's look at which (if any) features overlapped between the models. We can do this with the `interect` call in R 
+Next, let's look at which (if any) features overlapped between the models. We can do this with the `intersect` call in R:
 
 ```{r}
 # features called by the RNA/DNA ratios compared to the Raw RNA abundances 
@@ -275,52 +279,56 @@ intersect(results_rna_ratio$feature, results_rna_dna$feature) # 37 features over
 
 ```
 
-From this we can see that while the models are calling different total numbers of pathways, the ones that they are calling are the same. 
+From this, we can see that while the models are calling different total numbers of pathways, the ones that they are calling are overlapping between all the models.  
 
-We can also look at the top pathways that each model called. The MaAsLin results are sorted by FDR-qvalue, so here we can use h`ead(x, number)` to get the number, number of top rows. 
+We can also look at the top pathways that each model called. The MaAsLin results are sorted by FDR-qvalue, so here we can use `head(x, number)` to get the `number` of top rows. 
 
 For the Raw RNA Abundance: 
 
-```{r}
-#compare the raw counts of features associted with CD
+```r
+#compare the raw counts of features associated with CD
 head(results_rna$feature, 3)
-results_rna$model = "RNA"
+results_rna$model = "RNA" # create a column that describes the data
 ```
 ```
 [1] "PWY_5690_TCA_cyc_II"             "PWY_5690_TCA_cyc_II"             "PWY_7199_pyrimidine_dns_salvage"
 ```
 
-```{r}
-#compare the raw counts of features associted with CD
+#RNA/DNA ratios 
+```r
+#compare the raw counts of features associated with CD
 head(results_rna_ratio$feature, 3)
-results_rna_ratio$model = "RNA/DNA Ratio"
+results_rna_ratio$model = "RNA/DNA Ratio" # create a column that describes the data
 ```
 ```
 [[1] "PWY_6700_queuosine_biosyn"   "PWY_6317_galactose_deg_I"    "PWY66_422_D_galactose_deg_V"
 ```
 
-```{r}
-#compare the raw counts of features associted with CD
+#MTXmodel
+```r
+#compare the raw counts of features associated with CD
 head(results_rna_dna$feature, 3)
-results_rna_dna$model = "RNA adjusted by DNA"
-list = unique(results_rna_dna$feature)[c(1:10)]
+results_rna_dna$model = "RNA adjusted by DNA" # create a column that describes the data
+list = unique(results_rna_dna$feature)[c(1:10)] # select the top pathway results for the next step
 ```
 ```
 [1] "PWY_3841_folate_transformations_II"             "X1CMET2_PWY_N10_formyl_tetrahydrofolate_biosyn" "PWY_3841_folate_transformations_II"  
 ```
 
-```{r}
+Finally, let's plot the top results in the MTX_model, across all the models. Here we first create one object that includes all the results, then subset it to the list we created above which is the top 10 pathways in the MTXmodel results. 
+
+```r
 library(ggplot2)
-results = rbind(results_rna, results_rna_dna, results_rna_ratio)
-results = results[results$feature %in% list, ]
+results = rbind(results_rna, results_rna_dna, results_rna_ratio) # create one object from the results 
+results = results[results$feature %in% list, ] # subset to just the top features in the MTXmodel
 ggplot(results, aes(x = coef, y = feature, color = model)) + geom_point(aes(shape = value)) + theme_classic()
-ggsave("model_comparison.png", height = 5, width = 5)
+ggsave("model_comparison.png", height = 5, width = 8) # save the plot to the working directory 
 ```
 <img src="https://github.com/biobakery/biobakery/blob/master/images/model_comparisons.png" width="70%" />
 
+Here, you can tell that model choice does matter quite a bit on the effect size. So even if the models are calling the same features the underlying effect size does vary. 
 
-
-# 4. Running on command line
+# 4. Running on the command line
 
 ``$ MTXmodel.R inst/extdata/HMP2_pwyRNA.tsv inst/extdata/HMP2_metadata.tsv demo_output --min_abundance 0 --min_prevalence 0.0 --max_significance 0.25 --min_variance 0.0 --correction BH --standardize TRUE --normalization NONE --transform LOG --analysis_method LM --cores 1 --fixed_effects diagnosis,dysbiosisCD,dysbiosisUC,dysbiosisnonIBD,antibiotics,age --random_effects subject,site --plot_heatmap FALSE --plot_scatter FALSE --reference diagnosis,nonIBD --rna_dna_flt semi_strict --input_dnadata inst/extdata/HMP2_pwyDNA.tsv
 ``
