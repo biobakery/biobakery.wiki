@@ -46,7 +46,8 @@ _*Note: If you are running this tutorial as part of a Huttenhower lab run course
 Only use the next few lines of code if you are running this tutorial in the guacamole VMs. 
 ```{bash}
 #Move to the directory for this tutorial
-cd ~/Tutorial/anpan
+mkdir ~/Tutorials/anpan
+cd ~/Tutorials/anpan
 
 # Create input and output directories and move files from the StrainPhlAn tutorial into the input
 mkdir input
@@ -165,3 +166,7 @@ results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "con
 This model finds that there is a significant improvement in predicting the outcome after the addition of a phylogenetic signal, given the sample size the improvement is modest (less than 4). Thus, within this species, there are distinct sub-clades or strains of E. rectale by geographic collection site, but the model can't fully differentiate between the strains by location.
 
 See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of how the model is working/diagnostics. 
+
+The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
+<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="60%"/> 
+<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
