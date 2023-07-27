@@ -168,5 +168,7 @@ This model finds that there is a significant improvement in predicting the outco
 See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of how the model is working/diagnostics. 
 
 The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
-<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="60%"/> 
+
+
+<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="40%"/> 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
