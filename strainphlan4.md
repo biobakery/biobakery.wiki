@@ -177,8 +177,6 @@ following [link](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4
 
 ------------------------------------------------------------------------
 
--   **Explain the contents of the
-    t\_\_SGB4933_group\_concatenated.aln file.**
 -   **Explain the format and contents of the phylogenetic tree output
     file.**
 -   **Explain the format and contents of the multiple alignment output
