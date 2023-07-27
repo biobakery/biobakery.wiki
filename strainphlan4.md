@@ -253,7 +253,7 @@ Next provide the tree with metadata to create a dendrogram. :
 
 The resulting image is shown below:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.t__SGB4933_group.StrainPhlAn2.tre.metadata.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png)
 
 ### **Visualization with ggtree**
 
