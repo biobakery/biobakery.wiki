@@ -355,3 +355,5 @@ The plot created will look like that below:
     and limitations of the different visualization methods?**
 
 ------------------------------------------------------------------------
+
+If you are interested in running some statistics on the trees built by StrainPhlAn to check for phylogenetic differences in sample outcomes, please check out our [ANPAN phylogenetic tutorial](https://github.com/biobakery/biobakery/wiki/ANPAN_StrainPhlAn).
