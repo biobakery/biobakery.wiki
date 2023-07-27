@@ -161,8 +161,8 @@ results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "con
             loo_comparison  = TRUE,
             run_diagnostics = FALSE,
             refresh         = 500,
-            show_plot_tree  = T,
-            show_post       = T)
+            show_plot_tree  = F,
+            show_post       = F)
 ```
 
 This model finds that there is a significant improvement is predicting our outcome after the addition of a phylogenetic signal. Thus, within this species, there are different sub-clades or strains of E. rectale by geographic collection site. 
