@@ -239,7 +239,7 @@ scipy, and matplotlib). **NOTE** that if you are running this tutorial
 in the bioBakery VM then you do not need to install GraPhlAn because
 GraPhlAn and its dependencies are already preinstalled.
 
-## **Step 2:** Visualize the results with ggtree
+## **Step 2:** Visualize the results with GraPhlAn
 
 First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt) ***Needs changed***
