@@ -1,5 +1,7 @@
 Make sure you have loaded the libraries from [the main anpan_tutorial page](https://github.com/biobakery/biobakery/wiki/anpan_tutorial)!
 
+# ANPAN's Phylogenetic Model with StrainPhlAn trees 
+
 # PGLMMs
 
 Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models that account for phylogenetic structure. 
@@ -15,13 +17,6 @@ Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models t
         - [Phylogenetic tree](#phylogenetic-tree)
         - [Metadata](#metadata)
     - [Fit the PGLMM](#fit-the-pglmm)
-    - [Detailed interpretation](#detailed-interpretation)  
-        - [Messages](#messages)  
-        - [Elements of the result value](#elements-of-the-result-value)  
-        - [Check diagnostics](#check-diagnostics)  
-        - [Inspect model fit](#inspect-model-fit)  
-        - [loo interpretation](#loo-interpretation)  
-    - [References](#references)
 
 <!-- /TOC -->
 
@@ -42,7 +37,7 @@ To understand how a tree implies a correlation structure, consider the plot belo
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/tree_hcm.png?raw=true" width="60%"/>
 
-We can see in the synthetic example above that the tree clearly does impact the outcome: the two well-separated clades clearly show very different outcome values. A PGLMM evaluated on this data would easily detect such a blazing signal, so in the remainder of this section we'll simulate a tree with an outcome that's realistically noisier and less visually obvious. After that we'll fit the PGLMM with `anpan_pglmm()` then examine the results.
+We can see in the synthetic example above that the tree clearly does impact the outcome: the two well-separated clades clearly show very different outcome values. A PGLMM evaluated on this data would easily detect such a blazing signal, so in the remainder of this section, we'll simulate a tree with an outcome that's realistically noisier and less visually obvious. After that, we'll fit the PGLMM with `anpan_pglmm()` and then examine the results.
 
 ## Input data
 
@@ -148,11 +143,12 @@ names(meta) = c("sample_id", "country", "continent")
 
 The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM that examines these data for phylogenetic patterns while adjusting for (possible) covariates, here we do not have any covariates to provide but you could use the `covariates` parameter. It will take a couple of minutes to run. By default `anpan_pglmm` regularizes the noise ratio `sigma_phylo / sigma_resid` with a Gamma(1,2) prior and runs a leave-one-out model comparison against a "base" model that doesn't have the phylogenetic component. The default `family = "gaussian"` argument means the residual error is normally distributed. For this example, we switch to `family = "binomial"` since we have a binary outcome and thus run a phylogenetic logistic regression. 
 
-```{r}
+```{R}
 #Running ANPAN 
 ##Required: 
-###column called "sample" with matching labels to the tips
-###
+###column called "sample_id" with matching labels to the tips. We set this up in the metadata section. If you have strings you want to remove the tip labels (e.g. the _bowtie2 that is added by the bioBakery workflows) you can add that string to the parameter `trim_pattern =` (`trim_patter = "_bowtie2`).
+###the `reg_noise` parameter has to be set to FALSE (F) if you are working with a binomial model. 
+###For a binary outcome the outcome variable has to be a factor with two levels in your metadata. (e.g. use the `factor` function in R to set that column and the `levels` for the variables)
 
 results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "continent",
             family = 'binomial',
@@ -163,6 +159,9 @@ results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "con
             refresh         = 500,
             show_plot_tree  = F,
             show_post       = F)
+
 ```
 
-This model finds that there is a significant improvement is predicting our outcome after the addition of a phylogenetic signal. Thus, within this species, there are different sub-clades or strains of E. rectale by geographic collection site. 
+This model finds that there is a significant improvement in predicting the outcome after the addition of a phylogenetic signal, given the sample size the improvement is modest (less than 4). Thus, within this species, there are distinct sub-clades or strains of E. rectale by geographic collection site, but the model can't fully differentiate between the strains by location.
+
+See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of how the model is working/diagnostics. 
