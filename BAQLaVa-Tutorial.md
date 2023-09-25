@@ -104,6 +104,11 @@ Let's look at all columns but only the first couple short rows:
      SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 TOTAL
      SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 nucleotide
 
+We can see that some of the species were observed through nucleotide search, some through translated search, and some through both. 
+
+*Checkpoint Question: Why are some of the species names long? What does this mean?*
+
+-----------------------
 
 **Module 1: Metagenomic Sample**
 =======================
