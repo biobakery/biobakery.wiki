@@ -135,13 +135,17 @@ Since or previous sample was from the HMP2 project, we also have paired metatran
 
      baqlava -i examples/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
 
-When that has completed, let's look at the BAQLaVa output:
+How many species do we see in the paired metatranscriptomic data?
 
-     column -t -s $'\t' MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | less -S
+     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | wc -l     
 
-It's quite long - lets 
+We observed 25 unique species. How many of these are novel unclassified Viral Genome Buns? 
 
-53
+     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" | wc -l
+
+21 observed viruses were novel. 
+
+
 
 **Module 3: Community Analysis**
 =======================
