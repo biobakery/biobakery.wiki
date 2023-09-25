@@ -69,9 +69,39 @@ BAQLaVa is built with the functionality of HUMAnN, so we see HUMAnN outputs BAQL
 
 Let's look at BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv:
 
-     head BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv
+     column -t -s $'\t' demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | less -S
 
+Some of the species names are quite long so we only see the first column:
 
+     Species                                                                                                                                                        
+     EMESVIRUS_ZINDERI.VGB_34413                                                                                                                                    
+     EMESVIRUS_ZINDERI.VGB_34413                                                                                                                                    
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                            
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                             
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                            
+     SINSHEIMERVIRUS_PHIX174.VGB_23180                                                                                                                              
+     SINSHEIMERVIRUS_PHIX174.VGB_23180                                                                                                                              
+     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
+     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
+     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
+     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
+     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
+     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
+     UNCLASSIFIED_SPECIES.VGB_39523                                                                                                                                 
+     UNCLASSIFIED_SPECIES.VGB_39523
+
+Let's look at all columns but only the first couple short rows: 
+
+     head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | column -t -s $'\t' | less -S
+
+     Species                                              BAQLaVa.V0.2.demo_Abundance-RPKs  Database
+     EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 TOTAL
+     EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 nucleotide
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  613.5383356949833                 TOTAL
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  553.4027289001592                 nucleotide
+     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  60.135606794824035                translated
+     SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 TOTAL
+     SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 nucleotide
 
 
 **Module 1: Metagenomic Sample**
