@@ -39,11 +39,37 @@ Next, load the required hutlab modules and install BAQLaVa in the desired locati
 **Running BAQLaVa**
 =======================
 
+BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. If using paired sequencing samples, cat forward and reverse reads together into one input file for BAQLaVa to ensure a single output viral profile per sample.
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
-     baqlava -i examples/BAQLaVa.v0.2.demo.fq -o demo_output/
+     baqlava -i examples/BAQLaVa.V0.2.demo.fq -o demo_output/
 
-BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. If using paired sequencing samples, cat forward and reverse reads together into one input file for BAQLaVa to ensure a single output viral profile per sample.
+You should see the output:
+
+     [0/2 -   0.00%] **Ready    ** Task 0: humann
+     [0/2 -   0.00%] **Started  ** Task 0: humann
+     [1/2 -  50.00%] **Completed** Task 0: humann
+     [1/2 -  50.00%] **Ready    ** Task 2: python3
+     [1/2 -  50.00%] **Started  ** Task 2: python3
+     [2/2 - 100.00%] **Completed** Task 2: python3
+     Run Finished
+
+Let's look at what outputs we get:
+
+     ls demo_output/
+
+BAQLaVa is built with the functionality of HUMAnN, so we see HUMAnN outputs BAQLaVa.V0.2.demo_genefamilies.tsv, BAQLaVa.V0.2.demo_pathabundance.tsv, and BAQLaVa.V0.2.demo_pathcoverage.tsv. The BAQLaVa output we care about is BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv.
+
+     anadama.log			       
+     BAQLaVa.V0.2.demo_genefamilies.tsv  
+     BAQLaVa.V0.2.demo_pathabundance.tsv
+     BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv  
+     BAQLaVa.V0.2.demo_humann_temp	   
+     BAQLaVa.V0.2.demo_pathcoverage.tsv
+
+Let's look at BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv:
+
+     head BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv
 
 
 
