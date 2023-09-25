@@ -93,7 +93,7 @@ Some of the species names are quite long so we only see the first column:
 Let's look at all columns but only the first couple short rows: 
 
      head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | column -t -s $'\t' | less -S
- 
+. 
 
      Species                                              BAQLaVa.V0.2.demo_Abundance-RPKs  Database
      EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 TOTAL
