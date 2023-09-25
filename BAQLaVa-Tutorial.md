@@ -32,7 +32,7 @@ To download BAQLaVa V0.2, clone the repository:
 Next, load the required hutlab modules and install BAQLaVa in the desired location: 
 
      hutlab load centos7/python3/anadama2/0.10.0-devel
-     hutlab load centos7/python3/humann3/3.6-devel
+     hutlab load centos7/python3/humann3/3.7-devel
      python3 <DIR>/setup.py install --user
  
 
