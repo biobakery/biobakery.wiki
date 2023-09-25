@@ -113,8 +113,35 @@ We can see that some of the species were observed through nucleotide search, som
 **Module 1: Metagenomic Sample**
 =======================
 
+Next, let's look at some real data. We have gathered the viral reads from a low depth metagenomic sample from the HMP2 project: 
+
+     baqlava -i examples/BAQLaVa.V0.2.tutorial.MGX.fa -o MGX_output/
+
+When that has completed, let's look at the BAQLaVa output:
+
+     column -t -s $'\t' MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | less -S
+
+It's quite long - even with this undersequenced sample, we get a lot of viruses. How many unique viruses did we identify?
+
+     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | wc -l
+
+It looks like there were 52 unique entries in column 1 (ignoring 'Species'), so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. What does it mean that we identified a Viral Genome Bin without a classified virus? 
+
+
 **Module 2: Metatranscriptomic Sample**
 =======================
+
+Since or previous sample was from the HMP2 project, we also have paired metatranscriptomic data from the same sample. Let's see how that looks when profiled with BAQLaVa:
+
+     baqlava -i examples/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
+
+When that has completed, let's look at the BAQLaVa output:
+
+     column -t -s $'\t' MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | less -S
+
+It's quite long - lets 
+
+53
 
 **Module 3: Community Analysis**
 =======================
