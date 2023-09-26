@@ -185,9 +185,14 @@ As always, that Species line is long. Let's look just at the samples:
 cut -f2-12 output/BAQLaVa.HMP2.merged.3.txt | column -t -s $'\t' | less -S
 ```
 This file has the 500 most prevalent VGBs observed across ten random metagenomic samples from the HMP2 project. Let's visualize these samples with a heatmap:
+
 Go to https://maayanlab.cloud/clustergrammer/ and upload the output/BAQLaVa.HMP2.merged.3.txt file. 
+
 Chose 'Correlation' and 'Weighted', then submit.
+
 Move the Opacity slider all the way to the right. 
+
 Play around with the sum and variance sliders.
+
 The HMP2 project has samples from individuals with IBD and healthy controls. Based on the heatmap, do you observe clustering that indicates a viral profile can differentiate groups of individuals?
 
