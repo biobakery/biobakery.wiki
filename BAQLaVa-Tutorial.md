@@ -20,7 +20,10 @@ Table of contents
 **Overview**
 ============
 
+BAQLaVa v0.2 carries out tiered reference-based search against a viral marker set. An input FASTA or FASTQ file is first searched against the marker set in nucleotide space. Reads that do not align in nucleotide search are next searched against the marker set in protein space. The output from both steps are reconciled and produced in a single BAQLaVa viral profile.  
+
 ![baqlava v0 2 overviewfig](https://github.com/biobakery/biobakery/assets/64109894/52a831e9-0128-42ac-8297-24ee7b017d5b)
+
 
 
 **Install**
