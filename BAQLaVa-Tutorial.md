@@ -4,6 +4,7 @@
 BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxonomy, is a tool designed to perform viral community profiling on metagenomic, metatranscriptomic, or metavirome sequencing data, especially data from microbiome experiments. BAQLaVa can identify all viruses recognized by the International Committee on Taxonomy of Viruses (ICTV), as well as many novel viruses as captured and released in the [Gut Virome Database](https://doi.org/10.1016/j.chom.2020.08.003), [RNA Viruses in Metatranscriptomes (RVMT) database](https://doi.org/10.1016/j.cell.2022.08.023), and [Benler et al 2021](https://doi.org/10.1186/s40168-021-01017-w), 
 
 ### NOTE: This tutorial corresponds to BAQLaVa v0.2
+
 ------------------------------------------------------------------------
 
 Table of contents
@@ -123,10 +124,21 @@ When that has completed, let's look at the BAQLaVa output:
 
 It's quite long - even with this undersequenced sample, we get a lot of viruses. How many unique viruses did we identify?
 
-     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | wc -l
+     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | wc -l
 
-It looks like there were 52 unique entries in column 1 (ignoring 'Species'), so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. What does it mean that we identified a Viral Genome Bin without a classified virus? 
+It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. What does it mean that we identified a Viral Genome Bin without a classified virus? 
 
+Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
+     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
+Which gives:
+
+```
+BEHUNAVIRUS_BH1_ASHDUOVIRUS_A2_COLUNAVIRUS_ILP1308_COLUNAVIRUS_CL2_COLUNAVIRUS_CL1_JUNAVIRUS_J1_PLEETREVIRUS_PLE3_JUNAVIRUS_PL1_PLEETREVIRUS_ILP84_LARMUNAVIRUS_LRM1_JUNAVIRUS_LJ.VGB_4696
+CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIBERNIAE_CANHAEVIRUS_HIBERNIAE_CANHAEVIRUS_FAECALIS_CULOIVIRUS_INTESTINALIS.VGB_566
+```
+We see that there are two identified VGBs that contain ICTV-recognized viruses in our MGX viral profile. Do these viral species seem reasonable to observe in the gut virome?
+
+-------------------------------------------
 
 **Module 2: Metatranscriptomic Sample**
 =======================
@@ -141,14 +153,39 @@ How many species do we see in the paired metatranscriptomic data?
 
 We observed 25 unique species. How many of these are novel unclassified Viral Genome Buns? 
 
-     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" | wc -l
+     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | grep "UNCLASSIFIED" | wc -l
 
 21 observed viruses were novel. 
+Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
+     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
+Which gives:
 
+```
+BEHUNAVIRUS_BH1_ASHDUOVIRUS_A2_COLUNAVIRUS_ILP1308_COLUNAVIRUS_CL2_COLUNAVIRUS_CL1_JUNAVIRUS_J1_PLEETREVIRUS_PLE3_JUNAVIRUS_PL1_PLEETREVIRUS_ILP84_LARMUNAVIRUS_LRM1_JUNAVIRUS_LJ.VGB_4696
+CANDIDA_ALBICANS_TCA2_VIRUS.VGB_66696
+CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIBERNIAE_CANHAEVIRUS_HIBERNIAE_CANHAEVIRUS_FAECALIS_CULOIVIRUS_INTESTINALIS.VGB_566
+YONGLOOLINVIRUS_CDMH1_YONGLOOLINVIRUS_C2_YONGLOOLINVIRUS_MMP03_YONGLOOLINVIRUS_MMP01.VGB_19001
+```
 
+We observed VGB_4696 in both the MGX and MTX data for this sample. The species contained in this VGB are dsDNA phages - what does it indicate about the phage that we observe it in both the MGX & MTX data? 
+
+-------------------------
 
 **Module 3: Community Analysis**
 =======================
 
-
+Today we only ran one sample, but if we had time to run more, we could get a table with multiple viral profiles. Let's take a look at one now: 
+```
+column -t -s $'\t' output/BAQLaVa.HMP2.merged.3.txt | less -S
+```
+As always, that Species line is long. Let's look just at the samples:
+```
+cut -f2-12 output/BAQLaVa.HMP2.merged.3.txt | column -t -s $'\t' | less -S
+```
+This file has the 500 most prevalent VGBs observed across ten random metagenomic samples from the HMP2 project. Let's visualize these samples with a heatmap:
+Go to https://maayanlab.cloud/clustergrammer/ and upload the output/BAQLaVa.HMP2.merged.3.txt file. 
+Chose 'Correlation' and 'Weighted', then submit.
+Move the Opacity slider all the way to the right. 
+Play around with the sum and variance sliders.
+The HMP2 project has samples from individuals with IBD and healthy controls. Based on the heatmap, do you observe clustering that indicates a viral profile can differentiate groups of individuals?
 
