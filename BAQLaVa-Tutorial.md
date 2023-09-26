@@ -157,7 +157,9 @@ We observed 25 unique species. How many of these are novel unclassified Viral Ge
 
 21 observed viruses were novel. 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
+
      cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
+
 Which gives:
 
 ```
