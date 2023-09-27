@@ -115,7 +115,8 @@ We can see that some of the species were observed through nucleotide search, som
 **Module 1: Metagenomic Sample**
 =======================
 
-Next, let's look at some real data. We have gathered the viral reads from a low depth metagenomic sample from the HMP2 project: 
+Next, let's look at some real data. For the examples we will be looking it, we have data from the [iHMP Project](https://www.nature.com/collections/fiabfcjbfj). This project gathered human microbiota samples to study a variety of conditions, but we will be focusing on the Inflammatory Bowel Diseases subset and using the fecal samples. We have samples from individuals with IBD and healthy controls, and for samples from all individuals, we have paired metagenomic and metatranscriptomic data prepared from the same origin sample. 
+Looking first at a single sample - this input is the metagenomic sequencing of a human fecal sample, and the FASTA file has been enriched for non-bacterial reads (using upstream HUMAnN bacterial depletion). This sample was sequenced at a lower depth than iHMP samples on average (~3M reads), so we will get a result quite quickly with BAQLaVa. Let's get the viral profile with BAQLaVa: 
 
      baqlava -i examples/BAQLaVa.V0.2.tutorial.MGX.fa -o MGX_output/
 
@@ -144,7 +145,7 @@ We see that there are two identified VGBs that contain ICTV-recognized viruses i
 **Module 2: Metatranscriptomic Sample**
 =======================
 
-Since or previous sample was from the HMP2 project, we also have paired metatranscriptomic data from the same sample. Let's see how that looks when profiled with BAQLaVa:
+As we learned above, iHMP project samples had paired metagenomic and metatranscriptomic sequencing data. Let's look at what the metatranscriptomic viral sample looks like when profiled with BAQLaVa:
 
      baqlava -i examples/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
 
@@ -152,7 +153,7 @@ How many species do we see in the paired metatranscriptomic data?
 
      cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | wc -l     
 
-We observed 25 unique species. How many of these are novel unclassified Viral Genome Buns? 
+We observed 25 unique species. How many of these are novel unclassified Viral Genome Bins? 
 
      cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | grep "UNCLASSIFIED" | wc -l
 
@@ -177,7 +178,7 @@ We observed VGB_4696 in both the MGX and MTX data for this sample. The species c
 **Module 3: Community Analysis**
 =======================
 
-Today we only ran one sample, but if we had time to run more, we could get a table with multiple viral profiles. Let's take a look at one now: 
+Today we only ran samples from one individual, but if we had time to run more FASTA files, we could get a table with multiple viral profiles. A table like this has samples across the columns and the species identified in rows. Luckily, we ran 10 metagenomic samples from the iHMP Project and made a table we can work with. Let's take a look at it now: 
 ```
 less -S output/BAQLaVa.HMP2.merged.3.txt
 ```
