@@ -9,9 +9,7 @@ BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxon
 
 Table of contents
 ============
-- [**Overview**](#overview)    
-- [**Install**](#install)  
-    * [Install from source](#install-from-source)  
+- [**Overview**](#overview)     
 - [**Running BAQLaVa**](#running-baqlava) 
 - [**Module 1: Metagenomic Sample**](#module-1-metagenomic-sample) 
 - [**Module 2: Metatranscriptomic Sample**](#module-2-metatranscriptomic-sample) 
@@ -20,30 +18,30 @@ Table of contents
 **Overview**
 ============
 
-BAQLaVa v0.2 carries out tiered reference-based search against a viral marker set. An input FASTA or FASTQ file is first searched against the marker set in nucleotide space. Reads that do not align in nucleotide search are next searched against the marker set in protein space. The output from both steps are reconciled and produced in a single BAQLaVa viral profile.  
+BAQLaVa is designed with two workflow arms. A tiered reference-based search arm intakes short sequencing reads and searches them against a viral marker set in both nucleotide and protein space. Separately, short reads are assembled into contigs, and BAQLaVa uses deep learning to predict viral taxonomy for these contigs at Genus level taxonomy. The predictions from these two arms are reconciled into one output: a BAQLaVa viral profile. 
 
 ![baqlava v0 2 overviewfig](https://github.com/biobakery/biobakery/assets/64109894/52a831e9-0128-42ac-8297-24ee7b017d5b)
 
+BAQLaVa v0.2 carries out tiered reference-based search arm only. An input FASTA or FASTQ file is first searched against the marker set in nucleotide space. Reads that do not align in nucleotide search are next searched against the marker set in protein space. The output from both steps are reconciled and produced in a single BAQLaVa viral profile.
 
 
-**Install**
-==============
+**Preparing samples for use with BAQLaVa**
+=======================
 
-To download BAQLaVa V0.2, clone the repository:
+BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. If using paired sequencing samples, cat forward and reverse reads together into one input file for BAQLaVa to ensure a single output viral profile per sample.
 
-     git clone https://github.com/biobakery/baqlava.git
+Input reads should have already been QC'd with a tool such as KneadData. It is optional, though highly recommended, to additionally enrich the file for viral reads by mapping to and removing reads that align to a bacterial database, or through a similar method. This will ensure lower false positive predictions in tiered reference search, and produce better contigs for the deep learning arm. 
 
-Next, load the required hutlab modules and install BAQLaVa in the desired location: 
+To remove bacterial contamination, the sample can upstream of BAQLaVa be run through HUMAnN or MetaPhlan. Reads that never align to the bacterial marker set will be captured in a temporary file called `<sample>_humann_temp/<sample>_bowtie2_unaligned.fa`. Prepare this file for use with BAQLaVa by running the BAQLaVa accessory script found in the `utility_scripts` directory:
+```
+python remove_lengths_humann_bacterial_depletion.py <sample>_humann_temp/<sample>_bowtie2_unaligned.fa
+```
+The resulting file will be named `<sample>_bowtie2_unaligned_lengthremoved.fa`. This FATSA file is depleted of bacterial reads and compatible with input to BAQLaVa. 
 
-     hutlab load centos7/python3/anadama2/0.10.0-devel
-     hutlab load centos7/python3/humann3/3.7-devel
-     python3 <DIR>/setup.py install --user
- 
 
 **Running BAQLaVa**
 =======================
 
-BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. If using paired sequencing samples, cat forward and reverse reads together into one input file for BAQLaVa to ensure a single output viral profile per sample.
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
      baqlava -i examples/BAQLaVa.V0.2.demo.fq -o demo_output/
@@ -71,11 +69,11 @@ BAQLaVa is built with the functionality of HUMAnN, so we see HUMAnN outputs BAQL
      BAQLaVa.V0.2.demo_humann_temp	   
      BAQLaVa.V0.2.demo_pathcoverage.tsv
 
-Let's look at BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv:
-
-     column -t -s $'\t' demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | less -S
-
-Some of the species names are quite long so we only see the first column:
+Let's look at BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
+```
+less -S demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv
+```
+Some of the species names are quite long:
 
      Species                                                                                                                                                        
      EMESVIRUS_ZINDERI.VGB_34413                                                                                                                                    
@@ -94,10 +92,10 @@ Some of the species names are quite long so we only see the first column:
      UNCLASSIFIED_SPECIES.VGB_39523                                                                                                                                 
      UNCLASSIFIED_SPECIES.VGB_39523
 
-Let's look at all columns but only the first couple short rows: 
-
-     head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | column -t -s $'\t' | less -S
-. 
+Let's look at all columns but only the first couple short rows to get a better look at the file type: 
+```
+head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | less -S
+```
 
      Species                                              BAQLaVa.V0.2.demo_Abundance-RPKs  Database
      EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 TOTAL
@@ -123,7 +121,7 @@ Next, let's look at some real data. We have gathered the viral reads from a low 
 
 When that has completed, let's look at the BAQLaVa output:
 
-     column -t -s $'\t' MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | less -S
+     less -S MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv
 
 It's quite long - even with this undersequenced sample, we get a lot of viruses. How many unique viruses did we identify?
 
@@ -181,11 +179,11 @@ We observed VGB_4696 in both the MGX and MTX data for this sample. The species c
 
 Today we only ran one sample, but if we had time to run more, we could get a table with multiple viral profiles. Let's take a look at one now: 
 ```
-column -t -s $'\t' output/BAQLaVa.HMP2.merged.3.txt | less -S
+less -S output/BAQLaVa.HMP2.merged.3.txt
 ```
 As always, that Species line is long. Let's look just at the samples:
 ```
-cut -f2-12 output/BAQLaVa.HMP2.merged.3.txt | column -t -s $'\t' | less -S
+cut -f2-12 output/BAQLaVa.HMP2.merged.3.txt | less -S
 ```
 This file has the 500 most prevalent VGBs observed across ten random metagenomic samples from the HMP2 project. Let's visualize these samples with a heatmap:
 
