@@ -108,7 +108,11 @@ head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | less -S
 
 We can see that some of the species were observed through nucleotide search, some through translated search, and some through both. 
 
-*Checkpoint Question: Why are some of the species names long? What does this mean?*
+*Checkpoint Questions:* 
+
+**Why are some of the species names long? What does this mean?**
+
+**Question 2**
 
 -----------------------
 
@@ -128,7 +132,7 @@ It's quite long - even with this undersequenced sample, we get a lot of viruses.
 
      cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | wc -l
 
-It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. What does it mean that we identified a Viral Genome Bin without a classified virus? 
+It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
      cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
@@ -138,7 +142,22 @@ Which gives:
 BEHUNAVIRUS_BH1_ASHDUOVIRUS_A2_COLUNAVIRUS_ILP1308_COLUNAVIRUS_CL2_COLUNAVIRUS_CL1_JUNAVIRUS_J1_PLEETREVIRUS_PLE3_JUNAVIRUS_PL1_PLEETREVIRUS_ILP84_LARMUNAVIRUS_LRM1_JUNAVIRUS_LJ.VGB_4696
 CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIBERNIAE_CANHAEVIRUS_HIBERNIAE_CANHAEVIRUS_FAECALIS_CULOIVIRUS_INTESTINALIS.VGB_566
 ```
-We see that there are two identified VGBs that contain ICTV-recognized viruses in our MGX viral profile. Do these viral species seem reasonable to observe in the gut virome?
+We see that there are two identified VGBs that contain ICTV-recognized viruses in our MGX viral profile. **Do these viral species seem reasonable to observe in the gut virome?**
+
+Next, let's look at the viral species we observe by the different components of reference-based search by running each of the commands below:
+```
+grep "nucleotide" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
+grep "translated" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
+```
+We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
+
+*Checkpoint questions if not addressed above*
+
+**What does it mean that we identified a Viral Genome Bin without a classified virus?** 
+
+**Do the viral species we observed seem reasonable to be present in a gut virome?**
+
+**Why do we observe more VGBs with translated search than protein search?**
 
 -------------------------------------------
 
@@ -171,7 +190,15 @@ CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIB
 YONGLOOLINVIRUS_CDMH1_YONGLOOLINVIRUS_C2_YONGLOOLINVIRUS_MMP03_YONGLOOLINVIRUS_MMP01.VGB_19001
 ```
 
-We observed VGB_4696 in both the MGX and MTX data for this sample. The species contained in this VGB are dsDNA phages - what does it indicate about the phage that we observe it in both the MGX & MTX data? 
+We observed VGB_4696 in both the MGX and MTX data for this sample. The species contained in this VGB are dsDNA phages - **what does it indicate about the phage that we observe it in both the MGX & MTX data?**
+
+!! Find a viral species unique to MTX!!
+
+*Checkpoint questions if not addressed above:*
+
+**When a virus with a DNA backbone is observed in metatranscriptomic data, what can we learn about it's role in the microbial community at the time of sequencing?**
+
+**Question 2**
 
 -------------------------
 
@@ -196,5 +223,11 @@ Move the Opacity slider all the way to the right.
 
 Play around with the sum and variance sliders.
 
-The HMP2 project has samples from individuals with IBD and healthy controls. Based on the heatmap, do you observe clustering that indicates a viral profile can differentiate groups of individuals?
+*Checkpoint questions:*
+
+**The HMP2 project has samples from individuals with IBD and healthy controls. Based on the heatmap, do you observe clustering that indicates a viral profile can differentiate groups of individuals?**
+
+**Are there viral species that are present across all virome samples?**
+
+**Based on this small dataset, what properties do viromes look to share with bacterial microbiomes? Which appear to be different?** 
 
