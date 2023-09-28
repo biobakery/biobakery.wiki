@@ -46,7 +46,7 @@ The resulting file will be named `<sample>_bowtie2_unaligned_lengthremoved.fa`. 
 
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
-     baqlava -i examples/BAQLaVa.V0.2.demo.fq -o demo_output/
+     baqlava -i input/BAQLaVa.V0.2.demo.fq -o demo_output/
 
 You should see the output:
 
@@ -124,7 +124,7 @@ We can see that some of the species were observed through nucleotide search, som
 Next, let's look at some real data. For the examples we will be looking it, we have data from the [iHMP Project](https://www.nature.com/collections/fiabfcjbfj). This project gathered human microbiota samples to study a variety of conditions, but we will be focusing on the Inflammatory Bowel Diseases subset and using the fecal samples. We have samples from individuals with IBD and healthy controls, and for samples from all individuals, we have paired metagenomic and metatranscriptomic data prepared from the same origin sample. 
 Looking first at a single sample - this input is the metagenomic sequencing of a human fecal sample, and the FASTA file has been enriched for non-bacterial reads (using upstream HUMAnN bacterial depletion). This sample was sequenced at a lower depth than iHMP samples on average (~3M reads), so we will get a result quite quickly with BAQLaVa. Let's get the viral profile with BAQLaVa: 
 
-     baqlava -i examples/BAQLaVa.V0.2.tutorial.MGX.fa -o MGX_output/
+     baqlava -i input/BAQLaVa.V0.2.tutorial.MGX.fa -o MGX_output/
 
 When that has completed, let's look at the BAQLaVa output:
 
@@ -168,7 +168,7 @@ We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated sea
 
 As we learned above, iHMP project samples had paired metagenomic and metatranscriptomic sequencing data. Let's look at what the metatranscriptomic viral sample looks like when profiled with BAQLaVa:
 
-     baqlava -i examples/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
+     baqlava -i input/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
 
 How many species do we see in the paired metatranscriptomic data?
 
