@@ -3,7 +3,7 @@
 
 BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxonomy, is a tool designed to perform viral community profiling on metagenomic, metatranscriptomic, or metavirome sequencing data, especially data from microbiome experiments. BAQLaVa can identify all viruses recognized by the International Committee on Taxonomy of Viruses (ICTV), as well as many novel viruses as captured and released in the [Gut Virome Database](https://doi.org/10.1016/j.chom.2020.08.003), [RNA Viruses in Metatranscriptomes (RVMT) database](https://doi.org/10.1016/j.cell.2022.08.023), and [Benler et al 2021](https://doi.org/10.1186/s40168-021-01017-w), 
 
-### NOTE: This tutorial corresponds to BAQLaVa v0.2
+#### NOTE: This tutorial corresponds to BAQLaVa v0.2
 
 ------------------------------------------------------------------------
 
@@ -151,7 +151,7 @@ grep "translated" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc 
 ```
 We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
 
-*Checkpoint questions if not addressed above*
+*Checkpoint questions if not addressed above:*
 
 **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
 
@@ -221,7 +221,7 @@ Chose 'Correlation' and 'Weighted', then submit.
 
 Move the Opacity slider all the way to the right. 
 
-Play around with the sum and variance sliders.
+Play around with the sum sliders to look at the top 100, 50, and 25 viral species by summed RPK.
 
 *Checkpoint questions:*
 
