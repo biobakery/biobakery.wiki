@@ -112,7 +112,7 @@ We can see that some of the species were observed through nucleotide search, som
 
 **Why are some of the species names long? What does this mean?**
 
-**Question 2**
+**What does it mean when we observe and unclassified species VGB?**
 
 -----------------------
 
@@ -193,6 +193,7 @@ YONGLOOLINVIRUS_CDMH1_YONGLOOLINVIRUS_C2_YONGLOOLINVIRUS_MMP03_YONGLOOLINVIRUS_M
 We observed VGB_4696 and VGB_566 in both the MGX and MTX data for this sample. The species contained in these VGBs are dsDNA phages - **what does it indicate about these phages that we observe them in both the MGX & MTX data?**
 
 We did not observe VGB_66696 or VGB_19001 in the MGX viral profile. **What are two potential explanations for observing a virus in MTX data but not in MGX data?**
+
 VGB_66696 is a ssRNA virus and VGB_19001 is a dsDNA virus - **are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
 
 *Checkpoint questions if not addressed above:*
@@ -218,7 +219,7 @@ This file has the 500 most prevalent VGBs observed across ten random metagenomic
 
 Go to https://maayanlab.cloud/clustergrammer/ and upload the output/BAQLaVa.HMP2.merged.3.txt file. 
 
-Chose 'Correlation' and 'Weighted', then submit.
+Chose 'Correlation' and 'Average', then submit.
 
 Move the Opacity slider all the way to the right. 
 
