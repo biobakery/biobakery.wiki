@@ -16,6 +16,7 @@
 - [MetaWIBELE](https://github.com/biobakery/biobakery/wiki/metawibele)
 - [MACARRoN](https://github.com/biobakery/biobakery/wiki/macarron)
 - [FUGAsseM](https://github.com/biobakery/biobakery/wiki/FUGAsseM)
+- [BAQLaVa 0.2](https://github.com/biobakery/biobakery/wiki/BAQLaVa-Tutorial)
 
 ##### Downstream analysis and statistics
 - [HAllA](https://github.com/biobakery/biobakery/wiki/halla)
