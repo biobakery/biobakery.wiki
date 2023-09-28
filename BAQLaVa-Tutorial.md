@@ -190,9 +190,10 @@ CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIB
 YONGLOOLINVIRUS_CDMH1_YONGLOOLINVIRUS_C2_YONGLOOLINVIRUS_MMP03_YONGLOOLINVIRUS_MMP01.VGB_19001
 ```
 
-We observed VGB_4696 in both the MGX and MTX data for this sample. The species contained in this VGB are dsDNA phages - **what does it indicate about the phage that we observe it in both the MGX & MTX data?**
+We observed VGB_4696 and VGB_566 in both the MGX and MTX data for this sample. The species contained in these VGBs are dsDNA phages - **what does it indicate about these phages that we observe them in both the MGX & MTX data?**
 
-!! Find a viral species unique to MTX!!
+We did not observe VGB_66696 or VGB_19001 in the MGX viral profile. *What are two potential explanations for observing a virus in MTX data but not in MGX data?* 
+VGB_66696 is a ssRNA virus and VGB_19001 is a dsDNA virus - *are the two potential explanations above sufficient to explain both of their observations in the MTX sample?* 
 
 *Checkpoint questions if not addressed above:*
 
