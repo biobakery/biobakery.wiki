@@ -151,7 +151,7 @@ grep "translated" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc 
 ```
 We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
 
-*Checkpoint questions if not addressed above:*
+*Checkpoint questions:*
 
 **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
 
@@ -196,7 +196,7 @@ We did not observe VGB_66696 or VGB_19001 in the MGX viral profile. **What are t
 
 VGB_66696 is a ssRNA virus and VGB_19001 is a dsDNA virus - **are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
 
-*Checkpoint questions if not addressed above:*
+*Checkpoint questions:*
 
 **When a virus with a DNA backbone is observed in metatranscriptomic data, what can we learn about it's role in the microbial community at the time of sequencing?**
 
