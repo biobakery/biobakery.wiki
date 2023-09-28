@@ -237,19 +237,19 @@ Play around with the sum sliders to look at the top 100, 50, and 25 viral specie
 
 **Are there viral species that are present across all virome samples?**
 
-**Refer to the table below. Do you observe any trends in the heatmap by IBD status?**
+**Refer to the table below. Do you observe any trends in the heatmap by IBD diagnosis or dysbiosis status?**
 ```
-Sample       IBD Status
-PSM7J17V     nonIBD
-HSM7J4LD     nonIBD
-HSM5MD43     UC
-HSM7J4IS     CD
-HSM5MD7Q     CD
-HSM67VFD     CD
-MSMAPC6A     CD
-CSM79HI7     CD
-MSM6J2MH     CD
-CSM79HH4     CD
+Sample       IBD Status    Dysbiosis Status
+PSM7J17V     nonIBD        TRUE
+HSM7J4LD     nonIBD        TRUE
+HSM5MD43     UC            FALSE
+HSM7J4IS     CD            FALSE
+HSM5MD7Q     CD            TRUE
+HSM67VFD     CD            TRUE
+MSMAPC6A     CD            FALSE
+CSM79HI7     CD            TRUE
+MSM6J2MH     CD            FALSE
+CSM79HH4     CD            FALSE
 ```
 **Based on this small dataset, what properties do viromes look to share with bacterial microbiomes? Which appear to be different?** 
 
