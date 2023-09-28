@@ -114,7 +114,9 @@ We can see that some of the species were observed through nucleotide search, som
 
 **Why are some of the species names long? What does this mean?**
 
-**What does it mean when we observe and unclassified species VGB?**
+**What does it mean when we observe an unclassified species VGB?**
+
+**If only known species were used to make the synthetic demo data, should we expect to see an unclassified species? What can we learn aboat BAQLaVa that we see one?**
 
 -----------------------
 
@@ -134,10 +136,12 @@ It's quite long - even with this undersequenced sample, we get a lot of viruses.
 
      cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | wc -l
 
-It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with Less, it looks like many are unclassified. **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
+It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with `less`, it looks like many are unclassified. **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
+     
      cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
+
 Which gives:
 
 ```
@@ -155,9 +159,9 @@ We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated sea
 
 *Checkpoint questions:*
 
-**What does it mean that we identified a Viral Genome Bin without a classified virus?** 
+**Why do we identify so many Viral Genome Bins of unclassified viral species?** 
 
-**Do the viral species we observed seem reasonable to be present in a gut virome?**
+**Do the classified viral species we observed seem reasonable to be present in a gut virome?**
 
 **Why do we observe more VGBs with translated search than protein search?**
 
@@ -211,11 +215,11 @@ VGB_66696 is a ssRNA virus and VGB_19001 is a dsDNA virus - **are the two potent
 
 Today we only ran samples from one individual, but if we had time to run more FASTA files, we could get a table with multiple viral profiles. A table like this has samples across the columns and the species identified in rows. Luckily, we ran 10 metagenomic samples from the iHMP Project and made a table we can work with. Let's take a look at it now: 
 ```
-less -S output/BAQLaVa.HMP2.merged.3.txt
+less -S prebaked_outputs/BAQLaVa.HMP2.merged.3.txt
 ```
 As always, that Species line is long. Let's look just at the samples:
 ```
-cut -f2-12 output/BAQLaVa.HMP2.merged.3.txt | less -S
+cut -f2-12 prebaked_outputs/BAQLaVa.HMP2.merged.3.txt | less -S
 ```
 This file has the 500 most prevalent VGBs observed across ten random metagenomic samples from the HMP2 project. Let's visualize these samples with a heatmap:
 
@@ -233,5 +237,19 @@ Play around with the sum sliders to look at the top 100, 50, and 25 viral specie
 
 **Are there viral species that are present across all virome samples?**
 
+**Refer to the table below. Do you observe any trends in the heatmap by IBD status?**
+```
+Sample       IBD Status
+PSM7J17V     nonIBD
+HSM7J4LD     nonIBD
+HSM5MD43     UC
+HSM7J4IS     CD
+HSM5MD7Q     CD
+HSM67VFD     CD
+MSMAPC6A     CD
+CSM79HI7     CD
+MSM6J2MH     CD
+CSM79HH4     CD
+```
 **Based on this small dataset, what properties do viromes look to share with bacterial microbiomes? Which appear to be different?** 
 
