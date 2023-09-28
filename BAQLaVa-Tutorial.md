@@ -15,6 +15,8 @@ Table of contents
 - [**Module 2: Metatranscriptomic Sample**](#module-2-metatranscriptomic-sample) 
 - [**Module 3: Community Analysis**](#module-3-community-analysis) 
 
+*This tutorial is short, as BAQLaVa has minimal argument options at this time. Please let us know what features you would find most useful to add next!*
+
 **Overview**
 ============
 
