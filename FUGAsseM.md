@@ -142,7 +142,7 @@ This file (and the analogous file in the _E. coli_ subdirectory) contains the pr
 To view this file, type:
 
 ```
-column -t my_output/fugassem_output_mtx/main/Bacteroides_thetaiotaomicron/demo_GO.Bacteroides_thetaiotaomicron.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output_mtx/main/Bacteroides_thetaiotaomicron/demo_GO.Bacteroides_thetaiotaomicron.finalized_ML.prediction.tsv
 ```
 
 which yields:
@@ -161,7 +161,7 @@ This file is a merged file containing prediction results from the two taxa in th
 To view this file, type:
 
 ```
-column -t my_output/fugassem_output_mtx/merged/demo_GO.finalized_ML.prediction.tsv
+less -S my_output/fugassem_output_mtx/merged/demo_GO.finalized_ML.prediction.tsv
 ```
 
 which yields:
@@ -303,7 +303,7 @@ Here, the most important output file of each taxon is `demo_GO.Escherichia_coli.
 To view this file, type:
 
 ```
-column -t my_output/fugassem_output/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv
 ```
 
 which yields:
@@ -324,7 +324,7 @@ Cluster_100559  GO:0003979      GO      0.15    0
 To view the merged finalized output file, type:
 
 ```
-column -t my_output/fugassem_output/merged/demo_GO.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output/merged/demo_GO.finalized_ML.prediction.tsv
 ```
 
 which yields:
@@ -411,7 +411,7 @@ fugassem --go-mode union --go-level 5 --threads 2 --local-job 2 \
 To view the main output file type:	
 
 ```
-column -t -s $'\t' my_output/fugassem_output_union/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output_union/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv
 ```
 
 which yields:
@@ -448,7 +448,7 @@ fugassem --go-mode universal --go-level 5 --threads 2 --local-job 2 \
 To view the main output file type:	
 
 ```
-column -t -s $'\t' my_output/fugassem_output_universal/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output_universal/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv
 ```
 
 which yields:			
@@ -486,7 +486,7 @@ fugassem --go-mode "taxon-specific" --go-level 5 \
 To view the main output file type:	
 
 ```
-column -t -s $'\t' my_output/fugassem_output_bug_specific/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output_bug_specific/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv
 ```
 
 which yields:						
@@ -523,7 +523,7 @@ fugassem --minimum-prevalence 0.01 --minimum-number 20 --minimum-coverage 0.1 \
 
 Notice that only _Escherichia coli_ has been selected for the function prediction. The list of selected taxa can be found in `taxa_abunds_files.txt`. To view the main output file type:	
 ```
-column -t -s $'\t' my_output/fugassem_output_union_advanced/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv | less -S
+less -S my_output/fugassem_output_union_advanced/main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv
 ```
 
 which yields:			
