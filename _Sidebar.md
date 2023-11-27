@@ -31,6 +31,7 @@
 - [BAnOCC](https://github.com/biobakery/biobakery/wiki/banocc)
 - [anpan](https://github.com/biobakery/biobakery/wiki/anpan_tutorial)
 - [MTXmodel](https://github.com/biobakery/biobakery/wiki/MTXmodel_tutorial)
+- [PARATHAA] (https://github.com/biobakery/biobakery/wiki/parathaa)
 
 ##### Infrastructure and utilities
 - [GraPhlAn](https://github.com/biobakery/graphlan/wiki)
