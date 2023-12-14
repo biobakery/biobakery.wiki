@@ -105,10 +105,16 @@ less -S input/silva_v138/taxmap_slv_ssu_ref_138.1.txt
 Results:
 
 ```
-TO ADD
+primaryAccession        start   stop    path    organism_name   taxid
+AX664486        3       1987    Eukaryota;Amorphea;Obazoa;Opisthokonta;Holozoa;Choanozoa;Metazoa;Animalia;BCP clade;Bilateria;Protostomia;Ec>
+BD307583        1       1747    Eukaryota;SAR;Alveolata;Apicomplexa;Conoidasida;Coccidia;Eimeriorina;Toxoplasma;        Neospora sp.    8805
+BD359735        3       2145    Eukaryota;SAR;Alveolata;Apicomplexa;Aconoidasida;Haemosporoidia;Plasmodium;     Plasmodium malariae     8775
+BD359736        3       2150    Eukaryota;SAR;Alveolata;Apicomplexa;Aconoidasida;Haemosporoidia;Plasmodium;     Plasmodium malariae     8775
+CS214259        13      1872    Eukaryota;Amorphea;Obazoa;Opisthokonta;Holozoa;Choanozoa;Metazoa;Animalia;BCP clade;Bilateria;Deuterostomia;>
+
 ```
 
-In this file we can see that we have Acession number, the start and stop position of the sequence, its taxonomic assignment and its NCBI taxID.
+In this file we can see that we have Acession number, the start and stop position of the sequence, its taxonomic assignment up to genus in the ```path``` column, its species in the ```organsim_name``` column and then final its NCBI taxID.
 
 
 ### Demo Run
@@ -116,7 +122,7 @@ In this file we can see that we have Acession number, the start and stop positio
 Now that we took a look at all the input files lets run the command:
 
 ```
-run_tree_analysis.py --primers input/primers/V4V5.oligos \
+parthaa_run_tree_analysis --primers input/primers/V4V5.oligos \
  --database input/testing/tree_construction/subset_silva_seed_v138_1.align \
   --output output \
  --taxonomy input/silva_v138/taxmap_slv_ssu_ref_138.1.txt
@@ -196,7 +202,7 @@ For the demo run of PARATHAA we will use the pre-computed-files for silva v138 u
 Note some input files will have been gzip'd so that they can fit within this repository. Please check the input files before running and expand them with ```gunzip```.
 
 ``` 
-run_taxa_assignment.py --trimmedDatabase input/silva_v138/Pre-computed-Trees/V4V5/silva.seed_v138_1.pcr.align \
+parathaa_run_taxa_assignment --trimmedDatabase input/silva_v138/Pre-computed-Trees/V4V5/silva.seed_v138_1.pcr.align \
 --trimmedTree input/silva_v138/Pre-computed-Trees/V4V5/region_specific.tree \
 --treeLog input/silva_v138/Pre-computed-Trees/V4V5/treelog.txt \
 --query input/testing/taxa_assignment/SRR3225703_V4V5_subset.fasta \
