@@ -31,7 +31,7 @@ The first step in PARATHAA is to generate a phylogenetic tree of primer-trimmed 
 4. Uses these optimal phylogenetic distances to relabel the internal nodes of the trimmed phylogenetic tree.
 
 
-All of these steps can be completed using the ```run_tree_analysis.py``` command with the proper inputs. 
+All of these steps can be completed using the ```parathaa_run_tree_analysis``` command with the proper inputs. 
 
 ## Input files
 
