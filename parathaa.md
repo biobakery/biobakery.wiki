@@ -8,7 +8,7 @@ PARATHAA is a tooled used for the taxonomic assignment of representative amplico
 <img width="800" alt="image" src="https://github.com/biobakery/parathaa/assets/31660222/eadfa7d4-bdd1-43a1-8ac8-c1b50b36c8b4">
 </p>
 
-This tutorial will go over the basic usage of PARATHAA and is split into two sections:
+This tutorial will go over the basic usage of PARATHAA when applied to 16S rRBA genes and is split into two sections:
 
 - [**Generation of primer-trimmed phylogenetic trees**](#Generation-of-primer-trimmed-phylogenetic-trees)
 - [**Taxonomic assignment of query sequences**](#Taxonomic-assignment-of-query-sequences)
@@ -21,9 +21,9 @@ This tutorial will go over the basic usage of PARATHAA and is split into two sec
 
 The first step in PARATHAA is to generate a phylogenetic tree of primer-trimmed sequences with taxonomically-labeled internal nodes. PARATHAA accomplishes this in the following way:
 
-1. Takes an input 16S rRNA gene reference alignment set and trims those alignments to only the regions amplified by the given primer set. 
+1. Takes an input reference alignment set and trims those alignments to only the regions amplified by the given primer set. 
 2. Uses the newly trimmed sequences to generate a phylogenetic tree using FastTree.
-3. Determines the optimal phylogenetic distance cutoffs for each taxonomic group based on the original reference taxonomy.
+3. Determines the optimal phylogenetic distance cutoffs for each taxonomic group based on the original full length reference taxonomy.
  - This is a key step in the PARATHAA workflow and is accomplished by following:
 > Optimal cophenetic distance thresholds based on a GTR model of nucleotide evolution (as implemented in FastTree) are identified, which will define taxa at each level. For instance, any node whose underlying tips have pairwise distances less than the genus-defining threshold are considered to be of the same genus. To find the optimal thresholds at each taxonomic level, a threshold-finding step tries a range of distance cutoffs for each taxonomic level, and calculates an associated error based on misclassification of sequences (whose taxonomy is known). The chosen threshold is one that minimizes (1) grouping tips of multiple taxa under a taxon-defining node (“over-merging”), and (2) splitting of sequences from the same taxonomic group into multiple taxon-defining nodes (“over-splitting”).
 
@@ -35,7 +35,12 @@ All of these steps can be completed using the ```parathaa_run_tree_analysis``` c
 
 ## Input files
 
-To generate the phylogenetic tree of primer-trimmed sequences using run_tree_analysis.py, three different inputs are required: primers, the reference multiple-sequence alignment, and a reference taxonomy file (that matches the accession number found in the MSA to its taxonomic classification). For this tutorial, we have provided input files which are located in the input directory of this repository. 
+To generate the phylogenetic tree of primer-trimmed sequences using ```parathaa_run_tree_analysis```, three different inputs are required:
+1. Primers
+2. A reference multiple-sequence alignment
+3. A reference taxonomy file 
+
+For this tutorial, we have provided input files which are located in the input directory of this repository. 
  
 
 ### Primers
@@ -86,7 +91,7 @@ Results:
 >AJ408961.Unc57378      100     Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Blautia;    
 ...........................................................................................................................................................>
 ```
-In the MSA file we have the silva v138 accession numbers for each sequence along with their accompanying taxonomy.
+In the MSA file we have the silva v138.1 accession numbers for each sequence along with their accompanying taxonomy.
 
 
 ### Reference Taxonomy
@@ -114,7 +119,7 @@ CS214259        13      1872    Eukaryota;Amorphea;Obazoa;Opisthokonta;Holozoa;C
 
 ```
 
-In this file we can see that we have Acession number, the start and stop position of the sequence, its taxonomic assignment up to genus in the ```path``` column, its species in the ```organsim_name``` column and then final its NCBI taxID.
+In this file we can see that we have the accession number, the start and stop position of the sequence, its taxonomic assignment up to genus in the ```path``` column, its species in the ```organism_name``` column and then final its NCBI taxID.
 
 
 ### Demo Run
@@ -169,20 +174,31 @@ These files are used in the step 2 when we go to assign taxonomy to query sequen
 # **Taxonomic assignment of query sequences**
 
 
-The second step of PARATHAA uses the phylogenetic tree, multiple sequence alignment (MSA) and tree data files to create taxonomic assignments to 16S rRNA gene sequences. This step is running using the following command:
-
+The second step of PARATHAA uses the phylogenetic tree, multiple sequence alignment (MSA) and tree data files we just generated to create taxonomic assignments to 16S rRNA gene sequences. This step is running using the following command:
 
 ```
-run_taxa_assignment.py
+parathaa_run_taxa_assignment
 ```
 
-PARATHAA will come with a number of pre-computed-trees for this step so that users do not need to generate their own primer trimmed trees for commonly used reference databases. However this is still under development and currently the only pre-computed-tree available is for silva_v138 using V4V5 primers. 
 
 Briefly this step takes in the newly created primer trimmed tree, MSA, tree reference files, and thresholding information to assign taxonomy to query 16S sequences by the following steps.
 
 1. Aligns query sequences to primer trimmed MSA generated in step 1
 2. Places those sequences into the primer trimmed tree generated in step 1 using pplacer
-3. Assigns taxonomy to those query sequences based on their placement and their distance from taxonomically labelled interior nodes. Note the thresholding distance computed in step one determines the apprioriate distance away a node can be to be assigned to a taxonomic level.
+3. Assigns taxonomy to those query sequences based on their placement and their distance from taxonomically labelled interior nodes. Note the thresholding distance computed in step one determines the appropriate distance away a node can be to be assigned to a taxonomic level.
+
+PARATHAA will come with a number of pre-computed trees (see user manual) for this step so that users do not need to generate their own primer trimmed trees for commonly used reference databases.
+
+For this tutorial we will download and use the pre-computed V4V5 SILVA v138.1 tree.
+
+
+We can download this tree using the following command:
+
+```
+wget  http://huttenhower.sph.harvard.edu/parathaa_db/SILVA_V4V5.tar.gz
+tar -xvf SILVA_V4V5.tar.gz
+rm SILVA_V4V5.tar.gz
+```
 
 ### Input Files
 
@@ -199,16 +215,14 @@ This command takes the following inputs:
 ### Demo run:
 For the demo run of PARATHAA we will use the pre-computed-files for silva v138 using V4V5 primers (found in `input/primers/`).
 
-Note some input files will have been gzip'd so that they can fit within this repository. Please check the input files before running and expand them with ```gunzip```.
-
 ``` 
-parathaa_run_taxa_assignment --trimmedDatabase input/silva_v138/Pre-computed-Trees/V4V5/silva.seed_v138_1.pcr.align \
---trimmedTree input/silva_v138/Pre-computed-Trees/V4V5/region_specific.tree \
---treeLog input/silva_v138/Pre-computed-Trees/V4V5/treelog.txt \
---query input/testing/taxa_assignment/SRR3225703_V4V5_subset.fasta \
---thresholds input/silva_v138/Pre-computed-Trees/V4V5/optimal_scores.RData \
---namedTree input/silva_v138/Pre-computed-Trees/V4V5/resultTree_bestThresholds.RData \
---output output_taxa_test
+parathaa_run_taxa_assignment --trimmedDatabase SILVA_V4V5/silva.seed_v138_1.pcr.align \
+ --treeLog SILVA_V4V5/treelog.txt \
+ --query input/testing/taxa_assignment/SRR3225703_V4V5_subset.fasta \
+ --thresholds SILVA_V4V5/optimal_scores.RData \
+ --namedTree SILVA_V4V5/resultTree_bestThresholds.RData \
+ --output output_taxa_test \
+ --trimmedTree SILVA_V4V5/region_specific.tree
 ```
 
 ### Examination of output files
@@ -252,13 +266,15 @@ column -t output_taxa_test/taxonomic_assignments.tsv| less -S
 Result
 
 ```
-query.name        Kingdom   Phylum                             Class                Order             Family             Genus                  Species
-SRR3225703.1.1    Bacteria  Bacteroidota                       Bacteroidia          Bacteroidales     Bacteroidaceae     Bacteroides            NA
-SRR3225703.10.1   Bacteria  Bacteroidota                       Bacteroidia          Bacteroidales     Bacteroidaceae     Bacteroides            NA
-SRR3225703.100.1  Bacteria  Firmicutes                         Bacilli              Lactobacillales   Lactobacillaceae   Lactobacillus          Lactobacillus   gasseri;Lactobacillus  johnsonii
+query.name      Kingdom Phylum  Class   Order   Family  Genus   Species maxDist
+SRR3225703.1.1  Bacteria        Bacteroidota    Bacteroidia     Bacteroidales   Bacteroidaceae  Bacteroides     NA      0.00536901463742
+SRR3225703.10.1 Bacteria        Bacteroidota    Bacteroidia     Bacteroidales   Bacteroidaceae  Bacteroides     NA      0.00366493185698465
+SRR3225703.100.1        Bacteria        Firmicutes      Bacilli Lactobacillales Lactobacillaceae        Lactobacillus   Lactobacillus gasseri;Lactobacillus johnsonii   0.0016927384
 ```
 
 
 This is the main output of PARATHAA and contains the taxonomic assignment of the 16S query sequences. The headers of this file indicate the query sequence name under `query.name`. 
 
 Under each taxonomic level there is a taxonomic label. `NA` represents the inability to assign a sequence to that taxonomic level based on the optimal thresholds calculated in step 1. You will also notice that at some taxonomic levels there may be multiple assignments. For example in the above output we can see that the third query sequence was assigned at the species level to `Lactobacillus   gasseri;Lactobacillus  johnsonii`. This is because PARATHAA found that both of these species are within the optimal distance threshold for taxonomic classification and therefore cannot be certain of the specific species that this 16S rRNA gene sequence belongs to. This allows parathaa to make ambiguous classifications of multiple taxonomic labels.
+
+Finally the maxDist column represents the maximum distance the query sequence is from any of its parents underlying tips. 
