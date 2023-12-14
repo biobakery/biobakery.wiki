@@ -153,7 +153,7 @@ treelog.txt
 
 - `optimal_scores.RData` this is an RData file containing the optimal phylogenetic distances for taxonomic assignment at each taxonomic level.
 - `optimal_scores.png` this plot shows the optimal distance threshold (on the x-axis) and the penalty score (on the y-axis). The penalty score is based on whether each distance resulted in over-splitting of taxonomic groups or over-merging of those groups. The weighting of these scores can be adjusted using the `--sweight` and `--mweight` options.
-![optimal_scores](https://github.com/biobakery/parathaa/assets/31660222/880c3cf2-182c-438a-a234-55cbb3844fa0)
+![optimal_scores](https://github.com/biobakery/biobakery/assets/31660222/5e05edc8-8717-4a36-aef3-2ed68d1cc242)
 
 - `region_specific.tree` this is the primer trimmed tree in newick format
 - `resultTree_bestThresholds.RData` this is an RData file containing the primer-trimmed tree along with taxonomically-labelled internal nodes based on the optimal distance thresholds calculated in optimal_scores.RData.
