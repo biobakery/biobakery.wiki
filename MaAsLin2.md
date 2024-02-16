@@ -522,7 +522,7 @@ fit_data_filter = Maaslin2(input_data     = df_input_data,
 analysis can be performed with:
 
 ```
-Maaslin2.R --transform=AST --fixed_effects="diagnosis,dysbiosis"  inst/extdata/HMP2_taxonomy.tsv inst/extdata/HMP2_metadata.tsv demo_output --reference="diagnosis,nonIBD"
+Maaslin2.R --transform=AST --fixed_effects="diagnosis,dysbiosis"  /usr/local/lib/R/site-library/Maaslin2/extdata/HMP2_taxonomy.tsv /usr/local/lib/R/site-library/Maaslin2/extdata/HMP2_metadata.tsv demo_output --reference="diagnosis,nonIBD"
 ```
 
 * Make sure to provide the full path to the **MaAsLin 2** executable (ie ./R/Maaslin2.R).
