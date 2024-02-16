@@ -782,7 +782,7 @@ We have only 16 microbes in this demo file but typically, for ease of viewing, o
 
   
 
-Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see abundance_heatmap_species.png`). Using any of these methods, the results should look like:
+Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see metaphlan4_abundance_heatmap_species.png`). Using any of these methods, the results should look like:
 
   
 
