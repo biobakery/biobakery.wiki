@@ -28,7 +28,7 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 <!-- TOC -->
 - [1. Creating taxonomic profiles](#1-creating-taxonomic-profiles)
   - [1.1 Input files](#11-input-files)
-  - [1.2 Running a single FASTQ sample](#12-running-a-single-fastq-sample)
+  - [1.2 Running a single FASTQ/A sample](#12-running-a-single-fastq/a-sample)
   - [1.3 MetaPhlAn output files](#13-metaphlan-output-files)
     - [1.3.1 Intermediate Bowtie 2 output](#131-intermediate-bowtie-2-output)
     - [1.3.1 The MetaPhlAn taxonomic profile](#131-the-metaphlan-taxonomic-profile)
@@ -212,7 +212,7 @@ Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 
   
 
-## 1.2 Running a single FASTQ sample
+## 1.2 Running a single FASTQ/A sample
 
   
 
