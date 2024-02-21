@@ -688,7 +688,7 @@ This will install hclust2 and all of its dependencies.
 
 ### 2.1.1 Generate a species-only abundance table
 
-Run the following command to create a species only abundance table, providing the abundance table ([merged_abundance_table.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/merged_abundance_table.txt)) created in prior tutorial steps as the first file argument in the chain:
+Run the following command to create a species only abundance table, providing the abundance table ([merged_abundance_table.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.1.0/merged_abundance_table.txt)) created in prior tutorial steps as the first file argument in the chain:
 
   
 
@@ -708,7 +708,7 @@ grep -E "s__|SRS" merged_abundance_table.txt \
 (**Command explained:**  _The initial `grep` command is isolating the header row, which matches `SRS`, or any species-resolved row containing `s__`; the second `grep` command then excludes rows that are also resolved to the SGB level, matching `t__`; the first `sed` command removes everything up to the `s__` prefix from the species' taxonomies; the second `sed` command simplifies the sample names._)
 
   
-The new abundance table ([merged_abundance_table_species.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/merged_abundance_table_species.txt)) will contain only the species abundances with just the species names as the row headers (instead of their full taxonomy) and just the body site names as the column headers (removing the specific `SRS` sample numbers).
+The new abundance table ([merged_abundance_table_species.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.1.0/merged_abundance_table_species.txt)) will contain only the species abundances with just the species names as the row headers (instead of their full taxonomy) and just the body site names as the column headers (removing the specific `SRS` sample numbers).
 
   
 
@@ -775,7 +775,7 @@ We have only 12 microbes in this demo file but typically, for ease of viewing, o
 
   
 
-Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see metaphlan4_abundance_heatmap_species.png`). Using any of these methods, the results should look like:
+Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://github.com/biobakery/MetaPhlAn/releases/download/4.1.0/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see metaphlan4_abundance_heatmap_species.png`). Using any of these methods, the results should look like:
 
   
 
