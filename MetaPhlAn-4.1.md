@@ -784,7 +784,7 @@ Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://g
 
   
 
-Notice that due to the very large differences between body site communities in the human microbiome, we can still easily see site-specific species despite the small demonstration input files (each is subsampled to <20k reads for efficiency).
+Notice that due to the very large differences between body site communities in the human microbiome, we can still easily see site-specific species despite the small demonstration input files (each is subsampled to <20k reads for efficiency). However, no species were detected for the stool sample in this example due to the low number of reads used.
 
   
 
