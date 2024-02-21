@@ -1,16 +1,15 @@
 
-<h1>Welcome to the MetaPhlAn 4.0 tutorial</h1>
+<h1>Welcome to the MetaPhlAn 4.1 tutorial</h1>
 
 [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/master) is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
-This tutorial has been updated to work with version 4.0.2
-
-- For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4).
+- For information about installation and pre-requisites for MetaPhlAn 4.1, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.1).
 - Please direct science and software support questions to the [MetaPhlAn bioBakery forum topic](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
 - Legacy tutorials for previous MetaPhlAn versions are also available:
   - [MetaPhlAn 1.0](https://github.com/biobakery/biobakery/wiki/metaphlan1)
   - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
   - [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
+  - [MetaPhlAn 4.0](https://github.com/biobakery/biobakery/wiki/metaphlan4)
 
 If you're using this tutorial as part of a workshop, or if you'd like to think about the algorithm and implementation details a bit, you'll occasionally see "discussion questions" at the end of tutorial sections, formatted like this:
 
@@ -37,7 +36,8 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
   - [1.5 Analyzing multiple samples](#15-analyzing-multiple-samples)
     - [1.5.1 Links to profile output files](#151-links-to-profile-output-files)
     - [1.5.2 Links to intermediate Bowtie 2 output files](#152-links-to-intermediate-bowtie-2-output-files)
-  - [1.6 Merging MetaPhlAn profiles](#16-merging-metaphlan-profiles)
+  - [1.6 Running MetaPhlAn on subsampled metagenomes](#16-running-metaphlan-on-subsampled-metagenomes)
+  - [1.7 Merging MetaPhlAn profiles](#17-merging-metaphlan-profiles)
 - [2. Visualizing taxonomic profiles](#2-visualizing-taxonomic-profiles)
   - [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
     - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
@@ -86,32 +86,35 @@ To see all the input formats (and other arguments), type `metaphlan -h | less`. 
 ```
 
 usage: metaphlan --input_type {fastq,fasta,bowtie2out,sam} [--force]
-[--bowtie2db METAPHLAN_BOWTIE2_DB] [-x INDEX]
-[--bt2_ps BowTie2 presets] [--bowtie2_exe BOWTIE2_EXE]
-[--bowtie2_build BOWTIE2_BUILD] [--bowtie2out FILE_NAME]
-[--min_mapq_val MIN_MAPQ_VAL] [--no_map] [--tmp_dir]
-[--tax_lev TAXONOMIC_LEVEL] [--min_cu_len]
-[--min_alignment_len] [--add_viruses] [--ignore_eukaryotes]
-[--ignore_bacteria] [--ignore_archaea] [--ignore_ksgbs]
-[--ignore_usgbs] [--stat_q] [--perc_nonzero]
-[--ignore_markers IGNORE_MARKERS] [--avoid_disqm] [--stat]
-[-t ANALYSIS TYPE] [--nreads NUMBER_OF_READS]
-[--pres_th PRESENCE_THRESHOLD] [--clade] [--min_ab]
-[-o output file] [--sample_id_key name]
-[--use_group_representative] [--sample_id value]
-[-s sam_output_file] [--legacy-output] [--CAMI_format_output]
-[--unclassified_estimation] [--mpa3] [--biom biom_output]
-[--mdelim mdelim] [--nproc N] [--subsampling SUBSAMPLING]
-[--subsampling_seed SUBSAMPLING_SEED] [--install] [--offline]
-[--force_download] [--read_min_len READ_MIN_LEN] [-v] [-h]
+                 [--bowtie2db METAPHLAN_BOWTIE2_DB] [-x INDEX]
+                 [--bt2_ps BowTie2 presets] [--bowtie2_exe BOWTIE2_EXE]
+                 [--bowtie2_build BOWTIE2_BUILD] [--bowtie2out FILE_NAME]
+                 [--min_mapq_val MIN_MAPQ_VAL] [--no_map] [--tmp_dir]
+                 [--tax_lev TAXONOMIC_LEVEL] [--min_cu_len]
+                 [--min_alignment_len] [--add_viruses] [--ignore_eukaryotes]
+                 [--ignore_bacteria] [--ignore_archaea] [--ignore_ksgbs]
+                 [--ignore_usgbs] [--stat_q] [--perc_nonzero]
+                 [--ignore_markers IGNORE_MARKERS] [--avoid_disqm] [--stat]
+                 [-t ANALYSIS TYPE] [--nreads NUMBER_OF_READS]
+                 [--pres_th PRESENCE_THRESHOLD] [--clade] [--min_ab]
+                 [--profile_vsc] [--vsc_out VSC_OUT]
+                 [--vsc_breadth VSC_BREADTH] [-o output file]
+                 [--sample_id_key name] [--use_group_representative]
+                 [--sample_id value] [-s sam_output_file] [--legacy-output]
+                 [--CAMI_format_output] [--unclassified_estimation] [--mpa3]
+                 [--biom biom_output] [--mdelim mdelim] [--nproc N]
+                 [--subsampling SUBSAMPLING] [--mapping_subsampling]
+                 [--subsampling_seed SUBSAMPLING_SEED]
+                 [--subsampling_output SUBSAMPLING_OUTPUT] [--install]
+                 [--offline] [--force_download] [--read_min_len READ_MIN_LEN]
+                 [-v] [-h]
+                 [INPUT_FILE] [OUTPUT_FILE]
 
-[INPUT_FILE] [OUTPUT_FILE]  
+DESCRIPTION
+ MetaPhlAn version 4.1.0 (23 Aug 2023): 
+ METAgenomic PHyLogenetic ANalysis for metagenomic taxonomic profiling.
 
-DESCRIPTION: MetaPhlAn version 4.0.2 (22 Sep 2022): [META]genomic [PH]y[L]ogenetic [AN]alysis for metagenomic taxonomic profiling.
-
-  
-
-AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (francesco.beghini@unitn.it), Nicola Segata (nicola.segata@unitn.it), Duy Tin Truong, Francesco Asnicar (f.asnicar@unitn.it).
+AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (francesco.beghini@unitn.it), Moreno Zolfo (moreno.zolfo@unitn.it), Nicola Segata (nicola.segata@unitn.it), Duy Tin Truong, Francesco Asnicar (f.asnicar@unitn.it)
 
 ```
 
