@@ -42,6 +42,7 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
     - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
     - [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
   - [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
+- [3. MetaPhlAn viral module tutorial](#3-metaphlan-viral-module-tutorial)
   
 <!-- /TOC -->
 
@@ -802,3 +803,77 @@ Notice that due to the very large differences between body site communities in t
   
 
 (_Coming soon! This section of the tutorial is being updated for compatiblility with MetaPhlAn 4's updated SGB taxonomy. For a similar analysis, check out the cladograph construction section of [the MetaPhlAn 3 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan3)._)
+
+----
+# 3. MetaPhlAn viral module tutorial
+## MetaPhlAn viral module tutorial dataset
+
+You can download this tutorial dataset containing two subsampled FASTQ files:
+[Example Dataset](https://zenodo.org/records/10512460/files/VSC_profiling_examples.zip?download=1)
+
+### Profile VSGs in one sample 
+
+To profile a sample, simply add the `--profile_vsc` option to the standard command. 
+
+For example, the following command profiles _SRS014287_HMP_2012.fastq.gz_ using 4 cpus (it can take a few minutes).
+
+```
+# Read SRS014287_HMP_2012.fastq.gz and profile VSCs 
+zcat SRS014287_HMP_2012.fastq.gz | metaphlan     \ 
+    --input_type fastq --profile_vsc             \
+    --nproc 4 -o SRS014287_HMP_2012.profile.txt  \
+    --vsc_out SRS014287_HMP_2012.vsc.txt;
+```
+
+The breadth and depth of coverage of each group will be saved in the path provided with `--vsc_out` (in this case: `SRS014287_HMP_2012.vsc.txt`)
+
+| **M-Group Cluster** | **genomeName** | **len** | **breadth of coverage** | **depth of coverage mean** | **depth of coverage median** | **M-Group-Type [k\|u]** | **First Genome in Cluster** | **Other Genomes** |
+|---|---|---|---|---|---|---|---|---|
+| M1102 | VDB\|0028-001B-0-0004\|M1102-c72-c0-c73 | 1569 | 1 | 229.39 | 243 | kVSG | NC_024711_Uncultured_crAssphage | NC_0247111_Uncultured_crAssphage |
+| M738 | VDB\|0028-005D-0-0008\|M738-c70-c0-c12 | 1658 | 1 | 248.07 | 266 | uVSG | - | - |
+| M616 | VDB\|0021-00AB-0-0036\|M616-c2556-c1-c0 | 2819 | 1 | 5.16 | 3 | uVSG | - | - |
+| M697 | VDB\|0030-0055-0-0000\|M697-c3861-c6-c10 | 5920 | 0.99 | 25.79 | 30 | uVSG | - | - |
+| M1081 | VDB\|002C-001A-0-0004\|M1081-c3793-c0-c0 | 14046 | 0.87 | 6.75 | 7 | uVSG | - | - |
+      
+Use the `--vsc_breadth` option to change the reporting filter on the breadth of coverage (default is 0.75, meaning 75%). Groups with a breadth of coverage below this threshold will not be reported.
+
+### Merge VSC abundance tables
+
+Use the `merge_vsc_tables.py` command to merge individual profiles into one table:
+
+```
+# Merge multiple tables 
+merge_vsc_tables.py -o OUT.vsc.txt *_vsc.txt
+```
+
+A grouped table will be saved in `OUT.vsc.txt`. The default value is the breadth of coverage, but you can specify other values with the `-g` option.
+
+| **M-Group/Cluster** | **M-Group-Type [k\|u]** | **First Genome in Cluster** | **…** | **SRR8653074_LiangG_2020.profile_vsc** | **SRS014287_HMP_2012.profile_vsc** |
+|---|---|---|---|---|---|
+| M1081 | uVSG | - | … | 0.0000 | 0.8701 |
+| M1102 | kVSG | NC_024711_Uncultured_crAssphage | … | 0.0000 | 1.0000 |
+| M1105 | uVSG | - | … | 0.9614 | 0.0000 |
+| M1287 | kVSG | NC_007924_Lactobacillus_phage_KC5a | … | 0.9999 | 0.0000 |
+| M285 | uVSG | - | … | 0.9813 | 0.0000 |
+| M349 | kVSG | NC_029012_Parabacteroides_phage_YZ2015a | … | 0.9998 | 0.0000 |
+| M616 | uVSG | - | … | 0.0000 | 0.9975 |
+| M651 | uVSG | - | … | 1.0000 | 0.0000 |
+| M697 | uVSG | - | … | 0.0000 | 0.9941 |
+| M738 | uVSG | - | … | 0.0000 | 1.0000 |
+
+## CRISPR-based host annotations
+
+You can refer to these tables: [VSG-to-species](https://zenodo.org/records/10512460/files/CRISPR_VSG-to-species.csv?download=1) and [VSG-to-SGBs](https://zenodo.org/records/10512460/files/CRISPR_VSG-to-SGBs.csv?download=1) CSV files to check the annotations of each group. For example, the top 5 hits for group M1102 are:
+
+| **Group** | **Group-Type [k\|u]** | **…** | **Species** | **SGB** | **hits** | **genomes in the bin** |
+|---|---|---|---|---|---|---|
+| M1102 | kVSG | … | Parabacteroides_merdae  | kSGB1949  | 34 | 2296 |
+| M1102 | kVSG | … | Phocaeicola_dorei  | kSGB1815  | 10 | 1473 |
+| M1102 | kVSG | … | Campylobacter_coli  | kSGB19443  | 9 | 6192 |
+| M1102 | kVSG | … | Parabacteroides_distasonis  | kSGB1934  | 7 | 4705 |
+| M1102 | kVSG | … | Bacilli_bacterium  | kSGB1814  | 4 | 1335 |
+| M1102 | kVSG | … | ...  | ...  | ... | ... |
+
+Where **hits** indicates the number of genomes of that species / SGB with a match against a member of that viral group.
+
+(in a future version, this will be integrated in the standard output)
