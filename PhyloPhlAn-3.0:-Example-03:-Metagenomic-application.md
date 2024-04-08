@@ -33,16 +33,17 @@ tar -xjf ethiopian_mags.tar.bz2 -C input_metagenomic/
 With the following command, we will use the SGB release of January 2019 (MetaRefSGB, *[Pasolli E, et al. Cell 176.3 (2019)](https://www.cell.com/cell/fulltext/S0092-8674(19)30001-7?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867419300017%3Fshowall%3Dtrue)*) to assign to each genome bin its closest SGB.
 
 ~~~Bash
-phylophlan_metagenomic \
+phylophlan_assign_sgbs \
     -i input_metagenomic \
     -o output_metagenomic \
     --nproc 4 \
     -n 1 \
-    -d SGB.Jan19 \
+    -d ethiopia_tutorial \
+    --database_folder ethiopia_tutorial_db \
     --verbose 2>&1 | tee logs/phylophlan_metagenomic.log
 ~~~
 
-In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <5% from the reported SGB, we can consider that bin as part of it and assign the SGB's taxonomic label.
+In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <2% from the reported SGB, we can consider that bin as part of it and assign the SGB's taxonomic label.
 
 
 # Step 3. Heatmaps of the top 21 SGBs found in the Ethiopian metagenomes
