@@ -1,13 +1,13 @@
 # Prokaryotes Tree of life reconstruction #
 
-Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
+Go back to the main **[PhyloPhlAn 3 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
 
 ---
 
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
+Before starting, make sure to have PhyloPhlAn 3 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
-* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* Make sure PhyloPhlAn 3 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/02_tol`
 * All the steps below are reported in the `run_02.sh` script
 
@@ -51,7 +51,7 @@ phylophlan_write_config_file \
 
 # Step 3. Reconstruct the prokaryotes tree of life
 
-To reconstruct the prokaryotes tree of life (potentially including your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
+To reconstruct the prokaryotes tree of life (potentially including your newly sequenced genomes) you can run PhyloPhlAn 3 as follows:
 
 ~~~Bash
 phylophlan \
@@ -65,7 +65,7 @@ phylophlan \
     --verbose 2>&1 | tee logs/phylophlan.log
 ~~~
 
-In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/PhyloPhlAn/wiki#accurate-or-fast) for more information).
+In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3 tuned for very-large phylogenies (see [here](https://github.com/biobakery/PhyloPhlAn/wiki#accurate-or-fast) for more information).
 
 Also, in the above command, we specified `--nproc 16`, but we suggest to use as many cores as possible as explained in the [tutorial](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations).
 
@@ -74,4 +74,4 @@ The output files produced by the pipeline are available in the output folder `ou
 The resulting tree can be visualized using all the common tree editors (see [here](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software) for a list).
 
 
-![PhyloPhlAn 3.0: Example 02: Tree of life](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex2.png)
+![PhyloPhlAn 3: Example 02: Tree of life](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex2.png)
