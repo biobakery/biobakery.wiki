@@ -104,7 +104,7 @@ phylophlan_metagenomic  \
     --verbose 2>&1 | tee logs/phylophlan_metagenomic.log
 ```
 
-In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <2% from the reported SGB, we can consider that bin as part of it and transfer the SGB's taxonomic label.
+In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <5% from the reported SGB, we can consider that bin as part of it and transfer the SGB's taxonomic label.
 
 ### What does the output of this code?
 
