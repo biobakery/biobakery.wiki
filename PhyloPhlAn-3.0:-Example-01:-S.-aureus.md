@@ -1,14 +1,14 @@
 # High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes
 
-Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
+Go back to the main **[PhyloPhlAn 3 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
 
 
 ---
 
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
+Before starting, make sure to have PhyloPhlAn 3 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
-* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* Make sure PhyloPhlAn 3 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/01_saureus`
 * All the steps below are reported in the `run_01.sh` script
 
@@ -17,7 +17,7 @@ By following these steps, the user will be able to build a high-resolution phylo
 
 # Step 1. Download the 135 *S. aureus* isolate genomes
 
-Create a directory called `input_isolates` in the PhyloPhlAn 3.0 `examples/01_saureus` directory:
+Create a directory called `input_isolates` in the PhyloPhlAn 3 `examples/01_saureus` directory:
 
 ~~~Bash
 mkdir -p input_isolates
@@ -48,7 +48,7 @@ phylophlan_setup_database \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
-During the download, some UniRef90 might fail. PhyloPhlAn 3.0 will automatically try to resolve invalid IDs and re-download them.
+During the download, some UniRef90 might fail. PhyloPhlAn 3 will automatically try to resolve invalid IDs and re-download them.
 
 **Note**: if there are UniRef90 proteins that were not downloaded, they are reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
 
@@ -98,13 +98,13 @@ The output phylogeny is `RAxML_bestTree.output_isolates_refined.tre` and can be 
 
 **Note 1**: in this example, we use the `--diversity low` option since we are building a phylogenetic tree with genomes belonging to a single bacterial species.
 
-**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the [User Manual](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
+**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3, as explained in the [User Manual](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
 Using 4 CPUs, the process should take approximately 24 hours.
 
 
 # Step 5. Add *S. aureus* reference genomes
 
-If we want to add public available *S. aureus* reference genomes, we can use PhyloPhlAn 3.0 to download them:
+If we want to add public available *S. aureus* reference genomes, we can use PhyloPhlAn 3 to download them:
 
 ~~~Bash
 phylophlan_get_reference \
