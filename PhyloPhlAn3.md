@@ -1,4 +1,4 @@
-# PhyloPhlAn 3.0 Tutorials:  
+# PhyloPhlAn 3 Tutorials:  
 
 [PhyloPhlAn](https://github.com/biobakery/phylophlan) is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes.
 
@@ -8,7 +8,7 @@ Most likely the easiest way to understand how you can use PhyloPhlAn in your ana
 * [Prokaryotes Tree of life reconstruction](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
 * [Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3:-Example-03:-Metagenomic-application)
 * [High-resolution phylogeny of genomes and MAGs of a known species (_E. coli_)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
-* [Phylogenetic characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
+* [Phylogenetic characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3:-Example-05:-Proteobacteria)
 * [Tutorial version: Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/Tutorial-version:-Metagenomic-analysis-of-the-Ethiopian-cohort)
 
 Complementary files are available in the [examples](https://github.com/biobakery/phylophlan/tree/master/phylophlan/examples) folder.
