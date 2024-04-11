@@ -95,8 +95,8 @@ With the following command, we will use the SGB release of January 2020 to assig
 
 ```
 phylophlan_assign_sgbs \
-    -i input_metagenomic \
-    -o output_metagenomic \
+    -i tutorial_ethiopia/ethiopian_mags \
+    -o tutorial_ethiopia/ethiopian_mags \
     --nproc 4 \
     -n 1 \
     -d ethiopia_tutorial \
