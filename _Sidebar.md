@@ -6,7 +6,7 @@
 - [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
 - [MetaPhlAn 4.0](https://github.com/biobakery/biobakery/wiki/metaphlan4)
 - [MetaPhlAn 4.1](https://github.com/biobakery/biobakery/wiki/MetaPhlAn-4.1)
-- [PhyloPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)
+- [PhyloPhlAn 3](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)
 - [PICRUSt 2.0](https://github.com/picrust/picrust2/wiki/PICRUSt2-Tutorial-(v2.4.1))
 - [ShortBRED](https://github.com/biobakery/biobakery/wiki/shortbred)
 - [PPANINI](https://github.com/biobakery/biobakery/wiki/ppanini)
