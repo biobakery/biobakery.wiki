@@ -1,21 +1,21 @@
 # Phylogenetic characterization of an unknown SGB assigned to the Proteobacteria phylum
 
-Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
+Go back to the main **[PhyloPhlAn 3 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
 
 
 ---
 
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already completed the first two steps of the tutorial [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+Before starting, make sure to have PhyloPhlAn 3 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already completed the first two steps of the tutorial [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
-* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* Make sure PhyloPhlAn 3 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/05_chlamydiae`
 * All the steps below are reported in the `run_05.sh` script
 
 By following these steps, the user will be able to phylogenetically characterize the MAGs of uSGB 19436, including the MAGs from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application). The SGB we consider in this example (uSGB 19436) has been assigned to the Proteobacteria phylum according to the Jan19 SGB release.
 
 
-# Step 1. Retrieve the uSGB 19436 genome bins used in the PhyloPhlAn 3.0 Metagenomic application example
+# Step 1. Retrieve the uSGB 19436 genome bins used in the PhyloPhlAn 3 Metagenomic application example
 
 Create a folder named `input_bins` and retrieve MAGs assigned to uSGB 19436 from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
@@ -119,4 +119,4 @@ The output tree is `RaxML_bestTree.input_bins_refined.tre`.
 **Note**: given that the taxonomic label assigned to uSGB 19436 is at the phylum level, in this phylogenetic analysis we used the set of universal markers from PhyloPhlAn *[Segata, N et al. NatComm 4:2304 (2013)](https://www.nature.com/articles/ncomms3304)*, using the `-d phylophlan` param.
 
 
-![PhyloPhlAn 3.0: Example 05: Proteobacteria](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex5.png)
+![PhyloPhlAn 3: Example 05: Proteobacteria](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex5.png)
