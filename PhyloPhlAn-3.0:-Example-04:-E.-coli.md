@@ -1,14 +1,14 @@
 # High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)
 
-Go back to the main **[PhyloPhlAn 3.0 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
+Go back to the main **[PhyloPhlAn 3 Tutorial - Main Page](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3)**
 
 
 ---
 
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already followed the first two steps of the tutorial in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+Before starting, make sure to have PhyloPhlAn 3 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already followed the first two steps of the tutorial in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
-* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* Make sure PhyloPhlAn 3 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/04_ecoli`
 * All the steps below are reported in the `run_04.sh` script
 
@@ -89,16 +89,16 @@ phylophlan \
 
 The output files will be available in the `output_references` folder, and the output phylogeny is: `RAxML_bestTree.output_isolates_refined.tre`.
 
-**Note**: we use the `--diversity low` option because we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn 3.0 with a different number of CPUs, modify the option `--nproc` as explained in the [Parallel computations](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations) section.
+**Note**: we use the `--diversity low` option because we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn 3 with a different number of CPUs, modify the option `--nproc` as explained in the [Parallel computations](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations) section.
 
 
 The output phylogeny will look like this:
 
-![PhyloPhlAn 3.0: Example 04: E. coli complete](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex4_1.png)
+![PhyloPhlAn 3: Example 04: E. coli complete](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex4_1.png)
 
 
 It appears though that a reference genome (`GCA_000529265`) is phylogenetically distant from the other *E. coli* reference genomes and MAGs.
 By removing it we can better appreciate the phylogenetic relationships between our Ethiopian *E. coli* MAGs and the 199 reference genomes retrieved from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
 The 8 assembled genomes from the Ethiopian cohort are highlighted in purple.
 
-![PhyloPhlAn 3.0: Example 04: E. coli cleaned](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex4_2.png)
+![PhyloPhlAn 3: Example 04: E. coli cleaned](https://github.com/biobakery/biobakery/blob/master/images/ppa3_ex4_2.png)
