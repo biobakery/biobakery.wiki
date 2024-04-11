@@ -94,7 +94,7 @@ With the following command, we will use the SGB release of January 2020 to assig
 **Reminder this is a reduced sized database - if you are trying to run against the full database please use the lastest full-size edition located [here](https://opendata.lifebit.ai/table/SGB).**
 
 ```
-phylophlan_assign_sgbs \
+phylophlan_metagenomic  \
     -i tutorial_ethiopia/ethiopian_mags \
     -o tutorial_ethiopia/ethiopian_mags \
     --nproc 4 \
