@@ -11,7 +11,7 @@ Most likely the easiest way to understand how you can use PhyloPhlAn in your ana
 * [Phylogenetic characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
 * [Tutorial version: Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/Tutorial-version:-Metagenomic-analysis-of-the-Ethiopian-cohort)
 
-Complementary files are available in the [example](https://github.com/biobakery/phylophlan/tree/master/phylophlan/examples) folder.
+Complementary files are available in the [examples](https://github.com/biobakery/phylophlan/tree/master/phylophlan/examples) folder.
 
 # Citation
 
