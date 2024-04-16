@@ -150,6 +150,22 @@ Moreover, if we focus on the most prevalent unknown SGB in the Ethiopian cohort 
 
 # 3. PhyloPhlAn to phylogenetically place MAGs  
 
+The configuration file for the following analyses can be easily generated with:
+
+```
+phylophlan_write_config_file  \
+    -d a \
+    -o tutorial_ethiopia/phylophlan_configs/reference_config.cfg \
+    --db_aa diamond \
+    --map_dna diamond \
+    --map_aa diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml \
+    --verbose 2>&1 | tee phylophlan_write_config_file.log
+```
+
 ## 3.1 _E.coli_ in the Ethiopian MAGs   
 
 ### Study the 8 Ethiopian MAGs assigned to the common gut commensal Escherichia coli (kSGB 10068) with 42 E. coli reference genomes
@@ -178,7 +194,7 @@ phylophlan \
 --diversity low \
 --fast \
 --force_nucleotides \
--f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg \
+-f tutorial_ethiopia/phylophlan_configs/reference_config.cfg \
 -t a \
 --subsample tenpercent \
 --trim greedy \
@@ -216,7 +232,7 @@ phylophlan \
 --diversity high \
 --fast \
 --force_nucleotides \
--f tutorial_ethiopia/phylophlan_configs/d_aa__i_nt.cfg \
+-f tutorial_ethiopia/phylophlan_configs/reference_config.cfg \
 -t a \
 --subsample tenpercent \
 --trim greedy \
