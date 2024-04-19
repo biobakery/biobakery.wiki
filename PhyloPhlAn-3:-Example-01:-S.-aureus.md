@@ -34,7 +34,7 @@ for i in $(cut -f4 135_saureus_isolates.tsv | sed 1d); do
 done
 ~~~
 
-3. Manually download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
+2. Manually download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
 
 
 # Step 2. Generate the database of UniRef90 core proteins for *S. aureus*
