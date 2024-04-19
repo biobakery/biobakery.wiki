@@ -44,7 +44,7 @@ Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* spe
 ~~~Bash
 phylophlan_setup_database \
     -g s__Staphylococcus_aureus \
-    -o examples/01_saureus/ \
+    -o . \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
