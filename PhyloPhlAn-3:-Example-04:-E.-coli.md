@@ -17,7 +17,7 @@ By following these steps, the user will be able to build a high-resolution phylo
 
 # Step 1. Retrieve the *E. coli* genome bins
 
-Retrieve the genomes that `phylophlan_metagenomic` has assigned to the *E. coli* SGB (ID 10068) and move them into the `input_bins` folder.
+Retrieve the genomes that `phylophlan_metagenomic` has assigned to the *E. coli* SGB (ID 10068) and move them into the `input_references` folder.
 To check which genome bins have been assigned to each SGB, check the `output_metagenomic.tsv` file obtained in the first step of the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 ~~~Bash
