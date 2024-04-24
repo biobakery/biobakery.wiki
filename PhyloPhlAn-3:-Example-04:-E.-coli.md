@@ -21,9 +21,9 @@ Retrieve the genomes that `phylophlan_metagenomic` has assigned to the *E. coli*
 To check which genome bins have been assigned to each SGB, check the `output_metagenomic.tsv` file obtained in the first step of the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 ~~~Bash
-mkdir -p input_bins
+mkdir -p input_references
 for i in $(grep kSGB_10068 ../03_metagenomic/output_metagenomic.tsv | cut -f1); do
-    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/
+    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_references/
 done
 ~~~
 
@@ -46,7 +46,7 @@ To insert our *E. coli* Ethiopian MAGs with other *E. coli* genomes deposited in
 ~~~Bash
 phylophlan_get_reference \
     -g s__Escherichia_coli \
-    -o input_bins/ \
+    -o input_references/ \
     -n 200 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
