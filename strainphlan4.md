@@ -160,14 +160,14 @@ The marker output files generated from the commands above, can be **downloaded i
 
 Run StrainPhlAn to generate alignments and then trees, providing the
 sample marker files and the clade reference marker file. Also provide 
-some genome sequence for *E. rectale* (SGB4933_group), for comparative purposes, 
+some genome sequence for *E. rectale* (SGB4933), for comparative purposes, 
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
 
      mkdir clade_markers
      mkdir output
-     extract_markers.py -c t__SGB4933_group -o clade_markers
-     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933_group.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933_group --phylophlan_mode fast --nproc 4
+     extract_markers.py -c t__SGB4933 -o clade_markers
+     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
 
@@ -243,11 +243,11 @@ First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt) ***Needs changed***
 file for the steps that follow, which should be run from within the output folder. :
 
-     add_metadata_tree.py --ifn_trees RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre --ifn_metadata ../metadata.txt
+     add_metadata_tree.py --ifn_trees RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre --ifn_metadata ../metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
 
-     plot_tree_graphlan.py --ifn_tree RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
+     plot_tree_graphlan.py --ifn_tree RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre.metadata  --colorized_metadata Country --leaf_marker_size 60 --legend_marker_size 60
 
 The resulting image is shown below:
 
@@ -273,7 +273,7 @@ output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt)
 file for the steps that follow. :
 
-     strainphlan_ggtree_vis.R RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre ../metadata.txt t__SGB4933_group.StrainPhlAn4_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
+     strainphlan_ggtree_vis.R RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre ../metadata.txt t__SGB4933.StrainPhlAn4_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
 The dendrogram created will look like the following images:
 
@@ -307,7 +307,7 @@ Enter this command from your terminal: :
 Following this command provide the MSA input file.
 
 -   `Create a distance matrix from a multiple sequence alignment`
--   `Input aligned sequence set: t__SGB4933_group.StrainPhlAn4_concatenated.aln`
+-   `Input aligned sequence set: t__SGB4933.StrainPhlAn4_concatenated.aln`
 
 When prompted for the correction method, enter `2` (Kimura 2-parameter).
 
