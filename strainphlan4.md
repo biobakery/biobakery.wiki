@@ -150,7 +150,7 @@ The marker output files generated from the commands above, can be **downloaded i
 
 ------------------------------------------------------------------------
 
--   **Try looking at the .pkl files using less. What happens, and why?
+-   **Try looking at the .json.bz2 files using bzcat. What happens, and why?
     What information is contained in these files, and why not store it
     as plain text?**
 
@@ -167,7 +167,7 @@ which can be downloaded
      mkdir clade_markers
      mkdir output
      extract_markers.py -c t__SGB4933 -o clade_markers
-     strainphlan -s consensus_markers/*.pkl -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
+     strainphlan -s consensus_markers/*.json.bz2 -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
 
