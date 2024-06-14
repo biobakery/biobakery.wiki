@@ -240,10 +240,11 @@ phylophlan \
 --verbose 2>&1 | tee phylophlan_chlamydiae.log
 
 ```
+You can try visualizing the tree using [ggtree script](https://github.com/biobakery/biobakery/blob/491a59a2d9033869e372e7b1812a8617890243ab/test_suite/biobakery_tests/data/phylophlan3/examples/tutorial_example/example_output/phylophlan_ggtree.R#L21) (the same way that we did in StrainPhlAn).
 
 ```
 cd chlamydiae_phylophlan_chlamydiae
-../example_output/phylophlan_ggtree.R chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
+./phylophlan_ggtree.R RAxML_bestTree.chlamydiae.tre chlamydiae_concatenated.aln chlamydiae_tree1.png chlamydiae_tree2.png 
 
 ```
 
