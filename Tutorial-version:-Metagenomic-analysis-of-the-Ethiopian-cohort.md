@@ -203,11 +203,11 @@ phylophlan \
 
 ```
 
-Visualize the tree using ggtree (the same way that we did in StrainPhlAn).
+You can try visualizing the tree using [ggtree script] (https://github.com/biobakery/biobakery/blob/491a59a2d9033869e372e7b1812a8617890243ab/test_suite/biobakery_tests/data/phylophlan3/examples/tutorial_example/example_output/phylophlan_ggtree.R#L21) (the same way that we did in StrainPhlAn).
 
 ```
 cd ecoli_s__Escherichia_coli
-../example_output/phylophlan_ggtree.R ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
+./phylophlan_ggtree.R RAxML_bestTree.ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
 
 ```
 
