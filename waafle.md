@@ -16,6 +16,7 @@ You can install [WAAFLE from pypi](https://pypi.org/project/waafle/) or [from so
 - [Step 3. Find LGT-containing contigs with waafle_orgscorer.](#step-3-find-lgt-containing-contigs-with-waafle_orgscorer)
     - [Examining one-clade (no-LGT) contigs](#examining-one-clade-no-lgt-contigs)
     - [Examining two-clade (putative LGT) contigs](#examining-two-clade-putative-lgt-contigs)
+- [Step 4. Contig-level quality control](#step-4-contig-level-quality-control)
 - [Extension A: Working with Prodigal gene calls](#extension-a-working-with-prodigal-gene-calls)
 - [Extension B: Experimenting with LGT-calling parameters](#extension-b-experimenting-with-lgt-calling-parameters)
     - [Raising k<sub>1</sub>](#raising-ksub1sub)
@@ -34,7 +35,7 @@ Consider the following pair of examples:
 
 Both cases consider contigs with six protein-coding loci (determined from WAAFLE itself or an independent ORF-calling program such as [Prodigal](https://github.com/hyattpd/Prodigal)). In Example 1, genes from species **C** are able to explain all of the loci reasonably well (with scores exceeding k<sub>1</sub>). Hence, WAAFLE will report this contig as a one-species contig explained by species **C**.
 
-In Example 2, no single species can explain all of the loci (the minimum score for each species is below k<sub>1</sub>). However, the pair of species **A** and **B** have strong hits (>k<sub>2</sub>) to all loci, and so WAAFLE concludes that this contig may represent an A+B LGT. Given the `AABBAA` synteny pattern, a B-to-A transfer would appear to be the more likely mechanism.
+In Example 2, no single species can explain all of the loci (the minimum score for each species is below k<sub>1</sub>). However, the pair of species **A** and **B** have strong hits (>k<sub>2</sub>) to all loci, and so WAAFLE concludes that this contig may represent an A+B LGT. Given the `AABBAA` gene order pattern, a B-to-A transfer would appear to be the more likely mechanism.
 
 Note that in Example 2, if species **C** had hits to the 2nd and 5th loci that exceeded k<sub>1</sub> (as in Example 1), WAAFLE's algorithm would conservatively favor the weaker one-species explanation for the contig rather than invoking a two-species (LGT-based) explanation.
 
@@ -150,7 +151,7 @@ Answer the following questions about the GFF output by using shell commands or v
 
 ## Step 3. Find LGT-containing contigs with waafle_orgscorer.
 
-The last step in the WAAFLE workflow is also the most important: comparing per-species BLAST hits with the contig's gene coordinates (loci) to try to find one- and two-species explanations for contigs (as described in the algorithm overview above). This step is peformed by the `waafle_orgscorer` utility. This utility has many tunable parameters, most of which are devoted to filtering and formatting the outputs. 
+The next step in the WAAFLE workflow is also the most important: comparing per-species BLAST hits with the contig's gene coordinates (loci) to try to find one- and two-species explanations for contigs (as described in the algorithm overview above). This step is peformed by the `waafle_orgscorer` utility. This utility has many tunable parameters, most of which are devoted to filtering and formatting the outputs. 
 
 You can inspect the parameters of `waafle_orgscorer` using the flag `-h` (for a summary) or `--help` (for details):
 
@@ -216,7 +217,7 @@ CONTIG_NAME  MIN_SCORE  AVG_SCORE  SYNTENY    CLADE
 14528        0.901      0.917      AAAA       s__Collinsella_aerofaciens
 ```
 
-In the case of the first contig, 14237, these fields tell us that the contig was best explained by *Faecalibacterium prausnitzii*. The contig had four genes (evident from the `AAAA` synteny). *F. prausnitzii* had a minimum score over these genes of 0.983 (much greater than the threshold of 0.5), and its average score was similarly high at 0.989. We are very confident that this contig represents a fragment of *F. prausnitzii* genome.
+In the case of the first contig, 14237, these fields tell us that the contig was best explained by *Faecalibacterium prausnitzii*. The contig had four genes (evident from the `AAAA` gene order). *F. prausnitzii* had a minimum score over these genes of 0.983 (much greater than the threshold of 0.5), and its average score was similarly high at 0.989. We are very confident that this contig represents a fragment of *F. prausnitzii* genome.
 
 Answer the following questions about the one-species contigs by using shell commands, visual inspection, or internet research:
 
@@ -247,7 +248,7 @@ CONTIG_NAME  MIN_MAX_SCORE  AVG_MAX_SCORE  SYNTENY       DIRECTION  CLADE_A     
 12571        0.856          0.965          AABAAAA       B>A        s__Ruminococcus_bromii      s__Faecalibacterium_prausnitzii  f__Ruminococcaceae
 ```
 
-In the case of the first contig, 12571, these fields tell us that the contig was best explained by a putative LGT between *Ruminococcus bromii* and *Faecalibacterium prausnitzii*: two species that are related at the family level [according to the lowest common ancestor (LCA) field]. The synteny pattern `AABAAAA` suggests that a single *F. prausnitzii* gene (`B`) inserted into the *R. bromii* genome.
+In the case of the first contig, 12571, these fields tell us that the contig was best explained by a putative LGT between *Ruminococcus bromii* and *Faecalibacterium prausnitzii*: two species that are related at the family level [according to the lowest common ancestor (LCA) field]. The gene order pattern `AABAAAA` suggests that a single *F. prausnitzii* gene (`B`) inserted into the *R. bromii* genome.
 
 The min-max score entry indicates that, across the seven loci of this contig, one of these species always scored at least 0.856 (this exceeded the default k<sub>2</sub> value of 0.8, allowing the LGT to be called).
 
@@ -276,6 +277,12 @@ Challenge questions:
 - **How many LGT events occurred per 1,000 assembled genes?**
 ---
 
+## Step 4. Contig-level quality control
+
+When profiling LGT events from an assembled metagenome, it's critical to properly quality control (QC) the input contigs either before running WAAFLE or prior to performing downstream analysis of WAAFLE's outputs. This is due to the fact that errors in the assembly process, e.g. erroneous stiching of genomic material from 2+ genomes (chimerism), can spuriously manifest as LGT.
+
+Notably, all of the contigs used in this demo already passed rigorous QC thresholds, so we won't perform additional QC here. For more information about performing contig-level QC with WAAFLE utilities (or other methods) please consult the [WAAFLE manual](https://github.com/biobakery/waafle).
+
 ## Extension A: Working with Prodigal gene calls
 
 In the workflow above, we used `waafle_genecaller` to identify potential coding loci in our contigs. As alluded to above, we can also perform this step with an independent open reading frame (ORF) detection system, such as [Prodigal](https://github.com/hyattpd/Prodigal). 
@@ -293,7 +300,7 @@ prodigal.linux \
 
 Repeat **Step 3** above using the alternate GFF file and adding the argument `--basename demo_contigs.prodigal` to the `waafle_orgscorer` call (this will prevent overwriting the original outputs). Inspect the outputs.
 
-You'll notice that the synteny strings now contain a `~` character. This corresponds to a locus that never received a "good" hit to any species (i.e. with homology score >k<sub>1</sub>). By default, `waafle_orgscorer` will ignore such loci. You can change this behavior with the `--weak-loci` flag.
+You'll notice that the gene order strings now contain a `~` character. This corresponds to a locus that never received a "good" hit to any species (i.e. with homology score >k<sub>1</sub>). By default, `waafle_orgscorer` will ignore such loci. You can change this behavior with the `--weak-loci` flag.
 
 ---
 - **How do the results change using the Prodigal GFF file?**
