@@ -47,7 +47,7 @@ If you cloned the WAAFLE repository, or are working in a bioBakery computing env
 
 ## Demo introduction
 
-_This demo is very light-weight: requiring only a few minutes of compute on a personal computer across the required analysis steps. To read through the background text, perform the suggested file inspections, and consider the included discussion questions should take about one hour of your time (slightly longer if you attempt the optional extension activities at the end)._
+_This demo is very light-weight: requiring only a few minutes of compute on a personal computer across the required analysis steps. To read through the background text, perform the suggested file inspections, and consider the included discussion questions should take about one hour of your time (or slightly longer if you attempt the optional extension activities at the end)._
 
 Under the WAAFLE `demo/` folder you'll find three subfolders:
 
