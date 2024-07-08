@@ -91,7 +91,7 @@ This will also install all [HAllA dependencies](https://github.com/biobakery/bio
 You can install HAllA automatically with pip:
 
 ```
-$ pip install halla --no-binary :all:
+$ pip install halla
 ```
 
 This will install the latest version of HAllA and [all its dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements).
