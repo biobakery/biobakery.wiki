@@ -282,6 +282,7 @@ There are a few common issues to check for in the results:
     * Any significant abundance associations with a categorical variable should usually have **at least 10 observations in each category**.
     * Significant prevalence associations with categorical variables should also have **at least 10 samples in which the feature was present and at least 10 samples in which it was absent for each significant category**. 
     * Significant abundance associations with continuous metadata should be checked visually for influential outliers.
+    * Models should ideally have about 10 times as many samples (all samples for logistic fits, non-zero samples for linear fits) as covariate terms (all continuous variables plus all categorical variable levels).
     
 #### Replotting
 
