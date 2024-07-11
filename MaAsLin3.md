@@ -168,7 +168,7 @@ The abundance, prevalence, and variance filtering parameters are not included, a
 ```R
 param_list <- list(input_data = taxa_table, 
                    input_metadata = metadata, 
-                   output = 'hmp2_output', 
+                   output = 'hmp2_output',  # Maaslin3 creates the directory if it doesn't exist.
                    formula = '~ diagnosis + dysbiosis_state + antibiotics + age + reads',
                    normalization = 'TSS', 
                    transform = 'LOG', 
