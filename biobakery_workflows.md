@@ -213,7 +213,11 @@ Run the following command to start the workflow, substituting your input and out
 
     biobakery_workflows wmgx --input input --output output_data
 
-For demo purposes, we will bypass strain profiling with ```--bypass-strain-profiling```, skip the translated search with ```--functional-profiling-option='--bypass-translated-search'```,and run 4 cores with ```--threads 4``` to substantially reduce the run time.
+For demo purposes, we will 
+1. Bypass strain profiling with ```--bypass-strain-profiling```
+2. Skip the translated search with ```--functional-profiling-option='--bypass-translated-search'```
+3. Run 4 cores with ```--threads 4```   
+to substantially reduce the run time.
 
 If you have more time to spend or cores to use, see the sections that follow for different options.
 
