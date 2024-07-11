@@ -260,7 +260,7 @@ fit_maaslin_ratio <- maaslin3(param_list)
 Finally, we will run the MTX model in MaAsLin 3. We first put the DNA and RNA abundance files into the MaAsLin 3 function `preprocess_dna_mtx` to total sum scale the abundances of both and apply the proper transformation to the DNA abundances. For each sample in each feature, this function:
 
 1. Log 2 transforms the DNA abundance if the DNA abundance is >=0.
-2. Sets the DNA abundance to `log2([minimum relative abundance in the sample] / 2)` if the corresponding RNA abundance is non-zero but the DNA abundance is zero.
+2. Sets the DNA abundance to `log2([minimum non-zero relative abundance in the dataset] / 2)` if the corresponding RNA abundance is non-zero but the DNA abundance is zero.
 3. Sets the DNA abundance to NA if both are zero, which excludes the sample when fitting the model for the feature.
 
 See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects.
