@@ -118,6 +118,7 @@ metadata$dysbiosis_state <-
 metadata$antibiotics <- 
   factor(metadata$antibiotics, levels = c('No', 'Yes'))
 
+# Check how the dataframes look like
 taxa_table[1:5, 1:5]
 metadata[1:5, 1:5]
 ```
