@@ -185,7 +185,7 @@ fit_out <- maaslin3(param_list)
 
 #### Median comparisons
 
-When `median_comparison_abundance` or `median_comparison_prevalence` are on, the coefficients for a metadatum will be tested against the median coefficient for that metadatum (median across the features). Otherwise, the coefficients will be tested against 0. For abundance associations, this is designed to account for compositionality, the idea that **testing against zero on the relative scale is not equivalent to testing against zero on the absolute scale**. The user manual contains a more extensive discussion of when to use `median_comparison_abundance` and `median_comparison_prevalence`, but in summary:
+When `median_comparison_abundance` or `median_comparison_prevalence` are on, the coefficients for a metadatum will be tested against the median coefficient for that metadatum (median across the features). Otherwise, the coefficients will be tested against 0. For abundance associations, this is designed to account for compositionality, the idea that **testing against zero on the relative scale is not equivalent to testing against zero on the absolute scale**. The [user manual](https://github.com/biobakery/Maaslin3) contains a more extensive discussion of when to use `median_comparison_abundance` and `median_comparison_prevalence`, but in summary:
 
 * `median_comparison_abundance` is `TRUE` by default and should be used to make inference on the absolute scale when using relative abundance data. When `median_comparison_abundance` is `TRUE`, only the p-values and q-values change; the coefficients returned are still the relative abundance coefficients.
 * `median_comparison_abundance` should be `FALSE` when (1) testing for significant relative associations, (2) testing for absolute abundance associations under the assumption that the total absolute abundance is not changing, or (3) testing for significant absolute associations when supplying spike-in or total abundances with `unscaled_abundance`.
@@ -238,7 +238,7 @@ MaAsLin 3 generates two types of output files explained below: data and visualiz
         * These files contain a list with every model fit object (`LM` for linear models, `logistic` for logistic models).
         * It will only be generated if `save_models` is set to TRUE.
     * ``residuals_LM.rds`` and ``residuals_logstic.rds``
-        * These files contain a data frame with residuals for each feature.
+        * These files contain a data frame with residuals for each feature. For the logistic fits, the residuals are the deviance residuals.
     * ``fitted_LM.rds`` and ``fitted_logistic.rds``
         * These files contain a data frame with fitted values for each feature.
     * ``ranef_LM.rds`` and ``ranef_logistic.rds``
@@ -282,7 +282,9 @@ There are a few common issues to check for in the results:
     * Any significant abundance associations with a categorical variable should usually have **at least 10 observations in each category**.
     * Significant prevalence associations with categorical variables should also have **at least 10 samples in which the feature was present and at least 10 samples in which it was absent for each significant category**. 
     * Significant abundance associations with continuous metadata should be checked visually for influential outliers.
+3. There are also a few rules of thumb to keep in mind.
     * Models should ideally have about 10 times as many samples (all samples for logistic fits, non-zero samples for linear fits) as covariate terms (all continuous variables plus all categorical variable levels).
+    * Coefficients (effect sizes) larger than about 15 in absolute value are usually suspect unless very small unstandardized predictors are being included. (A coefficient of 15 corresponds to a fold change >30000!). If you encounter such coefficients, check that (1) no error was thrown, (2) the diagnostics look reasonable, (3) a sufficient number of samples were used in fitting, (4) the q-value is significant, (5) the metadata are not highly collinear, and (6) the random effects are plausible.
     
 #### Replotting
 
