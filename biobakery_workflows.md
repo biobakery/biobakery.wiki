@@ -211,13 +211,13 @@ microbiome in liver cirrhosis.](http://www.ncbi.nlm.nih.gov/pubmed/25079328)
 
 Run the following command to start the workflow, substituting your input and output folder names as needed:
 
-    biobakery_workflows wmgx --input input --output output_data
+    biobakery_workflows wmgx --input input --output output_data --functional-profiling-option='--bypass-translated-search' --bypass-strain-profiling --threads 4
 
-For demo purposes, we will 
+For demo purposes, we will use the following flags to substantially reduce the run time.
 1. Bypass strain profiling with ```--bypass-strain-profiling```
 2. Skip the translated search with ```--functional-profiling-option='--bypass-translated-search'```
 3. Run 4 cores with ```--threads 4```   
-to substantially reduce the run time.
+
 
 If you have more time to spend or cores to use, see the sections that follow for different options.
 
@@ -556,6 +556,9 @@ folder named input in your current working directory.
 Run the following command to start the workflow:
 
      biobakery_workflows 16s --input input --output output_data --method usearch --trunc-len-max 90
+
+For demo purposes, we will use the following flags: 
+1. Set the max truncate length to 90 for the demo files using ```--trunc-len-max 90```
 
 All input files are located in the folder `input` and all output files
 will be written to the folder `output_data`.
