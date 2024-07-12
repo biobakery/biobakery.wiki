@@ -555,7 +555,7 @@ folder named input in your current working directory.
 
 Run the following command to start the workflow:
 
-     biobakery_workflows 16s --input input --output output_data --method usearch --trunc-len-max 80
+     biobakery_workflows 16s --input input --output output_data --method usearch --trunc-len-max 90
 
 All input files are located in the folder `input` and all output files
 will be written to the folder `output_data`.
