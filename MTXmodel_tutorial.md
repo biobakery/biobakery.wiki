@@ -324,7 +324,7 @@ results = results[results$feature %in% list, ] # subset to just the top features
 ggplot(results, aes(x = coef, y = feature, color = model)) + geom_point(aes(shape = value)) + theme_classic()
 ggsave("model_comparison.png", height = 5, width = 8) # save the plot to the working directory 
 ```
-<img src="https://github.com/biobakery/biobakery/blob/master/images/model_comparisons.png" width="70%" />
+<img src="https://github.com/biobakery/biobakery/blob/master/images/model_comparison.png" width="70%" />
 
 Here, you can tell that model choice does matter quite a bit on the effect size. So even if the models are calling the same features the underlying effect size does vary. 
 
