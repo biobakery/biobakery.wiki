@@ -312,7 +312,7 @@ results_rna_dna$model = "RNA adjusted by DNA" # create a column that describes t
 list = unique(results_rna_dna$feature)[c(1:10)] # select the top pathway results for the next step
 ```
 ```
-[1] "PWY_3841_folate_transformations_II"             "X1CMET2_PWY_N10_formyl_tetrahydrofolate_biosyn" "PWY_3841_folate_transformations_II"  
+[1] "PWY_6901_SP_of_glucose__xylose_deg"             "PWY_6700_queuosine_biosyn" "PWY_5690_TCA_cyc_II" 
 ```
 
 Finally, let's plot the top results in the MTX_model, across all the models. Here we first create one object that includes all the results, then subset it to the list we created above which is the top 10 pathways in the MTXmodel results. 
