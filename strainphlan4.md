@@ -133,6 +133,7 @@ The sam output files generated from the commands above, can be downloaded [here]
 ------------------------------------------------------------------------
 
 ## **Step 2:** Run sample\_to\_markers
+***Note: Skip this step in live tutorials on the VM build (consensus_markers pre-generated)***
 
 Providing the sam output files, from the prior step, to the
 `sample_to_markers` script will generate a marker file for each sample.
@@ -164,9 +165,7 @@ some genome sequence for *E. rectale* (SGB4933), for comparative purposes,
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
 
-     mkdir clade_markers
      mkdir output
-     extract_markers.py -c t__SGB4933 -o clade_markers
      strainphlan -s consensus_markers/* -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
