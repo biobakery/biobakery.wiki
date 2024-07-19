@@ -94,7 +94,7 @@ MaAsLin3 requires two input files.
     * Possible metadata include gender or age.
     * This can be a filepath to a tab-delimited file.
 
-The data file can contain samples not included in the metadata file (along with the reverse case). For both cases, those samples not included in both files will be removed from the analysis. Also, the samples do not need to be in the same order in the two files.
+The data file can contain samples not included in the metadata file (along with the reverse case). For both cases, those samples not included in both files will be removed from the analysis. Also, the samples do not need to be in the same order in the two files as the row and columns will be scanned and rearranged as needed.
 
 Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source. The files provided were generated from the Human Microbiome Project 2 (HMP2) data which can be downloaded from https://ibdmdb.org/.
 
