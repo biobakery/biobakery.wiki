@@ -39,7 +39,7 @@ You can download and install the free R software environment [here](https://clou
 
 #### Important: the correct R version
 
-If you already have R installed, then it is possible that the R version you have does not support MaAsLin 3. The easiest way to check this is to launch R/RStudio, and in the console ("Console" pane in RStudio), type in the following command (without the `>` symbol):
+If you already have R installed, then it is possible that the R version you have does not support MaAsLin 3. The easiest way to check this is to launch R/RStudio, and in the console ("Console" pane in RStudio), type in the following command:
 
 ```R
 sessionInfo()
