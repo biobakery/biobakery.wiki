@@ -218,6 +218,7 @@ For demo purposes, we will use the following flags to substantially reduce the r
 2. Skip the translated search with ```--functional-profiling-option='--bypass-translated-search'```
 3. Run 4 cores with ```--threads 4```   
 
+**NOTE: If running with full databases, the workflows will take some time to run so feel free to check out the pre-generated outputs for demo.**
 
 If you have more time to spend or cores to use, see the sections that follow for different options.
 
