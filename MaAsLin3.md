@@ -193,10 +193,11 @@ When `median_comparison_abundance` or `median_comparison_prevalence` are on, the
 
 ### 3.3 MaAsLin 3 output
 
+All outputs of this tutorial can be found in [the MaAsLin 3 tutorial outputs repository](https://github.com/biobakery/maaslin3_tutorial_outputs).
+
 #### Significant associations
 
-The main output from MaAsLin 3 is the list of significant associations in `significant_results.tsv`. This lists all associations that pass MaAsLin 3's significance 
-threshold, ordered by increasing joint q-value. The format is:
+The main output from MaAsLin 3 is the list of significant associations in `significant_results.tsv`. This lists all associations that pass MaAsLin 3's significance threshold, ordered by increasing joint q-value. The format is:
 
   * `feature` and `metadata` are the feature and metadata names.
   * `value` and `name` are the value of the metadata and variable name from the model.
@@ -473,21 +474,38 @@ Mixed effects models take longer to fit because of their complexity, and the fit
 One of the benefits of MaAsLin 3's formula mode is the ability to include interaction terms. Mathematically, an interaction term corresponds to the product of two columns in the design matrix. When a continuous variable is interacted with a categorical term, the interaction term corresponds to the change in the continuous variable's slope between the categories. For two categorical variables interacted, see below; it is better explained through an example. In the formula, interactions can be specified with the `:` symbol to include only the interaction term(s) or the `*` symbol to include both the interaction term and the non-interacted terms (i.e., `a*b` adds the terms `a`, `b`, and `a:b`).
 
 ```R
+metadata <- metadata %>%
+  mutate(dysbiosis_general = ifelse(dysbiosis_state != 'none', 'dysbiosis', 'none')) %>%
+  mutate(dysbiosis_general = factor(dysbiosis_general, levels = c('none', 'dysbiosis')))
+
 param_list <- list(input_data = taxa_table, 
                    input_metadata = metadata, 
                    output = 'interaction_output', 
-                   formula = '~ sex*diagnosis + antibiotics + age + reads')
+                   formula = '~ diagnosis + diagnosis:dysbiosis_general + antibiotics + age + reads')
 
 fit_out <- maaslin3(param_list)
 ```
 
-In the model above, we have specified an interaction between `sex` and `diagnosis` with `sex*diagnosis`. Since `diagnosis` has 3 levels itself (`nonIBD`, `UC`, `CD`), this will produce five terms (`name` column) for each feature: 
+|feature                                 |metadata   |value                        |name                                  |coef                |stderr            |pval_individual     |qval_individual     |model     |N   |N.not.zero|pval_joint          |qval_joint          |
+|----------------------------------------|-----------|-----------------------------|--------------------------------------|--------------------|------------------|--------------------|--------------------|----------|----|----------|--------------------|--------------------|
+|Escherichia_coli                        |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|3.53316975073648    |0.386785738517078 |0                   |0                   |abundance |1527|707       |0                   |0                   |
+|Veillonella_parvula                     |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|4.05455092544579    |0.48777340811998  |0                   |0                   |abundance |1527|547       |0                   |0                   |
+|Escherichia_coli                        |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|1.58141141401469    |0.237177050996342 |2.59947799423068e-11|2.95446047301271e-10|prevalence|1527|707       |0                   |0                   |
+|Veillonella_parvula                     |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|0.851068804764318   |0.214527463362951 |7.27284306518052e-05|0.000245603677951943|prevalence|1527|547       |0                   |0                   |
+|Phocaeicola_sartorii                    |reads      |reads                        |reads                                 |-0.24032275517376   |0.148319954633865 |1                   |1                   |abundance |1527|424       |1.14880971247015e-43|4.04763955360317e-41|
+|Phocaeicola_sartorii                    |reads      |reads                        |reads                                 |1.09363395276164    |0.0786391128354616|5.74404856235072e-44|6.07145933040471e-41|prevalence|1527|424       |1.14880971247015e-43|4.04763955360317e-41|
+|Faecalibacterium_prausnitzii            |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-2.18366823474479   |0.3094903603352   |2.91263457796731e-10|1.63835695010661e-08|abundance |1527|1374      |7.20137484695951e-35|1.90296330330905e-32|
+|Faecalibacterium_prausnitzii            |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-3.48432817435428   |0.281578050999869 |3.60068742347973e-35|1.90296330330904e-32|prevalence|1527|1374      |7.20137484695951e-35|1.90296330330905e-32|
 
-* `diagnosisCD` is the difference between female CD and female non-IBD (female non-IBD is the baseline)
-* `diagnosisUC` is the difference between female UC and female non-IBD
-* `sexMale` is the difference between male non-IBD and female non-IBD
-* `sexMale:diagnosisCD` (the interaction of `male` and `diagnosisCD`) is the difference-in-differences between CD versus non-IBD in males versus females, a measure of whether CD affects males differently from females. That is, given the difference between non-IBD and CD in males and the difference between non-IBD and CD in females, the `sexMale:diagnosisCD` coefficient is the difference between the two differences.
-* `sexMale:diagnosisUC` (the interaction of `male` and `diagnosisUC`) is the difference-in-differences between UC versus non-IBD in males versus females, a measure of whether UC affects males differently from females.
+In the model above, we have converted `dysbiosis_CD` and `dysbiosis_UC` into `dysbiosis` in the variable `dysbiosis_general` and then specified an interaction between `diagnosis` and `dysbiosis_general` with `diagnosis:dysbiosis_general`. Since `diagnosis` has 3 levels itself (`nonIBD`, `UC`, `CD`), this will produce five terms (`name` column) for each feature: 
+
+* `diagnosisCD` is the difference between non-dysbiotic CD and non-IBD
+* `diagnosisUC` is the difference between non-dysbiotic UC and non-IBD
+* `diagnosisCD:dysbiosis_generaldysbiosis` (the interaction of `diagnosisCD` and `dysbiosis_generaldysbiosis`) is the difference between non-dysbiotic CD and dysbiotic CD
+* `diagnosisnonIBD:dysbiosis_generaldysbiosis` (the interaction of `diagnosisnonIBD` and `dysbiosis_generaldysbiosis`) is the difference between dysbiotic and non-dysbiotic non-IBD. Note that these coefficients are all NA since no subjects labeled non-IBD were marked as being dysbiotic.
+* `diagnosisUC:dysbiosis_generaldysbiosis` (the interaction of `diagnosisUC` and `dysbiosis_generaldysbiosis`) is the difference between non-dysbiotic UC and dysbiotic UC
+
+Since we have effectively fit the original model in a different way, this output table is equivalent to the original output table but with new names in the columns `metadata`, `value`, and `name` based on the interaction terms.
 
 ### 4.4 Level contrasts
 
