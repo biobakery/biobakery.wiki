@@ -455,10 +455,11 @@ The absolute abundance coefficients can be inspected:
 Certain studies have a natural "grouping" of sample observations, such as by subject in longitudinal designs or by family in family designs. It is  important for statistic analysis to address the non-independence between samples belonging to the same group. MaAsLin 3 provides a simple interface for this with random effects, where the user can specify the grouping variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html). This grouping variable can be provided with the `random_effects` parameter or specified in the model with `(1|grouping_variable)`. This will add in a "random intercept," a per-group adjustment to the model intercept. More complicated random effects can be specified in the formula in accordance with `lme4` formula parsing. For example, HMP2 has a longitudinal design where the same subject (column `participant_id`) can have multiple samples. We thus use `participant_id` as a random effect grouping variable in the model. 
 
 ```R
+# Subset to only CD cases for time; taxa are subset automatically
 param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata, 
+                   input_metadata = metadata[metadata$diagnosis == 'CD',], 
                    output = 'random_effects_output', 
-                   formula = '~ diagnosis + dysbiosis_state + antibiotics + age + reads + (1|participant_id)',
+                   formula = '~ dysbiosis_state + antibiotics + age + reads + (1|participant_id)',
                    plot_summary_plot = F,
                    plot_associations = F)
 
