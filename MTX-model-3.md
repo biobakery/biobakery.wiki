@@ -58,6 +58,8 @@ The MTX model in MaAsLin 3 can be run from the command line or as an R function.
 
 ## 3.1 Input Files
 
+All inputs of this tutorial can be found in the `inst/extdata` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files).
+
 ### 3.1.1 Required inputs
 The MTX model in MaAsLin 3 requires three input files:
 
@@ -205,7 +207,7 @@ df_input_dnadata[1:5, 1:5]
 
 ## 3.2 Output files
 
-Running the MTX model in MaAsLin 3 generates the same output files as usual. See more details in the [MaAsLin 3 manual](https://github.com/biobakery/Maaslin3?tab=readme-ov-file#output-files).
+Running the MTX model in MaAsLin 3 generates the same output files as usual. See more details in the [MaAsLin 3 manual](https://github.com/biobakery/Maaslin3?tab=readme-ov-file#output-files). All outputs of this tutorial can be found in [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files).
 
 ## 3.3 Running models in R
 
