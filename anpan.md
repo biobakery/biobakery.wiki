@@ -102,6 +102,7 @@ library(ape)
 
 Now that you have all the required libraries loaded, you can progress to any of the model sections:
 
+* [Quickstart using Anpan with StrainPhlAn](https://github.com/biobakery/biobakery/wiki/ANPAN_StrainPhlAn)
 * [Per-species gene models](https://github.com/biobakery/biobakery/wiki/anpan_gene_model)
 * [Phylogenetic modeling](https://github.com/biobakery/biobakery/wiki/anpan_pglmm)
 * [Pathway random effects model](https://github.com/biobakery/biobakery/wiki/anpan_pathway_randomeffects)
