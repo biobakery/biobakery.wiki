@@ -58,8 +58,6 @@ The MTX model in MaAsLin 3 can be run from the command line or as an R function.
 
 ## 3.1 Input Files
 
-All inputs of this tutorial can be found in the `inst/extdata` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files).
-
 ### 3.1.1 Required inputs
 The MTX model in MaAsLin 3 requires three input files:
 
@@ -83,12 +81,12 @@ The data file can contain samples not included in the metadata file (as is true 
 
 ### 3.1.2 Examples of input files
 
-Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source. The files provided were generated from the HMP2 data which can be downloaded from https://ibdmdb.org/.
+Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files). The files provided were generated from the HMP2 data which can be downloaded from https://ibdmdb.org/.
 
-* ``HMP2_pwyRNA.tsv``: a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples.
-* ``HMP2_pwyDNA.tsv``: a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway DNA abundances for all samples.
-* ``HMP2_pwy.RNA_DNA_ratio.tsv``: a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples and it has been normalized as a ratio of the underlying (matched) DNA abundances. 
-* ``HMP2_metadata.tsv``: a tab-delimited file with samples as rows and metadata as columns. It is a subset of the metadata file that just includes some of the fields.
+* [``HMP2_pwyRNA.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/mtx_model_tutorial/input/HMP2_pwy.RNA_DNA_ratio.tsv): a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples.
+* [``HMP2_pwyDNA.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/mtx_model_tutorial/input/HMP2_pwyDNA.tsv): a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway DNA abundances for all samples.
+* [``HMP2_pwy.RNA_DNA_ratio.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/mtx_model_tutorial/input/HMP2_pwy.RNA_DNA_ratio.tsv): a tab-delimited file with pathways as columns and samples as rows. It is a subset of the pathway file so it just includes the pathway RNA abundances for all samples and it has been normalized as a ratio of the underlying (matched) DNA abundances. 
+* [``HMP2_metadata.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/mtx_model_tutorial/input/HMP2_metadata.tsv): a tab-delimited file with samples as rows and metadata as columns. It is a subset of the metadata file that just includes some of the fields.
 
 ```R
 ### RNA abundances
@@ -219,7 +217,7 @@ Next, we are going to run the model in three different ways:
 
 ### 3.3.1 Raw RNA Abundances with MaAsLin 3
 
-In this first example run on MTX data, we will run MaAsLin 3 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples. When running MTX data, **it is recommended to set `median_comparison_abundance_threshold = 0.0`** in order to detect the typically-smaller MTX effects.
+In this first example run on MTX data, we will run MaAsLin 3 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples. When running MTX data, **it is recommended to set `median_comparison_abundance_threshold = 0.0`** in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_rna).
 
 ```R
 # Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
@@ -238,7 +236,7 @@ fit_maaslin_rna <- maaslin3(param_list)
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_rna_summary_plot.png" width="100%">
 
 ### 3.3.2 RNA/DNA Ratios with MaAsLin 3
-Next, we will run the same model changing the input to the RNA/DNA ratio data frame. Note that we now set `normalization = 'NONE'` so that MaAsLin 3 does not total-sum scale the ratios. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects.
+Next, we will run the same model changing the input to the RNA/DNA ratio data frame. Note that we now set `normalization = 'NONE'` so that MaAsLin 3 does not total-sum scale the ratios. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_ratio).
 
 ```R
 # Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
@@ -265,7 +263,7 @@ Finally, we will run the MTX model in MaAsLin 3. We first put the DNA and RNA ab
 2. Sets the DNA abundance to `log2([minimum non-zero relative abundance in the dataset] / 2)` if the corresponding RNA abundance is non-zero but the DNA abundance is zero.
 3. Sets the DNA abundance to NA if both are zero, which excludes the sample when fitting the model for the feature.
 
-See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects.
+See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_mtx_mgx).
 
 ```R
 preprocess_out <- preprocess_dna_mtx(df_input_dnadata, df_input_data)
