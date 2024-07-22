@@ -98,8 +98,8 @@ The data file can contain samples not included in the metadata file (along with 
 
 Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files). The files provided were generated from the Human Microbiome Project 2 (HMP2) data which can be downloaded from https://ibdmdb.org/.
 
-* ``HMP2_taxonomy.tsv``: a tab-delimited file with samples as rows and species as columns. It is a subset of the full HMP2 taxonomy that includes just some of the the species abundances.
-* ``HMP2_metadata.tsv``: a tab-delimited file with samples as rows and metadata as columns. It is a subset of the full HMP2 metadata that includes just some of the fields.
+* [``HMP2_taxonomy.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/maaslin3_tutorial/input/HMP2_taxonomy.tsv): a tab-delimited file with samples as rows and species as columns. It is a subset of the full HMP2 taxonomy that includes just some of the the species abundances.
+* [``HMP2_metadata.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/maaslin3_tutorial/input/HMP2_metadata.tsv): a tab-delimited file with samples as rows and metadata as columns. It is a subset of the full HMP2 metadata that includes just some of the fields.
 
 ```R
 # Read abundance table
@@ -193,7 +193,7 @@ When `median_comparison_abundance` or `median_comparison_prevalence` are on, the
 
 ### 3.3 MaAsLin 3 output
 
-All outputs of this tutorial can be found in [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files).
+The HMP2 outputs can be found in [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/hmp2_output).
 
 #### Significant associations
 
@@ -297,13 +297,16 @@ Once `maaslin3` has been run once, `maaslin_plot_results_from_output` can be run
 ### 4.1 Absolute abundance
 
 Most microbiome methodologies have historically focused on relative abundances (proportions out of 1). However, some experimental protocols can enable estimation of absolute abundances (cell count/concentration). MaAsLin 3 can be used with two types of absolute abundance estimation: spike-ins and total abundance scaling. In a spike-in procedure, a small, known quantity of a microbe that otherwise would not be present in the sample is added, and the sequencing procedure is carried out as usual. Then, the absolute abundance of a microbe already in the community is estimated as:
+
 $$\textrm{Absolute abundance other microbe}=\frac{\textrm{Relative abundance other microbe}}{\textrm{Relative abundance spike-in microbe}}\cdot (\textrm{Absolute abundance spike-in microbe})$$
+
 Alternatively, the total microbial abundance of a sample can be determined (e.g., with qPCR of a marker gene or by cell counting). Then, the absolute abundance of a microbe in the community is estimated as:
+
 $$\textrm{Absolute abundance microbe}=(\textrm{Total absolute abundance})\cdot(\textrm{Relative abundance microbe})$$
 
 #### Spike-in
 
-The following section shows a synthetic spike-in procedure with simulated data from SparseDOSSA2. The abundance table is like any other abundance table input to MaAsLin 3 except that 'Feature101' is the spike-in (which must be present in every sample). The scaling factor data frame has 'Feature101' as its only column name with the absolute abundance of the spike-in for each sample (rownames). If the same quantity of the spike-in was added to all samples, this column could be entirely 1 (or any other arbitrary value). When using a spike-in procedure, the scaling factor data frame should have a single column named the same as one of the features in the abundance table, which will be used as the spike-in.
+The following section shows a synthetic spike-in procedure with simulated data from SparseDOSSA2. The abundance table is like any other abundance table input to MaAsLin 3 except that 'Feature101' is the spike-in (which must be present in every sample). The scaling factor data frame has 'Feature101' as its only column name with the absolute abundance of the spike-in for each sample (rownames). If the same quantity of the spike-in was added to all samples, this column could be entirely 1 (or any other arbitrary value). When using a spike-in procedure, the scaling factor data frame should have a single column named the same as one of the features in the abundance table, which will be used as the spike-in. Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input).
 
 ```R
 # Abundance table
@@ -350,7 +353,7 @@ Sample4       3230
 Sample5        243
 ```
 
-The following code fits the absolute abundance model. Note that the normalization must be set to `TSS` since the procedure involves scaling the relative abundance ratios. Also, `median_comparison_abundance` is now set to `FALSE` since we want to test the absolute coefficients against zero. The data frame of absolute abundances is included as the `unscaled_abundance` parameter, and the spike-in strategy will automatically be detected based on the column name.
+The following code fits the absolute abundance model. Note that the normalization must be set to `TSS` since the procedure involves scaling the relative abundance ratios. Also, `median_comparison_abundance` is now set to `FALSE` since we want to test the absolute coefficients against zero. The data frame of absolute abundances is included as the `unscaled_abundance` parameter, and the spike-in strategy will automatically be detected based on the column name. Output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/spike_in_demo).
 
 ```R
 param_list <- list(input_data = spike_in_taxa_table, 
@@ -378,7 +381,7 @@ The absolute abundance coefficients can be inspected:
 
 #### Total abundance scaling
 
-The following section shows a synthetic total abundance scaling procedure with simulated data from SparseDOSSA2. The abundance table is like any other abundance table input to MaAsLin 3 without any extra features. The scaling factor data frame has 'total' as its only column name with the total absolute abundance for each sample (rownames).
+The following section shows a synthetic total abundance scaling procedure with simulated data from SparseDOSSA2. The abundance table is like any other abundance table input to MaAsLin 3 without any extra features. The scaling factor data frame has 'total' as its only column name with the total absolute abundance for each sample (rownames). Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input).
 
 ```R
 # Abundance table
@@ -424,7 +427,7 @@ Sample4 50256.129
 Sample5  1132.367
 ```
 
-The following code fits the absolute abundance model. As before, `TSS` must be set to `TRUE`, `median_comparison_abundance` is set to `FALSE`, and the data frame of absolute abundances is included as the `unscaled_abundance` parameter. The total abundance scaling procedure will be detected based on the column name.
+The following code fits the absolute abundance model. As before, `TSS` must be set to `TRUE`, `median_comparison_abundance` is set to `FALSE`, and the data frame of absolute abundances is included as the `unscaled_abundance` parameter. The total abundance scaling procedure will be detected based on the column name. Output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/total_scaling_demo).
 
 ```R
 param_list <- list(input_data = total_scaling_taxa_table, 
@@ -452,7 +455,7 @@ The absolute abundance coefficients can be inspected:
 
 ### 4.2 Random effects
 
-Certain studies have a natural "grouping" of sample observations, such as by subject in longitudinal designs or by family in family designs. It is  important for statistic analysis to address the non-independence between samples belonging to the same group. MaAsLin 3 provides a simple interface for this with random effects, where the user can specify the grouping variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html). This grouping variable can be provided with the `random_effects` parameter or specified in the model with `(1|grouping_variable)`. This will add in a "random intercept," a per-group adjustment to the model intercept. More complicated random effects can be specified in the formula in accordance with `lme4` formula parsing. For example, HMP2 has a longitudinal design where the same subject (column `participant_id`) can have multiple samples. We thus use `participant_id` as a random effect grouping variable in the model. 
+Certain studies have a natural "grouping" of sample observations, such as by subject in longitudinal designs or by family in family designs. It is  important for statistic analysis to address the non-independence between samples belonging to the same group. MaAsLin 3 provides a simple interface for this with random effects, where the user can specify the grouping variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html). This grouping variable can be provided with the `random_effects` parameter or specified in the model with `(1|grouping_variable)`. This will add in a "random intercept," a per-group adjustment to the model intercept. More complicated random effects can be specified in the formula in accordance with `lme4` formula parsing. For example, HMP2 has a longitudinal design where the same subject (column `participant_id`) can have multiple samples. We thus use `participant_id` as a random effect grouping variable in the model. Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/random_effects_output).
 
 ```R
 # Subset to only CD cases for time; taxa are subset automatically
@@ -472,7 +475,7 @@ Mixed effects models take longer to fit because of their complexity, and the fit
 
 ### 4.3 Interactions
 
-One of the benefits of MaAsLin 3's formula mode is the ability to include interaction terms. Mathematically, an interaction term corresponds to the product of two columns in the design matrix. When a continuous variable is interacted with a categorical term, the interaction term corresponds to the change in the continuous variable's slope between the categories. For two categorical variables interacted, see below; it is better explained through an example. In the formula, interactions can be specified with the `:` symbol to include only the interaction term(s) or the `*` symbol to include both the interaction term and the non-interacted terms (i.e., `a*b` adds the terms `a`, `b`, and `a:b`).
+One of the benefits of MaAsLin 3's formula mode is the ability to include interaction terms. Mathematically, an interaction term corresponds to the product of two columns in the design matrix. When a continuous variable is interacted with a categorical term, the interaction term corresponds to the change in the continuous variable's slope between the categories. For two categorical variables interacted, see below; it is better explained through an example. In the formula, interactions can be specified with the `:` symbol to include only the interaction term(s) or the `*` symbol to include both the interaction term and the non-interacted terms (i.e., `a*b` adds the terms `a`, `b`, and `a:b`). Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/interaction_output).
 
 ```R
 metadata <- metadata %>%
@@ -510,7 +513,7 @@ Since we have effectively fit the original model in a different way, this output
 
 ### 4.4 Level contrasts
 
-Another feature of MaAsLin 3 is the ability to test for level-versus-level differences in ordered predictors with contrast tests. Ordered predictors are categorical variables with a natural ordering such as cancer stage, consumption frequency of a dietary factor, or dosage group. Here, we assess how microbial abundances and prevalences are associated with eating red meat by including `ordered(red_meat)` in the formula. This will perform a contrast test for whether there is a difference between each pair of subsequent levels (e.g., "Yesterday, 3 or more times" versus "Yesterday, 1 to 2 times") rather than whether there are differences between the levels and the baseline (e.g., "Yesterday, 3 or more times" versus "Not in the last 7 days"). The coefficient, standard error, and p-value all correspond to the difference between the level in `value` and the previous level. Ordered predictors should only be included as fixed effects (i.e., no ordered predictors as random effects etc.).
+Another feature of MaAsLin 3 is the ability to test for level-versus-level differences in ordered predictors with contrast tests. Ordered predictors are categorical variables with a natural ordering such as cancer stage, consumption frequency of a dietary factor, or dosage group. Here, we assess how microbial abundances and prevalences are associated with eating red meat by including `ordered(red_meat)` in the formula. This will perform a contrast test for whether there is a difference between each pair of subsequent levels (e.g., "Yesterday, 3 or more times" versus "Yesterday, 1 to 2 times") rather than whether there are differences between the levels and the baseline (e.g., "Yesterday, 3 or more times" versus "Not in the last 7 days"). The coefficient, standard error, and p-value all correspond to the difference between the level in `value` and the previous level. Ordered predictors should only be included as fixed effects (i.e., no ordered predictors as random effects etc.). Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/ordered_outputs).
 
 ```R
 # Put the red meat consumption responses in order
@@ -554,13 +557,9 @@ Alistipes_shahii | red_meat | Within the past 2 to 3 days | red_meatWithin the p
 Alistipes_shahii | red_meat | Yesterday, 1 to 2 times | red_meatYesterday, 1 to 2 times | 1.07 | 0.291 | 0.000241 | 0.00411 | logistic | 405 | 266 | 0.000483 | 0.00649
 Alistipes_shahii | red_meat | Yesterday, 3 or more times | red_meatYesterday, 3 or more times | 3.29 | 3.83 | 0.391 | 0.652 | logistic | 405 | 266 | 0.00677 | 0.0484
 
-
-
-
-
 ### 4.5 Group-wise differences
 
-The last feature of MaAsLin 3 highlighted here is the ability to test for group-wise differences in categorical predictors using an ANOVA or ANOVA-like procedure. Group-wise predictors are categorical variables with or without an ordering such as race, country, or consumption frequency of a dietary factor. When performing a group-wise difference test, we are not comparing any two particular levels; rather, we are investigating whether abundances and prevalences are the same for all levels. Therefore, no coefficient is returned, only a p-value. Here, we test whether there are differences in microbial abundances and prevalences across people with different levels of red meat consumption by including `group(red_meat)`. Group-wise predictors should only be included as fixed effects (i.e., no group-wise predictors as random effects etc.).
+The last feature of MaAsLin 3 highlighted here is the ability to test for group-wise differences in categorical predictors using an ANOVA or ANOVA-like procedure. Group-wise predictors are categorical variables with or without an ordering such as race, country, or consumption frequency of a dietary factor. When performing a group-wise difference test, we are not comparing any two particular levels; rather, we are investigating whether abundances and prevalences are the same for all levels. Therefore, no coefficient is returned, only a p-value. Here, we test whether there are differences in microbial abundances and prevalences across people with different levels of red meat consumption by including `group(red_meat)`. Group-wise predictors should only be included as fixed effects (i.e., no group-wise predictors as random effects etc.). Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/group_outputs).
 
 ```R
 param_list <- list(input_data = taxa_table, 
