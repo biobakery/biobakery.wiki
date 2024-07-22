@@ -204,7 +204,7 @@ The code block below shows the `anpan()` function call. The outcome argument is 
 ```R
 anpan_res = anpan(bug_file          = bug_path,
                   meta_file         = meta_path,
-                  out_dir           = file.path(tempdir(), "anpan_output"),
+                  out_dir           = out_dir,
                   covariates        = NULL,
                   outcome           = "is_case",
                   model_type        = "fastglm",
