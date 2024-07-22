@@ -41,6 +41,11 @@ We can see in the synthetic example above that the tree clearly does impact the 
 
 ## Input data
 
+You can access the `metadata` and `RAxML Best Tree` file for `Anpan` input at the following link:
+- Metadata File [metadata.txt](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/fastq/metadata.txt)
+- RAxML Best Tree File
+[RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/output/RAxML_bestTree.t__SGB4933_group.StrainPhlAn4.tre). 
+
 _*Note: If you are running this tutorial as part of a Huttenhower lab run course on the VM, the files do not need to be downloaded.*_ 
 
 Only use the next few lines of code if you are running this tutorial in the guacamole VMs. 
