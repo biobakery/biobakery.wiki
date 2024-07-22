@@ -57,65 +57,53 @@ HAllA reports significant associations between clusters of related features ("bl
 ----
 
 ## **Installation**
+#### Option 1. (Recommended):
+```
+pip install halla 
+```
 
-### **Requirements**
+**Note**: Please install the following `R packages` manually:
+- [eva](https://cran.r-project.org/web/packages/eva/index.html) (>= 0.2.6)
+  ```
+  install.packages("eva")
+  ```
+- [XICOR](https://cran.r-project.org/web/packages/XICOR/index.html) (>= 0.3.3)
+  ```
+  install.packages("XICOR")
+  ```
 
-- [Python](http://www.python.org) (version &gt;= 3.7)
-- [Numpy](http://www.numpy.org/) (&gt;= 1.19.0)
-- [SciPy](https://www.scipy.org/) (&gt;= 1.5.1)
-- [Scikit-learn](http://scikit-learn.org/) (&gt;= 0.23.1)
-- [Pandas](http://pandas.pydata.org/) (&gt;= 1.0.5)
-- [Matplotlib](http://matplotlib.org/) (&gt;= 3.3.0)
-- [jenkspy](https://github.com/mthh/jenkspy) (>= 0.1.5)
-- [PyYAML](https://pyyaml.org/) (>= 5.4)
-- [rpy2](https://rpy2.github.io/) (>= 3.3.5)
-- [seaborn](https://seaborn.pydata.org/) (>= 0.10.1)
-- [sklearn](http://scikit-learn.org/) (>= 0.0)
-- [statsmodels](https://www.statsmodels.org/stable/index.html) (>=0.11.1)
+#### Option 2. Install with `setup.py`
+```
+git clone https://github.com/biobakery/halla.git
+cd halla
+python setup.py develop
+```
+
+Other than [Python](https://www.python.org/) (version >= 3.7) and [R](https://www.r-project.org/) (version >= 3.6.1), install all required libraries listed in `requirements.txt`, specifically:
+
+
+Requirements Python packages:
+- [jenkspy](https://github.com/mthh/jenkspy) (version >= 0.1.5)
+- [Matplotlib](https://matplotlib.org/) (version >= 3.5.3)
+- [NumPy](https://numpy.org/) (version >= 1.19.0)
+- [pandas](https://pandas.pydata.org/) (version >= 1.0.5)
+- [PyYAML](https://pypi.org/project/PyYAML/) (version >= 5.4)
+- [rpy2](https://pypi.org/project/rpy2/) (version >= 3.3.5) - [Notes on installing `rpy2` in macOS](https://stackoverflow.com/questions/52361732/installing-rpy2-on-macos)
+- [scikit-learn](https://scikit-learn.org/stable/) (version >= 0.23.1)
+- [SciPy](https://www.scipy.org/) (version >= 1.5.1)
+- [seaborn](https://seaborn.pydata.org/) (version >= 0.10.1)
+- [statsmodels](https://www.statsmodels.org/stable/index.html) (version >= 0.11.1)
 - [tqdm](https://github.com/tqdm/tqdm) (>=4.50.2)
 
-HAllA also requires R and the R packages `eva` and `XICOR`. 
-
-### **Conda install**
-
-You can install HAllA and other bioBakery tools automatically with [Conda](https://docs.conda.io/en/latest/):
+R packages:
+- [eva](https://cran.r-project.org/web/packages/eva/index.html) (>= 0.2.6)
+- [XICOR](https://cran.r-project.org/web/packages/XICOR/index.html) (>= 0.3.3)
 
 ```
-$ conda install -c biobakery halla
-```
-
-This will also install all [HAllA dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements).
-
-### **pip install**
-
-You can install HAllA automatically with pip:
-
-```
-$ pip install halla
-```
-
-This will install the latest version of HAllA and [all its dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements).
-
-### **From Source**
-
-Alternatively, you can manually install HAllA from source and then manually install the dependencies.
-
-**Step 1:** [Download HAllA](https://github.com/biobakery/halla/archive/0.8.17.tar.gz) and unpack the software:
-
-```
-$ tar xzvf <versionid>.tar.gz
-$ cd <versionid>/
-```
-
-**Step 2:** Install HAllA:
-
-```
-$ python setup.py install
-```
-
-Add the `--user` option if you do not have root install permissions.
-
-**Step 3:** Install the [HAllA dependencies](https://github.com/biobakery/biobakery/wiki/halla#rst-header-requirements).
+# for MacOS - read the notes on installing rpy2:
+#   specifically run 'env CC=/usr/local/Cellar/gcc/X.x.x/bin/gcc-X pip install rpy2'
+#   where X.x.x is the gcc version on the machine **BEFORE** running the following command
+``` 
 
 ----
 ## **How to run**
