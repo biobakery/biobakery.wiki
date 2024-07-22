@@ -270,8 +270,7 @@ If the two groups of samples identified by the filtering step aren't clearly sep
 We can visualize the results with `plot_results()` as in the code block below. This function is called automatically on each bug when using `anpan_batch()`. We first read in the model inputs from the `filter_stats` directory, then pass that and the model results to `plot_results()`:
 
 ```R
-input_path = file.path(tempdir(), 
-                       "anpan_output", "filter_stats",
+input_path = file.path(out_dir, "filter_stats",
                        "filtered_Madeuppy_Fakerii.tsv.gz")
 
 model_input = fread(input_path)
