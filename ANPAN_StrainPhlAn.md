@@ -158,7 +158,7 @@ The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM that examin
 
 results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "continent",
             family = 'binomial',
-            bug_name        = "E.recatle",
+            bug_name        = "E.rectale",
             reg_noise       = F,
             loo_comparison  = TRUE,
             run_diagnostics = FALSE,
