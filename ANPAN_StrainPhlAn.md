@@ -173,8 +173,8 @@ results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "con
             loo_comparison  = TRUE,
             run_diagnostics = FALSE,
             refresh         = 500,
-            show_plot_tree  = F,
-            show_post       = F)
+            show_plot_tree  = T,
+            show_post       = T)
 
 ```
 
