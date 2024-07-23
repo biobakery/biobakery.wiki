@@ -186,16 +186,4 @@ The results should look like this - where you can visually observe where the pos
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="40%"/> 
 
-You can again "see" the data in the same way that Anpan does by visualizing the tree as above, but this time also including the estimated posterior phylogenetic effects on each tip:
-
-```
-plot_tree_with_post(tree_file  = tree,
-                    meta_file  = meta,
-                    fit        = results_anpan$pglmm_fit,
-                    covariates = NULL,
-                    outcome    = "continent",
-                    labels     = meta$sample_id)
-
-```
-
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
