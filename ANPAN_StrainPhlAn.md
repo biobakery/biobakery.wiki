@@ -185,7 +185,7 @@ See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wi
 The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
 
 
-<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
+<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="40%"/> 
 
 The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
 
