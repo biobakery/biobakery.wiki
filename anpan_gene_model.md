@@ -280,16 +280,18 @@ plot_results(res         = anpan_res,
              outcome     = "is_case",
              bug_name    = "Madeuppy_Fakerii",
              cluster     = "both",
+             q_threshold = 0,
              show_trees  = TRUE)
 ```
 <img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/anpan_gene_model.png" width="60%"/>
 
 Things to know about the results plot: 
 
+* Note that we've explicitly disabled the significance threshold (`q_threshold = 0`) for the sake of the tutorial, so we're seeing a mix of genes that are and aren't significant.
 * The central blue/green tile plot shows the model inputs i.e. which genes (rows) are present in which samples (columns). 
 * The annotation bar at the top shows the outcome variable
   * The color bars at the top can also show up to two additional covariates.
-* the estimate intervals on the left show the coefficient estimates +/- 1.96 * standard error bars and nominal significance stars
+* The estimate intervals on the left show the coefficient estimates +/- 1.96 * standard error bars and nominal significance stars
   * In this case, you can see that really only the top two rows are obviously different between the two groups, despite the nominal significance stars on the lower rows. 
 * The genes are sorted by significance by default, but they and/or the samples may be clustered by setting `cluster = "samples"` or `"genes"` or `"both"`. 
   * In this case, because we didn't incorporate any linkage of genes or relatedness of samples, we don't get any interesting clustring structure. 
