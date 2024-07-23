@@ -143,7 +143,12 @@ names(meta) = c("sample_id", "country", "continent")
 
 ```
 
+## Visualize your tree
 
+You can "see" your data the same way that Anpan will using the `plot_outcome_tree` function:
+
+```
+```
 
 ## Fit the PGLMM
 
