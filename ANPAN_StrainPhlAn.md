@@ -148,7 +148,12 @@ names(meta) = c("sample_id", "country", "continent")
 You can "see" your data the same way that Anpan will using the `plot_outcome_tree` function:
 
 ```
+plot_outcome_tree(tree, meta, covariates=NULL, outcome="continent")
 ```
+
+![8bc507d3-37ca-44f9-a751-1f1f9a76544e](https://github.com/user-attachments/assets/78199404-8a0b-4ae4-bab4-1e8b714a3d38)
+
+Note that it retains the same structure as our input, but with a few tips removed (those that were originally derived from reference genomes) and with binary labels indicating the Asian or another continent.
 
 ## Fit the PGLMM
 
@@ -179,6 +184,18 @@ See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wi
 
 The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
 
-
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="40%"/> 
+
+You can again "see" the data in the same way that Anpan does by visualizing the tree as above, but this time also including the estimated posterior phylogenetic effects on each tip:
+
+```
+plot_tree_with_post(tree_file  = tree,
+                    meta_file  = meta,
+                    fit        = results_anpan$pglmm_fit,
+                    covariates = NULL,
+                    outcome    = "continent",
+                    labels     = meta$sample_id)
+
+```
+
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
