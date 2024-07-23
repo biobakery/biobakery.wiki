@@ -180,16 +180,17 @@ results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "con
 
 This model finds that there is a significant improvement in predicting the outcome after the addition of a phylogenetic signal, given the sample size the improvement is modest (less than 4). Thus, within this species, there are distinct sub-clades or strains of E. rectale by geographic collection site, but the model can't fully differentiate between the strains by location.
 
-See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of how the model is working/diagnostics. 
+See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of how the model is working/diagnostics.
 
-The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
-
+By default, the main Anpan pglmm function will produce the covariance matrix:  
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933_cormat.png?raw=true" width="40%"/> 
 
-The results should look like this - where you can visually observe where the posterior effect is dipping toward one of the binary inputs max.
+You can also automatically produce trees to visualize within `anpan_pglmm` by setting `show_plot_tree  = T` and `show_post = T` to True as shown above. The results should look like this: where you can visually observe the posterior effect dipping toward one of the binary inputs max.
 
-You can again "see" the data in the same way that Anpan does by visualizing the tree as above, but this time also including the estimated posterior phylogenetic effects on each tip:
+<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
+
+Or you can use the plotting function where you can again "see" the data in the same way that Anpan does by visualizing the tree as above, but also including the estimated posterior phylogenetic effects on each tip:
 
 ```
 plot_tree_with_post(tree_file  = tree,
@@ -202,5 +203,4 @@ plot_tree_with_post(tree_file  = tree,
                     omit_na = T, 
                     labels     = levels(results_anpan$model_input$sample_id))
 ```
-
-<img src="https://github.com/biobakery/biobakery/blob/master/images/anpan_tutorial_SGB4933.png?raw=true" width="60%"/> 
+Note: for the `levels` and `meta_file` it is more correct to use the Anpan object that stores the results than reverting to the original metadata file to ensure correct mapping of the data to the tips. The example above uses the Anpan object as an example.   
