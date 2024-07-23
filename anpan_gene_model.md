@@ -55,7 +55,7 @@ First we set some of the simulation parameters and a random seed:
 n_per_group = 100
 n_gene      = 500
 
-out_dir = tempdir()
+out_dir = "test_anpan"
 
 set.seed(123)
 ```
@@ -253,7 +253,6 @@ Before interpreting the model results, it's important to ensure that the filteri
 The outputs of the filtering step goes into the `filter_stats/` directory inside the specified `out_dir`. The final filtered data (which is the input to the modeling step) is in `filter_stats/filtered_*.tsv.gz` where * represents the bug name. The `filter_stats/labels/` directory contains the calls of which samples contained the bug. The `filter_stats/plots/` directory contains diagnostic plots from the filtering step. For a given bug, there are two plots to inspect: the gene profile lines plot and the k-means filtering dot plot. We'll look at the dot plot first:
 
 <img src="https://raw.githubusercontent.com/biobakery/anpan/main/vignettes/vignette_figs/g__Madeuppy.s__Madeuppy_Fakerii_kmeans.png" width="60%" />
-
 
 Recall the original input file: genes are rows and columns are samples. Here, each dot represents a sample, meaning a column in the original input. The x axis is the number of non-zero entries in that column, and the y axis is the median log abundance of the non-zero entries. Meaning if a sample has many non-zero entries and high median log abundance, the bug in question is probably well-covered in the sample. A simple k-means clustering is applied to the dots on this scatterplot, which is used to define the presence/absence calls (i.e. provide the coloring of the dots). In this particular example, only two samples are misclassified. If the dot plot doesn't show two well separated populations, it might make sense to do some initial manual curation of the data as appropriate and then set `filtering_method = "none"` when calling anpan() to turn off the kmeans filtering.
 
