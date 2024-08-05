@@ -59,6 +59,10 @@ For MaAsLin 3 to install, you will need R >= 4.3. If your version is older than 
 The latest development version of MaAsLin 3 can be installed from GitHub using the `devtools` package.
 
 ```R
+if (!require('kableExtra', character.only = TRUE)) {
+  install.packages('kableExtra')
+}
+
 # Install devtools if not present
 if (!require('devtools', character.only = TRUE)) {
   install.packages('devtools')
