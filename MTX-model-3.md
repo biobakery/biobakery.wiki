@@ -221,16 +221,16 @@ In this first example run on MTX data, we will run MaAsLin 3 on the RNA pathway 
 
 ```R
 # Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
-param_list <- list(input_data = df_input_data, 
-                   input_metadata = df_input_metadata, 
-                   output = 'demo_output_rna',
-                   fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
-                   random_effects = c('participant_id'),
-                   median_comparison_abundance_threshold = 0.0,
-                   coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
-                   heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age', 'antibiotics Yes'))
-
-fit_maaslin_rna <- maaslin3(param_list)
+fit_maaslin_rna <- maaslin3(
+    input_data = df_input_data,
+    input_metadata = df_input_metadata,
+    output = 'demo_output_rna',
+    fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
+    random_effects = c('participant_id'),
+    median_comparison_abundance_threshold = 0.0,
+    coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
+    heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
+                        'antibiotics Yes'))
 ```
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_rna_summary_plot.png" width="100%">
@@ -240,17 +240,17 @@ Next, we will run the same model changing the input to the RNA/DNA ratio data fr
 
 ```R
 # Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
-param_list <- list(input_data = df_input_dataratio, 
-                   input_metadata = df_input_metadata, 
-                   output = 'demo_output_ratio',
-                   fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
-                   random_effects = c('participant_id'),
-                   normalization = 'NONE',
-                   median_comparison_abundance_threshold = 0.0,
-                   coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
-                   heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age', 'antibiotics Yes'))
-
-fit_maaslin_ratio <- maaslin3(param_list)
+fit_maaslin_ratio <- maaslin3(
+    input_data = df_input_dataratio,
+    input_metadata = df_input_metadata,
+    output = 'demo_output_ratio',
+    fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
+    random_effects = c('participant_id'),
+    normalization = 'NONE',
+    median_comparison_abundance_threshold = 0.0,
+    coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
+    heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
+                    'antibiotics Yes'))
 ```
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_ratio_summary_plot.png" width="100%">
@@ -268,19 +268,19 @@ See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data`
 ```R
 preprocess_out <- preprocess_dna_mtx(df_input_dnadata, df_input_data)
 
-param_list <- list(input_data = preprocess_out$rna_table, 
-                   input_metadata = df_input_metadata, 
-                   output = 'demo_output_mtx_mgx',
-                   fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
-                   random_effects = c('participant_id'),
-                   median_comparison_abundance_threshold = 0.0,
-                   feature_specific_covariate = preprocess_out$dna_table,
-                   feature_specific_covariate_name = 'DNA',
-                   feature_specific_covariate_record = FALSE,
-                   coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
-                   heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age', 'antibiotics Yes'))
-
-fit_maaslin_mtx_mgx <- maaslin3(param_list)
+fit_maaslin_mtx_mgx <- maaslin3(
+    input_data = preprocess_out$rna_table,
+    input_metadata = df_input_metadata,
+    output = 'demo_output_mtx_mgx',
+    fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
+    random_effects = c('participant_id'),
+    median_comparison_abundance_threshold = 0.0,
+    feature_specific_covariate = preprocess_out$dna_table,
+    feature_specific_covariate_name = 'DNA',
+    feature_specific_covariate_record = FALSE,
+    coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
+    heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
+                    'antibiotics Yes'))
 ```
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_mtx_mgx_summary_result.png" width="100%">
@@ -321,13 +321,13 @@ Next, let's look at which features overlapped between the models. We can do this
 
 ```R
 # features called by the RNA/DNA ratios compared to the Raw RNA abundances 
-intersect(results_rna_ratio$feature, results_rna$feature) # 9 features overlapped
+intersect(results_rna_ratio$feature, results_rna$feature) # 19 features overlapped
 
 # features called by the Raw RNA abundances compared to the RNA abundances adjusted by the DNA abundances 
 intersect(results_rna$feature, results_rna_dna$feature) # 51 features overlapped
 
 # features called by the RNA/DNA ratios compared to the RNA abundances adjusted by the DNA abundances 
-intersect(results_rna_ratio$feature, results_rna_dna$feature) # 10 features overlapped
+intersect(results_rna_ratio$feature, results_rna_dna$feature) # 18 features overlapped
 ```
 
 From this, we can see that while the models are calling different total numbers of pathways, the ones that they are calling are significantly overlapping.
