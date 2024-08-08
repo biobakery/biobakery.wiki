@@ -23,6 +23,7 @@ The user manual can be found [here](https://github.com/biobakery/Maaslin3). If y
   * [4.3 Interactions](#43-interactions)
   * [4.4 Level contrasts](#44-level-contrasts)
   * [4.5 Group-wise differences](#45-group-wise-differences)
+  * [4.6 Contrast tests](#46-contrast-tests)
 * [5. Command line](#5-command-line)
 
 ## 1. Installing R
@@ -145,12 +146,39 @@ CSM5FZ3X_P          C3002 Cedars-Sinai        2 13160893        CD
 
 ### 3.2 Running MaAsLin 3
 
-MaAsLin 3 is run by specifying a `param_list` that contains the abundance table (`input_data`), the metadata table (`input_metadata`), the output directory (`output`), and a model. The model can come from a formula or vectors of terms. In either case, variable names should not have spaces or unusual characters.
+MaAsLin 3 is run by specifying the
+abundance table (`input_data`), the metadata table (`input_metadata`),
+the output directory (`output`), and a model. The model can come from a
+formula or vectors of terms. In either case, variable names should not
+have spaces or unusual characters.
 
-* *Formula*: The `formula` parameter should be set to any formula that satisfies the `lme4` specifications: fixed effects, random effects ([section 4.2](#42-random-effects)), interaction terms ([section 4.3](#43-interactions)), polynomial terms, and more can all be included. If categorical variables are included as fixed effects, each level will be tested against the first factor level. In addition, ordered predictors ([section 4.4](#44-level-contrasts)) and group predictors ([section 4.5](#45-group-wise-differences)) can be included by including `group(variable_name)` and `ordered(variable_name)` in the formula.
-* *Vectors*: Alternatively, a vector of variable names can be supplied to the parameters `fixed_effects`, `random_effects`, `group_effects`, and `ordered_effects`. Categorical variables should either be ordered as factors beforehand, or `reference` should be provided as a string of 'variable,reference' semi-colon delimited for multiple variables (e.g., `variable_1,reference_1;variable_2,reference_2`). NOTE: adding a space between the variable and level might result in the wrong reference level being used.
+* *Formula*: The `formula` parameter should be set to any formula that
+satisfies the `lme4` specifications: fixed effects, random effects
+([section 4.2](#random-effects)), interaction terms ([section
+4.3](#interactions)), polynomial terms, and more can all be included. If
+categorical variables are included as fixed effects, each level will be
+tested against the first factor level. In addition, ordered predictors
+([section 4.4](#level-contrasts)) and group predictors ([section
+4.5](#group-wise-differences)) can be included by including
+`group(variable_name)` and `ordered(variable_name)` in the formula. When
+the data involve paired or matched case-control samples, conditional
+logistic regression can be run by specifying the grouping variable with
+`strata(variable_name)`.
+* *Vectors*: Alternatively, a vector of variable names can be supplied
+to the parameters `fixed_effects`, `random_effects`, `group_effects`,
+`ordered_effects`, and `strata_effects`. Categorical variables 
+should either be ordered as
+factors beforehand, or `reference` should be provided as a string of
+'variable,reference' semi-colon delimited for multiple variables (e.g.,
+`variable_1,reference_1;variable_2,reference_2`). NOTE: adding a space
+between the variable and level might result in the wrong reference level
+being used.
 
-**Because MaAsLin 3 identifies prevalence (presence/absence) associations, untransformed read depth (number of reads in the sample) should be included as a covariate if available.** Deeper sequencing will likely increase feature detection in a way that could spuriously correlate with metadata of interest when read depth is not included in the model. The read depth should be included untransformed (i.e., not log read depth) since the log odds of a microbe being missed by chance scale approximately linearly with the untransformed read depth.
+**Because MaAsLin 3 identifies prevalence (presence/absence)
+associations, sample read depth (number of reads) should be included as
+a covariate if available. Deeper sequencing will likely increase feature
+detection in a way that could spuriously correlate with metadata of
+interest when read depth is not included in the model.**
 
 #### Running MaAsLin 3 on HMP2 data
 
@@ -167,24 +195,27 @@ To show one of each type of plot (see below), the maximum number of significant 
 * For the abundance coefficients, to account for compositionality in relative abundance data, significance is determined by comparing against the median coefficient for a metadatum across the features (`median_comparison_abundance`). Since prevalence coefficients do not have the same compositional properties, they are instead compared against 0 (`median_comparison_prevalence`). See below for a [discussion](#median-comparisons) of these paremeters.
 * One CPU is used for fitting (`cores = 1`).
 
-The abundance, prevalence, and variance filtering parameters are not included, and they are 0 by default. **Different from other differential abundance tools, low prevalence features should not be filtered out** since the prevalence modeling in MaAsLin 3 already accounts for high proportions of zeros.
-
+The abundance, prevalence, and variance filtering parameters are not
+included, and they are 0 by default. **Different from other differential
+abundance tools, low prevalence features need not be filtered out**
+since the prevalence modeling in MaAsLin 3 already accounts for high
+proportions of zeros. However, filtering low prevalence features might improve
+power.
 ```R
-param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata, 
-                   output = 'hmp2_output',  # Maaslin3 creates the directory if it doesn't exist.
-                   formula = '~ diagnosis + dysbiosis_state + antibiotics + age + reads',
-                   normalization = 'TSS', 
-                   transform = 'LOG', 
-                   augment = TRUE, 
-                   standardize = TRUE,
-                   max_significance = 0.1, 
-                   median_comparison_abundance = TRUE, 
-                   median_comparison_prevalence = FALSE, 
-                   max_pngs = 100,
-                   cores = 1)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(input_data = taxa_table,
+                    input_metadata = metadata,
+                    output = 'hmp2_output',
+                    formula = '~ diagnosis + dysbiosis_state +
+                        antibiotics + age + reads',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.1,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1)
 ```
 
 #### Median comparisons
@@ -257,7 +288,7 @@ MaAsLin 3 generates two types of output files explained below: data and visualiz
 
 <img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/summary_plot_first.png" style="width:100%;">
 
-   * `association_plots/[metadatum]_[feature]_[association].pdf`
+   * `association_plots/[metadatum]/[association]/[metadatum]_[feature]_[association].png`
        * A plot is generated for each significant association up to `max_pngs`.
        * Scatter plots are used for continuous metadata abundance associations.
        * Box plots are used for categorical data abundance associations.
@@ -294,7 +325,19 @@ There are a few common issues to check for in the results:
     
 #### Replotting
 
-Once `maaslin3` has been run once, `maaslin_plot_results_from_output` can be run with the same `param_list` as the original `maaslin3` run to (re-)create the plots. This allows the user to plot the associations even without having the R object returned by `maaslin_fit` or `maaslin3` (e.g., if fitting models through the command line). It is recommended to fit models with simple variables names that are robust to formula plotting and then convert these into proper names for plotting. Likewise, `heatmap_vars` and `coef_plot_vars` can be specified in the `param_list` at any point, but it is usually easier to see how the names come out first and then choose which metadata variables will go in the coefficient plot and which will go in the heatmap afterwards with `maaslin_plot_results_from_output`. An example of the code for this re-plotting is available in the `maaslin3_tutorial.Rmd` vignette.
+Once `maaslin3` has been run once, `maaslin_plot_results_from_output`
+can be run to
+(re-)create the plots. This allows the user to plot the associations
+even without having the R object returned by `maaslin_fit` or `maaslin3`
+(e.g., if fitting models through the command line). It is recommended to
+fit models with simple variables names that are robust to formula
+plotting and then convert these into proper names for plotting.
+Likewise, `heatmap_vars` and `coef_plot_vars` can be specified at any point, 
+but it is usually easier to see how the names
+come out first and then choose which metadata variables will go in the
+coefficient plot and which will go in the heatmap afterwards with
+`maaslin_plot_results_from_output`. An example of the code for this re-plotting 
+is available in the `maaslin3_tutorial.Rmd` vignette.
 
 ## 4. Advanced Topics
 
@@ -360,16 +403,16 @@ Sample5        243
 The following code fits the absolute abundance model. Note that the normalization must be set to `TSS` since the procedure involves scaling the relative abundance ratios. Also, `median_comparison_abundance` is now set to `FALSE` since we want to test the absolute coefficients against zero. The data frame of absolute abundances is included as the `unscaled_abundance` parameter, and the spike-in strategy will automatically be detected based on the column name. Output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/spike_in_demo).
 
 ```R
-param_list <- list(input_data = spike_in_taxa_table, 
-                   input_metadata = spike_in_metadata, 
-                   output = 'spike_in_demo', 
-                   formula = '~ Metadata_1 + Metadata_2 + Metadata_3 + Metadata_4 + Metadata_5',
-                   normalization = 'TSS', 
-                   transform = 'LOG', 
-                   median_comparison_abundance = FALSE, 
-                   unscaled_abundance = spike_in_unscaled)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = spike_in_taxa_table,
+    input_metadata = spike_in_metadata,
+    output = 'spike_in_demo',
+    formula = '~ Metadata_1 + Metadata_2 + Metadata_3 +
+        Metadata_4 + Metadata_5',
+    normalization = 'TSS',
+    transform = 'LOG',
+    median_comparison_abundance = FALSE,
+    unscaled_abundance = spike_in_unscaled)
 ```
 
 The absolute abundance coefficients can be inspected:
@@ -434,16 +477,16 @@ Sample5  1132.367
 The following code fits the absolute abundance model. As before, `TSS` must be set to `TRUE`, `median_comparison_abundance` is set to `FALSE`, and the data frame of absolute abundances is included as the `unscaled_abundance` parameter. The total abundance scaling procedure will be detected based on the column name. Output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/total_scaling_demo).
 
 ```R
-param_list <- list(input_data = total_scaling_taxa_table, 
-                   input_metadata = total_scaling_metadata, 
-                   output = 'total_scaling_demo', 
-                   formula = '~ Metadata_1 + Metadata_2 + Metadata_3 + Metadata_4 + Metadata_5',
-                   normalization = 'TSS', 
-                   transform = 'LOG', 
-                   median_comparison_abundance = FALSE, 
-                   unscaled_abundance = total_scaling_unscaled)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = total_scaling_taxa_table,
+    input_metadata = total_scaling_metadata,
+    output = 'total_scaling_demo',
+    formula = '~ Metadata_1 + Metadata_2 + Metadata_3 +
+        Metadata_4 + Metadata_5',
+    normalization = 'TSS',
+    transform = 'LOG',
+    median_comparison_abundance = FALSE,
+    unscaled_abundance = total_scaling_unscaled)
 ```
 
 The absolute abundance coefficients can be inspected:
@@ -463,14 +506,14 @@ Certain studies have a natural "grouping" of sample observations, such as by sub
 
 ```R
 # Subset to only CD cases for time; taxa are subset automatically
-param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata[metadata$diagnosis == 'CD',], 
-                   output = 'random_effects_output', 
-                   formula = '~ dysbiosis_state + antibiotics + age + reads + (1|participant_id)',
-                   plot_summary_plot = F,
-                   plot_associations = F)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = taxa_table,
+    input_metadata = metadata[metadata$diagnosis == 'CD',],
+    output = 'random_effects_output',
+    formula = '~ dysbiosis_state + antibiotics +
+        age + reads + strata(participant_id)',
+    plot_summary_plot = FALSE,
+    plot_associations = FALSE)
 ```
 
 Note that no `participant_id` terms are included in the outputs; the random intercepts are just used to control for grouping. If you are interested in testing the effect of time in a longitudinal study, the time point variable should be included as a fixed effect in your MaAsLin 3 formula.
@@ -483,15 +526,17 @@ One of the benefits of MaAsLin 3's formula mode is the ability to include intera
 
 ```R
 metadata <- metadata %>%
-  mutate(dysbiosis_general = ifelse(dysbiosis_state != 'none', 'dysbiosis', 'none')) %>%
-  mutate(dysbiosis_general = factor(dysbiosis_general, levels = c('none', 'dysbiosis')))
+    mutate(dysbiosis_general = ifelse(dysbiosis_state != 'none',
+                                    'dysbiosis', 'none')) %>%
+    mutate(dysbiosis_general = factor(dysbiosis_general, levels =
+                                        c('none', 'dysbiosis')))
 
-param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata, 
-                   output = 'interaction_output', 
-                   formula = '~ diagnosis + diagnosis:dysbiosis_general + antibiotics + age + reads')
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = taxa_table,
+    input_metadata = metadata,
+    output = 'interaction_output',
+    formula = '~ diagnosis + diagnosis:dysbiosis_general +
+        antibiotics + age + reads')
 ```
 
 |feature                                 |metadata   |value                        |name                                  |coef                |stderr            |pval_individual     |qval_individual     |model     |N   |N.not.zero|pval_joint          |qval_joint          |
@@ -522,30 +567,30 @@ Another feature of MaAsLin 3 is the ability to test for level-versus-level diffe
 ```R
 # Put the red meat consumption responses in order
 metadata <- metadata %>%
-  mutate(red_meat = ifelse(red_meat == 'No, I did not consume these products in the last 7 days',
-                           'Not in the last 7 days', 
-                           red_meat) %>%
-           factor(levels = c('Not in the last 7 days',
-                               'Within the past 4 to 7 days', 
-                               'Within the past 2 to 3 days',
-                               'Yesterday, 1 to 2 times',
-                               'Yesterday, 3 or more times'))
-         )
+    mutate(red_meat = ifelse(
+        red_meat == 'No, I did not consume these products in the last 7 days',
+                            'Not in the last 7 days',
+                            red_meat) %>%
+            factor(levels = c('Not in the last 7 days',
+                                'Within the past 4 to 7 days',
+                                'Within the past 2 to 3 days',
+                                'Yesterday, 1 to 2 times',
+                                'Yesterday, 3 or more times'))
+    )
 
 # Create the model with only non-IBD subjects
-param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata[metadata$diagnosis == 'nonIBD',],
-                   output = 'ordered_outputs', 
-                   formula = '~ ordered(red_meat) + antibiotics + age + reads',
-                   plot_summary_plot = T,
-                   plot_associations = T,
-                   heatmap_vars = c('red_meat Within the past 4 to 7 days', 
-                                       'red_meat Within the past 2 to 3 days',
-                                       'red_meat Yesterday, 1 to 2 times',
-                                       'red_meat Yesterday, 3 or more times'),
-                   max_pngs = 30)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = taxa_table,
+    input_metadata = metadata[metadata$diagnosis == 'nonIBD',],
+    output = 'ordered_outputs',
+    formula = '~ ordered(red_meat) + antibiotics + age + reads',
+    plot_summary_plot = TRUE,
+    plot_associations = TRUE,
+    heatmap_vars = c('red_meat Within the past 4 to 7 days',
+                    'red_meat Within the past 2 to 3 days',
+                    'red_meat Yesterday, 1 to 2 times',
+                    'red_meat Yesterday, 3 or more times'),
+    max_pngs = 30)
 ```
 
 <p align="center">
@@ -566,19 +611,18 @@ Alistipes_shahii | red_meat | Yesterday, 3 or more times | red_meatYesterday, 3 
 The last feature of MaAsLin 3 highlighted here is the ability to test for group-wise differences in categorical predictors using an ANOVA or ANOVA-like procedure. Group-wise predictors are categorical variables with or without an ordering such as race, country, or consumption frequency of a dietary factor. When performing a group-wise difference test, we are not comparing any two particular levels; rather, we are investigating whether abundances and prevalences are the same for all levels. Therefore, no coefficient is returned, only a p-value. Here, we test whether there are differences in microbial abundances and prevalences across people with different levels of red meat consumption by including `group(red_meat)`. Group-wise predictors should only be included as fixed effects (i.e., no group-wise predictors as random effects etc.). Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/group_outputs).
 
 ```R
-param_list <- list(input_data = taxa_table, 
-                   input_metadata = metadata[metadata$diagnosis == 'nonIBD',],
-                   output = 'group_outputs', 
-                   formula = '~ group(red_meat) + antibiotics + age + reads',
-                   plot_summary_plot = T,
-                   plot_associations = T,
-                   heatmap_vars = c('red_meat Within the past 4 to 7 days', 
-                                       'red_meat Within the past 2 to 3 days',
-                                       'red_meat Yesterday, 1 to 2 times',
-                                       'red_meat Yesterday, 3 or more times'),
-                   max_pngs = 200)
-
-fit_out <- maaslin3(param_list)
+fit_out <- maaslin3(
+    input_data = taxa_table,
+    input_metadata = metadata[metadata$diagnosis == 'nonIBD',],
+    output = 'group_outputs',
+    formula = '~ group(red_meat) + antibiotics + age + reads',
+    plot_summary_plot = TRUE,
+    plot_associations = TRUE,
+    heatmap_vars = c('red_meat Within the past 4 to 7 days',
+                    'red_meat Within the past 2 to 3 days',
+                    'red_meat Yesterday, 1 to 2 times',
+                    'red_meat Yesterday, 3 or more times'),
+    max_pngs = 200)
 ```
 
 If we look at the same *Alistipes shahii* association from before, we see that no coefficient or standard error is returned for a group predictor, but the q-value is very low. This corroborates the observation earlier that there are differences in *Alistipes shahii* prevalence with red meat consumption.
@@ -586,6 +630,75 @@ If we look at the same *Alistipes shahii* association from before, we see that n
 |feature   |metadata  |value     |name      |coef    |stderr|pval_individual|qval_individual|model     |N  |N.not.zero|pval_joint   |qval_joint   |
 |----------|----------|----------|----------|--------|------|---------------|---------------|----------|---|----------|-------------|-------------|
 Alistipes_shahii|	red_meat|	NA|	red_meat|	NA|	NA|	0.00000000586|	0.000000342|	logistic|	405|	266|	0.0000000117|	0.00000057
+
+### 4.6 Contrast tests
+
+We can also perform contrast testing in MaAsLin 3 to check whether a linear
+combination of the coefficients is significantly different from some constant 
+on the right hand size (RHS). For example, we can test whether two coefficients are significantly different by testing the contrast $\beta_1-\beta_2=0$. The contrast matrix should have column names matching the coefficient names and rows with the contrasts
+of interest. For each row $C^T$, the hypothesis $H_0:C^T\vec{\beta}=RHS$ 
+will be tested. Note that
+`save_models` must be `TRUE` in the original fit to perform contrast tests.
+
+Below, we test whether the UC and CD diagnosis coefficients are the same
+and whether the UC and CD dysbiosis coefficients are the same.
+
+```R
+# Fit with save_models = TRUE
+fit_out <- maaslin3(input_data = taxa_table,
+                    input_metadata = metadata,
+                    output = 'contrast_test_output',
+                    formula = '~ diagnosis + dysbiosis_state +
+                        antibiotics + age + reads',
+                    plot_summary_plot = FALSE,
+                    plot_associations = FALSE,
+                    cores = 1,
+                    save_models = TRUE)
+```
+
+```R
+contrast_mat <- matrix(c(1, -1, 0, 0, 0, 0, 1, -1), 
+    ncol = 4, nrow = 2, byrow = TRUE)
+    
+colnames(contrast_mat) <- c("diagnosisUC",
+                            "diagnosisCD",
+                            "dysbiosis_statedysbiosis_UC",
+                            "dysbiosis_statedysbiosis_CD")
+                            
+rownames(contrast_mat) <- c("diagnosis_test", "dysbiosis_test")
+
+contrast_mat
+```
+
+```
+               diagnosisUC diagnosisCD dysbiosis_statedysbiosis_UC dysbiosis_statedysbiosis_CD
+diagnosis_test           1          -1                           0                           0
+dysbiosis_test           0           0                           1                          -1
+```
+
+```R
+contrast_out <- maaslin_contrast_test(fits = fit_out$fit_data_abundance$fits,
+                        contrast_mat = contrast_mat,
+                        rhs = c(0, 0))
+
+contrast_out %>%
+    knitr::kable() %>%
+    kableExtra::kable_styling("striped", position = 'center') %>%
+    kableExtra::scroll_box(width = "800px", height = "400px")
+```
+
+
+feature | test | coef | rhs | stderr | pval_individual | error | model
+-- | -- | -- | -- | -- | -- | -- | --
+Phocaeicola_vulgatus | diagnosis_test | 0.1089748 | 0 | 0.2443056 | 0.6556298 | NA | abundance
+Phocaeicola_vulgatus | dysbiosis_test | 0.3658063 | 0 | 0.9026559 | 0.6853574 | NA | abundance
+Faecalibacterium_prausnitzii | diagnosis_test | 0.3506263 | 0 | 0.1259597 | 0.0054494 | NA | abundance
+Faecalibacterium_prausnitzii | dysbiosis_test | 2.2499071 | 0 | 0.4748916 | 0.0000024 | NA | abundance
+Bacteroides_uniformis | diagnosis_test | -0.1714861 | 0 | 0.1709981 | 0.3161277 | NA | abundance
+Bacteroides_uniformis | dysbiosis_test | 2.4290291 | 0 | 0.6875146 | 0.0004259 | NA | abundance
+
+
+<br class="Apple-interchange-newline">
 
 ## 5. Command line
 
