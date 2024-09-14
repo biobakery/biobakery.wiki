@@ -683,8 +683,7 @@ dysbiosis_test           0           0                           1              
 
 ```R
 contrast_out <- maaslin_contrast_test(fits = fit_out$fit_data_abundance$fits,
-                        contrast_mat = contrast_mat,
-                        rhs = c(0, 0))
+                        contrast_mat = contrast_mat)
 
 contrast_out %>%
     knitr::kable() %>%
