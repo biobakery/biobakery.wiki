@@ -514,7 +514,7 @@ fit_out <- maaslin3(
     input_metadata = metadata[metadata$diagnosis == 'CD',],
     output = 'random_effects_output',
     formula = '~ dysbiosis_state + antibiotics +
-        age + reads + strata(participant_id)',
+        age + reads + (1|participant_id)',
     plot_summary_plot = FALSE,
     plot_associations = FALSE)
 ```
