@@ -202,6 +202,7 @@ since the prevalence modeling in MaAsLin 3 already accounts for high
 proportions of zeros. However, filtering low prevalence features might improve
 power.
 ```R
+set.seed(1)
 fit_out <- maaslin3(input_data = taxa_table,
                     input_metadata = metadata,
                     output = 'hmp2_output',
