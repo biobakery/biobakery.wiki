@@ -215,7 +215,7 @@ fit_out <- maaslin3(input_data = taxa_table,
                     max_significance = 0.1,
                     median_comparison_abundance = TRUE,
                     median_comparison_prevalence = FALSE,
-                    max_pngs = 100,
+                    max_pngs = 250,
                     cores = 1)
 ```
 
