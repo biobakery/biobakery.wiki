@@ -217,17 +217,16 @@ Next, we are going to run the model in three different ways:
 
 ### 3.3.1 Raw RNA Abundances with MaAsLin 3
 
-In this first example run on MTX data, we will run MaAsLin 3 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples. When running MTX data, **it is recommended to set `median_comparison_abundance_threshold = 0.0`** in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_rna).
+In this first example run on MTX data, we will run MaAsLin 3 on the RNA pathway abundances as characterized by HUMAnN 2 but not normalized by the matched DNA of these samples. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_rna).
 
 ```R
-# Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
+set.seed(1)
 fit_maaslin_rna <- maaslin3(
     input_data = df_input_data,
     input_metadata = df_input_metadata,
     output = 'demo_output_rna',
     fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
     random_effects = c('participant_id'),
-    median_comparison_abundance_threshold = 0.0,
     coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
     heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
                         'antibiotics Yes'))
@@ -236,10 +235,9 @@ fit_maaslin_rna <- maaslin3(
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_rna_summary_plot.png" width="100%">
 
 ### 3.3.2 RNA/DNA Ratios with MaAsLin 3
-Next, we will run the same model changing the input to the RNA/DNA ratio data frame. Note that we now set `normalization = 'NONE'` so that MaAsLin 3 does not total-sum scale the ratios. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_ratio).
+Next, we will run the same model changing the input to the RNA/DNA ratio data frame. Note that we now set `normalization = 'NONE'` so that MaAsLin 3 does not total-sum scale the ratios. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_ratio).
 
 ```R
-# Set median_comparison_abundance_threshold = 0.0 since effect sizes are small
 fit_maaslin_ratio <- maaslin3(
     input_data = df_input_dataratio,
     input_metadata = df_input_metadata,
@@ -247,7 +245,6 @@ fit_maaslin_ratio <- maaslin3(
     fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
     random_effects = c('participant_id'),
     normalization = 'NONE',
-    median_comparison_abundance_threshold = 0.0,
     coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
     heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
                     'antibiotics Yes'))
@@ -263,7 +260,7 @@ Finally, we will run the MTX model in MaAsLin 3. We first put the DNA and RNA ab
 2. Sets the DNA abundance to `log2([minimum non-zero relative abundance in the dataset] / 2)` if the corresponding RNA abundance is non-zero but the DNA abundance is zero.
 3. Sets the DNA abundance to NA if both are zero, which excludes the sample when fitting the model for the feature.
 
-See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. As before, we set `median_comparison_abundance_threshold = 0.0` in order to detect the typically-smaller MTX effects. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_mtx_mgx).
+See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_mtx_mgx).
 
 ```R
 preprocess_out <- preprocess_dna_mtx(df_input_dnadata, df_input_data)
@@ -274,7 +271,6 @@ fit_maaslin_mtx_mgx <- maaslin3(
     output = 'demo_output_mtx_mgx',
     fixed_effects = c('diagnosis', 'dysbiosis_state', 'antibiotics', 'age'),
     random_effects = c('participant_id'),
-    median_comparison_abundance_threshold = 0.0,
     feature_specific_covariate = preprocess_out$dna_table,
     feature_specific_covariate_name = 'DNA',
     feature_specific_covariate_record = FALSE,
