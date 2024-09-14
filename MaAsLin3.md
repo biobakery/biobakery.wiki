@@ -243,20 +243,18 @@ The main output from MaAsLin 3 is the list of significant associations in `signi
   * `N` and `N.not.zero` are the total number of data points and the total number of non-zero data points for the feature.
   * `pval_joint` and `qval_joint` are the p-value and q-value of the joint prevalence and abundance association. The p-value comes from plugging in the minimum of the association's abundance and prevalence p-values into the Beta(1,2) CDF. It is interpreted as the probability that either the abundance or prevalence association would be as extreme as observed if there was neither an abundance nor prevalence association between the feature and metadatum.
   
-|feature                                 |metadata       |value       |name                       |coef     |stderr |pval_individual|qval_individual|model     |N   |N.not.zero|pval_joint    |qval_joint    |
-|----------------------------------------|---------------|------------|---------------------------|---------|-------|---------------|---------------|----------|----|----------|--------------|--------------|
-|Escherichia_coli                        |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|3.533    |0.3868 |0              |0              |abundance |1527|707       |0             |0             |
-|Veillonella_parvula                     |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|4.055    |0.4878 |0              |0              |abundance |1527|547       |0             |0             |
-|Escherichia_coli                        |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|1.583    |0.2373 |2.57e-11       |2.921e-10      |prevalence|1527|707       |0             |0             |
-|Veillonella_parvula                     |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|0.8518   |0.2146 |0.00007222     |0.0002447      |prevalence|1527|547       |0             |0             |
-|Phocaeicola_sartorii                    |reads          |reads       |reads                      |-0.2403  |0.1483 |1              |1              |abundance |1527|424       |1.083e-43     |3.817e-41     |
-|Phocaeicola_sartorii                    |reads          |reads       |reads                      |1.095    |0.07872|5.417e-44      |5.726e-41      |prevalence|1527|424       |1.083e-43     |3.817e-41     |
-|Faecalibacterium_prausnitzii            |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-2.184   |0.3095 |2.913e-10      |0.00000001638  |abundance |1527|1374      |7.086e-35     |1.872e-32     |
-|Faecalibacterium_prausnitzii            |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-3.492   |0.2822 |3.543e-35      |1.872e-32      |prevalence|1527|1374      |7.086e-35     |1.872e-32     |
-|Bacteroides_uniformis                   |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-3.123   |0.3959 |3.992e-13      |3.992e-11      |abundance |1527|1244      |3.151e-31     |6.662e-29     |
-|Bacteroides_uniformis                   |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-2.912   |0.2493 |1.576e-31      |5.551e-29      |prevalence|1527|1244      |3.151e-31     |6.662e-29     |
-|Bifidobacterium_longum                  |age            |age         |age                        |-0.1291  |0.1063 |1              |1              |abundance |1527|843       |2.022e-29     |3.562e-27     |
-|Bifidobacterium_longum                  |age            |age         |age                        |-0.6724  |0.05939|1.011e-29      |2.672e-27      |prevalence|1527|843       |2.022e-29     |3.562e-27     |
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |qval_individual     |model     |N   |N.not.zero|pval_joint          |qval_joint          |
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|----------|----|----------|--------------------|--------------------|
+|Phocaeicola_sartorii                    |reads          |reads       |reads                      |-0.24               |0.148             |0.499               |0.674               |abundance |1530|424       |1.08e-43            |1.14e-40            |
+|Phocaeicola_sartorii                    |reads          |reads       |reads                      |1.1                 |0.0787            |5.42e-44            |5.73e-41            |prevalence|1530|424       |1.08e-43            |1.14e-40            |
+|Faecalibacterium_prausnitzii            |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-2.18               |0.309             |1.06e-06            |5.62e-05            |abundance |1530|1370      |7.09e-35            |3.74e-32            |
+|Faecalibacterium_prausnitzii            |dysbiosis_state|dysbiosis_CD|dysbiosis_statedysbiosis_CD|-3.49               |0.282             |3.54e-35            |1.87e-32            |prevalence|1530|1370      |7.09e-35            |3.74e-32            |
+|Bifidobacterium_longum                  |age            |age         |age                        |-0.129              |0.106             |0.422               |0.61                |abundance |1530|843       |2.02e-29            |7.12e-27            |
+|Bifidobacterium_longum                  |age            |age         |age                        |-0.672              |0.0594            |1.01e-29            |2.67e-27            |prevalence|1530|843       |2.02e-29            |7.12e-27            |
+|Clostridium_sp_AM49_4BH                 |diagnosis      |CD          |diagnosisCD                |-0.68               |0.344             |0.11                |0.252               |abundance |1530|344       |2.22e-28            |5.87e-26            |
+|Clostridium_sp_AM49_4BH                 |diagnosis      |CD          |diagnosisCD                |-1.81               |0.163             |1.11e-28            |2.35e-26            |prevalence|1530|344       |2.22e-28            |5.87e-26            |
+|Phocaeicola_dorei                       |reads          |reads       |reads                      |-0.519              |0.197             |0.372               |0.569               |abundance |1530|769       |5.13e-25            |1.08e-22            |
+
   
 #### Full output file structure
 
@@ -299,8 +297,8 @@ MaAsLin 3 generates two types of output files explained below: data and visualiz
 
 <table style="border: none;">
   <tr style="border: none;">
-    <td style="border: none; padding: 0;"><img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/age_Faecalibacterium_prausnitzii_LM.png" width="100%"></td>
-    <td style="border: none; padding: 0;"><img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/dysbiosis_state_Escherichia_coli_LM.png" width="100%"></td>
+    <td style="border: none; padding: 0;"><img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/age_Enterocloster_clostridioformis_linear.png" width="100%"></td>
+    <td style="border: none; padding: 0;"><img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/dysbiosis_state_Escherichia_coli_linear.png" width="100%"></td>
   </tr>
   <tr>
     <td style="border: none; padding: 0;"><img src="https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/assets/age_Bifidobacterium_longum_logistic.png" width="100%"></td>
@@ -421,14 +419,15 @@ fit_out <- maaslin3(
 
 The absolute abundance coefficients can be inspected:
 
-|feature  |metadata  |value     |name       |coef    |stderr|pval_individual|qval_individual|model     |N  |N.not.zero|pval_joint  |qval_joint    |
-|---------|----------|----------|-----------|--------|------|---------------|---------------|----------|---|----------|------------|--------------|
-|Feature58|Metadata_2|1         |Metadata_21|-4.897  |0.5194|7.625e-13      |2.28e-10       |abundance |100|58        |1.525e-12   |6.786e-10     |
-|Feature58|Metadata_2|1         |Metadata_21|-0.6161 |0.4647|0.1849         |0.9788         |prevalence|100|58        |1.525e-12   |6.786e-10     |
-|Feature88|Metadata_5|1         |Metadata_51|7.86    |0.8193|2.994e-12      |4.475e-10      |abundance |100|49        |5.987e-12   |0.000000001332|
-|Feature88|Metadata_5|1         |Metadata_51|-0.3644 |0.6519|0.5761         |0.9991         |prevalence|100|49        |5.987e-12   |0.000000001332|
-|Feature3 |Metadata_1|1         |Metadata_11|-1.479  |0.9172|0.1162         |0.7639         |abundance |100|40        |0.0000001174|0.00001742    |
-|Feature3 |Metadata_1|1         |Metadata_11|4.989   |0.9201|0.00000005871  |0.00002613     |prevalence|100|40        |0.0000001174|0.00001742    |
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |error               |qval_individual|model|N   |N.not.zero          |pval_joint          |qval_joint|
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|---------------|-----|----|--------------------|--------------------|----------|
+|Feature58                               |Metadata_2     |1           |Metadata_21                |-4.9                |0.519             |7.63e-13            |NA                  |2.28e-10       |linear|100 |58                  |7.63e-13            |3.2e-10   |
+|Feature88                               |Metadata_5     |1           |Metadata_51                |7.86                |0.819             |2.99e-12            |NA                  |4.48e-10       |linear|100 |49                  |2.99e-12            |6.29e-10  |
+|Feature3                                |Metadata_1     |1           |Metadata_11                |-1.48               |0.917             |0.116               |NA                  |0.764          |linear|100 |40                  |1.17e-07            |1.64e-05  |
+|Feature10                               |Metadata_1     |1           |Metadata_11                |-4.19               |0.669             |3.96e-07            |NA                  |3.95e-05       |linear|100 |40                  |3.96e-07            |4.16e-05  |
+|Feature82                               |Metadata_1     |1           |Metadata_11                |3.9                 |3.25              |0.241               |NA                  |0.855          |linear|100 |33                  |8.5e-07             |7.14e-05  |
+|Feature45                               |Metadata_4     |Metadata_4  |Metadata_4                 |-0.267              |0.442             |0.549               |NA                  |0.944          |linear|100 |47                  |1.2e-06             |7.22e-05  |
+|Feature88                               |Metadata_4     |Metadata_4  |Metadata_4                 |-0.313              |0.728             |0.669               |NA                  |0.973          |linear|100 |49                  |1.07e-06            |7.22e-05  |
 
 #### Total abundance scaling
 
@@ -495,14 +494,16 @@ fit_out <- maaslin3(
 
 The absolute abundance coefficients can be inspected:
 
-|feature   |metadata  |value     |name      |coef    |stderr|pval_individual|qval_individual|model     |N  |N.not.zero|pval_joint   |qval_joint   |
-|----------|----------|----------|----------|--------|------|---------------|---------------|----------|---|----------|-------------|-------------|
-|Feature94 |Metadata_1|Metadata_1|Metadata_1|2.831   |0.3736|3.322e-11      |0.000000009568 |abundance |100|94        |6.644e-11    |0.00000003056|
-|Feature94 |Metadata_1|Metadata_1|Metadata_1|-0.5294 |0.4113|0.198          |0.9853         |prevalence|100|94        |6.644e-11    |0.00000003056|
-|Feature80 |Metadata_3|Metadata_3|Metadata_3|2.86    |0.3161|3.318e-10      |0.00000004778  |abundance |100|37        |6.636e-10    |0.0000001526 |
-|Feature80 |Metadata_3|Metadata_3|Metadata_3|0.4915  |0.224 |0.02822        |0.5522         |prevalence|100|37        |6.636e-10    |0.0000001526 |
-|Feature80 |Metadata_5|Metadata_5|Metadata_5|2.218   |0.2961|0.00000001924  |0.000001847    |abundance |100|37        |0.00000003847|0.000005899  |
-|Feature80 |Metadata_5|Metadata_5|Metadata_5|0.1294  |0.2179|0.5526         |0.9984         |prevalence|100|37        |0.00000003847|0.000005899  |
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |error               |qval_individual|model|N   |N.not.zero          |pval_joint          |qval_joint|
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|---------------|-----|----|--------------------|--------------------|----------|
+|Feature94                               |Metadata_1     |Metadata_1  |Metadata_1                 |2.83                |0.374             |3.32e-11            |NA                  |9.57e-09       |linear|100 |94                  |3.32e-11            |1.38e-08  |
+|Feature80                               |Metadata_3     |Metadata_3  |Metadata_3                 |2.86                |0.316             |3.32e-10            |NA                  |4.78e-08       |linear|100 |37                  |3.32e-10            |6.89e-08  |
+|Feature80                               |Metadata_5     |Metadata_5  |Metadata_5                 |2.22                |0.296             |1.92e-08            |NA                  |1.85e-06       |linear|100 |37                  |1.92e-08            |2.66e-06  |
+|Feature33                               |Metadata_3     |Metadata_3  |Metadata_3                 |-0.207              |0.488             |0.674               |NA                  |0.981          |linear|100 |53                  |1.85e-07            |1.14e-05  |
+|Feature59                               |Metadata_1     |Metadata_1  |Metadata_1                 |1.46                |1.02              |0.163               |NA                  |0.921          |linear|100 |37                  |1.12e-07            |1.14e-05  |
+|Feature66                               |Metadata_2     |Metadata_2  |Metadata_2                 |3.83                |0.56              |1.92e-07            |NA                  |1.11e-05       |linear|100 |34                  |1.92e-07            |1.14e-05  |
+|Feature80                               |Metadata_1     |Metadata_1  |Metadata_1                 |-2.09               |0.311             |1.69e-07            |NA                  |1.11e-05       |linear|100 |37                  |1.69e-07            |1.14e-05  |
+
 
 ### 4.2 Random effects
 
@@ -522,7 +523,7 @@ fit_out <- maaslin3(
 
 Note that no `participant_id` terms are included in the outputs; the random intercepts are just used to control for grouping. If you are interested in testing the effect of time in a longitudinal study, the time point variable should be included as a fixed effect in your MaAsLin 3 formula.
 
-Mixed effects models take longer to fit because of their complexity, and the fitting may fail more often because of the extra terms. However, it is important to account for this non-independence, and MaAsLin 3 is still able to fit complex models with thousands of samples and thousands of features in a few hours (and increasing the CPUs used with `cores` can help). However, random effects are not the solution to every correlated data problem. In particular, **random intercept models may produce poor model fits when there are fewer than 5 observations per group.** In these scenarios, per-group fixed effects should be used. For example, in a before-and-after treatment study with one sample before and one sample after, the participant IDs and a pre/post indicator should be included as fixed effects, but only the pre/post indicator should be retained for analysis afterwards.
+Mixed effects models take longer to fit because of their complexity, and the fitting may fail more often because of the extra terms. However, it is important to account for this non-independence, and MaAsLin 3 is still able to fit complex models with thousands of samples and thousands of features in a few hours (and increasing the CPUs used with `cores` can help). However, random effects are not the solution to every correlated data problem. In particular, **random intercept models may produce poor model fits when there are fewer than 5 observations per group.** In these scenarios, per-group fixed effects or, for advanced users, conditional logistic regression (see `strata_effects` in the manual) should be used. For example, in a before-and-after treatment study with one sample before and one sample after, the participant IDs and a pre/post indicator should be included as fixed effects, but only the pre/post indicator should be retained for analysis afterwards.
 
 ### 4.3 Interactions
 
@@ -543,16 +544,16 @@ fit_out <- maaslin3(
         antibiotics + age + reads')
 ```
 
-|feature                                 |metadata   |value                        |name                                  |coef                |stderr            |pval_individual     |qval_individual     |model     |N   |N.not.zero|pval_joint          |qval_joint          |
-|----------------------------------------|-----------|-----------------------------|--------------------------------------|--------------------|------------------|--------------------|--------------------|----------|----|----------|--------------------|--------------------|
-|Escherichia_coli                        |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|3.53316975073648    |0.386785738517078 |0                   |0                   |abundance |1527|707       |0                   |0                   |
-|Veillonella_parvula                     |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|4.05455092544579    |0.48777340811998  |0                   |0                   |abundance |1527|547       |0                   |0                   |
-|Escherichia_coli                        |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|1.58141141401469    |0.237177050996342 |2.59947799423068e-11|2.95446047301271e-10|prevalence|1527|707       |0                   |0                   |
-|Veillonella_parvula                     |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|0.851068804764318   |0.214527463362951 |7.27284306518052e-05|0.000245603677951943|prevalence|1527|547       |0                   |0                   |
-|Phocaeicola_sartorii                    |reads      |reads                        |reads                                 |-0.24032275517376   |0.148319954633865 |1                   |1                   |abundance |1527|424       |1.14880971247015e-43|4.04763955360317e-41|
-|Phocaeicola_sartorii                    |reads      |reads                        |reads                                 |1.09363395276164    |0.0786391128354616|5.74404856235072e-44|6.07145933040471e-41|prevalence|1527|424       |1.14880971247015e-43|4.04763955360317e-41|
-|Faecalibacterium_prausnitzii            |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-2.18366823474479   |0.3094903603352   |2.91263457796731e-10|1.63835695010661e-08|abundance |1527|1374      |7.20137484695951e-35|1.90296330330905e-32|
-|Faecalibacterium_prausnitzii            |diagnosis  |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-3.48432817435428   |0.281578050999869 |3.60068742347973e-35|1.90296330330904e-32|prevalence|1527|1374      |7.20137484695951e-35|1.90296330330905e-32|
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |error               |qval_individual|model|N   |N.not.zero          |pval_joint          |qval_joint|
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|---------------|-----|----|--------------------|--------------------|----------|
+|Faecalibacterium_prausnitzii            |diagnosis      |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-2.18               |0.309             |1.08e-06            |NA                  |5.73e-05       |linear|1530|1370                |7.2e-35             |3.8e-32   |
+|Faecalibacterium_prausnitzii            |diagnosis      |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-3.48               |0.282             |3.6e-35             |NA                  |1.9e-32        |logistic|1530|1370                |7.2e-35             |3.8e-32   |
+|Clostridium_sp_AM49_4BH                 |diagnosis      |CD          |diagnosisCD                |-0.68               |0.344             |0.109               |NA                  |0.25           |linear|1530|344                 |2.31e-28            |6.1e-26   |
+|Clostridium_sp_AM49_4BH                 |diagnosis      |CD          |diagnosisCD                |-1.81               |0.163             |1.15e-28            |NA                  |2.44e-26       |logistic|1530|344                 |2.31e-28            |6.1e-26   |
+|Firmicutes_bacterium_AF16_15            |diagnosis      |UC          |diagnosisUC                |-0.47               |0.246             |0.0925              |NA                  |0.223          |linear|1530|827                 |1.4e-23             |2.12e-21  |
+|Firmicutes_bacterium_AF16_15            |diagnosis      |UC          |diagnosisUC                |-1.67               |0.166             |7.01e-24            |NA                  |9.26e-22       |logistic|1530|827                 |1.4e-23             |2.12e-21  |
+|Eubacterium_rectale                     |diagnosis      |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-0.602              |0.386             |0.397               |NA                  |0.588          |linear|1530|1210                |5.15e-23            |6.79e-21  |
+|Eubacterium_rectale                     |diagnosis      |CD:dysbiosis_generaldysbiosis|diagnosisCD:dysbiosis_generaldysbiosis|-2.36               |0.237             |2.57e-23            |NA                  |3.02e-21       |logistic|1530|1210                |5.15e-23            |6.79e-21  |
 
 In the model above, we have converted `dysbiosis_CD` and `dysbiosis_UC` into `dysbiosis` in the variable `dysbiosis_general` and then specified an interaction between `diagnosis` and `dysbiosis_general` with `diagnosis:dysbiosis_general`. Since `diagnosis` has 3 levels itself (`nonIBD`, `UC`, `CD`), this will produce five terms (`name` column) for each feature: 
 
@@ -603,12 +604,12 @@ fit_out <- maaslin3(
 
 If we look at the resulting heatmap, we can identify the *Alistipes shahii* prevalence association as potentially interesting since it increases in prevalence with more meat consumption in all but one level-versus-level comparison.
 
-|feature   |metadata  |value     |name      |coef    |stderr|pval_individual|qval_individual|model     |N  |N.not.zero|pval_joint   |qval_joint   |
-|----------|----------|----------|----------|--------|------|---------------|---------------|----------|---|----------|-------------|-------------|
-Alistipes_shahii | red_meat | Within the past 4 to 7 days | red_meatWithin the past 4 to 7 days | 1.47 | 0.353 | 0.0000316 | 0.000701 | logistic | 405 | 266 | 0.0000631 | 0.00113
-Alistipes_shahii | red_meat | Within the past 2 to 3 days | red_meatWithin the past 2 to 3 days | -0.67 | 0.316 | 0.0341 | 0.164 | logistic | 405 | 266 | 0.067 | 0.22
-Alistipes_shahii | red_meat | Yesterday, 1 to 2 times | red_meatYesterday, 1 to 2 times | 1.07 | 0.291 | 0.000241 | 0.00411 | logistic | 405 | 266 | 0.000483 | 0.00649
-Alistipes_shahii | red_meat | Yesterday, 3 or more times | red_meatYesterday, 3 or more times | 3.29 | 3.83 | 0.391 | 0.652 | logistic | 405 | 266 | 0.00677 | 0.0484
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |error               |qval_individual|model|N   |N.not.zero          |pval_joint          |qval_joint|
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|---------------|-----|----|--------------------|--------------------|----------|
+|Alistipes_shahii                        |red_meat       |Within the past 4 to 7 days|red_meatWithin the past 4 to 7 days|1.47                |0.353             |3.16e-05            |NA                  |0.000672       |logistic|405 |266                 |6.31e-05            |0.00155   |
+|Alistipes_shahii                        |red_meat       |Within the past 2 to 3 days|red_meatWithin the past 2 to 3 days|-0.67               |0.316             |0.0341              |NA                  |0.157          |logistic|405 |266                 |0.067               |0.239     |
+|Alistipes_shahii                        |red_meat       |Yesterday, 1 to 2 times|red_meatYesterday, 1 to 2 times|1.07                |0.291             |0.000241            |NA                  |0.00394        |logistic|405 |266                 |0.000483            |0.00845   |
+|Alistipes_shahii                        |red_meat       |Yesterday, 3 or more times|red_meatYesterday, 3 or more times|3.29                |3.83              |0.391               |NA                  |0.626          |logistic|405 |266                 |0.0112              |0.0707    |
 
 ### 4.5 Group-wise differences
 
@@ -631,9 +632,9 @@ fit_out <- maaslin3(
 
 If we look at the same *Alistipes shahii* association from before, we see that no coefficient or standard error is returned for a group predictor, but the q-value is very low. This corroborates the observation earlier that there are differences in *Alistipes shahii* prevalence with red meat consumption.
 
-|feature   |metadata  |value     |name      |coef    |stderr|pval_individual|qval_individual|model     |N  |N.not.zero|pval_joint   |qval_joint   |
-|----------|----------|----------|----------|--------|------|---------------|---------------|----------|---|----------|-------------|-------------|
-Alistipes_shahii|	red_meat|	NA|	red_meat|	NA|	NA|	0.00000000586|	0.000000342|	logistic|	405|	266|	0.0000000117|	0.00000057
+|feature                                 |metadata       |value       |name                       |coef                |stderr            |pval_individual     |error               |qval_individual|model|N   |N.not.zero          |pval_joint          |qval_joint|
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|---------------|-----|----|--------------------|--------------------|----------|
+|Alistipes_shahii                        |red_meat       |NA          |red_meat                   |NA                  |NA                |5.86e-09            |NA                  |3.28e-07       |logistic|405 |266                 |1.17e-08            |8.2e-07   |
 
 ### 4.6 Contrast tests
 
@@ -692,14 +693,20 @@ contrast_out %>%
 ```
 
 
-feature | test | coef | rhs | stderr | pval_individual | error | model
--- | -- | -- | -- | -- | -- | -- | --
-Phocaeicola_vulgatus | diagnosis_test | 0.1089748 | 0 | 0.2443056 | 0.6556298 | NA | abundance
-Phocaeicola_vulgatus | dysbiosis_test | 0.3658063 | 0 | 0.9026559 | 0.6853574 | NA | abundance
-Faecalibacterium_prausnitzii | diagnosis_test | 0.3506263 | 0 | 0.1259597 | 0.0054494 | NA | abundance
-Faecalibacterium_prausnitzii | dysbiosis_test | 2.2499071 | 0 | 0.4748916 | 0.0000024 | NA | abundance
-Bacteroides_uniformis | diagnosis_test | -0.1714861 | 0 | 0.1709981 | 0.3161277 | NA | abundance
-Bacteroides_uniformis | dysbiosis_test | 2.4290291 | 0 | 0.6875146 | 0.0004259 | NA | abundance
+|feature                                 |test           |coef        |rhs                        |stderr              |pval_individual   |error               |model               |
+|----------------------------------------|---------------|------------|---------------------------|--------------------|------------------|--------------------|--------------------|
+|Phocaeicola_vulgatus                    |diagnosis_test |0.1089748   |0                          |0.2443056           |1.0000000         |NA                  |abundance           |
+|Phocaeicola_vulgatus                    |dysbiosis_test |0.3658063   |0                          |0.9026559           |0.9731016         |NA                  |abundance           |
+|Faecalibacterium_prausnitzii            |diagnosis_test |0.3506263   |0                          |0.1259597           |0.1542700         |NA                  |abundance           |
+|Faecalibacterium_prausnitzii            |dysbiosis_test |2.2499071   |0                          |0.4748916           |0.0010282         |NA                  |abundance           |
+|Bacteroides_uniformis                   |diagnosis_test |-0.1714861  |0                          |0.1709981           |0.1686046         |NA                  |abundance           |
+|Bacteroides_uniformis                   |dysbiosis_test |2.4290291   |0                          |0.6875146           |0.0068074         |NA                  |abundance           |
+|Prevotella_copri_clade_A                |diagnosis_test |1.9979479   |0                          |0.7520264           |0.0134635         |NA                  |abundance           |
+|Prevotella_copri_clade_A                |dysbiosis_test |0.8652342   |0                          |2.6151949           |0.8579976         |NA                  |abundance           |
+|Bacteroides_stercoris                   |diagnosis_test |0.1819607   |0                          |0.2750066           |0.8017091         |NA                  |abundance           |
+|Bacteroides_stercoris                   |dysbiosis_test |2.9598746   |0                          |1.4948726           |0.0921532         |NA                  |abundance           |
+|Phocaeicola_dorei                       |diagnosis_test |0.6128319   |0                          |0.4890767           |0.3107342         |NA                  |abundance           |
+|Phocaeicola_dorei                       |dysbiosis_test |0.3971967   |0                          |1.6972670           |1.0000000         |NA                  |abundance           |
 
 
 <br class="Apple-interchange-newline">
