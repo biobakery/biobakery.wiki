@@ -31,7 +31,7 @@
 - [SparseDOSSA](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
 - [SparseDOSSA2](https://github.com/biobakery/biobakery/wiki/SparseDOSSA2)
 - [BAnOCC](https://github.com/biobakery/biobakery/wiki/banocc)
-- [anpan](https://github.com/biobakery/biobakery/wiki/anpan_tutorial)
+- [anpan](https://github.com/biobakery/biobakery/wiki/anpan)
 - [MTXmodel](https://github.com/biobakery/biobakery/wiki/MTXmodel_tutorial)
 - [MTX model 3](https://github.com/biobakery/biobakery/wiki/MTX-model-3)
 - [PARATHAA](https://github.com/biobakery/biobakery/wiki/parathaa)
