@@ -292,15 +292,15 @@ results_rna = subset(rbind(fit_maaslin_rna$fit_data_abundance$results,
                      metadata == "dysbiosis_state" & qval_individual < 0.1 & is.na(error))
 table(results_rna$value, results_rna$model)
 #              linear logistic
-# dysbiosis_CD     55       38
-# dysbiosis_UC      7       11
+# dysbiosis_CD     58       37
+# dysbiosis_UC      8       11
 
 results_rna_ratio = subset(rbind(fit_maaslin_ratio$fit_data_abundance$results, 
                                  fit_maaslin_ratio$fit_data_prevalence$results), 
                            metadata == "dysbiosis_state" & qval_individual < 0.1 & is.na(error))
 table(results_rna_ratio$value, results_rna_ratio$model)
 #              linear logistic
-# dysbiosis_CD     19        2
+# dysbiosis_CD     17        3
 # dysbiosis_UC      1        0
 
 results_rna_dna = subset(rbind(fit_maaslin_mtx_mgx$fit_data_abundance$results, 
@@ -308,8 +308,8 @@ results_rna_dna = subset(rbind(fit_maaslin_mtx_mgx$fit_data_abundance$results,
                            metadata == "dysbiosis_state" & qval_individual < 0.1 & is.na(error))
 table(results_rna_dna$value, results_rna_dna$model)
 #              linear logistic
-# dysbiosis_CD     43        6
-# dysbiosis_UC      1        0
+# dysbiosis_CD     42       10
+# dysbiosis_UC      1        2
 ```
 
 As you can tell, this number was highly dependent on the model, with most results coming from the raw RNA abundances and the least results from the RNA/DNA ratio.
@@ -319,15 +319,15 @@ Next, let's look at which features overlapped between the models. We can do this
 ```R
 # features called by the RNA/DNA ratios compared to the Raw RNA abundances 
 intersect(results_rna_ratio$feature, results_rna$feature)
-# 11 features overlapped
+# 10 features overlapped
 
 # features called by the Raw RNA abundances compared to the RNA abundances adjusted by the DNA abundances 
 intersect(results_rna$feature, results_rna_dna$feature)
-# 45 features overlapped
+# 47 features overlapped
 
 # features called by the RNA/DNA ratios compared to the RNA abundances adjusted by the DNA abundances 
 intersect(results_rna_ratio$feature, results_rna_dna$feature)
-# 12 features overlapped
+# 11 features overlapped
 ```
 
 From this, we can see that while the models are calling different total numbers of pathways, the ones that they are calling are significantly overlapping.
