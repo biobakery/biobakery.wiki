@@ -101,6 +101,8 @@ MaAsLin3 requires two input files.
 
 The data file can contain samples not included in the metadata file (along with the reverse case). For both cases, those samples not included in both files will be removed from the analysis. Also, the samples do not need to be in the same order in the two files as the row and columns will be scanned and rearranged as needed.
 
+Samples with `NA` values for the metadata will be excluded when fitting the models. It is recommended to drop these samples in advance under a missing-at-random assumption or use multiple imputation to run the complete dataset.
+
 Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files). The files provided were generated from the Human Microbiome Project 2 (HMP2) data which can be downloaded from https://ibdmdb.org/.
 
 * [``HMP2_taxonomy.tsv``](https://github.com/biobakery/maaslin3_tutorial_files/blob/main/maaslin3_tutorial/input/HMP2_taxonomy.tsv): a tab-delimited file with samples as rows and species as columns. It is a subset of the full HMP2 taxonomy that includes just some of the the species abundances.
