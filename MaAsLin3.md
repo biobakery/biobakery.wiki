@@ -168,7 +168,8 @@ logistic regression can be run by specifying the grouping variable with
 `strata(variable_name)`.
 * *Vectors*: Alternatively, a vector of variable names can be supplied
 to the parameters `fixed_effects`, `random_effects`, `group_effects`,
-`ordered_effects`, and `strata_effects`. Categorical variables 
+`ordered_effects`, and `strata_effects`. Variables should be included 
+as column names, not with `$` notation. Categorical variables 
 should either be ordered as
 factors beforehand, or `reference` should be provided as a string of
 'variable,reference' semi-colon delimited for multiple variables (e.g.,
