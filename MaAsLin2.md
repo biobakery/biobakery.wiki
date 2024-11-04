@@ -265,7 +265,9 @@ fit_data = Maaslin2(input_data     = input_data,
 If you are familiar with the data frame class in R, you can also provide data 
 frames for `input_data` and `input_metadata` for **MaAsLin 2**, instead of 
 file names. One potential benefit of this approach is that it allows you to 
-easily manipulate these input data within the R environment.
+easily manipulate these input data within the R environment. Note that
+fixed and random effects should be included as column names, not with the
+`$` notation.
 
 ```R
 fit_data2 = Maaslin2(input_data     = df_input_data, 
