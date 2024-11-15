@@ -240,7 +240,7 @@ The HMP2 outputs can be found in [the MaAsLin 3 tutorial files repository](https
 
 #### Significant associations
 
-The main output from MaAsLin 3 is the list of significant associations in `significant_results.tsv`. This lists all associations that pass MaAsLin 3's significance threshold for joint q-values, ordered by increasing individual q-value. The format is:
+The main output from MaAsLin 3 is the list of significant associations in `significant_results.tsv`. This lists all associations that pass MaAsLin 3's significance threshold for joint or individual q-values, ordered by increasing individual q-value. The format is:
 
   * `feature` and `metadata` are the feature and metadata names.
   * `value` and `name` are the value of the metadata and variable name
