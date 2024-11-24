@@ -44,10 +44,11 @@ if (!require('devtools', character.only = TRUE)) {
 # Install MaAsLin 3
 library("devtools")
 install_github("biobakery/maaslin3")
+install_github("biobakery/maaslin3_tutorial_files")
 ```
 
 ```R
-for (lib in c('maaslin3', 'dplyr', 'ggplot2', 'knitr', 'kableExtra')) {
+for (lib in c('maaslin3', 'dplyr', 'ggplot2', 'knitr', 'kableExtra', 'maaslin3TutorialFiles')) {
     suppressPackageStartupMessages(require(lib, character.only = TRUE))
 }
 ```
@@ -91,7 +92,7 @@ Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3
 ```R
 ### RNA abundances
 input_data <- system.file(
-  'extdata','HMP2_pwyRNA.tsv', package="maaslin3")
+  'extdata','HMP2_pwyRNA.tsv', package="maaslin3TutorialFiles")
 df_input_data = read.table(file = input_data,
                            header = TRUE,
                            sep = "\t", 
@@ -118,7 +119,7 @@ df_input_data[1:5, 1:5]
 ```R
 # RNA/DNA ratio data 
 input_dataratio <- system.file(
- 'extdata','HMP2_pwy.RNA_DNA_ratio.tsv', package="maaslin3")
+ 'extdata','HMP2_pwy.RNA_DNA_ratio.tsv', package="maaslin3TutorialFiles")
 df_input_dataratio = read.table(file = input_dataratio,
                                 header = TRUE,
                                 sep = "\t", 
@@ -145,7 +146,7 @@ df_input_dataratio[1:5, 1:5]
 ```R
 # Metadata from the HMP2
 input_metadata <-system.file(
-  'extdata','HMP2_metadata.tsv', package="maaslin3")
+  'extdata','HMP2_metadata.tsv', package="maaslin3TutorialFiles")
 df_input_metadata = read.table(file             = input_metadata,
                                header           = TRUE,
                                sep              = "\t", 
@@ -173,7 +174,7 @@ df_input_metadata[1:5, 1:5]
 ```R
 # DNA data 
 input_dnadata <- system.file(
-  'extdata','HMP2_pwyDNA.tsv', package="maaslin3")
+  'extdata','HMP2_pwyDNA.tsv', package="maaslin3TutorialFiles")
 df_input_dnadata = read.table(file             = input_dnadata,
                                header           = TRUE,
                                sep              = "\t", 
