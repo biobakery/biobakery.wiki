@@ -2,7 +2,7 @@ CCREPE Tutorial
 ===============
 
 The [CCREPE (Compositionality Corrected by REnormalizaion and
-PErmutation)](http://huttenhower.org/ccrepe) package is designed to
+PErmutation)](https://huttenhower.sph.harvard.edu/ccrepe) package is designed to
 assess the significance of general similarity measures in compositional
 datasets.
 
