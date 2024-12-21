@@ -58,20 +58,16 @@ For MaAsLin 3 to install, you will need R >= 4.3. If your version is older than 
 
 The latest development version of MaAsLin 3 can be installed from GitHub using the `devtools` package.
 
-```R
-if (!require('kableExtra', character.only = TRUE)) {
-  install.packages('kableExtra')
-}
+The latest version of MaAsLin 3 can be installed from BiocManager.
 
-# Install devtools if not present
-if (!require('devtools', character.only = TRUE)) {
-  install.packages('devtools')
-}
-
-# Install MaAsLin 3
-library("devtools")
-install_github("biobakery/maaslin3")
 ```
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("biobakery/maaslin3")
+```
+
+To compile vignettes yourself, specify `dependencies = TRUE`.
 
 ```R
 for (lib in c('maaslin3', 'dplyr', 'ggplot2', 'knitr', 'kableExtra')) {
