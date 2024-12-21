@@ -33,8 +33,16 @@ In this tutorial, we will walk through most of the steps from [the MTX model man
 
 # 2. Installation
 
-The latest development version of MaAsLin 3 can be installed from GitHub using the `devtools` package. For MaAsLin 3 to install, you will need R >= 4.3. If your version is older than that, please refer to section [Installing R for the first time](https://github.com/biobakery/biobakery/wiki/maaslin3#1-installing-r) from the MaAsLin 3 tutorial to download the latest R.
+The latest version of MaAsLin 3 can be installed from BiocManager. For MaAsLin 3 to install, you will need R >= 4.3. If your version is older than that, please refer to section [Installing R for the first time](https://github.com/biobakery/biobakery/wiki/maaslin3#1-installing-r) from the MaAsLin 3 tutorial to download the latest R.
 
+```
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("biobakery/maaslin3")
+```
+
+The files for the MTX model must be downloaded from GitHub:
 ```R
 # Install devtools if not present
 if (!require('devtools', character.only = TRUE)) {
@@ -43,7 +51,6 @@ if (!require('devtools', character.only = TRUE)) {
 
 # Install MaAsLin 3
 library("devtools")
-install_github("biobakery/maaslin3")
 install_github("biobakery/maaslin3_tutorial_files")
 ```
 
