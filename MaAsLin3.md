@@ -520,6 +520,13 @@ Feature4 | Metadata_1 | Metadata_1 | Metadata_1 | 2.87 | 0.434 | 1.53e-06 | 0.00
 Feature45 | Metadata_3 | Metadata_3 | Metadata_3 | -1.82 | 0.408 | 0.000144 | 0.00712 | 0.000288 | 0.00796 | NA | linear | 100 | 32
 
 
+#### Computationally estimated absolute abundance
+
+When using a purely computational approach to estimate absolute abundance
+(e.g., Nishijima et al. Cell 2024 with the function `MLP`), the abundance 
+table can be estimated
+and then run with the `normalization = 'NONE'` to avoid scaling the results.
+
 ### 4.2 Random effects
 
 Certain studies have a natural "grouping" of sample observations, such as by subject in longitudinal designs or by family in family designs. It is  important for statistic analysis to address the non-independence between samples belonging to the same group. MaAsLin 3 provides a simple interface for this with random effects, where the user can specify the grouping variable to run a [mixed effect model](https://cran.r-project.org/web/packages/lme4/index.html). This grouping variable can be provided with the `random_effects` parameter or specified in the model with `(1|grouping_variable)`. This will add in a "random intercept," a per-group adjustment to the model intercept. More complicated random effects can be specified in the formula in accordance with `lme4` formula parsing. For example, HMP2 has a longitudinal design where the same subject (column `participant_id`) can have multiple samples. We thus use `participant_id` as a random effect grouping variable in the model. Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3 source or [the MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/input), and output files can be found in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/maaslin3_tutorial/output/random_effects_output).
