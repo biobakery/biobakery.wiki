@@ -674,7 +674,8 @@ combination of the coefficients is significantly different from some constant
 on the right hand size (RHS). For example, we can test whether two coefficients are significantly different by testing the contrast $\beta_1-\beta_2=0$. The contrast matrix should have column names matching the coefficient names and rows with the contrasts
 of interest. For each row $C^T$, the hypothesis $H_0:C^T\vec{\beta}=RHS$ 
 will be tested. Note that
-`save_models` must be `TRUE` in the original fit to perform contrast tests.
+`save_models` must be `TRUE` in the original fit to perform contrast tests. If no RHS is specified, a median test will be performed,
+and the median test RHS will be returned.
 
 Below, we test whether the UC and CD diagnosis coefficients are the same
 and whether the UC and CD dysbiosis coefficients are the same.
