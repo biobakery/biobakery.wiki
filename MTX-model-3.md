@@ -255,7 +255,8 @@ fit_maaslin_ratio <- maaslin3(
     normalization = 'NONE',
     coef_plot_vars = c('dysbiosis_state dysbiosis_CD', 'diagnosis CD'),
     heatmap_vars = c('dysbiosis_state dysbiosis_UC', 'diagnosis UC', 'age',
-                    'antibiotics Yes'))
+                    'antibiotics Yes'),
+    warn_prevalence = F)
 ```
 
 <img src="https://github.com/biobakery/biobakery/blob/master/images/mtx_maaslin3_ratio_summary_plot.png" width="100%">
