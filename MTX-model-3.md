@@ -269,7 +269,9 @@ Finally, we will run the MTX model in MaAsLin 3. We first put the DNA and RNA ab
 2. Sets the DNA abundance to `log2([minimum non-zero relative abundance in the dataset] / 2)` if the corresponding RNA abundance is non-zero but the DNA abundance is zero.
 3. Sets the DNA abundance to NA if both are zero, which excludes the sample when fitting the model for the feature.
 
-See `?preprocess_dna_mtx` for more details. Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_mtx_mgx).
+There is also `preprocess_taxa_mtx`, which will perform a similar set of operations if per-taxon abundances but not per-gene abundances are available from the DNA data. See `?preprocess_dna_mtx` and `?preprocess_taxa_mtx` for more details. 
+
+Now, we will switch the `input_data` to the preprocessed RNA table `preprocess_out$dna_table` and include the pre-processed DNA as the feature-specific covariate with `feature_specific_covariate = preprocess_out$dna_table`. We also set the name of the covariate for model fitting with `feature_specific_covariate_name = 'DNA'` and we specify that we do not want to record the associations with the DNA in the outputs and plots by setting `feature_specific_covariate_record = FALSE`. The outputs can be viewed in the [MaAsLin 3 tutorial files repository](https://github.com/biobakery/maaslin3_tutorial_files/tree/main/mtx_model_tutorial/output/demo_output_mtx_mgx).
 
 ```R
 preprocess_out <- preprocess_dna_mtx(df_input_dnadata, df_input_data)
