@@ -259,19 +259,20 @@ the Beta(1,2) CDF. It is interpreted as the probability that either the
 abundance or prevalence association would be as extreme as observed if
 there was neither an abundance nor prevalence association between the
 feature and metadatum.
+  * `error` tells whether there was an error in fitting this association.
   * `model` specifies whether the association is abundance or prevalence.
   * `N` and `N_not_zero` are the total number of data points and the total
 number of non-zero data points for the feature.
 
-| feature                      | metadata        | value        | name                        | coef       | null_hypothesis | stderr     | pval_individual | qval_individual | pval_joint | qval_joint | model      | N    | N_not_zero |
-|------------------------------|-----------------|--------------|-----------------------------|------------|-----------------|------------|-----------------|-----------------|------------|------------|------------|------|------------|
-| Phocaeicola_sartorii         | reads           | reads        | reads                       | 1.09514374 | 0               | 0.07872397 | 5.42E-44        | 1.06E-40        | 1.08E-43   | 1.14E-40   | prevalence | 1527 | 424        |
-| Faecalibacterium_prausnitzii | dysbiosis_state | dysbiosis_CD | dysbiosis_statedysbiosis_CD | -3.4919416 | 0               | 0.28216362 | 3.54E-35        | 3.46E-32        | 7.09E-35   | 3.74E-32   | prevalence | 1527 | 1374       |
-| Bifidobacterium_longum       | age             | age          | age                         | -0.6724284 | 0               | 0.05938676 | 1.01E-29        | 4.94E-27        | 2.02E-29   | 7.12E-27   | prevalence | 1527 | 843        |
-| Clostridium_sp_AM49_4BH      | diagnosis       | CD           | diagnosisCD                 | -1.8104929 | 0               | 0.16294824 | 1.11E-28        | 4.34E-26        | 2.22E-28   | 5.87E-26   | prevalence | 1527 | 344        |
-| Phocaeicola_dorei            | reads           | reads        | reads                       | 0.65950023 | 0               | 0.06343268 | 2.56E-25        | 8.35E-23        | 5.13E-25   | 1.08E-22   | prevalence | 1527 | 769        |
-| GGB16040_SGB9347             | age             | age          | age                         | 0.95978543 | 0               | 0.09435615 | 2.65E-24        | 7.39E-22        | 5.29E-24   | 9.31E-22   | prevalence | 1527 | 114        |
-| Firmicutes_bacterium_AF16_15 | diagnosis       | UC           | diagnosisUC                 | -1.6730257 | 0               | 0.16597528 | 6.77E-24        | 1.65E-21        | 1.35E-23   | 2.04E-21   | prevalence | 1527 | 827        |
+| feature                      | metadata        | value        | name                        | coef       | null_hypothesis | stderr     | pval_individual | qval_individual | pval_joint | qval_joint | error | model      | N    | N_not_zero |
+|------------------------------|-----------------|--------------|-----------------------------|------------|-----------------|------------|-----------------|-----------------|------------|------------|--|-----------|------|------------|
+| Phocaeicola_sartorii         | reads           | reads        | reads                       | 1.09514374 | 0               | 0.07872397 | 5.42E-44        | 1.06E-40        | 1.08E-43   | 1.14E-40   | NA | prevalence | 1527 | 424        |
+| Faecalibacterium_prausnitzii | dysbiosis_state | dysbiosis_CD | dysbiosis_statedysbiosis_CD | -3.4919416 | 0               | 0.28216362 | 3.54E-35        | 3.46E-32        | 7.09E-35   | 3.74E-32   | NA |prevalence | 1527 | 1374       |
+| Bifidobacterium_longum       | age             | age          | age                         | -0.6724284 | 0               | 0.05938676 | 1.01E-29        | 4.94E-27        | 2.02E-29   | 7.12E-27   | NA |prevalence | 1527 | 843        |
+| Clostridium_sp_AM49_4BH      | diagnosis       | CD           | diagnosisCD                 | -1.8104929 | 0               | 0.16294824 | 1.11E-28        | 4.34E-26        | 2.22E-28   | 5.87E-26   | NA |prevalence | 1527 | 344        |
+| Phocaeicola_dorei            | reads           | reads        | reads                       | 0.65950023 | 0               | 0.06343268 | 2.56E-25        | 8.35E-23        | 5.13E-25   | 1.08E-22   | NA |prevalence | 1527 | 769        |
+| GGB16040_SGB9347             | age             | age          | age                         | 0.95978543 | 0               | 0.09435615 | 2.65E-24        | 7.39E-22        | 5.29E-24   | 9.31E-22   | NA |prevalence | 1527 | 114        |
+| Firmicutes_bacterium_AF16_15 | diagnosis       | UC           | diagnosisUC                 | -1.6730257 | 0               | 0.16597528 | 6.77E-24        | 1.65E-21        | 1.35E-23   | 2.04E-21   | NA | prevalence | 1527 | 827        |
 #### Full output file structure
 
 MaAsLin 3 generates two types of output files explained below: data and visualizations. In addition, the object returned from `maaslin3` (`fit_out` above) contains all the data and results (see `?maaslin_fit`).
@@ -555,7 +556,22 @@ fit_out <- maaslin3(
 
 Note that no `participant_id` terms are included in the outputs; the random intercepts are just used to control for grouping. If you are interested in testing the effect of time in a longitudinal study, the time point variable should be included as a fixed effect in your MaAsLin 3 formula.
 
-Mixed effects models take longer to fit because of their complexity, and the fitting may fail more often because of the extra terms. However, it is important to account for this non-independence, and MaAsLin 3 is still able to fit complex models with thousands of samples and thousands of features in a few hours (and increasing the CPUs used with `cores` can help). However, random effects are not the solution to every correlated data problem. In particular, **random intercept models may produce poor model fits when there are fewer than 5 observations per group.** In these scenarios, per-group fixed effects or, for advanced users, conditional logistic regression (see `strata_effects` in the manual) should be used. For example, in a before-and-after treatment study with one sample before and one sample after, the participant IDs and a pre/post indicator should be included as fixed effects, but only the pre/post indicator should be retained for analysis afterwards.
+#### Alternatives to random effects
+
+Random effects are not the solution to every correlated data problem. In 
+particular, **logistic random intercept models may produce poor model fits 
+when there are fewer than 4 average observations per random effect group.** The
+fit coefficients can be large in magnitude and very significant while
+modeling the data poorly. By default, a warning will be added to the `error`
+column of the outputs in these scenarios. This warning can be disregarded
+if the user is confident the model is fit correctly, but recommendations
+are provided in the table below:
+
+| Scenario |$\geq4$ average observations per group|$<4$ average observations per group, metadata not collinear with the groups |$<4$ average observations per group, metadata collinear with the groups|
+|----|----|-----|------|
+| Example   | Subjects sampled $\geq4$ times | Subjects sampled once before and once after treatment | Subjects have fixed disease status and are sampled twice (disease status is constant per-subject, so collinear with the grouping) |
+| Action   | Use random effects with  `small_random_effects=FALSE` (default) | Use random effects for abundance but fixed effects for prevalence by setting `small_random_effects=TRUE`        | Subset or average data to one observation per group |
+| Reason | Random effects are robust  and increase power  | Prevalence random effects are not robust but fixed effects are robust and control for grouping| Prevalence random effects are not robust  and fixed effects cannot be used when groups are collinear with the metadata |
 
 ### 4.3 Interactions
 
