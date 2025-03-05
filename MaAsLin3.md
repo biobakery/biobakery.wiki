@@ -106,11 +106,11 @@ Example input files can be found in the ``inst/extdata`` folder of the MaAsLin 3
 ```R
 # Read abundance table
 taxa_table_name <- system.file("extdata", "HMP2_taxonomy.tsv", package = "maaslin3")
-taxa_table <- read.csv(taxa_table_name, sep = '\t')
+taxa_table <- read.csv(taxa_table_name, sep = '\t', row.names = 1)
 
 # Read metadata table
 metadata_name <- system.file("extdata", "HMP2_metadata.tsv", package = "maaslin3")
-metadata <- read.csv(metadata_name, sep = '\t')
+metadata <- read.csv(metadata_name, sep = '\t', row.names = 1)
 
 # Factor the categorical variables to test IBD against healthy controls
 metadata$diagnosis <- 
@@ -377,18 +377,18 @@ The following section shows a synthetic spike-in procedure with simulated data f
 ```R
 # Abundance table
 taxa_table_name <- system.file("extdata", "abundance_spike_in_ex.tsv", package = "maaslin3")
-spike_in_taxa_table <- read.csv(taxa_table_name, sep = '\t')
+spike_in_taxa_table <- read.csv(taxa_table_name, sep = '\t', row.names = 1)
 
 # Metadata table
 metadata_name <- system.file("extdata", "metadata_spike_in_ex.tsv", package = "maaslin3")
-spike_in_metadata <- read.csv(metadata_name, sep = '\t')
+spike_in_metadata <- read.csv(metadata_name, sep = '\t', row.names = 1)
 for (col in c('Metadata_1', 'Metadata_2', 'Metadata_5')) {
   spike_in_metadata[,col] <- factor(spike_in_metadata[,col])
 }
 
 # Spike-in table
 unscaled_name <- system.file("extdata", "scaling_factors_spike_in_ex.tsv", package = "maaslin3")
-spike_in_unscaled <- read.csv(unscaled_name, sep = '\t')
+spike_in_unscaled <- read.csv(unscaled_name, sep = '\t', row.names = 1)
 
 spike_in_taxa_table[c(1:5, 101),1:5]
 spike_in_metadata[1:5,]
@@ -452,18 +452,18 @@ The following section shows a synthetic total abundance scaling procedure with s
 ```R
 # Abundance table
 taxa_table_name <- system.file("extdata", "abundance_total_ex.tsv", package = "maaslin3")
-total_scaling_taxa_table <- read.csv(taxa_table_name, sep = '\t')
+total_scaling_taxa_table <- read.csv(taxa_table_name, sep = '\t', row.names = 1)
 
 # Metadata table
 metadata_name <- system.file("extdata", "metadata_total_ex.tsv", package = "maaslin3")
-total_scaling_metadata <- read.csv(metadata_name, sep = '\t')
+total_scaling_metadata <- read.csv(metadata_name, sep = '\t', row.names = 1)
 for (col in c('Metadata_1', 'Metadata_3', 'Metadata_5')) {
   spike_in_metadata[,col] <- factor(spike_in_metadata[,col])
 }
 
 # Total abundance table
 unscaled_name <- system.file("extdata", "scaling_factors_total_ex.tsv", package = "maaslin3")
-total_scaling_unscaled <- read.csv(unscaled_name, sep = '\t')
+total_scaling_unscaled <- read.csv(unscaled_name, sep = '\t', row.names = 1)
 
 total_scaling_taxa_table[1:5, 1:5]
 total_scaling_metadata[1:5,]
@@ -730,25 +730,23 @@ dysbiosis_test           0           0                           1              
 ```
 
 ```R
-contrast_out <- maaslin_contrast_test(fits = fit_out$fit_data_abundance$fits,
+contrast_out <- maaslin_contrast_test(maaslin3_fit = fit_out,
                         contrast_mat = contrast_mat)
 
-contrast_out %>%
+contrast_out$fit_data_abundance$results %>%
     knitr::kable() %>%
     kableExtra::kable_styling("striped", position = 'center') %>%
     kableExtra::scroll_box(width = "800px", height = "400px")
 ```
 
 
-| feature                      | test           |       coef | rhs |    stderr | pval_individual | error | model     |
-|------------------------------|----------------|-----------:|----:|----------:|----------------:|-------|-----------|
-| Phocaeicola_vulgatus         | diagnosis_test |  0.1089748 |   0 | 0.2443056 |       1.0000000 | NA    | abundance |
-| Phocaeicola_vulgatus         | dysbiosis_test |  0.3658063 |   0 | 0.9026559 |       0.9731665 | NA    | abundance |
-| Faecalibacterium_prausnitzii | diagnosis_test |  0.3506263 |   0 | 0.1259597 |       0.1514037 | NA    | abundance |
-| Faecalibacterium_prausnitzii | dysbiosis_test |  2.2499071 |   0 | 0.4748916 |       0.0010350 | NA    | abundance |
-| Bacteroides_uniformis        | diagnosis_test | -0.1714861 |   0 | 0.1709981 |       0.1689658 | NA    | abundance |
-| Bacteroides_uniformis        | dysbiosis_test |  2.4290291 |   0 | 0.6875146 |       0.0068886 | NA    | abundance |
-| Prevotella_copri_clade_A     | diagnosis_test |  1.9979479 |   0 | 0.7520264 |       0.0136440 | NA    | abundance |
+| feature                        | test           |       coef | null_hypothesis |    stderr | pval_individual | qval_individual | pval_joint | qval_joint | error | model     |    N | N_not_zero |
+|--------------------------------|----------------|-----------:|----------------:|----------:|----------------:|----------------:|-----------:|-----------:|-------|-----------|-----:|-----------:|
+| Bacteroides_xylanisolvens      | diagnosis_test | -2.4403105 |       0.1097498 | 0.2968232 |       0.0000000 |       0.0000000 |  0.0000000 |  0.0000000 | NA    | abundance | 1527 |        959 |
+| Enterocloster_clostridioformis | diagnosis_test | -2.7495172 |       0.1097498 | 0.4500242 |       0.0000000 |       0.0000003 |  0.0000000 |  0.0000004 | NA    | abundance | 1527 |        312 |
+| Odoribacter_splanchnicus       | diagnosis_test | -1.1375733 |       0.1097498 | 0.1802169 |       0.0000000 |       0.0000005 |  0.0000000 |  0.0000000 | NA    | abundance | 1527 |        757 |
+| Collinsella_aerofaciens        | diagnosis_test |  1.5445086 |       0.1097498 | 0.2302233 |       0.0000000 |       0.0000016 |  0.0000001 |  0.0000020 | NA    | abundance | 1527 |        698 |
+| Bifidobacterium_adolescentis   | diagnosis_test |  1.8824133 |       0.1097498 | 0.3667912 |       0.0000053 |       0.0001412 |  0.0000000 |  0.0000004 | NA    | abundance | 1527 |        427 |
 
 <br class="Apple-interchange-newline">
 
