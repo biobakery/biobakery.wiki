@@ -1,9 +1,9 @@
 **BAQLaVa Tutorial**
 ===================
 
-BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxonomy, is a tool designed to perform viral community profiling on metagenomic, metatranscriptomic, or metavirome sequencing data, especially data from microbiome experiments. BAQLaVa can identify all viruses recognized by the International Committee on Taxonomy of Viruses (ICTV), as well as the many novel viruses as captured and released in the [Gut Virome Database](https://doi.org/10.1016/j.chom.2020.08.003), [RNA Viruses in Metatranscriptomes (RVMT) database](https://doi.org/10.1016/j.cell.2022.08.023), and [Benler et al 2021](https://doi.org/10.1186/s40168-021-01017-w).
+BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxonomy, is a tool designed to perform viral community profiling on metagenomic, metatranscriptomic, or metavirome sequencing data, especially data from complex microbial communities. BAQLaVa can identify all viruses recognized by the International Committee on Taxonomy of Viruses (ICTV), as well as the many novel viruses as captured and released in the [Gut Virome Database](https://doi.org/10.1016/j.chom.2020.08.003), [RNA Viruses in Metatranscriptomes (RVMT) database](https://doi.org/10.1016/j.cell.2022.08.023), and [Benler et al 2021](https://doi.org/10.1186/s40168-021-01017-w).
 
-#### NOTE: This tutorial corresponds to BAQLaVa v0.2
+#### NOTE: This tutorial corresponds to BAQLaVa v0.5
 
 ------------------------------------------------------------------------
 
@@ -20,25 +20,13 @@ Table of contents
 **Overview**
 ============
 
-BAQLaVa is designed with two workflow arms. A tiered reference-based search arm intakes short sequencing reads and searches them against a viral marker set in both nucleotide and protein space. Separately, short reads are assembled into contigs, and BAQLaVa uses deep learning to predict viral taxonomy for these contigs at Genus level taxonomy. The predictions from these two arms are reconciled into one output: a BAQLaVa viral profile. 
-
-![baqlava v0 2 overviewfig](https://github.com/biobakery/biobakery/assets/64109894/52a831e9-0128-42ac-8297-24ee7b017d5b)
-
-BAQLaVa v0.2 carries out tiered reference-based search arm only. An input FASTA or FASTQ file is first searched against the marker set in nucleotide space. Reads that do not align in nucleotide search are next searched against the marker set in protein space. The output from both steps are reconciled and produced in a single BAQLaVa viral profile.
+BAQLaVa v0.5 intakes short sequencing reads and runs parallel reference-based searches against a set of Viral Genome Bins (VGBs). Each search is done to a set of material specific to each VGB - genetic marker regions in nucleotide search and VGB-specific ORFs in translated search. The predictions from these two searches are reconciled into one output: a BAQLaVa viral profile. 
 
 
 **Preparing samples for use with BAQLaVa**
 =======================
 
-BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. If using paired sequencing samples, cat forward and reverse reads together into one input file for BAQLaVa to ensure a single output viral profile per sample.
-
-Input reads should have already been QC'd with a tool such as KneadData. It is optional, though highly recommended, to additionally enrich the file for viral reads by mapping to and removing reads that align to a bacterial database, or through a similar method. This will ensure lower false positive predictions in tiered reference search, and produce better contigs for the deep learning arm. 
-
-To remove bacterial contamination, the sample can upstream of BAQLaVa be run through HUMAnN or MetaPhlan. Reads that never align to the bacterial marker set will be captured in a temporary file called `<sample>_humann_temp/<sample>_bowtie2_unaligned.fa`. Prepare this file for use with BAQLaVa by running the BAQLaVa accessory script found in the `utility_scripts` directory:
-```
-python remove_lengths_humann_bacterial_depletion.py <sample>_humann_temp/<sample>_bowtie2_unaligned.fa
-```
-The resulting file will be named `<sample>_bowtie2_unaligned_lengthremoved.fa`. This FATSA file is depleted of bacterial reads and compatible with input to BAQLaVa. 
+BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. Input reads should have already been QC'd with a tool such as KneadData. If using paired sequencing samples, reads should be in s single file. This can be done by using ```cat``` to join forward and reverse reads together into one input file. This ensures a singular output of viral profiling per sample.
 
 
 **Running BAQLaVa**
@@ -46,7 +34,9 @@ The resulting file will be named `<sample>_bowtie2_unaligned_lengthremoved.fa`. 
 
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
-     baqlava -i input/BAQLaVa.V0.2.demo.fq -o demo_output/
+     baqlava -i baqlava/examples/baqlava_demo.fq -o demo_output --nucdb examples/BAQLaVa.V0.5.nucleotide/ --protdb examples/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
+
+Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
 You should see the output:
 
@@ -62,61 +52,84 @@ Let's look at what outputs we get:
 
      ls demo_output/
 
-BAQLaVa is built with the functionality of HUMAnN, so we see HUMAnN outputs BAQLaVa.V0.2.demo_genefamilies.tsv, BAQLaVa.V0.2.demo_pathabundance.tsv, and BAQLaVa.V0.2.demo_pathcoverage.tsv. The BAQLaVa output we care about is BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv.
+BAQLaVa produces four output files:*
 
-     anadama.log			       
-     BAQLaVa.V0.2.demo_genefamilies.tsv  
-     BAQLaVa.V0.2.demo_pathabundance.tsv
-     BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv  
-     BAQLaVa.V0.2.demo_humann_temp	   
-     BAQLaVa.V0.2.demo_pathcoverage.tsv
+     BAQLaVa_demo_BAQLaVa_profile.txt
+     BAQLaVa_demo_bacterial_depeled.fq
+     BAQLaVa_demo_tempfile_markers.txt
+     BAQLaVa_demo_tempfile_proteins.txt
 
-Let's look at BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
+Let's look at BAQLaVa_demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
 ```
-less -S demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv
+less -S demo_output/BAQLaVa_demo_BAQLaVa_profile.tsv
 ```
-Some of the species names are quite long:
+Some of the lines are quite long:
 
-     Species                                                                                                                                                        
-     EMESVIRUS_ZINDERI.VGB_34413                                                                                                                                    
-     EMESVIRUS_ZINDERI.VGB_34413                                                                                                                                    
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                            
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                             
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618                                                                                                            
-     SINSHEIMERVIRUS_PHIX174.VGB_23180                                                                                                                              
-     SINSHEIMERVIRUS_PHIX174.VGB_23180                                                                                                                              
-     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
-     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
-     TEQUATROVIRUS_LUTTER_TEQUATROVIRUS_SLUR03_TEQUATROVIRUS_PST_ESCHERICHIA_VIRUS_CF2_TEQUATROVIRUS_OE5505_TEQUATROVIRUS_PE37...
-     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
-     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
-     TUNAVIRUS_SHFL1_TUNAVIRUS_SH6_TUNAVIRUS_ADB2_TUNAVIRUS_PSF2_TUNAVIRUS_SH2_TUNAVIRUS_JMPW2_TUNAVIRUS_IME18_TUNAVIRUS_ISF002...
-     UNCLASSIFIED_SPECIES.VGB_39523                                                                                                                                 
-     UNCLASSIFIED_SPECIES.VGB_39523
+     BAQLaVa VGB     BAQLaVa_demo_Abundance-RPKs     Reference Species       Taxonomy        Other ICTV Genomes in VGB
+     VGB_1593        43.5046709396   VGB_1593        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvi>
+     VGB_1593|nucleotide     13.2583218371772        VGB_1593        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclass>
+     VGB_1593|translated     43.5046709396   VGB_1593        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g_>
+     VGB_49585       17.25802780111613       VGB_49585       r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricete>
+     VGB_49585|nucleotide    12.969222165743847      VGB_49585       r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo>
+     VGB_49585|translated    17.25802780111613       VGB_49585       r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo>
+     VGB_6438        39.447859546400004      VGB_6438        r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassi>
+     VGB_6438|translated     39.447859546400004      VGB_6438        r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_>
+
 
 Let's look at all columns but only the first couple short rows to get a better look at the file type: 
 ```
-head -n 8 demo_output/BAQLaVa.V0.2.demo_BAQLaVa_profile.tsv | less -S
+head -n 4 demo_output/BAQLaVa_demo_BAQLaVa_profile.tsv | less -S
 ```
 
-     Species                                              BAQLaVa.V0.2.demo_Abundance-RPKs  Database
-     EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 TOTAL
-     EMESVIRUS_ZINDERI.VGB_34413                          92.38451935083009                 nucleotide
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  613.5383356949833                 TOTAL
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  553.4027289001592                 nucleotide
-     PUNAVIRUS_P1_PUNAVIRUS_SJ46_PUNAVIRUS_RCS47.VGB_618  60.135606794824035                translated
-     SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 TOTAL
-     SINSHEIMERVIRUS_PHIX174.VGB_23180                    78.82953243780814                 nucleotide
+     BAQLaVa VGB          BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
+     VGB_1593             43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
+     VGB_1593|nucleotide  13.2583218371772             VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
+     VGB_1593|translated  43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
 
-We can see that some of the species were observed through nucleotide search, some through translated search, and some through both. 
+We see that the first VGB reported, VGB_1593, was observed in both nucleotide search and translated search, with different abundances detected at each point. The first line represents the total abundance detected, which is the maximum across the two individual searches. The following lines represent the breakdown of the abundance detected in individual search, when it is found. 
+
+Let's just look at the first column of VGB abundances (total & stratified):
+
+     cut -f1 demo_output/BAQLaVa_demo_BAQLaVa_profile.txt
+
+The following VGBs are reported:
+
+     BAQLaVa VGB
+     VGB_1593
+     VGB_1593|nucleotide
+     VGB_1593|translated
+     VGB_49585
+     VGB_49585|nucleotide
+     VGB_49585|translated
+     VGB_6438
+     VGB_6438|translated
+
 
 *Checkpoint Questions:* 
 
-**Why are some of the species names long? What does this mean?**
+**How many VGBs were found?**
 
-**What does it mean when we observe an unclassified species VGB?**
+**Were all VGBs found in both nucleotide & translated search, or were some found only in one of the searches?**
 
-**If only known species were used to make the synthetic demo data, should we expect to see an unclassified species? What can we learn aboat BAQLaVa that we see one?**
+Now let's look at the taxonomy for the VGBs we found. We will just look at the total abundance lines to minimize the text we are looking at:
+
+     grep -v "|" demo_output/BAQLaVa_demo_BAQLaVa_profile.txt | column -t -s $'\t'
+
+We see a full taxonomic lineage for each VGB:
+
+     BAQLaVa VGB  BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                                                 Other ICTV Genomes in VGB
+     VGB_1593     43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified                            
+     VGB_49585    17.38481941893226            VGB_49585          r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified         
+     VGB_6438     39.447859546400004           VGB_6438           r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified
+
+
+*Checkpoint Questions:* 
+
+**What is the lowest taxonomic rank known for each VGB?**
+
+**What does it mean when we observe an unclassified VGBs?**
+
+Finally, let's talk about the two remaining columns, ```Reference Species``` and ```Other ICTV Genomes in VGB```. ICTV is the International Committee on the Taxonomy of Viruses, a group which officially recognizes and classifies viruses. This sample was made from viral Metagenome Assembled Genome (MAGs), which are not ICTV species. However, when BAQLaVa finds an ICTV species, that will be reported in these two columns. A singular species is named in ```Reference Species``` column, and any additional ICTV species that also cluster into the same VGB will be named in the ```Other ICTV Genomes in VGB``` column. 
 
 -----------------------
 
