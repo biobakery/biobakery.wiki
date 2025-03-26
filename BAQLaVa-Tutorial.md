@@ -38,14 +38,19 @@ For the first BAQLaVa run (this will also test the installation) we can run:
 
 Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
-You should see the output:
+You should see the following output (only Completed step is shown below but you will see Ready, Started, and Completed):
 
-     [0/2 -   0.00%] **Ready    ** Task 0: humann
-     [0/2 -   0.00%] **Started  ** Task 0: humann
-     [1/2 -  50.00%] **Completed** Task 0: humann
-     [1/2 -  50.00%] **Ready    ** Task 2: python3
-     [1/2 -  50.00%] **Started  ** Task 2: python3
-     [2/2 - 100.00%] **Completed** Task 2: python3
+
+     [ 1/10 -  10.00%] **Completed** Task  0: Running HUMAnN to depete bacterial reads from file
+     [ 2/10 -  20.00%] **Completed** Task  2: Formatting bacterially depleted FASTA file
+     [ 3/10 -  30.00%] **Completed** Task  3: Running BAQLaVa Nucleotide Search
+     [ 4/10 -  40.00%] **Completed** Task  7: Running BAQLaVa Translated Search
+     [ 5/10 -  50.00%] **Completed** Task  4: mv
+     [ 6/10 -  60.00%] **Completed** Task  5: Calculating Marker Coverage & Abundance
+     [ 7/10 -  70.00%] **Completed** Task  6: mv
+     [ 8/10 -  80.00%] **Completed** Task  8: Making BAQLaVa Viral Profile
+     [ 9/10 -  90.00%] **Completed** Task  9: rm
+     [10/10 - 100.00%] **Completed** Task 10: rm
      Run Finished
 
 Let's look at what outputs we get:
@@ -137,40 +142,48 @@ Finally, let's talk about the two remaining columns, ```Reference Species``` and
 =======================
 
 Next, let's look at some real data. For the examples we will be looking it, we have data from the [iHMP Project](https://www.nature.com/collections/fiabfcjbfj). This project gathered human microbiota samples to study a variety of conditions, but we will be focusing on the Inflammatory Bowel Diseases subset and using the fecal samples. We have samples from individuals with IBD and healthy controls, and for samples from all individuals, we have paired metagenomic and metatranscriptomic data prepared from the same origin sample. 
-Looking first at a single sample - this input is the metagenomic sequencing of a human fecal sample, and the FASTA file has been enriched for non-bacterial reads (using upstream HUMAnN bacterial depletion). This sample was sequenced at a lower depth than iHMP samples on average (~3M reads), so we will get a result quite quickly with BAQLaVa. Let's get the viral profile with BAQLaVa: 
+Looking first at a single sample - this input is a subsampled metagenomic sequencing sample from a human fecal sample, and the FASTA file has already been enriched for non-bacterial reads to speed up the profiling for this tutorial. 
 
-     baqlava -i input/BAQLaVa.V0.2.tutorial.MGX.fa -o MGX_output/
+We can use the ```--bypass-bacterial-depletion``` flag to skip the first step of BAQLaVa which removes the bacterial reads before proceeding to viral profiling. The bacterial depletion step is aimed at reducing false positive predictions. Today we are skipping it for speed, but other reasons you may want to skip it are samples with particularly low abundance or metatranscriptomic samples. (Samples running through bacterial depletion but finding no bacterial reads will automatically fail but can be rescued with ```--bypass-bacterial-depletion```).
+
+Let's get the viral profile with BAQLaVa: 
+
+     baqlava -i input/HMP2_MGX.fa -o MGX_output/ --bypass-bacterial-depletion
 
 When that has completed, let's look at the BAQLaVa output:
 
-     less -S MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv
+     less -S MGX_output/HMP2_MGX_BAQLaVa_profile.tsv
 
-It's quite long - even with this undersequenced sample, we get a lot of viruses. How many unique viruses did we identify?
+It's quite long - even with this small sample, we get a lot of viruses. How many unique viruses did we identify? (The code below will show us all VGBs, we can count these by adding on ```wc -l```)
 
-     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | wc -l
+     cut -f1 MGX_output/HMP2_MGX_BAQLaVa_profile.tsv | grep -v "|"
 
-It looks like there were 52 unique entries in column 1, so we observed 52 Viral Genome Bins. From looking at the species profile with `less`, it looks like many are unclassified. **What does it mean that we identified a Viral Genome Bin without a classified virus?** 
+It looks like there were 20 VGBs found in column 1, so we observed 20 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
 
-Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
+Let's look at the Viral Genome Bins we observed that contain an ICTV species. The code below is selecting the total abundance line from column 1, and then excluding VGBs from column 3 that do not have an ICTV species name: 
      
-     cut -f1 MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
+     grep -v "|" MGX_output/HMP2_MGX_BAQLaVa_profile.tsv | cut -f3-4 | grep -v "VGB"
 
 Which gives:
 
 ```
-BEHUNAVIRUS_BH1_ASHDUOVIRUS_A2_COLUNAVIRUS_ILP1308_COLUNAVIRUS_CL2_COLUNAVIRUS_CL1_JUNAVIRUS_J1_PLEETREVIRUS_PLE3_JUNAVIRUS_PL1_PLEETREVIRUS_ILP84_LARMUNAVIRUS_LRM1_JUNAVIRUS_LJ.VGB_4696
-CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIBERNIAE_CANHAEVIRUS_HIBERNIAE_CANHAEVIRUS_FAECALIS_CULOIVIRUS_INTESTINALIS.VGB_566
+Reference Species	Taxonomy
+Canhaevirus hiberniae	r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__suoliviridae;g__suoliviridae_unclassified
+Buchavirus coli	r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__suoliviridae;g__buchavirus
+Blohavirus americanus	r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__suoliviridae;g__suoliviridae_unclassified
 ```
-We see that there are two identified VGBs that contain ICTV-recognized viruses in our MGX viral profile. **Do these viral species seem reasonable to observe in the gut virome?**
+We see that all three of the ICTV-recognized VGBs identified are CrAssphage (Order Crassvirales). **Do these viral species seem reasonable to observe in the gut virome?**
 
 Next, let's look at the viral species we observe by the different components of reference-based search by running each of the commands below:
 ```
 grep "nucleotide" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
 grep "translated" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
 ```
-We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
+We observed 9 Viral Genome Bins via nucleotide search, and 13 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
 
 *Checkpoint questions:*
+
+**How many samples were identified in both the nucleotide and translated search steps? Does this seem like the expected behavior?**
 
 **Why do we identify so many Viral Genome Bins of unclassified viral species?** 
 
@@ -183,33 +196,27 @@ We observed 13 Viral Genome Bins via nucleotide search, and 47 by translated sea
 **Module 2: Metatranscriptomic Sample**
 =======================
 
-As we learned above, iHMP project samples had paired metagenomic and metatranscriptomic sequencing data. Let's look at what the metatranscriptomic viral sample looks like when profiled with BAQLaVa:
+As we learned above, iHMP project samples had paired metagenomic and metatranscriptomic sequencing data. Let's look at what a metatranscriptomic viral sample looks like when profiled with BAQLaVa. Once again, we have subsampled this file and taken care of bacterial read depletion already (when working with paired data, we suggest using the bacteria identified in the MGX sample to deplete bacterial reads from the MTX sample.)
 
-     baqlava -i input/BAQLaVa.V0.2.tutorial.MTX.fa -o MTX_output/
+     baqlava -i input/HMP2_MTX.fa -o MTX_output/ --bypass-bacterial-depletion
 
 How many species do we see in the paired metatranscriptomic data?
 
-     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | wc -l     
+     cat MTX_output/HMP2_MTX_BAQLaVa_profile.txt | grep -v "|"    
 
-We observed 25 unique species. How many of these are novel unclassified Viral Genome Bins? 
+We observed 3 VGBs. How many of these are ICTV classified and how many contain novel viral genomes? What taxonomy do we see?
 
-     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep -v "Species" | grep "UNCLASSIFIED" | wc -l
+     cat MTX_output/HMP2_MTX_BAQLaVa_profile.txt | grep -v "|"  | cut -f3-4
 
-21 observed viruses were novel. 
-Let's look at the Viral Genome Bins we observed that contain an ICTV species: 
-
-     cut -f1 MTX_output/BAQLaVa.V0.2.tutorial.MTX_BAQLaVa_profile.tsv | uniq | grep "UNCLASSIFIED" -v | grep -v "Species" 
-
-Which gives:
 
 ```
-BEHUNAVIRUS_BH1_ASHDUOVIRUS_A2_COLUNAVIRUS_ILP1308_COLUNAVIRUS_CL2_COLUNAVIRUS_CL1_JUNAVIRUS_J1_PLEETREVIRUS_PLE3_JUNAVIRUS_PL1_PLEETREVIRUS_ILP84_LARMUNAVIRUS_LRM1_JUNAVIRUS_LJ.VGB_4696
-CANDIDA_ALBICANS_TCA2_VIRUS.VGB_66696
-CULOIVIRUS_AMERICANUS_COHCOVIRUS_SPLANCHNICUS_CULOIVIRUS_FAECALIS_COHCOVIRUS_HIBERNIAE_CANHAEVIRUS_HIBERNIAE_CANHAEVIRUS_FAECALIS_CULOIVIRUS_INTESTINALIS.VGB_566
-YONGLOOLINVIRUS_CDMH1_YONGLOOLINVIRUS_C2_YONGLOOLINVIRUS_MMP03_YONGLOOLINVIRUS_MMP01.VGB_19001
+Reference Species	Taxonomy
+VGB_1580	r__monodnaviria;k__sangervirae;p__phixviricota;c__malgrandaviricetes;o__petitvirales;f__microviridae;g__microviridae_unclassified
+VGB_2374	r__riboviria;k__orthornavirae;p__pisuviricota;c__duplopiviricetes;o__durnavirales;f__picobirnaviridae;g__picobirnaviridae_unclassified
+Blohavirus americanus	r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__suoliviridae;g__suoliviridae_unclassified
 ```
 
-We observed VGB_4696 and VGB_566 in both the MGX and MTX data for this sample. The species contained in these VGBs are dsDNA phages - **what does it indicate about these phages that we observe them in both the MGX & MTX data?**
+We observed Blohavirus americanus in both the MGX and MTX data for this sample - this species is a dsDNA phage. **What does it indicate about these phages that we observe them in both the MGX & MTX data?**
 
 We did not observe VGB_66696 or VGB_19001 in the MGX viral profile. **What are two potential explanations for observing a virus in MTX data but not in MGX data?**
 
