@@ -218,15 +218,15 @@ Blohavirus americanus	r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudo
 
 We observed Blohavirus americanus in both the MGX and MTX data for this sample - this species is a dsDNA phage. **What does it indicate about these phages that we observe them in both the MGX & MTX data?**
 
-We did not observe VGB_66696 or VGB_19001 in the MGX viral profile. **What are two potential explanations for observing a virus in MTX data but not in MGX data?**
+We did not observe VGB_2374 or VGB_1580 in the MGX viral profile. **What are two potential explanations for observing a virus in MTX data but not in MGX data?**
 
-VGB_66696 is a ssRNA virus and VGB_19001 is a dsDNA virus - **are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
+VGB_1580 is a ssDNA virus and VGB_19001 is a dsRNA virus - **Are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
 
 *Checkpoint questions:*
 
 **When a virus with a DNA backbone is observed in metatranscriptomic data, what can we learn about it's role in the microbial community at the time of sequencing?**
 
-**What are two reasons we might observe a virus in paired MTX data but not in MGX data? Do these explanations encompass the different nucleic acid viral types?** 
+**What are two reasons we might observe a virus in paired MTX data but not in MGX data? Do these explanations encompass the different nucleic acid types of viruses we may observe?** 
 
 -------------------------
 
