@@ -15,7 +15,6 @@ Table of contents
 - [**Module 2: Metatranscriptomic Sample**](#module-2-metatranscriptomic-sample) 
 - [**Module 3: Community Analysis**](#module-3-community-analysis) 
 
-*This tutorial is short, as BAQLaVa has minimal argument options at this time. Please let us know what features you would find most useful to add next!*
 
 **Overview**
 ============
@@ -34,7 +33,8 @@ BAQLaVa simply requires a single input fasta or fastq file and a directory locat
 
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
-     baqlava -i input/demo.fq -o output/ --nucdb examples/BAQLaVa.V0.5.nucleotide/ --protdb examples/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
+     cd Tutorials/baqlava
+     baqlava -i input/demo.fq -o output/ --nucdb input/BAQLaVa.V0.5.nucleotide/ --protdb input/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
 
 Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
@@ -66,7 +66,7 @@ BAQLaVa produces four output files:*
 
 Let's look at BAQLaVa_demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
 ```
-less -S output/demo_BAQLaVa_profile.tsv
+less -S output/demo_BAQLaVa_profile.txt
 ```
 Some of the lines are quite long:
 
@@ -92,7 +92,7 @@ VGB_6438|translated      39.447859546400004              VGB_6438
 
 Let's look at all columns but only the first couple short rows to get a better look at the file type: 
 ```
-head -n 4 output/demo_BAQLaVa_profile.tsv | less -S
+head -n 4 output/demo_BAQLaVa_profile.txt | less -S
 ```
 
      BAQLaVa VGB          BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
@@ -161,17 +161,17 @@ Let's get the viral profile with BAQLaVa:
 
 When that has completed, let's look at the BAQLaVa output:
 
-     less -S MGX_output/HMP2_MGX_BAQLaVa_profile.tsv
+     less -S MGX_output/HMP2_MGX_BAQLaVa_profile.txt
 
 It's quite long - even with this small sample, we get a lot of viruses. How many unique viruses did we identify? (The code below will show us all VGBs, we can count these by adding on ```wc -l```)
 
-     cut -f1 MGX_output/HMP2_MGX_BAQLaVa_profile.tsv | grep -v "|"
+     cut -f1 MGX_output/HMP2_MGX_BAQLaVa_profile.txt | grep -v "|"
 
 It looks like there were 20 VGBs found in column 1, so we observed 20 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species. The code below is selecting the total abundance line from column 1, and then excluding VGBs from column 3 that do not have an ICTV species name: 
      
-     grep -v "|" MGX_output/HMP2_MGX_BAQLaVa_profile.tsv | cut -f3-4 | grep -v "VGB"
+     grep -v "|" MGX_output/HMP2_MGX_BAQLaVa_profile.txt | cut -f3-4 | grep -v "VGB"
 
 Which gives:
 
@@ -185,8 +185,8 @@ We see that all three of the ICTV-recognized VGBs identified are CrAssphage (Ord
 
 Next, let's look at the viral species we observe by the different components of reference-based search by running each of the commands below:
 ```
-grep "nucleotide" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
-grep "translated" MGX_output/BAQLaVa.V0.2.tutorial.MGX_BAQLaVa_profile.tsv | wc -l
+grep "nucleotide" MGX_output/HMP2_MGX_BAQLaVa_profile.txt | wc -l
+grep "translated" MGX_output/HMP2_MGX_BAQLaVa_profile.txt | wc -l
 ```
 We observed 9 Viral Genome Bins via nucleotide search, and 13 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
 
