@@ -45,8 +45,7 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
 
 ### 1.1 Requirements
 
-1. [Python](https://www.python.org/) (version >= 3.7, requiring numpy, pandas
-multiprocessing, sklearn, matplotlib, scipy, goatools, statistics, typing python packages; *tested 3.7, 3.12*)
+1. [Python](https://www.python.org/) (version >= 3.7, requiring numpy, pandas, multiprocessing, sklearn, matplotlib, scipy, goatools, statistics, tying python packages; *tested 3.7, 3.12*)
 2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.8.0; *tested 0.8.0, 0.10.0*)
 
 
