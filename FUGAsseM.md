@@ -46,8 +46,8 @@ Support for FUGAsseM is available via [the FUGAsseM channel](https://forum.bioba
 ### 1.1 Requirements
 
 1. [Python](https://www.python.org/) (version >= 3.7, requiring numpy, pandas
-multiprocessing, sklearn, matplotlib, scipy, goatools, statistics, typing python packages; *tested 3.7*)
-2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.8.0; *tested 0.8.0*)
+multiprocessing, sklearn, matplotlib, scipy, goatools, statistics, typing python packages; *tested 3.7, 3.10*)
+2. [AnADAMA2](https://huttenhower.sph.harvard.edu/anadama2) (version >= 0.8.0; *tested 0.8.0, 0.10.0*)
 
 
 				
@@ -59,7 +59,18 @@ You only need to do **any one** of the following options to install the FUGAsseM
 
 **Option 1: Installing with conda**
 
-* `$ conda install -c biobakery fugassem`
+* Step1： Add conda channels
+
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --add channels biobakery
+```
+
+* Step2: Create a conda environment with fugassem installed
+
+`$ conda create -n fugassem_env biobakery::fugassem`
 
 **Option 2: Installing with pip**
 
