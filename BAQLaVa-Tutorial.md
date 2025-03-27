@@ -235,15 +235,14 @@ VGB_1580 is a ssDNA virus and VGB_19001 is a dsRNA virus - **Are the two potenti
 
 Today we only ran samples from one individual, but if we had time to run more FASTA files, we could get a table with multiple viral profiles. A table like this has samples across the columns and the species identified in rows. Luckily, we ran 10 metagenomic samples from the iHMP Project and made a table we can work with. Let's take a look at it now: 
 ```
-less -S prebaked_outputs/BAQLaVa.HMP2.merged.3.txt
+less -S prebaked_outputs/HMP2_merged.tsv
 ```
-As always, that Species line is long. Let's look just at the samples:
-```
-cut -f2-12 prebaked_outputs/BAQLaVa.HMP2.merged.3.txt | less -S
-```
-This file has the 500 most prevalent VGBs observed across ten random metagenomic samples from the HMP2 project. Let's visualize these samples with a heatmap:
 
-Go to https://maayanlab.cloud/clustergrammer/ and upload the output/BAQLaVa.HMP2.merged.3.txt file. 
+Here, we only see a single VGB abundance, not multiple lines for stratified abundances. To merge individual viral profiles, we just used the total viral abundance identified for each VGB.
+
+This file has the 100 most prevalent VGBs observed across the ten random metagenomic samples. Let's visualize these samples with a heatmap:
+
+Go to https://maayanlab.cloud/clustergrammer/ and upload the HMP2_merged.tsv file. 
 
 Chose 'Correlation' and 'Average', then submit.
 
@@ -260,16 +259,16 @@ Play around with the sum sliders to look at the top 100, 50, and 25 viral specie
 **Refer to the table below. Do you observe any trends in the heatmap by IBD diagnosis or dysbiosis status?**
 ```
 Sample       IBD Status    Dysbiosis Status
-PSM7J17V     nonIBD        TRUE
-HSM7J4LD     nonIBD        TRUE
-HSM5MD43     UC            FALSE
-HSM7J4IS     CD            FALSE
-HSM5MD7Q     CD            TRUE
-HSM67VFD     CD            TRUE
-MSMAPC6A     CD            FALSE
-CSM79HI7     CD            TRUE
-MSM6J2MH     CD            FALSE
+MSM79HBB     nonIBD        FALSE
+MSM9VZOQ     nonIBD        TRUE
+MSM6J2JF_P   nonIBD        FALSE
+MSM79HD8_P   UC            FALSE            
+CSM9X22U     UC            FALSE
+MSM5LLFO_P   UC            FALSE
+HSMA33RT     UC            FALSE
 CSM79HH4     CD            FALSE
+CSM5MCYW     CD            TRUE
+HSM5MD4O     CD            FALSE
 ```
 **Based on this small dataset, what properties do viromes look to share with bacterial microbiomes? Which appear to be different?** 
 
