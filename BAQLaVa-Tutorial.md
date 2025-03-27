@@ -34,7 +34,7 @@ BAQLaVa simply requires a single input fasta or fastq file and a directory locat
 
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
-     baqlava -i baqlava/examples/baqlava_demo.fq -o demo_output --nucdb examples/BAQLaVa.V0.5.nucleotide/ --protdb examples/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
+     baqlava -i input/demo.fq -o output/ --nucdb examples/BAQLaVa.V0.5.nucleotide/ --protdb examples/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
 
 Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
@@ -55,18 +55,18 @@ You should see the following output (only Completed step is shown below but you 
 
 Let's look at what outputs we get:
 
-     ls demo_output/
+     ls output/
 
 BAQLaVa produces four output files:*
 
-     BAQLaVa_demo_BAQLaVa_profile.txt
-     BAQLaVa_demo_bacterial_depeled.fq
-     BAQLaVa_demo_tempfile_markers.txt
-     BAQLaVa_demo_tempfile_proteins.txt
+     demo_BAQLaVa_profile.txt
+     demo_bacterial_depeled.fq
+     demo_tempfile_markers.txt
+     demo_tempfile_proteins.txt
 
 Let's look at BAQLaVa_demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
 ```
-less -S demo_output/BAQLaVa_demo_BAQLaVa_profile.tsv
+less -S output/demo_BAQLaVa_profile.tsv
 ```
 Some of the lines are quite long:
 
@@ -92,7 +92,7 @@ VGB_6438|translated      39.447859546400004              VGB_6438
 
 Let's look at all columns but only the first couple short rows to get a better look at the file type: 
 ```
-head -n 4 demo_output/BAQLaVa_demo_BAQLaVa_profile.tsv | less -S
+head -n 4 output/demo_BAQLaVa_profile.tsv | less -S
 ```
 
      BAQLaVa VGB          BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
@@ -104,7 +104,7 @@ We see that the first VGB reported, VGB_1593, was observed in both nucleotide se
 
 Let's just look at the first column of VGB abundances (total & stratified):
 
-     cut -f1 demo_output/BAQLaVa_demo_BAQLaVa_profile.txt
+     cut -f1 output/demo_BAQLaVa_profile.txt
 
 The following VGBs are reported:
 
@@ -127,7 +127,7 @@ The following VGBs are reported:
 
 Now let's look at the taxonomy for the VGBs we found. We will just look at the total abundance lines to minimize the text we are looking at:
 
-     grep -v "|" demo_output/BAQLaVa_demo_BAQLaVa_profile.txt | column -t -s $'\t'
+     grep -v "|" output/demo_BAQLaVa_profile.txt | column -t -s $'\t'
 
 We see a full taxonomic lineage for each VGB:
 
