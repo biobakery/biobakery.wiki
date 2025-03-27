@@ -271,16 +271,16 @@ Play around with the sum sliders to look at the top 100, 50, and 25 viral specie
 **Refer to the table below. Do you observe any trends in the heatmap by IBD diagnosis or dysbiosis status?**
 ```
 Sample       IBD Status    Dysbiosis Status
-MSM79HBB     nonIBD        FALSE
-MSM9VZOQ     nonIBD        TRUE
-MSM6J2JF_P   nonIBD        FALSE
-MSM79HD8_P   UC            FALSE            
-CSM9X22U     UC            FALSE
-MSM5LLFO_P   UC            FALSE
-HSMA33RT     UC            FALSE
-CSM79HH4     CD            FALSE
-CSM5MCYW     CD            TRUE
 HSM5MD4O     CD            FALSE
+CSM9X22U     UC            FALSE
+MSM79HBB     nonIBD        FALSE
+HSMA33RT     UC            FALSE
+CSM5MCYW     CD            TRUE
+MSM9VZOQ     nonIBD        TRUE
+CSM79HH4     CD            FALSE
+MSM79HD8_P   UC            FALSE 
+MSM5LLFO_P   UC            FALSE  
+MSM6J2JF_P   nonIBD        FALSE       
 ```
 **Based on this small dataset, what properties do viromes look to share with bacterial microbiomes? Which appear to be different?** 
 
