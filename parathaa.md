@@ -127,7 +127,7 @@ In this file we can see that we have the accession number, the start and stop po
 Now that we took a look at all the input files lets run the command:
 
 ```
-parthaa_run_tree_analysis --primers input/primers/V4V5.oligos \
+parathaa_run_tree_analysis --primers input/primers/V4V5.oligos \
  --database input/testing/tree_construction/subset_silva_seed_v138_1.align \
   --output output \
  --taxonomy input/silva_v138/taxmap_slv_ssu_ref_138.1.txt
