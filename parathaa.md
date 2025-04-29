@@ -270,15 +270,20 @@ column -t output_taxa_test/taxonomic_assignments.tsv| less -S
 Result
 
 ```
-query.name      Kingdom Phylum  Class   Order   Family  Genus   Species maxDist
-SRR3225703.1.1  Bacteria        Bacteroidota    Bacteroidia     Bacteroidales   Bacteroidaceae  Bacteroides     NA      0.00536901463742
-SRR3225703.10.1 Bacteria        Bacteroidota    Bacteroidia     Bacteroidales   Bacteroidaceae  Bacteroides     NA      0.00366493185698465
-SRR3225703.100.1        Bacteria        Firmicutes      Bacilli Lactobacillales Lactobacillaceae        Lactobacillus   Lactobacillus gasseri;Lactobacillus johnsonii   0.0016927384
+query.name        Kingdom   Phylum            Class                Order              Family             Genus                       Species         maxDist
+SRR3225703.1.1    Bacteria  Bacteroidota      Bacteroidia          Bacteroidales      Bacteroidaceae     Bacteroides                 NA              0.00538859891159
+SRR3225703.10.1   Bacteria  Bacteroidota      Bacteroidia          Bacteroidales      Bacteroidaceae     Bacteroides                 NA              0.00355971899189465
+SRR3225703.100.1  Bacteria  Firmicutes        Bacilli              Lactobacillales    Lactobacillaceae   Lactobacillus               NA              0.00175279329997
+SRR3225703.101.1  Bacteria  Bacteroidota      Bacteroidia          Bacteroidales      Bacteroidaceae     Bacteroides                 NA              0.00355971899189465
+SRR3225703.102.1  Bacteria  Firmicutes        Bacilli              Staphylococcales   Staphylococcaceae  Staphylococcus              NA              0.00176216098145
+SRR3225703.103.1  Bacteria  Firmicutes        Bacilli              Lactobacillales    Streptococcaceae   Streptococcus               NA              0.00178509943753875
+SRR3225703.104.1  Bacteria  Bacteroidota      Bacteroidia          Bacteroidales      Bacteroidaceae     Bacteroides                 NA              0.00533614143408
+SRR3225703.105.1  Bacteria  Firmicutes        Bacilli              Lactobacillales    Lactobacillaceae   Lactobacillus               Lactobacillus   gasseri;Lactobacillus     johnsonii                   1.564476501465e-05
 ```
 
 
 This is the main output of PARATHAA and contains the taxonomic assignment of the 16S query sequences. The headers of this file indicate the query sequence name under `query.name`. 
 
-Under each taxonomic level there is a taxonomic label. `NA` represents the inability to assign a sequence to that taxonomic level based on the optimal thresholds calculated in step 1. You will also notice that at some taxonomic levels there may be multiple assignments. For example in the above output we can see that the third query sequence was assigned at the species level to `Lactobacillus   gasseri;Lactobacillus  johnsonii`. This is because PARATHAA found that both of these species are within the optimal distance threshold for taxonomic classification and therefore cannot be certain of the specific species that this 16S rRNA gene sequence belongs to. This allows parathaa to make ambiguous classifications of multiple taxonomic labels.
+Under each taxonomic level there is a taxonomic label. `NA` represents the inability to assign a sequence to that taxonomic level based on the optimal thresholds calculated in step 1. You will also notice that at some taxonomic levels there may be multiple assignments. For example in the above output we can see that the eighth query sequence was assigned at the species level to `Lactobacillus   gasseri;Lactobacillus  johnsonii`. This is because PARATHAA found that both of these species are within the optimal distance threshold for taxonomic classification and therefore cannot be certain of the specific species that this 16S rRNA gene sequence belongs to. This allows parathaa to make ambiguous classifications of multiple taxonomic labels.
 
 Finally the maxDist column represents the maximum distance the query sequence is from any of its parents underlying tips. 
