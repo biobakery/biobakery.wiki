@@ -146,16 +146,17 @@ ls output
 
 Result:
 ```
+anadama.log
 optimal_scores.RData
 optimal_scores.png
 region_specific.tree
+resultData.RData
 resultTree_bestThresholds.RData
-subset_silva_seed_v138_1.bad.accnos
 subset_silva_seed_v138_1.pcr.align
-subset_silva_seed_v138_1.scrap.pcr.align
 treelog.txt
 ```
 
+- `anadama.log` this is the log file with information on all of the tasks run including standard out and standard error from every command line task. It also includes the values of all workflow arguments.
 - `optimal_scores.RData` this is an RData file containing the optimal phylogenetic distances for taxonomic assignment at each taxonomic level.
 - `optimal_scores.png` this plot shows the optimal distance threshold (on the x-axis) and the penalty score (on the y-axis). The penalty score is based on whether each distance resulted in over-splitting of taxonomic groups or over-merging of those groups. The weighting of these scores can be adjusted using the `--sweight` and `--mweight` options.
 ![optimal_scores](https://github.com/biobakery/biobakery/assets/31660222/5e05edc8-8717-4a36-aef3-2ed68d1cc242)
