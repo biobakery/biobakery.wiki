@@ -238,23 +238,26 @@ Result:
 
 ```
 SRR3225703_V4V5_subset.align
-SRR3225703_V4V5_subset.flip.accnos
 SRR3225703_V4V5_subset.align_report
+anadama.log
 merged.fasta
-merged_sub.fasta           
-anadama.log                          
+merged_filt.fasta
+merged_sub.fasta
+merged_sub.jplace
+poor_query_alignments.txt
 ref.refpkg
-merged_sub.jplace   
 taxonomic_assignments.tsv
 ```
 
 - `SRR3225703_V4V5_subset.align` the aligned query sequences to the trimmedDatabase input file
-- `SRR3225703_V4V5_subset.flip.accnos` sequences removed due to poor alignment
 - `SRR3225703_V4V5_subset.align_report` alignment report
 - `anadama.log` anadama workflow log
-- `merged.fasta` and `merged_sub.fasta` are alignment files combined with the original database that are used for sequence placement by pplacer. The former of the two is the same file with some formatting changes to meet pplacer requirements. 
-- `ref.refpkg` the reference settings for sequence placement by pplacer
+- `merged.fasta` alignment file combined with the original database used for sequence placement by pplacer
+- `merged_filt.fasta` intermediate file of the query and reference sequences needed to build the phylotree
+- `merged_sub.fasta` merged alignment file with some formatting changes to meet pplacer requirements 
 - `merged_sub.jplace` placement file containing the location of the placed sequences
+- `poor_query_alignments.txt` sequences removed due to poor alignment
+- `ref.refpkg` the reference settings for sequence placement by pplacer
 - `taxonomic_assignments.tsv` the taxonomic assignment of the query sequences.
 
 
