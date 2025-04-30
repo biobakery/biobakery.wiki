@@ -319,3 +319,6 @@ parathaa_plot_assignment.R --parathaa_db_tree SILVA_V4V5/resultTree_bestThreshol
  --id SRR3225703.105.1
 ```
 
+
+![SRR3225703 105 1_placement1](https://github.com/user-attachments/assets/4f54e84c-46a5-4ed9-b684-be2ce5a0479c)
+
