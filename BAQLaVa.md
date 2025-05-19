@@ -27,7 +27,19 @@ BAQLaVa v0.5 intakes short sequencing reads and runs parallel reference-based se
 
 BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. Input reads should have already been QC'd with a tool such as KneadData. If using paired sequencing samples, reads should be in s single file. This can be done by using ```cat``` to join forward and reverse reads together into one input file. This ensures a singular output of viral profiling per sample.
 
-The locations of the data mentioned below are specific to VMs hosted by the Huttenhower Lab, but if you are navigating through this tutorial independently, all of the input data products are distributed with BAQLaVa [here](https://github.com/biobakery/baqlava/tree/master/examples), or the inputs & prebaked outputs can be found and downloaded [here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/baqlava). 
+The locations of the data mentioned below are specific to VMs hosted by the Huttenhower Lab, but if you are navigating through this tutorial independently, all of the input data products are distributed with BAQLaVa [here](https://github.com/biobakery/baqlava/tree/master/examples), or the inputs and their 'prebaked' outputs can be found and downloaded [here](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/baqlava). You can also download the items directly:
+
+Demo Input File: https://github.com/biobakery/baqlava/blob/master/examples/BAQLaVa_demo.fq
+
+Nucleotide Demo DB: https://github.com/biobakery/baqlava/tree/master/examples/BAQLaVa.V0.5.nucleotide
+
+Protein Demo DB: https://github.com/biobakery/baqlava/tree/master/examples/BAQLaVa.V0.5.protein
+
+HMP2 MGX sample:
+
+HMP2 MTX sample:
+
+Merged multi-sample HMP2 table: https://github.com/biobakery/biobakery/blob/master/test_suite/biobakery_tests/data/baqlava/prebaked_outputs/HMP2_merged.tsv
 
 
 **Running BAQLaVa**
