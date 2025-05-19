@@ -27,6 +27,8 @@ BAQLaVa v0.5 intakes short sequencing reads and runs parallel reference-based se
 
 BAQLaVa simply requires a single input fasta or fastq file and a directory location to save outputs. Input reads should have already been QC'd with a tool such as KneadData. If using paired sequencing samples, reads should be in s single file. This can be done by using ```cat``` to join forward and reverse reads together into one input file. This ensures a singular output of viral profiling per sample.
 
+The locations of the data mentioned below are specific to VMs hosted by the Huttenhower Lab, but if you are navigating through this tutorial independently, all of the input data products can be found and downloaded [here](https://github.com/biobakery/baqlava/tree/master/examples). 
+
 
 **Running BAQLaVa**
 =======================
