@@ -21,30 +21,6 @@ Often, a metagenomic sample contains new microbes not present in reference taxon
 
 -------
 
-**Installation**
-................
-
-The workflow can be installed with the following commands.  It is okay if the Checkm2 database install throws an error starting with ``File "checkm2", line 244, in <module>...``.  The PhyloPhlAn run will intentionally fail in order to download the database, but it takes a while silently preparing the database once downloaded.
-
-::
-  
-    git clone https://github.com/WillNickols/assembly_workflow
-    cd assembly_workflow
-    conda env create -f assembly_environment.yml
-    conda activate biobakery_assembly
-    checkm2 database --download --path databases/checkm/
-    export CHECKM_DATA_PATH=$(pwd)/databases/checkm/
-    mkdir tmp_to_delete && mkdir -p databases/phylophlan && touch tmp_to_delete/tmp.fa && phylophlan_metagenomic -d SGB.Jul20 --database_folder databases/phylophlan/ -i tmp_to_delete/; rm -r tmp_to_delete/
-    export PHYLOPHLAN_PATH=$(pwd)/databases/phylophlan/
-
-Once the conda environment is created and you are in the ``assembly_workflow`` directory, you can activate the environment with these commands:
-
-::
-
-    conda activate biobakery_assembly
-    export CHECKM_DATA_PATH=$(pwd)/databases/checkm/
-    export PHYLOPHLAN_PATH=$(pwd)/databases/phylophlan/
-
 **Tutorial**
 ................
   
