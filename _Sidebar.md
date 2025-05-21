@@ -18,6 +18,7 @@
 - [MACARRoN](https://github.com/biobakery/biobakery/wiki/macarron)
 - [FUGAsseM](https://github.com/biobakery/biobakery/wiki/FUGAsseM)
 - [BAQLaVa](https://github.com/biobakery/biobakery/wiki/BAQLaVa)
+- [Assembly workflow](https://github.com/biobakery/biobakery/wiki/Assembly-workflow)
 
 
 ##### Downstream analysis and statistics
