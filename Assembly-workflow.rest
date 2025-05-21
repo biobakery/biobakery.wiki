@@ -63,7 +63,7 @@ The following command runs the workflow on a set of paired-end fastq files that 
 
 ::
 
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i example/input/sample_1/ \
       -o example/output/sample_1/ \
       --abundance-type by_sample \
@@ -112,7 +112,7 @@ We might want to create genome bins after running a standard biobakery workflow.
 
 ::
   
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i example/input/sample_2/ \
       -o example/output/sample_2/ \
       --abundance-type by_sample \
@@ -197,7 +197,7 @@ This command runs the workflow without taxonomically placing the MAGs (it runs o
 
 ::
                             
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_inputs/single_end/ \
       -o /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_outputs/single_end/ \
       --abundance-type by_sample --input-extension fastq.gz --paired unpaired \
@@ -209,7 +209,7 @@ This command runs a single-end ``fastq.gz`` file.
 
 ::
                             
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_inputs/single_end/ \
       -o /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_outputs/single_end/ \
       --abundance-type by_sample --input-extension fastq.gz --paired unpaired \
@@ -220,7 +220,7 @@ This command runs a paired-end ``fastq`` file.  Read headers should end with "/1
 
 ::
 
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_inputs/paired_end/ \
       -o /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_outputs/paired_end/ \
       --abundance-type by_sample --input-extension fastq --paired paired \
@@ -232,7 +232,7 @@ This command runs two concatenated ``fastq.gz`` files, one of which is single-en
 
 ::
 
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_inputs/concat/ \
       -o /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_outputs/concat/ \
       --abundance-type by_sample \
@@ -267,7 +267,7 @@ These commands run the ``biobakery wmgx`` assembly and then this pipeline from t
     export CHECKM_DATA_PATH=$(pwd)/databases/checkm/
     export PHYLOPHLAN_PATH=$(pwd)/databases/phylophlan/
     
-    python assembly_workflow.py \
+    biobakery_workflows sgb_pipeline \
       -i /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_inputs/contigs_int_kneaddata/ \
       -o /n/holylfs05/LABS/nguyen_lab/Everyone/wnickols/mags_and_sgbs_pipeline_testing/test_outputs/contigs_int/ \
       --abundance-type by_sample --input-extension fastq --paired concatenated \
