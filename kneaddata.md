@@ -96,7 +96,7 @@ usage: kneaddata [-h] [--version] [-v] [-i1 INPUT1] [-i2 INPUT2]
                  [-un UNPAIRED] -o OUTPUT_DIR
                  [-db REFERENCE_DB] [--bypass-trim]
                  [--output-prefix OUTPUT_PREFIX] [-t <1>] [-p <1>]
-                 [-q {phred33,phred64}] [--run-bmtagger] [--run-trf]
+                 [--run-bmtagger] [--run-trf]
                  [--run-fastqc-start] [--run-fastqc-end] [--store-temp-output]
                  [--remove-intermediate-output] [--cat-final-output]
                  [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}] [--log LOG]
@@ -368,15 +368,6 @@ A full list and description of TRF parameters can be found in the [TRF Manual](h
 ---
 
 ### Other KneadData options
-
-- **Quality Scores:** 
-`--quality-scores {phred33,phred64} [ DEFAULT : phred33 ]`
-
-Example:
-
-``` 
-  kneaddata --unpaired input/singleEnd.fastq --reference-db input/demo_db --output kneaddataOutput --quality-scores phred64
-```
 
 - **Produce a Single Output File:**
 ```
