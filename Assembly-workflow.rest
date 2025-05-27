@@ -26,7 +26,7 @@ Often, a metagenomic sample contains new microbes not present in reference taxon
   
 **Example download**
 --------------------
-(If you are on a biobakery VM, you do not need to download these. Instead, navigate to `Tutorials/sgb_pipeline/`.)
+(If you are on a biobakery VM, you do not need to download these. Instead, navigate to ``Tutorials/sgb_pipeline/``.)
 The example files can be downloaded and unzipped using the following commands:
 
 ::
