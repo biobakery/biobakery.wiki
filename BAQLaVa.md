@@ -48,7 +48,7 @@ Merged multi-sample HMP2 table: https://github.com/biobakery/biobakery/blob/mast
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
      cd ~/Tutorials/baqlava
-     baqlava -i input/demo.fq -o output/ --nucdb input/BAQLaVa.V0.5.nucleotide/ --protdb input/BAQLaVa.V0.5.protein/ --bypass-bacterial-depletion
+     baqlava -i input/demo.fq -o output/ --bypass-bacterial-depletion
 
 Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
@@ -108,7 +108,7 @@ VGB_6438|translated      39.447859546400004              VGB_6438
 Let's look at all columns but only the first couple short rows to get a better look at the file type: 
 ```
 head -n 4 output/demo_BAQLaVa_profile.txt | less -S
-column -t -s $'\t' output/demo_BAQLaVa_profile.txt | head -n 4 | less -S
+column -t -s $'\t' output/demo_BAQLaVa_profile.txt | head -n 4| less -S
 ```
 
      BAQLaVa VGB          BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
@@ -121,7 +121,6 @@ We see that the first VGB reported, VGB_1593, was observed in both nucleotide se
 Let's just look at the first column of VGB abundances (total & stratified):
 
      cut -f1 output/demo_BAQLaVa_profile.txt
-     column -t -s $'\t' output/demo_BAQLaVa_profile.txt | cut -f1 | less -S
 
 The following VGBs are reported:
 
@@ -228,11 +227,11 @@ As we learned above, iHMP project samples had paired metagenomic and metatranscr
 
 How many species do we see in the paired metatranscriptomic data?
 
-     less -S prebaked_outputs/MTX_output/HMP2_MTX_BAQLaVa_profile.txt | grep -v "|"
+     grep -v "|" prebaked_outputs/MTX_output/HMP2_MTX_BAQLaVa_profile.txt | less -S 
 
 We observed 3 VGBs. How many of these are ICTV classified and how many contain novel viral genomes? What taxonomy do we see?
 
-     less -S prebaked_outputs/MTX_output/HMP2_MTX_BAQLaVa_profile.txt | grep -v "|"  | cut -f3-4
+     grep -v "|" prebaked_outputs/MTX_output/HMP2_MTX_BAQLaVa_profile.txt | cut -f3-4 | less -S
 
 
 ```
