@@ -403,6 +403,20 @@ Defaults can be changed with the arguments `fixed_effects`, `random_effects` and
 
 In R
 ```
+# If you are running this tutorial as part of a workshop, set working directory to ~/Tutorials/macarron/.
+setwd("~/Tutorials/macarron/") 
+
+library(Macarron)
+# Specify path to input files
+prism_abundances <- system.file(
+    'extdata','demo_abundances.csv', package="Macarron")
+prism_annotations <-system.file(
+    'extdata','demo_annotations.csv', package="Macarron")
+prism_metadata <-system.file(
+    'extdata','demo_metadata.csv', package="Macarron")
+mets_taxonomy <-system.file(
+    'extdata','demo_taxonomy.csv', package="Macarron")
+
 prioritized_output = Macarron(
     input_abundances = prism_abundances,
     input_annotations = prism_annotations,
