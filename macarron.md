@@ -407,10 +407,10 @@ prioritized_output = Macarron(
     input_abundances = prism_abundances,
     input_annotations = prism_annotations,
     input_metadata = prism_metadata,
-    input_taxonomy = met_taxonomy,
+    input_taxonomy = mets_taxonomy,
     metadata_variable = "diagnosis",
     fixed_effects = c("diagnosis","age","antibiotics"),
-    reference = c("diagnosis,Control";"antibiotics,No"))
+    reference = c("diagnosis,Control;antibiotics,No"))
 ```
 
 
