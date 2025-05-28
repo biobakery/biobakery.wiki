@@ -385,7 +385,7 @@ prism_annotations = system.file("extdata", "demo_annotations.csv", package="Maca
 annotations_df <- read.csv(file = prism_annotations, row.names = 1)
 
  # Create taxonomy file
-met_taxonomy <- decorate_ID(annotations_df)
+met_taxonomy <- decorateID(annotations_df)
 write.csv(met_taxonomy, file="prism_taxonomy.csv")
 ```
 
