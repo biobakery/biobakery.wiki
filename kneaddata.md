@@ -41,6 +41,7 @@ width=650>
 
 **Install**
 ==============
+***Note: Skip this step in live tutorials on the VM build***
 
 KneadData can be installed with Conda or PyPi, run from a Docker image, or manually installed. Please note that if you are using [bioBakery (Vagrant VM or Google Cloud)](https://github.com/biobakery/biobakery/wiki/biobakery_basic), you do not need to install KneadData because the tool and its dependencies are already installed.
 
@@ -112,6 +113,9 @@ usage: kneaddata [-h] [--version] [-v] [-i1 INPUT1] [-i2 INPUT2]
 
 
 ### Input Files
+
+***Note: Skip this step in live tutorials on the VM build***
+
 **Step 1: Create a new working directory on your `Desktop`**.
 Open a new terminal and type:
 
