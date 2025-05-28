@@ -64,6 +64,7 @@ The latest version of MaAsLin 3 can be installed from BiocManager.
 if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
+BiocManager::install("remotes")
 BiocManager::install("biobakery/maaslin3")
 ```
 
