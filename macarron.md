@@ -410,7 +410,7 @@ prioritized_output = Macarron(
     input_taxonomy = met_taxonomy,
     metadata_variable = "diagnosis",
     fixed_effects = c("diagnosis","age","antibiotics"),
-    reference = c("diagnosis,nonIBD";"antibiotics,No"))
+    reference = c("diagnosis,Control";"antibiotics,No"))
 ```
 
 
