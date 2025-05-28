@@ -116,7 +116,7 @@ following Script:
     mkdir -p profiles
     for f in input/*
     do
-        echo "Running metaphlan 4.0 on ${f}"
+        echo "Running metaphlan 4.1 on ${f}"
         bn=$(basename ${f%fastq.bz2})
         metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv 
     done
