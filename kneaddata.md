@@ -202,10 +202,10 @@ Output:
 
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902.0       16457.0           15907.0                          15907.0
+singleEnd_kneaddata  16902.0       16457.0           15913.0                          15913.0
 ```
 
-The input file contained `16902 raw reads` of which 455 were removed post-trimming, hence `16457 trimmed reads`. Of these `550 were contaminant reads` (check this using `$ wc -l kneaddataOutputSingleEnd/singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq`; remember that fastq files have 4 lines per read) and hence we have `15907 final high-quality reads` which passed contamination.
+(Type `q` to exit the view.) The input file contained 16902 `raw single` reads of which 445 were removed post-trimming, hence 16457 `trimmed single` reads. Of these, 474 were repeats and 70 were contaminant reads (check this using `wc -l kneaddataOutputSingleEnd/singleEnd_kneaddata_demo_db_bowtie2_contam.fastq`; remember that fastq files have 4 lines per read), so we have 15913 `final single` high-quality reads.
 
 
 
@@ -213,6 +213,9 @@ The input file contained `16902 raw reads` of which 455 were removed post-trimmi
 It is a good idea to take a look at the QC scores for reads before and after clean-up i.e. trimming. In general, this practice informs us of the quality of our sequences, how much data we may stand to lose, and how to proceed with downstream analyses. We will use FastQC for this. You can follow the steps below to download and install this software.
 
 **Downloading FastQC**
+
+***Note: Skip this step in live tutorials on the VM build***
+
 - Please click on the [link here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip) to get the command line compatible FastQC tool. 
 
 **Installing FastQC**
@@ -224,7 +227,7 @@ It is a good idea to take a look at the QC scores for reads before and after cle
   sudo chmod -R 777 FastQC
   ```
 **Using FastQC**
-- We can invoke FastQC from within KneadData in two ways: `--run-fastqc-start` and `--run-fastqc-end` to check the quality of our reads before and after KneadData has trimmed them. You can even do any one of those which is of interest to you. We will use another single-end read file for this called `SE_extra.fastq`.
+- We can invoke FastQC from within KneadData in two ways: `--run-fastqc-start` and `--run-fastqc-end` to check the quality of our reads before and after KneadData has trimmed them. We will use another single-end read file for this called `SE_extra.fastq`.
 ```
     kneaddata --unpaired input/SE_extra.fastq --reference-db input/demo_db --output kneaddataOutputFastQC --run-fastqc-start --run-fastqc-end
 ```
