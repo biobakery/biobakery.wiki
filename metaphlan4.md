@@ -3,7 +3,7 @@
 
 [MetaPhlAn](https://github.com/biobakery/MetaPhlAn/tree/master) is a tool for profiling the composition of microbial communities from metagenomic shotgun sequencing data.
 
-This tutorial has been updated to work with version 4.0.2
+This tutorial has been updated to work with version 4.1.1 and the Oct22 toy database (Made by Franzosa May 28 2025)
 
 - For information about installation and pre-requisites for MetaPhlAn 4.0, please see [the manual page](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4).
 - Please direct science and software support questions to the [MetaPhlAn bioBakery forum topic](https://forum.biobakery.org/c/Microbial-community-profiling/MetaPhlAn).
@@ -263,28 +263,20 @@ Which yields:
 
 ```
 
-HWUSI-EAS1568_102539179:1:100:10005:18658/1__1.36 SGB17007__EJPKBJHC_00387
-HWUSI-EAS1568_102539179:1:100:10006:17495/1__1.42 SGB3587__IFDGDFGG_01954
-HWUSI-EAS1568_102539179:1:100:10001:9884/1__1.14 VDB|0021-0089-0-001A|M364-c1468-c0-c0
-HWUSI-EAS1568_102539179:1:100:10007:7282/1__1.50 SGB9649__MBDCNBIP_00545
-HWUSI-EAS1568_102539179:1:100:10015:15592/1__1.105 SGB6007__DMIBLHOP_01812
-HWUSI-EAS1568_102539179:1:100:10011:4213/1__1.77 SGB13164__JJAHKINA_02689
-HWUSI-EAS1568_102539179:1:100:10011:6241/1__1.79 SGB15899__EPOCILCF_00254
-HWUSI-EAS1568_102539179:1:100:10024:13157/1__1.141 SGB17007__JLLALEFD_00731
-HWUSI-EAS1568_102539179:1:100:10039:19275/1__1.235 SGB8245__BGGHHABG_00674
-HWUSI-EAS1568_102539179:1:100:10042:11703/1__1.260 SGB1457__GJPMNFFK_00117
+HWUSI-EAS1568_102539179:1:100:10007:7282/1__1.50        UniRef90_P44049|1__7|SGB9649
+HWUSI-EAS1568_102539179:1:100:10008:17064/1__1.53       UniRef90_E0DI50|1__4|SGB17007
+HWUSI-EAS1568_102539179:1:100:10012:9508/1__1.85        UniRef90_A0A3S4XT37|1__5|SGB17007
+HWUSI-EAS1568_102539179:1:100:10025:5272/1__1.159       UniRef90_A0A3S5F533|1__7|SGB17007
+HWUSI-EAS1568_102539179:1:100:10036:1783/1__1.212       UniRef90_A0A2A8D7T0|1__5|SGB49305
+HWUSI-EAS1568_102539179:1:100:10075:8243/1__1.442       UniRef90_E0DFG3|1__5|SGB17007
+HWUSI-EAS1568_102539179:1:100:10121:4053/1__1.687       UniRef90_E3H4E3|1__10|SGB49305
+HWUSI-EAS1568_102539179:1:100:10145:8825/1__1.834       UniRef90_E3H0V0|1__8|SGB49305
+HWUSI-EAS1568_102539179:1:100:10147:6525/1__1.845       UniRef90_E0DGM2|1__6|SGB17007
+HWUSI-EAS1568_102539179:1:100:10209:16912/1__1.1174     UniRef90_E0DIQ5|1__4|SGB17007
+HWUSI-EAS1568_102539179:1:100:10242:17338/1__1.1330     UniRef90_E0DGB7|1__3|SGB17007
+HWUSI-EAS1568_102539179:1:100:10250:4528/1__1.1382      UniRef90_A0A269YLE7|1__4|SGB49305
 
 ```
-
-  
-
-----
-
--  **What do the parts of the read identifiers in the 1st column indicate?**
--  **What do the parts of the gene identifiers in the 2nd column indicate?**
-
-----
-
   
 
 ### 1.3.1 The MetaPhlAn taxonomic profile
@@ -312,11 +304,12 @@ Which yields:
 [3] # 19048 reads processed
 [4] # SampleID Metaphlan_Analysis
 [5] # clade_name NCBI_tax_id relative_abundance additional_species
-k__Bacteria 2 100.0
-k__Bacteria|p__Actinobacteria 2|201174 94.8922
-k__Bacteria|p__Proteobacteria 2|1224 5.1078
-k__Bacteria|p__Actinobacteria|c__Actinobacteria 2|201174|1760 94.8922
-k__Bacteria|p__Proteobacteria|c__Betaproteobacteria 2|1224|28216 5.1078
+k__Bacteria     2       100.0   
+k__Bacteria|p__Actinobacteria   2|201174        100.0   
+k__Bacteria|p__Actinobacteria|c__Actinomycetia  2|201174|1760   100.0   
+k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Corynebacteriales     2|201174|1760|85007     55.36506        
+k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Micrococcales 2|201174|1760|85006     44.63494        
+k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Corynebacteriales|f__Corynebacteriaceae       2|201174|1760|85007|1653        55.36506   
 ...
 
 ```
@@ -401,10 +394,8 @@ Which yields:
 
 ```
 
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Corynebacteriales 53.56955
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Micrococcales 40.15913
-k__Bacteria|p__Proteobacteria|c__Betaproteobacteria|o__Burkholderiales 5.1078
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales 1.16352
+k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Corynebacteriales	55.36506
+k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Micrococcales	44.63494
 
 ```
 
@@ -432,10 +423,8 @@ Which yields:
 
 ```
 
-s__Corynebacterium_matruchotii 53.56955
-s__Rothia_dentocariosa 40.15913
-s__Lautropia_dentalis 5.1078
-s__Actinomyces_SGB15893 1.16352
+s__Corynebacterium_matruchotii	55.36506
+s__Rothia_SGB49305	44.63494
 
 ```
 
@@ -631,17 +620,23 @@ The first few lines look like:
 
 ```
 
-#mpa_vJan21_CHOCOPhlAnSGB_202103
+#toy_vOct22_CHOCOPhlAnSGB_202403
+clade_name      SRS014472-Buccal_mucosa SRS014464-Anterior_nares        SRS014470-Tongue_dorsum SRS014476-Supragingival_plaque  SRS014494-Posterior_fornix      SRS011061-Stool
+k__Bacteria     100.0   100.0   100.0   100.0   100.0   100.0
+k__Bacteria|p__Firmicutes       83.83307        0.0     76.73888        0.0     100.0   8.56797
+k__Bacteria|p__Proteobacteria   16.16693        79.13867        0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli    83.83307        0.0     0.0     0.0     100.0   0.0
+k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria    16.16693        79.13867        0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales 83.83307        0.0     0.0     0.0     100.0   0.0
+k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales  16.16693        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae     83.83307        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae       16.16693        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus    83.83307        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae|g__Haemophilus        16.16693        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_mitis     83.83307        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae|g__Haemophilus|s__Haemophilus_haemolyticus    16.16693        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_mitis|t__SGB8168  66.97874        0.0     0.0     0.0     0.0     0.0
 
-clade_name SRS014459-Stool SRS014464-Anterior_nares SRS014470-Tongue_dorsum SRS014472-Buccal_mucosa SRS014476-Supragingival_plaque SRS014494-Posterior_fornix
-
-k__Bacteria 100.0 100.0 100.0 100.0 100.0 100.0
-k__Bacteria|p__Bacteroidetes 85.78146 0.0 25.15934 0.0 0.0 0.0
-k__Bacteria|p__Firmicutes 14.21854 4.52305 53.98202 74.95835 0.0 100.0
-k__Bacteria|p__Bacteroidetes|c__Bacteroidia 85.78146 0.0 25.15934 0.0 0.0 0.0
-k__Bacteria|p__Firmicutes|c__Clostridia 14.21854 0.0 0.0 0.0 0.0 0.0
-k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales 85.78146 0.0 25.15934 0.0 0.0 0.0
-k__Bacteria|p__Firmicutes|c__Clostridia|o__Clostridiales 14.21854 0.0 0.0 0.0 0.0 0.0
 
 ```
 
@@ -721,23 +716,23 @@ The first few lines of the file will look like:
 
 ```
 
-        Stool   Anterior_nares  Tongue_dorsum   Buccal_mucosa   Supragingival_plaque    Posterior_fornix
-s__Faecalibacterium_prausnitzii 54.81779        0.0     0.0     0.0     0.0     0.0
-s__Bacteroides_stercoris        31.62003        0.0     0.0     0.0     0.0     0.0
-s__Eubacterium_rectale  13.56219        0.0     0.0     0.0     0.0     0.0
-s__Moraxella_nonliquefaciens    0.0     97.23649        0.0     0.0     0.0     0.0
-s__Dolosigranulum_pigrum        0.0     2.7635099999999997      0.0     0.0     0.0     0.0
-s__Prevotella_histicola 0.0     0.0     51.36481        0.0     0.0     0.0
-s__Veillonella_dispar   0.0     0.0     40.54233        0.0     0.0     0.0
-s__Prevotella_pallens   0.0     0.0     5.10895 0.0     0.0     0.0
-s__Streptococcus_parasanguinis  0.0     0.0     2.98391 0.0     0.0     0.0
-s__Streptococcus_mitis  0.0     0.0     0.0     79.51796999999999       0.0     0.0
-s__Gemella_haemolysans  0.0     0.0     0.0     19.17145        0.0     0.0
-s__Haemophilus_haemolyticus     0.0     0.0     0.0     1.3105799999999999      0.0     0.0
-s__Corynebacterium_matruchotii  0.0     0.0     0.0     0.0     65.25681        0.0
-s__Rothia_dentocariosa  0.0     0.0     0.0     0.0     34.743190000000006      0.0
-s__Lactobacillus_crispatus      0.0     0.0     0.0     0.0     0.0     80.56118000000001
-s__Lactobacillus_iners  0.0     0.0     0.0     0.0     0.0     19.43882
+body_site       Buccal_mucosa   Anterior_nares  Tongue_dorsum   Supragingival_plaque    Posterior_fornix        Stool
+s__Streptococcus_mitis  83.83307        0.0     0.0     0.0     0.0     0.0
+s__Haemophilus_haemolyticus     16.16693        0.0     0.0     0.0     0.0     0.0
+s__Moraxella_nonliquefaciens    0.0     79.13867        0.0     0.0     0.0     0.0
+s__Corynebacterium_pseudodiphtheriticum 0.0     20.86133        0.0     0.0     0.0     0.0
+s__Veillonella_dispar   0.0     0.0     76.73888        0.0     0.0     0.0
+s__Prevotella_histicola 0.0     0.0     23.26112        0.0     0.0     0.0
+s__Corynebacterium_matruchotii  0.0     0.0     0.0     55.36506        0.0     0.0
+s__Rothia_SGB49305      0.0     0.0     0.0     44.63494        0.0     0.0
+s__Lactobacillus_crispatus      0.0     0.0     0.0     0.0     77.36286        0.0
+s__Lactobacillus_iners  0.0     0.0     0.0     0.0     21.60871        0.0
+s__Lactobacillus_jensenii       0.0     0.0     0.0     0.0     1.02844 0.0
+s__Bacteroides_cellulosilyticus 0.0     0.0     0.0     0.0     0.0     36.91102
+s__Phocaeicola_vulgatus 0.0     0.0     0.0     0.0     0.0     33.9312
+s__Parabacteroides_merdae       0.0     0.0     0.0     0.0     0.0     17.73698
+s__Oscillospiraceae_bacterium   0.0     0.0     0.0     0.0     0.0     8.56797
+s__GGB1535_SGB2118      0.0     0.0     0.0     0.0     0.0     2.85283
 
 
 ```
@@ -786,7 +781,8 @@ Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://h
 
   
 
-![metaphlan4_abundance_heatmap_species](https://github.com/biobakery/biobakery/assets/31660222/05e6799d-cff6-4cdc-873c-753538ddab7c)
+![metaphlan4_abundance_heatmap_species](https://github.com/user-attachments/assets/a6737116-fcca-4d0b-aed9-a5f54b4201e3)
+
 
 
   
@@ -801,11 +797,3 @@ Notice that due to the very large differences between body site communities in t
 -  **Under what circumstances is log-scaling the heatmap abundance colors good? When might it be bad (i.e. visually deceptive)?**
 
 ----
-
-  
-
-## 2.2 Create a cladogram with GraPhlAn
-
-  
-
-(_Coming soon! This section of the tutorial is being updated for compatiblility with MetaPhlAn 4's updated SGB taxonomy. For a similar analysis, check out the cladograph construction section of [the MetaPhlAn 3 tutorial](https://github.com/biobakery/biobakery/wiki/metaphlan3)._)
