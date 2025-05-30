@@ -152,16 +152,14 @@ The marker output files generated from the commands above can be **downloaded if
 ## **Step 3:** Generate trees from alignments
 
 Run StrainPhlAn to generate alignments and then trees, providing the
-sample marker files and the clade reference marker file. Also provide 
+sample marker files and the clade reference marker file. The marker reference file can be downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/), and is usually extracted with `extract_markers.py -c t__SGB4933 -o clade_markers`. 
+ Also provide 
 some genome sequence for *E. rectale* (SGB4933), for comparative purposes, 
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
 
      mkdir -p output
      strainphlan -s consensus_markers/* -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
-
-If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
-
     
 The output generated from the command above can be downloaded from the
 following [link](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/output/).
