@@ -153,6 +153,7 @@ The marker output files generated from the commands above can be **downloaded if
 
 The clade markers for the alignment can be extracted as follows:
 
+     mkdir clade_markers
      extract_markers.py -c t__SGB4933 -o clade_markers
 
 The marker reference file can also be downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/).
