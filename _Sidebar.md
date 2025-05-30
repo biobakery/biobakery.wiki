@@ -2,6 +2,7 @@
 ##### Microbial community profiling
 - [HUMAnN 2.0](https://github.com/biobakery/biobakery/wiki/humann2)
 - [HUMAnN 3.0](https://github.com/biobakery/biobakery/wiki/humann3)
+- [HUMAnN 4.0](https://github.com/biobakery/biobakery/wiki/humann4)
 - [MetaPhlAn 2.0](https://github.com/biobakery/biobakery/wiki/metaphlan2)
 - [MetaPhlAn 3.0](https://github.com/biobakery/biobakery/wiki/metaphlan3)
 - [MetaPhlAn 4.0](https://github.com/biobakery/biobakery/wiki/metaphlan4)
