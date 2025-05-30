@@ -137,7 +137,7 @@ curl -LO https://github.com/biobakery/kneaddata/files/4703820/input.zip
 ```
 Use `ls` to check if `input.zip` is present in the working directory.
 
-**Step 2: Unzip the folder and list its contents** 
+**Step 3: Unzip the folder and list its contents** 
 ```
 unzip input.zip
 ls input
@@ -181,7 +181,7 @@ KneadData produces at mininimum four primary output files when running a single-
 | Output File Name                                                      | Description                                                                         |
 |-------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | singleEnd_kneaddata.fastq                        | Final output of KneadData after running Trimmomatic + Bowtie2+ optional tools                   |
-| singleEnd_kneaddata_singleEnd_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
+| singleEnd_kneaddata_demo_db_bowtie2_contam.fastq | FASTQ file containing reads that were identified as contaminants from the database |
 | singleEnd_kneaddata.log                          | Log file of the kneaddata run                                                       |
 | singleEnd_kneaddata.trimmed.fastq                | This file has trimmed reads after running Trimmomatic                                                        |
 
@@ -314,12 +314,12 @@ column -t -s $'\t' kneaddata_read_count_table2.tsv | less -S
 Before(MINLEN:50):
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902.0       16457.0           15907.0                          15907.0
+singleEnd_kneaddata  16902.0       16457.0           15913.0                          15913.0
 ```
 After:
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902.0       16902.0           16304.0                          16304.0                        
+singleEnd_kneaddata  16902.0       16902.0           16311.0                          16311.0                        
 ``` 
 
 Using the 'MINLEN:90' parameter let us change the minimum length of reads passing QC from the default 50 bases to 90 bases. However, this more stringent parameter didn't result in a more stringent QC result, as we can see by all '16902' of the reads passing QC.
@@ -333,7 +333,7 @@ column -t -s $'\t' kneaddata_read_count_table3.tsv | less -S
 That looks better:
 ```
 Sample               raw single  trimmed single  decontaminated demo_db single  final single
-singleEnd_kneaddata  16902.0       15819.0           15331.0                          15331.0
+singleEnd_kneaddata  16902.0       15819.0           15336.0                          15336.0
 ```
 
 Originally, inclusion of the `--trimmomatic-options"MINLEN:90"` argument overrode the default `--trimmomatic-options`, which included information to trim adapters correctly. By including this info with our changed `MINLEN`, we make the QC more stringent as we originally intended: we remove 1083 reads at the QC step. Without providing the Illumina adaptors to Trimmomatic to trim correctly, as in the previous attempt, all of the reads were longer than our specified minimum of 90 bases and all reads passed the QC filter step, incorrectly.
