@@ -334,7 +334,7 @@ distance matrix: :
 
 The plot created will look like that below:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/ordination_strainphlan4_tutorial.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan_ordination.png)
 
 ----
 
