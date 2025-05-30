@@ -179,7 +179,7 @@ Adding other arguments like `-t` (time of modification ordering), `-r` (reverse 
 The majority of Unix commands will come with manuals built-in that can be accessed using the `man` command:
 
 ```
-example_dirB/ $ cd
+~/ $ cd
 ~/ $ man ls
 ```
 ```
@@ -218,7 +218,8 @@ same keys used with `less`: **Up**, **Down**, **Page Up**, **Page Down**, and **
 Directory creation can be done with the `mkdir` command:
 
 ```
-~/ $ cd
+~/ $ cd Tutorials/
+~/ $ mkdir unix_intro
 ~/ $ cd Tutorials/unix_intro
 unix_intro/ $ mkdir labs
 unix_intro/ $ ls -l
@@ -250,7 +251,11 @@ wget https://github.com/biobakery/biobakery/releases/download/1.8/lab_2_examples
 This file type is a compressed tarball file that we can extract using the `tar` command:
 
 ```
+data/ $ ls
+data/ $ tar --help | less -S 
 data/ $ tar zxvf lab_2_examples.tgz
+```
+```
 example_dirA/
 example_dirA/input/
 example_dirA/output/
@@ -358,7 +363,7 @@ total 20
 
 ----- 
 
-**Excercise #3**: Try listing all files that begin with `seqs` and using the `cat` command to print out all FASTA files to the screen.  
+**Excercise #3**: Try listing all files that begin with `seq` and using the `cat` command to print out all FASTA files to the screen.  
 
 -----
 
@@ -465,7 +470,7 @@ sequences_B.fasta
 
 ------
 
-**Excercise #5**: Search all FASTA files for the nucleotide sequence `TACTACTCCGACT` in the `examples_dirB` directory.    
+**Excercise #5**: Search all FASTA files for the nucleotide sequence `TACTA` in the `examples_dirB` directory.    
 Q: Which files does that sequence occur in?
 
 ------
@@ -542,7 +547,7 @@ Similarly, we can use auto-complete/tab-complete to bring up a list of files in 
 Here we are using the `ls` command and the **Tab** key to bring up all files that begin with the characters `sequences_` under the `/home/hutlab_public/Tutorials/labs/lab_2/data/example_dirB/sequences/` directory.
 
 ```
-sequences/ $ ls sequences_
+example_dirB/ $ ls sequences_
 sequences_X.fasta  sequences_Y.fasta  sequences_Z.fasta
 ```
 
@@ -557,7 +562,7 @@ Unix provides us with a very clever way to send the output of one command to ano
 We learned how to list just the FASTA files in a directory using the wildcard character but we can also achieve this using the `ls` command, pipe'ing, and the `grep command:
 
 ```
-sequences/ $ ls | grep "sequences*"
+example_dirB/ $ ls | grep "sequences*"
 sequences_X.fasta  sequences_Y.fasta  sequences_Z.fasta
 ```
 
