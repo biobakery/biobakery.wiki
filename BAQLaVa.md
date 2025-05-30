@@ -35,9 +35,9 @@ Nucleotide Demo DB: https://github.com/biobakery/baqlava/tree/master/examples/BA
 
 Protein Demo DB: https://github.com/biobakery/baqlava/tree/master/examples/BAQLaVa.V0.5.protein
 
-HMP2 MGX sample:
+HMP2 MGX sample: https://github.com/biobakery/baqlava/blob/master/examples/HMP2_MGX.fa
 
-HMP2 MTX sample:
+HMP2 MTX sample: https://github.com/biobakery/baqlava/blob/master/examples/HMP2_MTX.fa
 
 Merged multi-sample HMP2 table: https://github.com/biobakery/biobakery/blob/master/test_suite/biobakery_tests/data/baqlava/prebaked_outputs/HMP2_merged.tsv
 
