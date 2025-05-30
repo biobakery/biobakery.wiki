@@ -55,7 +55,7 @@ First we set some of the simulation parameters and a random seed:
 n_per_group = 100
 n_gene      = 500
 
-out_dir = "test_anpan"
+out_dir = tempdir()
 
 set.seed(123)
 ```
