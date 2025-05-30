@@ -139,7 +139,7 @@ directory:
      mkdir consensus_markers
      sample2markers.py -i sams/*.sam.bz2 -o consensus_markers --nproc 4
 
-The marker output files generated from the commands above, can be **downloaded if you're in a hurry** [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/consensus_markers/).
+The marker output files generated from the commands above can be **downloaded if you're in a hurry** [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/consensus_markers/).
 
 ------------------------------------------------------------------------
 
@@ -157,13 +157,13 @@ some genome sequence for *E. rectale* (SGB4933), for comparative purposes,
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
 
-     mkdir output
+     mkdir -p output
      strainphlan -s consensus_markers/* -m clade_markers/t__SGB4933.fna -r reference_genomes/*.fna.bz2 -o output -c t__SGB4933 --phylophlan_mode fast --nproc 4
 
 If you're in a hurry, the marker reference file can be also downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/). 
 
     
-The output generated from the command above, can be downloaded from the
+The output generated from the command above can be downloaded from the
 following [link](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/output/).
 
 ------------------------------------------------------------------------
