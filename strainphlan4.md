@@ -231,6 +231,7 @@ GraPhlAn and its dependencies are already preinstalled.
 First add the metadata to your tree. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt) file for the steps that follow, which should be run from within the output folder. :
 
+     cd output/
      add_metadata_tree.py --ifn_trees RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre --ifn_metadata ../metadata.txt
 
 Next provide the tree with metadata to create a dendrogram. :
