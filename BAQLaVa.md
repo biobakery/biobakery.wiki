@@ -39,7 +39,7 @@ HMP2 MGX sample: https://github.com/biobakery/baqlava/blob/master/examples/HMP2_
 
 HMP2 MTX sample: https://github.com/biobakery/baqlava/blob/master/examples/HMP2_MTX.fa
 
-Merged multi-sample HMP2 table: https://github.com/biobakery/biobakery/blob/master/test_suite/biobakery_tests/data/baqlava/prebaked_outputs/HMP2_merged.tsv
+Merged multi-sample HMP2 table: https://github.com/biobakery/baqlava/blob/master/examples/HMP2_merged.tsv
 
 
 **Running BAQLaVa**
