@@ -240,7 +240,7 @@ Next provide the tree with metadata to create a dendrogram. :
 
 The resulting image is shown below:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/995903522-RAxML_bestTree.s__Eubacterium_rectale.StrainPhlAn2.tre.metadata.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre.metadata.png)
 
 ### **Visualization with ggtree**
 
@@ -266,11 +266,11 @@ file for the steps that follow. :
 
 The dendrogram created will look like the following images:
 
-![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan4_tree_1.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan_tree_1.png)
 
 Here we are decorating the dendrogram with Country metadata.
 
-![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan4_tree_2.png)
+![](https://github.com/biobakery/biobakery/blob/master/images/strainphlan_tree_2.png)
 
 The second dendrogram is also decorated with a slice of the multiple
 sequence alignment of unique gene marker sequences, where colors in the
