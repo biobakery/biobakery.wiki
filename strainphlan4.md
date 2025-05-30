@@ -100,7 +100,7 @@ the set of 25 demo files to get started on the tutorial.
 
 ------------------------------------------------------------------------
 
-There are three steps to run the subsequent StrainPhlAn analysis.
+There are four steps to run the subsequent StrainPhlAn analysis.
 
 ## **Step 1:** Run MetaPhlAn
 
@@ -149,11 +149,18 @@ The marker output files generated from the commands above can be **downloaded if
 
 ------------------------------------------------------------------------
 
-## **Step 3:** Generate trees from alignments
+## **Step 3:** Extract clade markers
+
+The clade markers for the alignment can be extracted as follows:
+
+     extract_markers.py -c t__SGB4933 -o clade_markers
+
+The marker reference file can also be downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/).
+
+## **Step 4:** Generate trees from alignments
 
 Run StrainPhlAn to generate alignments and then trees, providing the
-sample marker files and the clade reference marker file. The marker reference file can be downloaded from [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/db_markers/), and is usually extracted with `extract_markers.py -c t__SGB4933 -o clade_markers`. 
- Also provide 
+sample marker files and the clade reference marker file. Also provide 
 some genome sequence for *E. rectale* (SGB4933), for comparative purposes, 
 which can be downloaded
 [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/reference_genomes/):
