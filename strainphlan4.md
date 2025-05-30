@@ -100,11 +100,9 @@ the set of 25 demo files to get started on the tutorial.
 
 ------------------------------------------------------------------------
 
-There are four steps to run the subsequent StrainPhlAn analysis.
+There are three steps to run the subsequent StrainPhlAn analysis.
 
 ## **Step 1:** Run MetaPhlAn
-
-***Note: Skip this step in live tutorials on the VM build***
 
 The first step is to run MetaPhlAn 4 to obtain the sam output files. The
 sam files contain the alignment information from mapping the reads of
@@ -118,12 +116,10 @@ following Script:
     do
         echo "Running metaphlan 4.1 on ${f}"
         bn=$(basename ${f%fastq.bz2})
-        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv 
+        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv --nproc 4
     done
 
-If you would like to run with multiple cores, add the option `--nproc`.
-
-The sam output files generated from the commands above, can be downloaded [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/sams/).
+The sam output files generated from the commands above can be downloaded [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/sams/).
 
 ------------------------------------------------------------------------
 
@@ -133,8 +129,6 @@ The sam output files generated from the commands above, can be downloaded [here]
 ------------------------------------------------------------------------
 
 ## **Step 2:** Run sample\_to\_markers
-***Note: Skip this step in live tutorials on the VM build (consensus_markers pre-generated)***
-
 Providing the sam output files, from the prior step, to the
 `sample_to_markers` script will generate a marker file for each sample.
 The marker files contain the consensus of unique marker genes for each
@@ -144,8 +138,6 @@ directory:
 
      mkdir consensus_markers
      sample2markers.py -i sams/*.sam.bz2 -o consensus_markers --nproc 4
-
-If you would like to run with multiple cores, add the option `--nproc`.
 
 The marker output files generated from the commands above, can be **downloaded if you're in a hurry** [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/consensus_markers/).
 
