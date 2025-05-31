@@ -69,25 +69,26 @@ cor_mat = ape::vcv.phylo(tr, corr = TRUE)
 
 cor_mat[1:5,1:5]
 
-#>            t86       t39       t31      t112       t81
-#> t86  1.0000000 0.7746815 0.5638009 0.2853870 0.3048110
-#> t39  0.7746815 1.0000000 0.5810539 0.2941202 0.3141386
-#> t31  0.5638009 0.5810539 1.0000000 0.3276707 0.3499726
-#> t112 0.2853870 0.2941202 0.3276707 1.0000000 0.9282125
-#> t81  0.3048110 0.3141386 0.3499726 0.9282125 1.0000000
+#>       t86  t39  t31 t112  t81
+#> t86  1.00 0.77 0.56 0.29 0.30
+#> t39  0.77 1.00 0.58 0.29 0.31
+#> t31  0.56 0.58 1.00 0.33 0.35
+#> t112 0.29 0.29 0.33 1.00 0.93
+#> t81  0.30 0.31 0.35 0.93 1.00
 ```
 
 The "t#" labels are the default sample IDs that `ape::rtree()` puts as tip labels.
 
-
 The chunk below generates a normally distributed covariate `covariate`, the linear term contribution, the true phylogenetic effects we'll use, and the outcome variable `outcome`, all stored in a tibble called `metadata`. Note that the effect size of the linear covariate is explicitly set to 1:
 
 ```R
+set.seed(42)
+
 covariate = rnorm(n)
 
-linear_term = rnorm(n, mean = 1 * covariate, sd = sigma_resid)
+linear_term = 1 * covariate + rnorm(n, mean = 0, sd = sigma_resid)
 
-true_phylo_effects = sigma_phylo * MASS::mvrnorm(1, mu = rep(0, n), Sigma = cor_mat)
+true_phylo_effects = sigma_phylo * draw_mvnorm(Sigma = cor_mat)
 
 metadata = tibble(sample_id = colnames(cor_mat),
                   covariate = covariate,
@@ -98,18 +99,17 @@ metadata
 #> # A tibble: 120 × 3
 #>    sample_id covariate outcome
 #>    <chr>         <dbl>   <dbl>
-#>  1 t86         2.45      1.89 
-#>  2 t39        -1.65      0.948
-#>  3 t31         0.796    -2.43 
-#>  4 t112       -0.341    -2.29 
-#>  5 t81        -1.41     -2.07 
-#>  6 t50        -0.923    -1.38 
-#>  7 t113        0.00990  -0.669
-#>  8 t34        -0.409     1.64 
-#>  9 t4         -1.39     -1.01 
-#> 10 t13        -0.265    -0.704
-#> # … with 110 more rows
-#> # ℹ Use `print(n = ...)` to see more rows
+#>  1 t86          1.37    -0.852
+#>  2 t39         -0.565   -1.97 
+#>  3 t31          0.363    1.30 
+#>  4 t112         0.633    0.933
+#>  5 t81          0.404    1.09 
+#>  6 t50         -0.106    1.23 
+#>  7 t113         1.51     2.42 
+#>  8 t34         -0.0947  -0.676
+#>  9 t4           2.02     2.32 
+#> 10 t13         -0.0627   1.08 
+#> # ℹ 110 more rows
 
 ```
 
@@ -123,7 +123,7 @@ ggplot(metadata, aes(covariate, outcome)) +
   theme_light()
 ```
 
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_covariate_outcome.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_covariate_outcome.png" width="700" height="500"/>
 
 We can use the function `anpan::plot_outcome_tree()` to visually inspect the tree and confirm that it also appears related to the outcome. The dot on each leaf is shaded according to the outcome:
 
@@ -133,7 +133,7 @@ plot_outcome_tree(tr,
                   covariates = NULL,
                   outcome    = "outcome")
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/plot_outcome_tree.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/plot_outcome_tree.png" width="700" height="500"/>
 
 You can sort of see by eye that the phylogeny correlates with the outcome. The middle clade is generally brighter, and close neighbors usually have about the same shade of color.
 
@@ -157,7 +157,7 @@ result = anpan_pglmm(meta_file       = metadata,
                      show_plot_tree  = FALSE,
                      show_post       = FALSE)
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_comat.png" width="500" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_comat.png" width="500" height="500"/>
 
 Aside from fitting the model, this command prints a plot (and a lot of console output with messages about the progression of the MCMC sampler). This plots shows the correlation matrix implied by the tree. This is how the PGLMM sees the correlation structure of the leaves. (Side note: the randomized tree name shows up because we didn’t provide one explicitly and the function wasn’t able to pull one from the tree input either).
 
@@ -165,9 +165,10 @@ If you want to tl;dr the rest of the PGLMMs section, look at the model compariso
 
 ```{r}
 result$loo$comparison
+
 #>           elpd_diff se_diff
 #> pglmm_fit   0.0       0.0  
-#> base_fit  -24.6       6.2
+#> base_fit  -11.7       4.0
 ```
 
 The PGLMM is the best fitting model, the difference in ELPD (predictive performance score) is relatively large (> -4), and the difference in ELPD for the base model is more than two standard errors below zero. So in this case you can say the phylogeny clearly contributes to the outcome. Given that we simulated the tree with $\sigma_{phylo} > 0$, that is the correct conclusion.
@@ -183,7 +184,7 @@ p = plot_tree_with_post(tree_file  = tr,
                         labels     = metadata$sample_id)
 p
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_tree_result.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_tree_result.png" width="700" height="500"/>
 
 You can see that the model fit confirms what we observed visually earlier: the phylogenetic effect generally shifts the outcome up in the middle clade and tightly correlated neighbors generally have very similar phylogenetic effects.
 
@@ -313,7 +314,7 @@ post_summary[-c(4:113),] |>
        title = 'Posterior mean & 90% interval in black, true values in red') + 
   theme_light()
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_post_summary.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_post_summary.png" width="700" height="500"/>
 
 Most of the phylogenetic effects are cut from the plot for the sake of visibility. We can see that the posterior mean for beta[1] (the effect of the covariate) is fairly close to the true value (1), as are the intercept (0) and noise terms (1 and 1). Importantly, the 90% posterior intervals capture the true values.
 
@@ -330,7 +331,7 @@ anpan::plot_tree_with_post_pred(tree_file  = tr,
                                 labels     = metadata$sample_id,
                                 verbose    = FALSE)
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_tree_result_wpost.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_tree_result_wpost.png" width="700" height="500"/>
 
 So when observations (the colored dots) are held out, the posterior predictive distribution for each leaf (the boxplots) generally capture the true value, showing that our model generally fits the data well. 
 
@@ -351,7 +352,7 @@ result$model_input |>
               alpha = .2) + 
   theme_light()
 ```
-<img src="https://github.com/biobakery/biobakery/blob/f78e12d365d2b7c7dc34f33c5144340f8b4373c6/images/pglmm_slope.png" width="700" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_slope.png" width="700" height="500"/>
 
 There's a bit more uncertainty in the slope and intercept than you might expect given how visually clear the relationship is. This is because the model has to assess this relationship in the context of the very flexible phylogenetic component. If $\sigma_{phylo}$ is high and the phylogenetic component if explaining most of the residual variation here, the linear component is free to relax toward the prior distribution. Vice versa if the phylogenetic component explains the variation poorly.
 
@@ -362,23 +363,17 @@ Let's look at the `pglmm_loo` result:
 ```{r}
 result$loo$pglmm_loo
 
-#> Computed from 4000 by 120 log-likelihood matrix
+#> Computed from 4000 by 120 log-likelihood matrix.
 #> 
 #>          Estimate   SE
-#> elpd_loo   -191.1  7.3
-#> p_loo        15.7  2.0
-#> looic       382.1 14.7
+#> elpd_loo   -182.2  7.2
+#> p_loo        14.4  1.7
+#> looic       364.4 14.5
 #> ------
-#> Monte Carlo SE of elpd_loo is 0.1.
+#> MCSE of elpd_loo is 0.1.
+#> MCSE and ESS estimates assume MCMC draws (r_eff in [0.4, 1.6]).
 #> 
-#> Pareto k diagnostic values:
-#>                          Count Pct.    Min. n_eff
-#> (-Inf, 0.5]   (good)     118   98.3%   771       
-#>  (0.5, 0.7]   (ok)         2    1.7%   493       
-#>    (0.7, 1]   (bad)        0    0.0%   <NA>      
-#>    (1, Inf)   (very bad)   0    0.0%   <NA>      
-#> 
-#> All Pareto k estimates are ok (k < 0.7).
+#> All Pareto k estimates are good (k < 0.7).
 #> See help('pareto-k-diagnostic') for details.
 ```
 
@@ -394,7 +389,7 @@ Let's look at the model comparison:
 result$loo$comparison
 #>           elpd_diff se_diff
 #> pglmm_fit   0.0       0.0  
-#> base_fit  -24.6       6.2
+#> base_fit  -11.7       4.0
 ```
 
 The `loo` package prints model comparison objects by placing the model with the best leave-one-out predictive performance on the first row, in this case the PGLMM fit. The difference in expected log pointwise predictive density (ELPD) compared to the other model is shown in the first column along with a standard error of the difference in the second column. Here the ELPD difference is about `-24.6` with a SE around +/- `6.2`, which is both large and clearly non-zero. So here we would conclude that the phylogenetic component of the PGLMM clearly fits better than the base linear model. Given that we simulated the outcome based on the tree with $\sigma_{phylo} \neq 0$, that is the correct conclusion.
