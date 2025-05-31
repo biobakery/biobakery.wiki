@@ -164,8 +164,8 @@ Running Trimmomatic ...
 Total reads after trimming ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.trimmed.fastq ): 16457.0
 Decontaminating ...
 Running bowtie2 ... 
-Total reads after removing those found in reference database ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata_demo_db_bowtie2_clean.fastq ): 15907.0
-Total reads after merging results from multiple databases ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq ): 15907.0
+Total reads after removing those found in reference database ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata_demo_db_bowtie2_clean.fastq ): 15913.0
+Total reads after merging results from multiple databases ( /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq ): 15913.0
 Final output file created: 
 /home/hutlab_public/Desktop/kneaddata_analysis/kneaddataOutputSingleEnd/singleEnd_kneaddata.fastq
 ```
@@ -289,7 +289,7 @@ Let us explore some of these.
 ---
 ### Trimmomatic
 
-Kneaddata runs Trimmomatic as default for the first quality control step in the workflow i.e. trimming. See below the default values for Trimmomatic parameters (you will find these when you `$kneaddata --help`.
+Kneaddata runs Trimmomatic as default for the first quality control step in the workflow i.e. trimming. See below the default values for Trimmomatic parameters (you will find these when you `kneaddata --help`.
 
 ```
   --trimmomatic TRIMMOMATIC_PATH
