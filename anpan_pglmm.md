@@ -157,7 +157,7 @@ result = anpan_pglmm(meta_file       = metadata,
                      show_plot_tree  = FALSE,
                      show_post       = FALSE)
 ```
-<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_comat.png" width="500" height="500"/>
+<img src="https://raw.githubusercontent.com/biobakery/anpan/refs/heads/main/vignettes/vignette_figs/pglmm_comat.png" height="500"/>
 
 Aside from fitting the model, this command prints a plot (and a lot of console output with messages about the progression of the MCMC sampler). This plots shows the correlation matrix implied by the tree. This is how the PGLMM sees the correlation structure of the leaves. (Side note: the randomized tree name shows up because we didn’t provide one explicitly and the function wasn’t able to pull one from the tree input either).
 
