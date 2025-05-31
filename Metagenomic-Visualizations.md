@@ -28,8 +28,8 @@ library(vegan)
 We'll be using species abundance data (from MetaPhlAn) from subjects in the HMP cohort. The metadata lists has samples as rows, while the species abundance data has bugs and samples as rows and columns respectively. This code block reads them from a github repository into R as data frames:
 
 ```r
-bug_df   = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/bugs.tsv")
-metadata = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/metadata.tsv")
+bug_df   = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/bugs.tsv")
+metadata = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/metadata.tsv")
 ```
 
 Take some time to examine these objects. 
@@ -88,7 +88,7 @@ Through the rest of these tutorials, we'll have the expected plot hidden under t
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa1.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/pcoa1.png" width="60%" height="60%">
 </details>
 
 **Adding metadata to the plot**
@@ -114,7 +114,7 @@ p_diag
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa2.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/pcoa2.png" width="60%" height="60%">
 </details>
 
 **Color by age**
@@ -129,7 +129,7 @@ p_age
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa3.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/pcoa3.png" width="60%" height="60%">
 </details>
 
 **Plot customization**
@@ -151,7 +151,7 @@ p_final
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/pcoa4.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/pcoa4.png" width="60%" height="60%">
 </details>
 
 Once you're happy with a plot, you can save it with `ggsave()`:
@@ -217,7 +217,7 @@ ggsave(plot = p,
 ```
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/raw/main/outputs/biplot_part1.png" width="60%" height="60%">
+<img src="https://github.com/biobakery/metaomic_viz_data/raw/main/outputs/biplot_part1.png" width="60%" height="60%">
 </details>
 
 **Adding time course information for some subjects**
@@ -248,7 +248,7 @@ ggsave(plot = p_time_course,
 ```
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part2.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/biplot_part2.png" width="60%" height="60%">
 </details>
 
 **Biplots: Add species information to the PCoA**
@@ -311,7 +311,7 @@ ggsave(plot = p_species,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://raw.githubusercontent.com/andrewGhazi/physalia/main/outputs/biplot_part3.png" width="60%" height="60%">
+<img src="https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/outputs/biplot_part3.png" width="60%" height="60%">
 </details>
 
 ------
@@ -324,9 +324,9 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 Read in the raw data:
 
 ```r
-MGX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mgx_pwys.tsv")
-MTX_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/mtx_pwys.tsv")
-ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/andrewGhazi/physalia/main/data/ratio_pwys.tsv")
+MGX_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mgx_pwys.tsv")
+MTX_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mtx_pwys.tsv")
+ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/ratio_pwys.tsv")
 
 MGX_pwys_raw$Pathway[1:3]
 ```
@@ -472,7 +472,7 @@ ggsave(plot = g,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA_simple.png?raw=true" width="70%" height="70%">
+<img src="https://github.com/biobakery/metaomic_viz_data/blob/main/outputs/AlphaDiv_DNA_vs_RNA_simple.png?raw=true" width="70%" height="70%">
 </details>
 
 - **Now we want to color the points by the log mean RNA/DNA ratio of each pathway**
@@ -522,7 +522,7 @@ ggsave(plot     = g,
 
 <details>
 <summary> Click to view plot </summary>
-<img src="https://github.com/andrewGhazi/physalia/blob/main/outputs/AlphaDiv_DNA_vs_RNA.png?raw=true" width="70%" height="70%">
+<img src="https://github.com/biobakery/metaomic_viz_data/blob/main/outputs/AlphaDiv_DNA_vs_RNA.png?raw=true" width="70%" height="70%">
 </details>
 
 
