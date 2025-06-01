@@ -748,9 +748,9 @@ summary(baby.names$Name.length)
 > 
 > **Exercise # 2:**
 > 
-> **E3-1.** Which are the longest names? 
+> **E2-1.** Which are the longest names? 
 > 
-> **E3-2.** Which are the shortest names?
+> **E2-2.** Which are the shortest names?
 > 
 > -----
 
@@ -805,14 +805,16 @@ print(p3)
 > 
 > **Exercise # 3:**
 > 
-> Change the layout of the plot:
-> * Add a plot title.
-> * Add a title to the y-axis.
-> * Change the color of the boxplot. A good place to look up color names are:
+> Change the layout of the plot.
+> 
+> **E3-1.** Add a plot title.
+> 
+> **E3-2.** Add a title to the y-axis.
+> 
+> **E3-3.** Choose custom colors for the boxplots. Good places to look up color names are:
 >   * http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf
 >   * http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3
 >
->  
 > -----
 
 
@@ -837,13 +839,15 @@ print(p4)
 ```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/basic_histogram_introR.png" height="500" width="575">
 
-------
+> ------
 > 
 > **Exercise # 4:**
 > 
-> Take a look at `?geom_histogram` and customize the layout of the plot. Googling works well as well! 
+> **E4-1.** Take a look at `?geom_histogram` and customize the layout of the plot like you did for **E3-1**.
+> - If you google `geom_histogram` you will find the `ggplot2` documentation with every aesthetical mapping and option for this function. 
+> - You can also use other resources like `help`, Discourses or StackOverflow to find answers to specific use-cases
 > 
------
+> -----
 
 # Introduction to tidyverse
 
