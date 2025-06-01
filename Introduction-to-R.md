@@ -254,13 +254,11 @@ circle
 # [1] "cake"
 ```
 
-* Question: try the following command in R:
-
-```R
-circle = cake
-```
-
-Does it run successfully? What is the problem?
+> ---
+> 
+> _**Question:** try the following command in R: `circle = cake`. Does it run successfully? What is the problem?_
+> 
+> ---
 
 ### 1.6. R Functions
 
@@ -271,7 +269,8 @@ values into a vector:
 
 ```R
 c(1, 2, 3)
-[1] 1 2 3
+# Expected output:
+# [1] 1 2 3
 ```
 
 Notice that you call functions by providing parameters (values in the 
@@ -397,11 +396,12 @@ In order to read data from a file, you have to know what kind of file it is. In 
 ?read.csv
 ```
 
------
-
-*Q. What would you use for other file types?*
-
-------
+> ---
+> 
+> _**Question:** What would you use for other file types?_
+> _Do you think that the files you usually deal with can be parsed by functions in `base`, or would you need a special package to load data from them?_
+> 
+> ---
 
 Read in the file and assign the result to the name `baby.names`, and use the `class` function to check that the object is of class `data.frame`
 
@@ -550,7 +550,7 @@ subset(baby.names, Name == "Jill")
 | `&`      | And                   |
 | `\|`     | Or                    |
 
-------
+> -----
 > 
 > **Exercise # 1:**
 > 
@@ -558,7 +558,7 @@ subset(baby.names, Name == "Jill")
 > 
 > **E1-2.** How many babies were born after 2003? Save the subset in a new dataframe.
 > 
------
+> -----
 
 ### 2.3 Adding columns
 
@@ -624,7 +624,6 @@ head(baby.names)
 # 6 Arinzechukwu   Male     6 2008                SC          12      US
 ```
 
-
 ```R
 table(baby.names$Country)
 # Expected output:
@@ -634,7 +633,7 @@ table(baby.names$Country)
 
 ### 2.4 Replacing data entries
 
-Especially when it comes to metadata - some cleaning may be needed before you run statistics. Here lets take a look at the sex column. 
+Especially when it comes to metadata - some cleaning may be needed before you run statistics. Let's take a look at the `Sex` column. 
 
 ```R
 table(baby.names$Sex)
@@ -652,11 +651,12 @@ baby.names$Sex = gsub("M$", "Male", baby.names$Sex)
 # NOT RUN: another possibility would be to do
 # baby.names$Sex <- ifelse(baby.names$Sex == "M", "Male", baby.names$Sex)
 ```
----
 
-_**Question:** Why do we need the ```$``` sign? What happens if we omit it?_
-
----
+> ---
+> 
+> _**Question:** Why do we need the ```$``` sign? What happens if we omit it?_
+> 
+> ---
 
 Check the Sex summary table again.
 ```R
@@ -685,13 +685,13 @@ write.csv(baby.names, file=path(workdir_path, "babyNames_v2.csv"))
 # write the CSV file to the workdir under the name "babyNames_v2.csv"
 ```
 
-----
-
-_How would you save other file formats?_
-
-_Locate and open the file outside of R. Were your changes saved with the file?_
-
-----
+> ---
+> 
+> _**Question:** How would you save other file formats?_
+> 
+> _Locate and open the file outside of R. Were your changes saved with the file?_
+> 
+> ---
 
 ### 3.2 Save the output as an R Image file
 
@@ -699,11 +699,13 @@ _Locate and open the file outside of R. Were your changes saved with the file?_
 save(list = "baby.names", file=path(workdir_path, "babyNames.Rdata"))
 ```
 
-How do you load an R object? 
+> ---
+> 
+> _**Question:** How do you load an R object? Use `?load` to help you figure it out._
+>  
+> ---
 
-```R
-?load
-```
+
 
 ## 4. Basic statistics 
 
@@ -742,15 +744,15 @@ summary(baby.names$Name.length)
 #   2.000   5.000   6.000   6.232   7.000  15.000
 ```
 
-------
+> -----
 > 
-> **Exercise # 3:**
+> **Exercise # 2:**
 > 
 > **E3-1.** Which are the longest names? 
 > 
 > **E3-2.** Which are the shortest names?
 > 
------
+> -----
 
 ## 5. Simple graphs
 
@@ -776,8 +778,7 @@ Adding color to the boxplot:
 ```R
 p2 = ggplot(baby.names, aes(x = Sex, y = Name.length, fill = Sex)) + 
          geom_boxplot() + 
-         theme_bw() + 
-         labs(y = "Length of Name")
+         theme_bw()
 
 ggsave(plot = p2,
        filename = path(workdir_path, "fill_box_introR.png"), 
@@ -785,8 +786,7 @@ ggsave(plot = p2,
 
 p3 = ggplot(baby.names, aes(x = Sex, y = Name.length, color = Sex)) + 
          geom_boxplot(lwd = 2) + 
-         theme_bw() + 
-         labs(y = "Length of Name")
+         theme_bw()
 
 ggsave(plot = p3,
        filename = path(workdir_path, "color_box_introR.png"), 
@@ -801,12 +801,20 @@ print(p3)
 ```
 <img src = "https://github.com/biobakery/biobakery/blob/master/images/color_box_introR.png" height="500" width="575">
 
-Change the layout of the plot:
-* Add a plot title.
-* Add a title to the y-axis.
-* Change the color of the boxplot. A good place to look up color names are:
-    * http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf
-    * http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3
+> -----
+> 
+> **Exercise # 3:**
+> 
+> Change the layout of the plot:
+> * Add a plot title.
+> * Add a title to the y-axis.
+> * Change the color of the boxplot. A good place to look up color names are:
+>   * http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf
+>   * http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3
+>
+>  
+> -----
+
 
 
 ### 5.2 Histograms
@@ -904,7 +912,6 @@ processed_baby.names %>%
 The example below takes the baby.names data, filters **out** the "England and Wales" observations, groups by `Year` and `Sex`, then computes the average name length by group, and arranges the result in descending order. This is done using several functions from the `dplyr` package from the tidyverse family.
 
 ```R
-
 processed_baby.names %>%
   filter(Location != "England and Wales") %>% 
   group_by(Year, Sex) %>%
@@ -913,16 +920,15 @@ processed_baby.names %>%
 ```
 You can see that the command ends up looking similar to the English sentence describing what it does. The final result shows that Females in 1989 had the longest names on average.
 
-> _Note: The base R language recently introduced its own pipe in version 4.1.0 that looks like this: `|>` . There are [some subtle differences in behavior](https://r4ds.hadley.nz/workflow-style.html#sec-pipes) but for the most part they are interchangeable._
-
-....
+> _Note: The base R language recently introduced its own pipe in version 4.1.0 that looks like this: `|>` .
+>  There are [some subtle differences in behavior](https://r4ds.hadley.nz/workflow-style.html#sec-pipes)
+> but for the most part they are interchangeable._
 
 # Additional Resources
 
 * [RStudio Cheat Sheets](https://www.rstudio.com/resources/cheatsheets/)
 * [ggplot2 Tutorial](http://r-statistics.co/Complete-Ggplot2-Tutorial-Part1-With-R-Code.html)
-* [Data Carpentry: R for Ecology](https://datacarpentry.org/R-ecology-lesson/03-dplyr.html)
+* [Data Carpentry: R for Ecology + tidyverse tutorial](https://datacarpentry.github.io/R-ecology-lesson/index.html)
 * [Tidyverse Book](https://r4ds.hadley.nz/)
-* [tidyverse tutorial](https://datacarpentry.org/R-ecology-lesson/03-dplyr.html)
 * [Bioconductor for Microbiome Analysis](https://bioconductor.org/packages/release/BiocViews.html#___Microbiome)
 * Other tutorials using the baby names data: [rpub](https://rpubs.com/jalapic/babynames)
