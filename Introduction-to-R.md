@@ -5,7 +5,7 @@ R is a language and environment for statistical computing and graphics. It imple
 
 ## Why use R for Microbiome research?
 
-R is not just a programming language—it’s a research environment tailored for data-rich biological sciences. For microbiome researchers, R offers a uniquely powerful ecosystem:
+R is not just a programming language; it’s a research environment tailored for data-rich biological sciences. For microbiome researchers, R offers a uniquely powerful ecosystem:
 
 - Vast capabilities in base R, including a wide range of statistical and graphical techniques, but also easy to expand by writing new functions and packages
 - Excellent community support: mailing lists, blogs, tutorials
