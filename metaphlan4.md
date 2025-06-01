@@ -21,8 +21,6 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
 
 ----
 
-  
-
 <h2>Table of Contents</h2>
 
 <!-- TOC -->
@@ -42,46 +40,26 @@ If you're using this tutorial as part of a workshop, or if you'd like to think a
   - [2.1 Create a taxon-by-sample heatmap with hclust2](#21-create-a-taxon-by-sample-heatmap-with-hclust2)
     - [2.1.1 Generate a species-only abundance table](#211-generate-a-species-only-abundance-table)
     - [2.1.2 Generate the heatmap](#212-generate-the-heatmap)
-  - [2.2 Create a cladogram with GraPhlAn](#22-create-a-cladogram-with-graphlan)
-  
+
 <!-- /TOC -->
 
-  
-
 ----
-
-  
 
 <h1>Overview</h1>
 
-  
 ![metaphlan4_overview.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_overview.png)
-
-  
 
 ----
 
-  
-
 # 1. Creating taxonomic profiles
-
-  
 
 MetaPhlAn accepts as input short reads from a single shotgun metagenomic sequencing experiment and outputs the list of detected microbes and their relative abundances.
 
-  
-
 ## 1.1 Input files
-
-  
 
 MetaPhlAn accepts metagenomic sequence information in several formats, including `fastq`, `fasta`, `sam`, and `bowtie2out` (a MetaPhlAn-specific mapping summary).
 
-  
-
 To see all the input formats (and other arguments), type `metaphlan -h | less`. Use the arrow key to move up and down. Type `q` to quit back to the command prompt.
-
-  
 
 ```
 
@@ -109,13 +87,9 @@ usage: metaphlan --input_type {fastq,fasta,bowtie2out,sam} [--force]
 
 DESCRIPTION: MetaPhlAn version 4.0.2 (22 Sep 2022): [META]genomic [PH]y[L]ogenetic [AN]alysis for metagenomic taxonomic profiling.
 
-  
-
 AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (francesco.beghini@unitn.it), Nicola Segata (nicola.segata@unitn.it), Duy Tin Truong, Francesco Asnicar (f.asnicar@unitn.it).
 
 ```
-
-  
 
 ----
 
@@ -124,84 +98,66 @@ AUTHORS: Aitor Blanco-Miguez (aitor.blancomiguez@unitn.it), Francesco Beghini (f
 
 ----
 
-  
-
 For the purpose of this tutorial, we will use the following set of six human metagenomes from the Human Microbiome Project (HMP) which have been downsampled for rapid analysis:
 
 - [SRS014476-Supragingival_plaque.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque.fasta.gz)
 - [SRS014494-Posterior_fornix.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014494-Posterior_fornix.fasta.gz)
-- [SRS014459-Stool.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool.fasta.gz)
+- [SRS011061-Stool.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS011061-Stool.fasta.gz)
 - [SRS014464-Anterior_nares.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares.fasta.gz)
 - [SRS014470-Tongue_dorsum.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum.fasta.gz)
 - [SRS014472-Buccal_mucosa.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa.fasta.gz)
 
-  
-
 The original files, and many others, can be downloaded from the [HMP DACC](http://hmpdacc.org/HMASM/).
-
-  
 
 -  **If you are running this tutorial as a part of short course** on a bioBakery cloud instance, the input files have been pre-downloaded. Open a terminal and enter:
 
-  
 ```
     cd Tutorials/metaphlan4
     ls input
 ```
-  
 
-- Copy the input files into the current working directory
+- We will create a folder named `metaphlan_analysis` alongside `input` and `output` to act as our working directory.
+- Enter the commands below to create the working directory and copy the input files into it. 
 
-  
 ```
-    cp input/*.fasta.gz .
+    mkdir metaphlan_analysis
+    cp input/*.fasta.gz metaphlan_analysis/
 ```
-  
 
-- Use the `ls` command to check if the files have been correctly copied/downloaded.
+- Navigate into the mew `metaphlan analysis` folder and use the `ls` command to check if the files have been correctly copied/downloaded.
 
-  
+```
+    cd metaphlan_analysis
+    ls
+```
 
-- We are now ready to run MetaPhlAn. Please proceed to [**the next section of the tutorial**](#12-running-a-single-fastq-sample).
-
-  
+- We are now ready to run MetaPhlAn. Please proceed to [**the next section of the tutorial**](#12-running-a-single-fastq-or-fasta-sample).
 
 ----
 
-  
-
 -  **IF you're running this tutorial locally (your PC/laptop)**, make a new folder in your current working directory with `mkdir` and access it with `cd`. Use this folder for all MetaPhlAn analyses in this tutorial.
 
-  
 ```
     mkdir metaphlan_analysis
     cd metaphlan_analysis
 ```
-  
 
 - Click on the links above to download each HMP file. **NOTE** that if you are using the Google Chrome browser, it may automatically decompress (gunzip) the gzip-ed files. The files should download to your default `Downloads/` folder location.
 Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 
-  
 ```
     cp ~/Downloads/SRS*.fasta.gz .
 ```
-  
 
 - Alternatively, you can use the `curl` or `wget` programs on MacOS / Linux to download each file directly into the folder you created. Confirm that you are working in the `metaphlan_analysis/` folder with `pwd`. Right click on each link, choose "Copy Link Address" (or equivalent), and in a terminal type:
 
 ```  
     curl -LO $LINK (OR) wget $LINK
 ```
-  
 
 - Where `$LINK` is the link you copied to your clipboard.
 
-  
-
 - Use the `ls` command to verify that the files have been correctly copied/downloaded. Each should be about 700 Kb. We are now ready to run MetaPhlAn.
-
-  
 
 ----
 
@@ -210,31 +166,17 @@ Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 
 ----
 
-  
-
 ## 1.2 Running a single FASTQ or FASTA sample
-
-  
 
 Here is a minimal command for profiling a single metagenome with MetaPhlAn (using the first downsampled HMP file described above as an input):
 
-  
-
 ```
-
 metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
-
 ```
-
-  
 
 (**NOTE:**  _If this is your first time running MetaPhlAn, the first step in this process involves MetaPhlAn downloading, decompressing, and indexing its marker gene database. This process may take ~30 minutes - depending in part on your download speed - but only needs to be performed once._)
 
-  
-
 ----
-
-  
 
 ## 1.3 MetaPhlAn output files
 
@@ -244,22 +186,14 @@ Running MetaPhlAn following the example in the prior section will create two out
 
 [SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt)
 
-  
-
 This file contains a reduced representation of the (intermediate) mapping results of your sequencing reads to MetaPhlAn's marker gene sequences. Alignments are listed one-per-line in tab-separated columns of `Read ID` and `Marker Gene ID`. Inspect the file by executing:
 
-  
 ```
-
 less -S SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt
-
 ```
 
-  
 
 Which yields:
-
-  
 
 ```
 
@@ -277,25 +211,19 @@ HWUSI-EAS1568_102539179:1:100:10242:17338/1__1.1330     UniRef90_E0DGB7|1__3|SGB
 HWUSI-EAS1568_102539179:1:100:10250:4528/1__1.1382      UniRef90_A0A269YLE7|1__4|SGB49305
 
 ```
-  
+
+Type `q` to leave the `less` interface after inspecting the file.
 
 ### 1.3.1 The MetaPhlAn taxonomic profile
 
 [SRS014476-Supragingival_plaque_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque_profile.txt)
 
-  
-
 This file contains the final computed taxon abundances. Taxon abundances are listed one clade per line, tab-separated from the clade's relative abundance in %:
 
-  
-
 ```
-
 less -S SRS014476-Supragingival_plaque_profile.txt
-
 ```
 
- 
 Which yields:
 ```
 
@@ -342,7 +270,7 @@ More specifically, `[5]` includes four headers to be familiar with:
 
   
 
-Let's use `grep` to zoom in on a more specific example, the taxonomic lineage of the first species in the file:
+Let's use `grep` to retrieve, format and zoom in on a more specific example, the taxonomic lineage of the first species in the file:
 
   
 
@@ -352,16 +280,44 @@ grep s__ SRS014476-Supragingival_plaque_profile.txt | head -1 | cut -f1 | sed 's
 
 ```
 
-(**Command explained:**  _`grep s__` isolates species-resolved lineages; which are "piped" with `|` to `head -1`, which extracts just the first species; `cut -f1` extracts just the first column value - taxonomy; and the `sed` command replaces the `|`s in the lineage with newlines._)
-
-  
+> <details>
+> 
+> 
+> <summary> :information_source: <b><i>Command Breakdown and Explanation</b></i></summary>
+> 
+> This command extracts and formats the full taxonomic lineage of the first species-level entry found in a MetaPhlAn profile output.
+> 
+> - `grep s__ SRS014476-Supragingival_plaque_profile.txt`
+>   - The `grep` command searches for a pattern (`s__`) on a text file or command output.
+>   - In this case, the command searches for all lines in the profile that include the pattern `s__`, which indicates species-level taxonomic entries.
+>   - This helps isolate species-resolved taxa like k__Bacteria|p__Firmicutes|...|s__Streptococcus_mutans.
+>
+> - `| head -1`
+>   - The pipe operator (`|`) passes on the output from one command to another.
+>   - This means that the `head` command will run on the result of the previous `grep` command.
+>   - `head` display the first lines (heading lines) of a text stream. It is useful for quick inspection or formatting a small number of lines.
+>   - By passing the flag `-1`, `head` will display only the first line of the text stream.
+> 
+> - `| cut -f1`
+>   - Cuts a tab-delimited line into its corresonding fields.
+>   - The flag `-f1` tells the command to retain only the first field after cutting, discarding the rest. 
+>   - In MetaPhlAn output, the first column typically contains the taxonomic path, while other columns might have abundance values.
+> 
+> - `| sed 's/|/\n/g'`
+>   - This is where the magic happens:
+>     - `s/|/\n/g` is a sed substitution command, broken down as:
+>       - `s/.../g` means: perform the substitution `...` globally (on all matches)
+>       - `|` is the character to search for (in MetaPhlAn output, it separates taxonomic ranks)
+>       - `\n` is a special escape sequence representing a newline
+>   - So: every pipe symbol (`|`) in the taxonomy string is replaced with a line break (`\n`). 
+>   - Effectively, this transformation prints each rank (kingdom, phylum, class, etc.) on its own line.
+> 
+> </details>
 
 This yields the taxonomy of the microbe _C. matruchotii_:
 
-  
 
 ```
-
 k__Bacteria
 p__Actinobacteria
 c__Actinobacteria
@@ -369,66 +325,56 @@ o__Corynebacteriales
 f__Corynebacteriaceae
 g__Corynebacterium
 s__Corynebacterium_matruchotii
-
 ```
-
-  
 
 As an additional experiment, let's verify that the sum of all taxonomic _orders'_ abundances is 100%:
 
-  
 
 ```
-
 grep o__ SRS014476-Supragingival_plaque_profile.txt | grep -v f__ | cut -f1,3
 
 ```
 
-(**Command explained:**  _`grep o__` isolates order-resolved lineages while `grep -v f__` removes family-resolved lineages, leaving orders as the most specific taxa; `cut -f 1,3` then isolates the taxonomy column and the relative abundance column._)
-
-  
+> <details>
+> 
+> 
+> <summary> :information_source: <b><i>Command Breakdown and Explanation</b></i></summary>
+> _`grep o__` isolates order-resolved lineages while `grep -v f__` removes family-resolved lineages, leaving orders as the most specific taxa; `cut -f 1,3` then isolates the taxonomy column and the relative abundance column._
+>
+> </details>
 
 Which yields:
 
-  
-
 ```
-
 k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Corynebacteriales	55.36506
 k__Bacteria|p__Actinobacteria|c__Actinomycetia|o__Micrococcales	44.63494
-
 ```
-
-  
 
 This looks good by visual inspection! We can modify the command above to verify the sum at other taxonomic levels, e.g. species:
 
-  
 
 ```
-
 grep s__ SRS014476-Supragingival_plaque_profile.txt | grep -v t__ | cut -f1,3 | sed "s/.*|//g"
-
 ```
 
-  
 
-(**Command explained:**  _This command adds an additional call to `sed` to remove the taxonomy up to the species prefix, which helps to make the output a little easier to read._)
-
-  
+> <details>
+> 
+> 
+> <summary> :information_source: <b><i>Command Breakdown and Explanation</b></i></summary>
+> 
+> _This command adds an additional call to `sed` to remove the taxonomy up to the species prefix, which helps to make the output a little easier to read._
+>
+> </details>
 
 Which yields:
 
-  
 
 ```
-
 s__Corynebacterium_matruchotii	55.36506
 s__Rothia_SGB49305	44.63494
-
 ```
 
-  
 
 ----
 
@@ -436,129 +382,82 @@ s__Rothia_SGB49305	44.63494
 
 -  **Why do the four species extracted above have the same relative abundances as the four orders extracted with the previous command?** (_Hint: remove the `sed` command from the species version to see their full taxonomic lineages._)
 
-  
-
 ----
-
-  
 
 ## 1.3 Re-profiling a sample using its bowtie2out file
 
-  
-
 When re-analyzing a sample (e.g. using different MetaPhlAn options), it is preferable to start from the sample's `.bowtie2out.txt` file. This allows you to skip the time-consuming step of mapping the sample's reads to the marker gene database, making the re-analysis much faster.
 
-  
-
-Let's explore this option by deleting the profile we created above and then regenerating it, this time starting from the `.bowtie2out.txt` file.
-
-  
+Let's explore this option by renaming the profile we created above and then regenerating it, this time starting from the `.bowtie2out.txt` file.
 
 ```
-
-rm -f SRS014476-Supragingival_plaque_profile.txt
-
+mv SRS014476-Supragingival_plaque_profile.txt SRS014476-Supragingival_plaque_profile_original.txt
 ```
-
-  
 
 Note that we will need to change the `--input_type` argument from our original command since we are not starting from raw reads:
 
-  
-
 ```
-
-metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile.txt
-
+metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile_regenerated.txt
 ```
-
-  
 
 This command should finish notably faster than the original run (which was already fast). Verify that the regenerated profile matches the one produced directly from the sample's `fastq` file (e.g. by extracting and examining species-level abundances using the `grep` commands introduced in the previous section).
 
-  
-
 ----
-
-  
 
 ## 1.4 Profiling a sample using multiple cores
 
-  
-
 MetaPhlAn can take advantage of multiple cores using the `nproc` flag. Let's profile one of the other HMP samples, again starting from raw reads, this time using 4 cores during the read-mapping stage:
 
-  
-
 ```
-
-metaphlan SRS014459-Stool.fasta.gz --input_type fasta --nproc 4 > SRS014459-Stool_profile.txt
-
+metaphlan SRS011061-Stool.fasta.gz --input_type fasta --nproc 4 > SRS011061-Stool_profile.txt
 ```
-
-  
 
 (**Note:**  _`nproc` is used by bowtie2 which processes 10K reads per second per thread. Since we have a very small number of reads in this demo, the difference in speed up is negligible._)
 
-  
-
 ----
-
-  
 
 ## 1.5 Analyzing multiple samples
 
-  
-
 Each MetaPhlAn execution processes exactly one sample, but the resulting single-sample analyses can easily be combined into an abundance table spanning multiple samples. Let's finish the last four samples from the input files tutorial section:
 
-  
-
 ```
-
 metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
 metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
 metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
 metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
-
 ```
-
-  
 
 Alternatively, if you are familiar with shell syntax, you can loop over all input files (make sure you have deleted previously generated Bowtie 2 output files to prevent errors):
 
-  
-
 ```
-
 for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
-
 ```
 
-  
+Either way, you will now have a complete set of six profile output files and six intermediate mapping files. If you'd like to skip this step to speed things up, the 12 demo file outputs can be downloaded from the following links (right-click on the link and pick "Save Link as..." or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
 
-Either way, you will now have a complete set of six profile output files and six intermediate mapping files. If you'd like to skip this step to
+**If you are running this tutorial as part of a short course**, the Bowtie 2 output files and profile files are in the `output/` folder. To copy them to the current directory:
 
-speed things up, the 12 demo file outputs can be downloaded from the following links (right-click on the link and pick "Save Link as..." or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
-
-  
-
--  **If you are running this tutorial as part of a short course**, the Bowtie 2 output files and profile files are in the `output/` folder. To copy them to the current directory execute:
-
-  
+- first, check that you are in the working directory (`metaphlan_analysis`):
 
 ```
-
-cp output/*_profile.txt .
-
+pwd
 ```
 
-  
+-  Then, after confirming you ar ein the working directory, clean up the files using `rm *`:
+
+```
+rm *
+```
+
+- Finally, copy the precomputed outputs into the current folder
+
+```
+cp ../output/*_profile.txt .
+```
 
 ### 1.5.1 Links to profile output files
 
-
-- [SRS014459-Stool_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool_profile.txt)
+- [SRS011061-Stool_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS011061-Stool_profile.txt)
 - [SRS014464-Anterior_nares_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares_profile.txt)
 - [SRS014470-Tongue_dorsum_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum_profile.txt)
 - [SRS014472-Buccal_mucosa_profile.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa_profile.txt)
@@ -569,7 +468,7 @@ cp output/*_profile.txt .
 
 ### 1.5.2 Links to intermediate Bowtie 2 output files
 
-- [SRS014459-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014459-Stool.fasta.gz.bowtie2out.txt)
+- [SRS011061-Stool.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS011061-Stool.fasta.gz.bowtie2out.txt)
 - [SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares.fasta.gz.bowtie2out.txt)
 - [SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum.fasta.gz.bowtie2out.txt)
 - [SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa.fasta.gz.bowtie2out.txt)
@@ -773,27 +672,27 @@ hclust2.py \
 
   
 
-We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command 1) uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species), 2) sets the ratio between the width/height of cells to 0.5, 3) uses a log scale for assigning heatmap colors, 4) sets the sample and feature label size to 10, 5) sets the max sample and feature label length to 100, 6) selects the minimum value to display as 0.1, and 7) selects an image resolution of 300 (in that order!). You can learn more about these options by executing `hclust2.py --help`.
+We have only 16 microbes in this demo file but typically, for ease of viewing, one can show the top 25 species using the `--ftop 25` argument. This command:
+
+  1. uses Bray-Curtis as the distance measure both between samples (s) and between features (f) (i.e. species);
+  2. sets the ratio between the width/height of cells to 0.5
+  3. uses a log scale for assigning heatmap colors
+  4. sets the sample and feature label size to 10
+  5. sets the max sample and feature label length to 100
+  6. selects the minimum value to display as 0.1, and
+  7. selects an image resolution of 300 (in that order!).
+
+You can learn more about these options by executing `hclust2.py --help`.
 
   
 
-Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see metaphlan4_abundance_heatmap_species.png`). Using any of these methods, the results should look like:
-
-  
+Open the resulting heatmap ([metaphlan4_abundance_heatmap_species.png](https://huttenhower.sph.harvard.edu/wp-content/uploads/2022/10/metaphlan4_abundance_heatmap_species.png)) to take a look. If you generated it on your local computer, just double click. If you're using a server with just a terminal interface, you might have to transfer the file locally first using a tool like `scp`. If you're using a server with a graphical interface, you can open the file using a command like `see metaphlan4_abundance_heatmap_species.png`. Using any of these methods, the results should look like:
 
 ![metaphlan4_abundance_heatmap_species](https://github.com/user-attachments/assets/a6737116-fcca-4d0b-aed9-a5f54b4201e3)
 
-
-
-  
-
 Notice that due to the very large differences between body site communities in the human microbiome, we can still easily see site-specific species despite the small demonstration input files (each is subsampled to only 10,000 reads for efficiency).
 
-  
-
 ----
-
 -  **Which microbes are most abundant at each body site in these demonstration data?**
 -  **Under what circumstances is log-scaling the heatmap abundance colors good? When might it be bad (i.e. visually deceptive)?**
-
 ----
