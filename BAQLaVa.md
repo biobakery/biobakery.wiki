@@ -48,7 +48,7 @@ Merged multi-sample HMP2 table: https://github.com/biobakery/baqlava/blob/master
 For the first BAQLaVa run (this will also test the installation) we can run: 
 
      cd ~/Tutorials/baqlava
-     baqlava -i input/demo.fq -o output/ --bypass-bacterial-depletion
+     baqlava -i input/demo.fq -o output/ --bypass-bacterial-depletion --nucdb input/BAQLaVa.V0.5.nucleotide --protdb input/BAQLaVa.V0.5.protein
 
 Normally, we do not need to specify the nucleotide or translated databases, but we are using smaller databases here so we do.
 
