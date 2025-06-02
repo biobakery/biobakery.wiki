@@ -380,7 +380,7 @@ s__Rothia_SGB49305	44.63494
 
 -  **Since the per-clade abundance output file is already normalized, you never need to sum-normalize these relative abundances. However, if you tried to, what would the sum of all clades' relative abundances be?**
 
--  **Why do the four species extracted above have the same relative abundances as the four orders extracted with the previous command?** (_Hint: remove the `sed` command from the species version to see their full taxonomic lineages._)
+-  **Why do the two species extracted above have the same relative abundances as the two orders extracted with the previous command?** (_Hint: remove the `sed` command from the species version to see their full taxonomic lineages._)
 
 ----
 
