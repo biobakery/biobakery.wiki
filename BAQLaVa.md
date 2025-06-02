@@ -171,11 +171,11 @@ Looking first at a single sample - this input is a subsampled metagenomic sequen
 
 We can use the ```--bypass-bacterial-depletion``` flag to skip the first step of BAQLaVa which removes the bacterial reads before proceeding to viral profiling. The bacterial depletion step is aimed at reducing false positive predictions. Today we are skipping it for speed, but other reasons you may want to skip it are samples with particularly low abundance or metatranscriptomic samples. (Samples running through bacterial depletion but finding no bacterial reads will automatically fail but can be rescued with ```--bypass-bacterial-depletion```).
 
-Let's get the viral profile with BAQLaVa: 
+We can get the viral profile with BAQLaVa: 
 
      baqlava -i input/HMP2_MGX.fa -o MGX_output/ --bypass-bacterial-depletion
 
-When that has completed, let's look at the BAQLaVa output:
+Since that takes a while to run, let's look at the BAQLaVa output that has been pre-computed:
 
      column -t -s $'\t' prebaked_outputs/MGX_output/HMP2_MGX_BAQLaVa_profile.txt | less -S
 
