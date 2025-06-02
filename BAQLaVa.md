@@ -93,11 +93,11 @@ VGB_1593|nucleotide      13.184010221779396                VGB_1593
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclass
 VGB_1593|translated      43.5046709396                   VGB_1593        
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g_
-VGB_49585                18.12170106913226               VGB_49585       
+VGB_49585                18.416016893941936              VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricete
 VGB_49585|nucleotide     13.30486294831733              VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
-VGB_49585|translated     18.12170106913226               VGB_49585       
+VGB_49585|translated     18.416016893941936              VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
 VGB_6438                 39.447859546400004              VGB_6438        
         r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassi
