@@ -401,6 +401,17 @@ Macarron uses [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin) for determ
 
 Defaults can be changed with the arguments `fixed_effects`, `random_effects` and `reference`. In the demo example, fixed effects and reference can be defined as follows:
 
+In command line
+```sh
+MacarronCMD.R input/demo_abundances.csv \
+input/demo_annotations.csv \
+input/demo_metadata.csv \
+input/demo_taxonomy.csv \
+-m "diagnosis" \
+-f "diagnosis,age,antibiotics" \
+--reference "diagnosis,Control;antibiotics,No"
+```
+
 In R
 ```
 # If you are running this tutorial as part of a workshop, set working directory to ~/Tutorials/macarron/.
