@@ -380,7 +380,7 @@ s__Rothia_SGB49305	44.63494
 
 -  **Since the per-clade abundance output file is already normalized, you never need to sum-normalize these relative abundances. However, if you tried to, what would the sum of all clades' relative abundances be?**
 
--  **Why do the four species extracted above have the same relative abundances as the four orders extracted with the previous command?** (_Hint: remove the `sed` command from the species version to see their full taxonomic lineages._)
+-  **Why do the two species extracted above have the same relative abundances as the two orders extracted with the previous command?** (_Hint: remove the `sed` command from the species version to see their full taxonomic lineages._)
 
 ----
 
@@ -520,22 +520,22 @@ The first few lines look like:
 ```
 
 #toy_vOct22_CHOCOPhlAnSGB_202403
-clade_name      SRS014472-Buccal_mucosa SRS014464-Anterior_nares        SRS014470-Tongue_dorsum SRS014476-Supragingival_plaque  SRS014494-Posterior_fornix      SRS011061-Stool
+clade_name      SRS011061-Stool SRS014464-Anterior_nares        SRS014470-Tongue_dorsum SRS014472-Buccal_mucosa SRS014476-Supragingival_plaque  SRS014494-Posterior_fornix
 k__Bacteria     100.0   100.0   100.0   100.0   100.0   100.0
-k__Bacteria|p__Firmicutes       83.83307        0.0     76.73888        0.0     100.0   8.56797
-k__Bacteria|p__Proteobacteria   16.16693        79.13867        0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli    83.83307        0.0     0.0     0.0     100.0   0.0
-k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria    16.16693        79.13867        0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales 83.83307        0.0     0.0     0.0     100.0   0.0
-k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales  16.16693        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae     83.83307        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae       16.16693        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus    83.83307        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae|g__Haemophilus        16.16693        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_mitis     83.83307        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Proteobacteria|c__Gammaproteobacteria|o__Pasteurellales|f__Pasteurellaceae|g__Haemophilus|s__Haemophilus_haemolyticus    16.16693        0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_mitis|t__SGB8168  66.97874        0.0     0.0     0.0     0.0     0.0
-
+k__Bacteria|p__Bacteroidetes    91.43203        0.0     23.26112        0.0     0.0     0.0
+k__Bacteria|p__Firmicutes       8.56797 0.0     76.73888        83.83307        0.0     100.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia     91.43203        0.0     23.26112        0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Clostridia 8.56797 0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales    91.43203        0.0     23.26112        0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Clostridia|o__Eubacteriales        8.56797 0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae  70.84222        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Tannerellaceae  17.73698        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae    8.56797 0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Muribaculaceae  2.85283 0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides   36.91102        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Phocaeicola   33.9312 0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Tannerellaceae|g__Parabacteroides       17.73698        0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Firmicutes|c__Clostridia|o__Eubacteriales|f__Oscillospiraceae|g__Oscillospiraceae_unclassified   8.56797 0.0     0.0     0.0     0.0     0.0
 
 ```
 
@@ -615,23 +615,23 @@ The first few lines of the file will look like:
 
 ```
 
-body_site       Buccal_mucosa   Anterior_nares  Tongue_dorsum   Supragingival_plaque    Posterior_fornix        Stool
-s__Streptococcus_mitis  83.83307        0.0     0.0     0.0     0.0     0.0
-s__Haemophilus_haemolyticus     16.16693        0.0     0.0     0.0     0.0     0.0
+clade_name      Stool   Anterior_nares  Tongue_dorsum   Buccal_mucosa   Supragingival_plaque    Posterior_fornix
+s__Bacteroides_cellulosilyticus 36.91102        0.0     0.0     0.0     0.0     0.0
+s__Phocaeicola_vulgatus 33.9312 0.0     0.0     0.0     0.0     0.0
+s__Parabacteroides_merdae       17.73698        0.0     0.0     0.0     0.0     0.0
+s__Oscillospiraceae_bacterium   8.56797 0.0     0.0     0.0     0.0     0.0
+s__GGB1535_SGB2118      2.85283 0.0     0.0     0.0     0.0     0.0
 s__Moraxella_nonliquefaciens    0.0     79.13867        0.0     0.0     0.0     0.0
 s__Corynebacterium_pseudodiphtheriticum 0.0     20.86133        0.0     0.0     0.0     0.0
 s__Veillonella_dispar   0.0     0.0     76.73888        0.0     0.0     0.0
 s__Prevotella_histicola 0.0     0.0     23.26112        0.0     0.0     0.0
-s__Corynebacterium_matruchotii  0.0     0.0     0.0     55.36506        0.0     0.0
-s__Rothia_SGB49305      0.0     0.0     0.0     44.63494        0.0     0.0
-s__Lactobacillus_crispatus      0.0     0.0     0.0     0.0     77.36286        0.0
-s__Lactobacillus_iners  0.0     0.0     0.0     0.0     21.60871        0.0
-s__Lactobacillus_jensenii       0.0     0.0     0.0     0.0     1.02844 0.0
-s__Bacteroides_cellulosilyticus 0.0     0.0     0.0     0.0     0.0     36.91102
-s__Phocaeicola_vulgatus 0.0     0.0     0.0     0.0     0.0     33.9312
-s__Parabacteroides_merdae       0.0     0.0     0.0     0.0     0.0     17.73698
-s__Oscillospiraceae_bacterium   0.0     0.0     0.0     0.0     0.0     8.56797
-s__GGB1535_SGB2118      0.0     0.0     0.0     0.0     0.0     2.85283
+s__Streptococcus_mitis  0.0     0.0     0.0     83.83307        0.0     0.0
+s__Haemophilus_haemolyticus     0.0     0.0     0.0     16.16693        0.0     0.0
+s__Corynebacterium_matruchotii  0.0     0.0     0.0     0.0     55.36506        0.0
+s__Rothia_SGB49305      0.0     0.0     0.0     0.0     44.63494        0.0
+s__Lactobacillus_crispatus      0.0     0.0     0.0     0.0     0.0     77.36286
+s__Lactobacillus_iners  0.0     0.0     0.0     0.0     0.0     21.60871
+s__Lactobacillus_jensenii       0.0     0.0     0.0     0.0     0.0     1.02844
 
 
 ```
