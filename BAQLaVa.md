@@ -245,7 +245,7 @@ We observed Blohavirus americanus in both the MGX and MTX data for this sample -
 
 We did not observe VGB_2374 or VGB_1580 in the MGX viral profile. **What are two potential explanations for observing a virus in MTX data but not in MGX data?**
 
-VGB_1580 is a ssDNA virus and VGB_19001 is a dsRNA virus - **Are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
+VGB_1580 is a ssDNA virus and VGB_2374 is a dsRNA virus - **Are the two potential explanations above sufficient to explain both of their observations in the MTX sample?**
 
 *Checkpoint questions:*
 
