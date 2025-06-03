@@ -86,16 +86,16 @@ column -t -s $'\t' output/demo_BAQLaVa_profile.txt | less -S
 Some of the lines are quite long:
 
 ```
-BAQLaVa VGB              BAQLaVa_demo_Abundance-RPKs     Reference Species       Taxonomy        Other ICTV Genomes in VGB
+BAQLaVa VGB              demo                            Reference Species       Taxonomy        Other ICTV Genomes in VGB
 VGB_1593                 43.5046709396                   VGB_1593 
     r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvi
-VGB_1593|nucleotide      13.184010221779396                VGB_1593        
+VGB_1593|nucleotide      13.184010221779396              VGB_1593        
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclass
 VGB_1593|translated      43.5046709396                   VGB_1593        
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g_
 VGB_49585                18.416016893941936              VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricete
-VGB_49585|nucleotide     13.30486294831733              VGB_49585       
+VGB_49585|nucleotide     13.30486294831733               VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
 VGB_49585|translated     18.416016893941936              VGB_49585       
         r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
@@ -111,7 +111,7 @@ head -n 4 output/demo_BAQLaVa_profile.txt | less -S
 column -t -s $'\t' output/demo_BAQLaVa_profile.txt | head -n 4| less -S
 ```
 
-     BAQLaVa VGB          BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
+     BAQLaVa VGB          demo                         Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
      VGB_1593             43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
      VGB_1593|nucleotide  13.1840102217                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
      VGB_1593|translated  43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
@@ -147,7 +147,7 @@ Now let's look at the taxonomy for the VGBs we found. We will just look at the t
 
 We see a full taxonomic lineage for each VGB:
 
-     BAQLaVa VGB  BAQLaVa_demo_Abundance-RPKs  Reference Species  Taxonomy                                                                                                                                                                 Other ICTV Genomes in VGB
+     BAQLaVa VGB  demo                         Reference Species  Taxonomy                                                                                                                                                                 Other ICTV Genomes in VGB
      VGB_1593     43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified                            
      VGB_49585    18.416016893941936           VGB_49585          r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified         
      VGB_6438     39.447859546400004           VGB_6438           r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified
@@ -214,7 +214,7 @@ We observed 10 Viral Genome Bins via nucleotide search, and 14 by translated sea
 
 **Do the classified viral species we observed seem reasonable to be present in a gut virome?**
 
-**Why do we observe more VGBs with translated search than protein search?**
+**Why do we observe more VGBs with translated search than nucleotide search?**
 
 -------------------------------------------
 
