@@ -121,13 +121,6 @@ following Script:
 
 The sam output files generated from the commands above can be downloaded [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/sams/).
 
-------------------------------------------------------------------------
-
--   **Why can't this step use the "simple" bowtie2 intermediate files
-    that MetaPhlAn saves by default?**
-
-------------------------------------------------------------------------
-
 ## **Step 2:** Run sample\_to\_markers
 Providing the sam output files, from the prior step, to the
 `sample_to_markers` script will generate a marker file for each sample.
