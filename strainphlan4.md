@@ -137,8 +137,7 @@ The marker output files generated from the commands above can be **downloaded if
 ------------------------------------------------------------------------
 
 -   **Try looking at the .json.bz2 files using bzcat. What happens, and why?
-    What information is contained in these files, and why not store it
-    as plain text?**
+    What information is contained in these files?**
 
 ------------------------------------------------------------------------
 
