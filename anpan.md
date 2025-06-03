@@ -5,7 +5,7 @@
 -----
 
 
-This online version of the tutorial is provided for convenience only. It is recommended instead to install the package with `build_vignettes = TRUE` then run `vignette("anpan_tutorial", package = "anpan")` in R to view a guaranteed up-to-date version of the tutorial with better formatting.
+This online version of the tutorial is provided for convenience only. It is recommended instead to install the package with `build_vignettes = TRUE` then run `anpan::anpan_vignette()` in R to view a guaranteed up-to-date version of the tutorial with better formatting.
 
 # Introduction
 
