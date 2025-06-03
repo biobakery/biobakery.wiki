@@ -1,5 +1,3 @@
-# Metagenomic analysis of the Ethiopian cohort
-
 _Note:_ **This page is running a reduced-size version of the MAGs and the corresponding database to run within a normal tutorial window.** To see the full version of the commands please see the main [PhyloPhlAn tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3) specifically 
   - [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3:-Example-03:-Metagenomic-application) 
   - [4. High-resolution phylogeny of genomes and MAGs of a known species (E. coli)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli) 
