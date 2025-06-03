@@ -251,7 +251,7 @@ StrainPhlAn output files, ggtree and distmat.
 Run the following script from within the output folder, to generate two dendrograms, providing the
 output tree from StrainPhlAn along with a metadata file. Download the
 [metadata.txt](https://github.com/biobakery/biobakery/tree/master/test_suite/biobakery_tests/data/strainphlan2/metadata.txt)
-file for the steps that follow. :
+file for the steps that follow:
 
      strainphlan_ggtree_vis.R RAxML_bestTree.t__SGB4933.StrainPhlAn4.tre ../metadata.txt t__SGB4933.StrainPhlAn4_concatenated.aln strainphlan_tree_1.png strainphlan_tree_2.png
 
@@ -300,9 +300,6 @@ between a given pair of samples.
 
 ------------------------------------------------------------------------
 
--   **How does the Kimura 2-parameter distance differ from counting the
-    number (or percentage) of non-identical sites in an alignment of two
-    nucleotide sequences?**
 -   **Given that 97% nucleotide identity is a common threshold for
     defining that two genomes derive from the same species, are the
     distances that you're measuring here reasonable for strains of the
@@ -311,7 +308,7 @@ between a given pair of samples.
 ------------------------------------------------------------------------
 
 Now run the following command to generate an ordination plot from the
-distance matrix: :
+distance matrix:
 
      strainphlan_ordination_vis.R strainphlan4_concatenated.distmat ../metadata.txt strainphlan_ordination.png
 
@@ -327,8 +324,6 @@ The plot created will look like that below:
     those from other countries?**
 -   **How does the reference strain compare to the metagenomic
     strains?**
--   **How might you assign a measure of statistical confidence to your
-    answers above?**
 -   **Which visualization method do you prefer? What are the strengths
     and limitations of the different visualization methods?**
 
