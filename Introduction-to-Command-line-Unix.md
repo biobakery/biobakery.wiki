@@ -260,9 +260,15 @@ example_dirA/
 example_dirA/input/
 example_dirA/output/
 example_dirB/
-example_dirB/story.text
+example_dirB/sequences_F.fasta
+example_dirB/sequences_G.fasta
+example_dirB/story.txt
+example_dirB/sequences_H.fasta
 sequences_A.fasta
 sequences_B.fasta
+sequences_C.fasta
+sequences_D.fasta
+sequences_E.fasta
 ```
 
 ### 2.2 Viewing Files
@@ -548,7 +554,7 @@ Here we are using the `ls` command and the **Tab** key to bring up all files tha
 
 ```
 example_dirB/ $ ls sequences_
-sequences_X.fasta  sequences_Y.fasta  sequences_Z.fasta
+sequences_B.fasta  sequences_F.fasta  sequences_G.fasta  sequences_H.fasta
 ```
 
 ## 3. Advanced Unix
@@ -563,7 +569,10 @@ We learned how to list just the FASTA files in a directory using the wildcard ch
 
 ```
 example_dirB/ $ ls | grep "sequences*"
-sequences_X.fasta  sequences_Y.fasta  sequences_Z.fasta
+sequences_B.fasta
+sequences_F.fasta
+sequences_G.fasta
+sequences_H.fasta
 ```
 
 This seems not so useful seeing as we can do this with `less` commands with the wildcard character but pipe'ing allows you to construct complex combinations of commands in an easy manner.
