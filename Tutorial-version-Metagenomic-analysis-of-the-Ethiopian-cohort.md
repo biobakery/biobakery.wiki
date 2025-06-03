@@ -7,11 +7,9 @@ _Note:_ **This page is running a reduced-size version of the MAGs and the corres
 
 -----
 
-This tutorial will show you how to phylogenetically characterize newly assemble genomes from metagenomes in the context of Species-level Genome Bins (SGBs).
+This tutorial will show you how to phylogenetically characterize newly assembled genomes from metagenomes in the context of Species-level Genome Bins (SGBs).
 
 To do this we use 50 metagenomes of the Ethiopian cohort: From the 50 Ethiopian metagenomes, 369 MAGs were reconstructed (with at least >50% completeness and <5% contamination, based on checkM)
-
-**Disclaimer:** Here the Ethiopian MAGs were reduced to 181 because of the limited time for the tutorial and reduced overhead needed for many tutorial VMs.
 
 _Note:_ Before starting, make sure to have PhyloPhlAn 3 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).   
 
@@ -21,7 +19,7 @@ _Note:_ Before starting, make sure to have PhyloPhlAn 3 [installed](https://gith
 Ingredients you will need to run PhyloPhlAn metagenomic include: 
 
 1. A directory with contigs (genome bins / MAGs) from your metagenomic study (for a tutorial on the basics of assembly see [here](https://github.com/biobakery/MEGAHIT-PROKKA/wiki))      
-2. A database of SGBs to pull annotations from (lastest release from the Segata lab = SGB.Jan19)
+2. A database of SGBs to pull annotations from
 
 Ingredients you will need to run PhyloPhlAn include: 
 
@@ -32,7 +30,7 @@ Ingredients you will need to run PhyloPhlAn include:
 
 ## 1.1 Download the Ethiopian MAGs setup files 
 
-Pull the script to do this from Dropbox:
+***If not on a VM***, pull the script to do this from GitHub:
 
 ```
 wget https://github.com/biobakery/biobakery/releases/download/1.8/setup.sh
@@ -107,3 +105,24 @@ The SGBs profiles of the Ethiopian cohort can be further analyzed focusing on so
 For instance, if we focus on the common gut commensal *Escherichia coli*, we can put into phylogenetic context the 8 Ethiopian MAGs falling into kSGB 10068, as shown in [4. High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli) **or a reduced version below.**
 
 Moreover, if we focus on the most prevalent unknown SGB in the Ethiopian cohort (uSGB 19436), we can further phylogenetically characterize the 13 Ethiopian MAGs in the context of the reference genomes of the Proteobacteria phylum and the MAGs from *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)* belonging to the same uSGB 19436, as shown in [5. Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria) **or a reduced version below**
+
+# 3. PhyloPhlAn to phylogenetically place MAGs  
+
+## 3.1 _E. coli_ in the Ethiopian MAGs   
+
+
+We won't run it because of time, but [PhyloPhlAn example 4](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3-Example-04-E-coli) gives an example of building a genome tree from _Escherichia coli_ genomes using PhyloPhlAn. You'll get the following outputs:
+
+```
+example_output/ecoli.tre
+example_output/ecoli_concatenated.aln
+```
+
+You can visualize the tree using the [ggtree script](https://github.com/biobakery/biobakery/blob/491a59a2d9033869e372e7b1812a8617890243ab/test_suite/biobakery_tests/data/phylophlan3/examples/tutorial_example/example_output/phylophlan_ggtree.R#L21) (the same way that we did in StrainPhlAn).
+
+```
+cd example_output
+./phylophlan_ggtree.R ecoli.tre ecoli_concatenated.aln ecoli_tree1.png ecoli_tree2.png 
+```
+
+<img src = "https://github.com/biobakery/biobakery/blob/master/images/ecoli_tree1.png" height="500" width="450">
