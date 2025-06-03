@@ -164,15 +164,6 @@ which can be downloaded
 The output generated from the command above can be downloaded from the
 following [link](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/output/).
 
-------------------------------------------------------------------------
-
--   **Explain the format and contents of the phylogenetic tree output
-    file.**
--   **Explain the format and contents of the multiple alignment output
-    file.**
-
-------------------------------------------------------------------------
-
 # **Visualize results**
 
 The sections that follow cover some of the common methods to visualize
