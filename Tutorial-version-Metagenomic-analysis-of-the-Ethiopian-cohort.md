@@ -10,11 +10,8 @@ _Note:_ Before starting, make sure to have PhyloPhlAn 3 [installed](https://gith
 Ingredients you will need to run PhyloPhlAn metagenomic include: 
 1. A directory with contigs (genome bins / MAGs) from your metagenomic study (for a tutorial on the basics of assembly see [here](https://github.com/biobakery/MEGAHIT-PROKKA/wiki))      
 2. A database of SGBs to pull annotations from
-Ingredients you will need to run PhyloPhlAn include: 
-1. Reference genomes   
-2. Genome bins / MAGs assigned to each phylogeny of interest    
-3. Database with annotated marker genes (see [Database setup](https://github.com/biobakery/phylophlan/wiki#database-setup))
-4. Configuration file ([How to make a configuration file](https://github.com/biobakery/phylophlan/wiki#configuration-file))
+3. Configuration file ([How to make a configuration file](https://github.com/biobakery/phylophlan/wiki#configuration-file))
+
 ## 1.1 Download the Ethiopian MAGs setup files 
 ***If not on a VM***, pull the script to do this from GitHub:
 ```
