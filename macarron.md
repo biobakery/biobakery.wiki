@@ -294,7 +294,7 @@ The columns are:
 
 2. **prioritized_metabolites_characterizable.csv**: This is a subset of prioritized_metabolites_all.csv and only contains metabolic features which covary with at least one annotated metabolite. The columns are the same as prioritized_metabolites_all.csv.
 
-**highly_prioritized_per_module_in_IBD.csv**: This file provides a "digested" view of the prioritization output and only shows the top-ranked prioritized metabolites in each module. Modules are listed according to the fraction of prioritized metabolites in them. Priority score cut-off (default: 0.9) and number of features to be displayed per module (default: 10) can be changed. This file will be generated for each case phenotype in the metadata.
+3. **highly_prioritized_per_module_in_IBD.csv**: This file provides a "digested" view of the prioritization output and only shows the top-ranked prioritized metabolites in each module. Modules are listed according to the fraction of prioritized metabolites in them. Priority score cut-off (default: 0.9) and number of features to be displayed per module (default: 10) can be changed. This file will be generated for each case phenotype in the metadata.
 
 ```
 column -t -s "," Macarron_output/highly_prioritized_per_module_in_IBD.csv| less -S
