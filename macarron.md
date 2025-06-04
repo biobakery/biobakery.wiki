@@ -232,7 +232,7 @@ INFO::Metabolic features that passed prevalence threshold: 869
 ### 3.3 Macarron output files
 If you are running this tutorial on the VM, pre-run output is stored in `~/Tutorials/macarron/demo_output/`. 
 #### 3.3.1 Prioritized bioactives
-Two main output files are provided to the user.
+Three main output files are provided to the user.
 1. **prioritized_metabolites_all.csv**: This file contains the complete list of potential bioactive metabolites associated with case phenotypes (IBD in this example) ordered by priority score where 1 represents highest priority. 
 ```
 column -t -s "," Macarron_output/prioritized_metabolites_all.csv | less -S
@@ -292,7 +292,9 @@ The columns are:
 * qvalue and effect size: Estimated from the multivariate linear model (in this example: feature ~ diagnosis + age + antibiotics) using [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin).
 * Remaining columns from the annotation table are appended.
 
-2. **highly_prioritized_per_module_in_IBD.csv**: This file provides a "digested" view of the prioritization output and only shows the top-ranked prioritized metabolites in each module. Modules are listed according to the fraction of prioritized metabolites in them. Priority score cut-off (default: 0.9) and number of features to be displayed per module (default: 10) can be changed. This file will be generated for each case phenotype in the metadata.
+2. **prioritized_metabolites_characterizable.csv**: This is a subset of prioritized_metabolites_all.csv and only contains metabolic features which covary with at least one annotated metabolite. The columns are the same as prioritized_metabolites_all.csv.
+
+**highly_prioritized_per_module_in_IBD.csv**: This file provides a "digested" view of the prioritization output and only shows the top-ranked prioritized metabolites in each module. Modules are listed according to the fraction of prioritized metabolites in them. Priority score cut-off (default: 0.9) and number of features to be displayed per module (default: 10) can be changed. This file will be generated for each case phenotype in the metadata.
 
 ```
 column -t -s "," Macarron_output/highly_prioritized_per_module_in_IBD.csv| less -S
