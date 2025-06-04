@@ -331,7 +331,7 @@ Output:
 
 Typically, based on the size of the dataset i.e. total number of features, it is recommended to consider a small percentage (5-10%) of top-ranked metabolites as candidates for further characterization. The functional or biological significance of a prioritized metabolite can be predicted using the columns in the file e.g. F829 is significantly depleted in IBD patients as compared to healthy individuals and co-clusters with 5-alpha-Cholestanol which means their abundances are correlated. 
 
-* The annotated compounds in module 6 are cholestane steroids. What does that say about F829? 
+* The annotated compounds in module 16 are cholestane steroids. What does that say about F829? 
 * How will you find out if F829 is biochemically related to 5-alpha-Cholestanol?
 * Which columns in this file can be used to say that the metabolic features in a module could be chemically similar?
 ---------------------------------------------------------------------------
