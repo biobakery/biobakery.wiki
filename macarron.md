@@ -74,7 +74,7 @@ Macarron needs 4 comma-delimited i.e. CSV inputs: (1) metabolic features abundan
 4. **Chemical taxonomy table**
     * First column must contain the HMDB ID or PubChem CID. IDs must be consistent between annotation and taxonomy tables.
     * Second and third columns must contain chemical subclass and class of the respective metabolite.
-    * If you do not have this file, please see instructions under Advanced Topics on how to generate this file using the annotation table and MACARRoN utility `decorate_ID`.
+    * If you do not have this file, please see instructions under Advanced Topics on how to generate this file using the annotation table and MACARRoN utility `decorateID`.
 
 ***
 
@@ -377,7 +377,7 @@ The user can inspect this file to provide an MMS of their choice using the `--mi
 
 ## 4. Advanced topics
 ### 4.1 Generating the taxonomy input file
-The chemical taxonomy table (see `demo_taxonomy.csv`) is one of the four required input files. The chemical taxonomy information is used by Macarron to evaluate covariance modules as discussed above. It is necessary to have PubChem CID OR HMDB ID annotations in Column 2 of the annotation table (see demo_annotations.csv) to generate this file. The annotation table can then be used to generate the chemical taxonomy table using the decorate_ID utility in Macarron.
+The chemical taxonomy table (see `demo_taxonomy.csv`) is one of the four required input files. The chemical taxonomy information is used by Macarron to evaluate covariance modules as discussed above. It is necessary to have PubChem CID OR HMDB ID annotations in Column 2 of the annotation table (see demo_annotations.csv) to generate this file. The annotation table can then be used to generate the chemical taxonomy table using the decorateID utility in Macarron.
 
 ```
  # Import annotation table as a dataframe
