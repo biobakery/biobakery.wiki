@@ -7,6 +7,23 @@ Table of contents
 - [**PCoAs and Biplots**](#pcoas-and-biplots)
 - [**Scatterplots and alpha diversity**](#scatterplots-and-alpha-diversity)
 
+
+## Installing R
+
+[R](https://www.r-project.org/) is a programming language specializing in statistical computing and graphics. You can use R just the same as any other programming languages, but it is most useful for statistical analyses, with well-established packages for common tasks such as [linear modeling](https://cran.r-project.org/web/packages/lme4/index.html), ['omic data analysis](https://bioconductor.org/), [machine learning](http://topepo.github.io/caret/index.html), and [visualization](https://ggplot2.tidyverse.org/). We have created a short introduction tutorial [here](https://github.com/biobakery/biobakery/wiki/Introduction-to-R#1-lab-setup-and-basics-in-r), but we note there are many other more comprehensive tutorials out there to learn R. 
+
+-------
+
+### Installing R for the first time
+
+You can download and install the free R software environment [here](https://cloud.r-project.org/). Note that you should download the latest release - this will ensure the R version you have is compatible with bioBakery tools.
+
+### (Optional) IDEs for R
+
+[RStudio](https://rstudio.com/products/rstudio/) is a freely available IDE (integrated development environment) for R. It is a "wrapper" around R with some additional functionalities that make programming in R a bit easier. Feel free to download RStudio and explore its interface - but it is not required for this tutorial.
+
+[Rao](https://www.lotas.ai/) is a fork of RStudio, also freely available, that integrates with AI tools in order to read local context (files, functions, etc.), write and run code, and troubleshoot errors. Conversations with the AI models are billed per-token, usually at pennies per conversation.
+
 -------
 ## **Set up**
 
