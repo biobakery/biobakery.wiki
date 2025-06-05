@@ -350,7 +350,7 @@ Modules are generated using a minimum module size (MMS) equal to cube root of th
 * 90p classes per module: 90th percentile of classes per module; captures the chemical homogeneity of the modules.
 * Max subclasses per module: The highest number of chemical subclasses observed in any module.
 * 90p subclasses per module: 90th percentile of subclasses per module; captures the chemical homogeneity of the modules.
-* % Features in HAM: MACARRoN first finds homogeneously annoted modules (HAMs). These are modules in which >75% annotated features have the same chemical class indicating that they are chemically homogeneous. It then calculates how many features the HAMs account for.
+* % Features in HAM: MACARRoN first finds homogeneously annotated modules (HAMs). These are modules in which >75% annotated features have the same chemical class indicating that they are chemically homogeneous. It then calculates how many features the HAMs account for.
 
 To view this file, enter:
 ```
@@ -364,7 +364,8 @@ Output:
 "3"  15                                       21               8             23.81                  100                         1                         1                         1                            1                            17.49
 "4"  20                                       15               28            33.33                  100                         1                         1                         1                            1                            20.94
 ```
-The user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in Macarron. 
+The user can inspect this file to provide an MMS of their choice using the `--min_module_size` option in Macarron. In general, a good `min_module_size` should result in high "% Consistent assignments", small number of singletons, high "% Annotated modules", high "% Features in HAM", and low "Max classes per module", "90p classes per module", "Max subclasses per module", "90p subclasses per module".
+
 ***
 * Why must we care about functional homogeneity of the modules?
 * Why is "number of singletons" a measure of success for module evaluation?
