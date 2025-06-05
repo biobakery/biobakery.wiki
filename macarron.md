@@ -65,7 +65,7 @@ Macarron needs 4 comma-delimited i.e. CSV inputs: (1) metabolic features abundan
     * First column must identify features.
     * Second column must contain either HMDB ID or PubChem Compound Identifier (CID) e.g. HMDB0304632 or 24749 for glucose. These will be available only for a small fraction of features in untargeted metabolomes resulting in several empty cells.
     * Third column must contain the name of the metabolite.
-    * Fourth column must contain a continuous chemical property such as m/z or RT or shift/ppm.
+    * Fourth column must contain a continuous chemical property such as m/z (recommended) or RT or shift/ppm.
     * Other compound metadata can be listed column 5 onwards.
 3. **Sample metadata table**
     * Must contain samples in rows and metadata in columns.
