@@ -49,3 +49,4 @@
   - [bioBakery: Advanced configuration](https://github.com/biobakery/biobakery/wiki/biobakery_advanced)
   - [bioBakery: Internal documentation](https://github.com/biobakery/biobakery/wiki/biobakery_internal)
 * [Metagenomic Visualizations](https://github.com/biobakery/biobakery/wiki/Metagenomic-Visualizations)
+* [High Dim testing](https://github.com/biobakery/omnibus-and-maaslin2-rscripts-and-hmp2-data/blob/master/High-dimensional%20testing%20lab%20tutorial.md)
