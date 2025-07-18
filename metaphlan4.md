@@ -102,7 +102,7 @@ For the purpose of this tutorial, we will use the following set of six human met
 
 - [SRS014476-Supragingival_plaque.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014476-Supragingival_plaque.fasta.gz)
 - [SRS014494-Posterior_fornix.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014494-Posterior_fornix.fasta.gz)
-- [SRS011061-Stool.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS011061-Stool.fasta.gz)
+- [SRS011061-Stool.fasta.gz](https://github.com/biobakery/biobakery/blob/master/test_suite/biobakery_tests/data/metaphlan4/input/SRS011061-Stool.fasta.gz)
 - [SRS014464-Anterior_nares.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014464-Anterior_nares.fasta.gz)
 - [SRS014470-Tongue_dorsum.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014470-Tongue_dorsum.fasta.gz)
 - [SRS014472-Buccal_mucosa.fasta.gz](https://github.com/biobakery/MetaPhlAn/releases/download/4.0.2/SRS014472-Buccal_mucosa.fasta.gz)
