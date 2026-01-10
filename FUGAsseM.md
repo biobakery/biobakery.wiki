@@ -556,7 +556,7 @@ FUGAsseM takes a stratified MTX abundance table as input (that is normalized wit
 	
 Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann) that aligns MTX shortgun reads against reference proteins and quantifies MTX abundance within species. This stratified MTX abundance table should be normalized within each taxon by either [HUMAnN](https://github.com/biobakery/humann)’s utility [humann\_renorm\_table](https://github.com/biobakery/humann#humann_renorm_table) or FUGAsseM’s utility fugassem\_abundance\_normalization.
 
-**Option 2: Reference-based approach**
+**Option 2: Assembly-based approach**
 
 * FUGAsseM includes a utility called `fugassem_generate_stratified_mtx_input` to prepare the required MTX abundance input file in which protein family abundances are normalized within each taxon. Users can also obtain this type of input using other tools such as [HUMAnN](https://github.com/biobakery/humann).
 * Five inputs are required including (1) QC'ed shotgun sequencing MTX file, (2) MGX-assembled, non-redundant gene catalogs, (3) nucleotide sequences of the representative genes in the catalogs, (4) protein family level clusters of representative genes, and (5) taxonomy of the protein families.
