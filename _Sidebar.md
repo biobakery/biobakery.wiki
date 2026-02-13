@@ -30,7 +30,7 @@
 - [LEfSe](https://github.com/biobakery/biobakery/wiki/lefse)
 - [MaAsLin 2.0](https://github.com/biobakery/biobakery/wiki/MaAsLin2)
 - [MaAsLin 3.0](https://github.com/biobakery/biobakery/wiki/MaAsLin3)
-- [MMUPHin](https://bioconductor.org/packages/release/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
+- [MMUPHin](https://bioconductor.org/packages/3.23/bioc/vignettes/MMUPHin/inst/doc/MMUPHin.html)
 - [microPITA](https://github.com/biobakery/biobakery/wiki/micropita)
 - [SparseDOSSA](https://github.com/biobakery/biobakery/wiki/SparseDOSSA)
 - [SparseDOSSA2](https://github.com/biobakery/biobakery/wiki/SparseDOSSA2)
