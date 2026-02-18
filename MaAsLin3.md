@@ -569,8 +569,8 @@ when there are fewer than 4 average observations per random effect group.** The
 fit coefficients can be large in magnitude and very significant while
 modeling the data poorly. By default, a warning will be added to the `error`
 column of the outputs in these scenarios. This warning can be disregarded
-if the user is confident the model is fit correctly, but recommendations
-are provided in the table below:
+by setting `bypass_small_group_warning=TRUE` if the user is confident the model 
+is fit correctly, but recommendations are provided in the table below:
 
 | Scenario |$\geq4$ average observations per group|$<4$ average observations per group, metadata not collinear with the groups |$<4$ average observations per group, metadata collinear with the groups|
 |----|----|-----|------|
