@@ -143,7 +143,7 @@ fugassem --basename demo_GO --input input/demo_proteinfamilies_rna_CPM.stratifie
 * See the section on parallelization options to optimize the workflow run based on your computing resources. 
 * The workflow runs with the default settings used to run all modules. These settings will work for most data sets. If you need to modify the default settings, you can use command line parameters to customize the characterization workflow settings. For example, you can run with one or more bypass options (for information on bypass options, see the section [Workflow bypass mode](https://github.com/biobakery/fugassem#workflow-by-bypass-mode)).
 
-#### 2.1.3 Output
+#### 2.1.3 Outputs
 All output files will be stored in the `my_output/fugassem_output_mtx` directory. There are two subdirectories i.e. `main` and `merged`. The `main` subdirectory further contains directors for prediction results for each taxon in the input data; in this example _Escherichia coli_ and _Bacteroides thetaiotaomicron_. The merged `folder` contains results from each taxon concatenated into a single result file. The main output files in this example are `main/Bacteroides_thetaiotaomicron/demo_GO.Bacteroides_thetaiotaomicron.finalized_ML.prediction.tsv`, `main/Escherichia_coli/demo_GO.Escherichia_coli.finalized_ML.prediction.tsv`, and `merged/demo_GO.finalized_ML.prediction.tsv`. 
 
 ##### main/Bacteroides_thetaiotaomicron/demo\_GO.Bacteroides\_thetaiotaomicron.finalized\_ML.prediction.tsv
