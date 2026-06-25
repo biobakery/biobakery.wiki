@@ -4,8 +4,7 @@
 
 If you use the MTX model, please cite our manuscripts:
 
-> William A. Nickols, Jacob T. Nearing, Kelsey N. Thompson, Jiaxian Shen, Curtis Huttenhower 
-MaAsLin 3: Refining and extending generalized multivariate linear models for meta-omic association discovery. (In progress).
+> Nickols, W.A., Kuntz, T., Shen, J. et al. MaAsLin 3: refining and extending generalized multivariable linear models for meta-omic association discovery. Nat Methods 23, 554–564 (2026). https://doi.org/10.1038/s41592-025-02923-9
 
 > Yancong Zhang, Kelsey N. Thompson, Huttenhower C, Eric A. Franzosa. "[Statistical approaches for differential expression analysis in metatranscriptomics](https://academic.oup.com/bioinformatics/article/37/Supplement_1/i34/6319701)." *Bioinformatics*, 37.Supplement_1: i34-i41 (2021).
 
