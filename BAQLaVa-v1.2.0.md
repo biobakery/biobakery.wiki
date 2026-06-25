@@ -5,6 +5,6 @@ BAQLaVa, Bioinformatic Application of Quantification and Labeling of Viral Taxon
 
 #### NOTE: This tutorial corresponds to BAQLaVa v1.2.0
 
-[BAQLaVa v0.5](https://github.com/biobakery/biobakery/wiki/BAQLaVa) 
+Old Tutorial: [BAQLaVa v0.5](https://github.com/biobakery/biobakery/wiki/BAQLaVa) 
 
 **TBD**
