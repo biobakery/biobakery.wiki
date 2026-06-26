@@ -58,7 +58,7 @@ HAllA reports significant associations between clusters of related features ("bl
 
 ## **Installation**
 
-**If you're using this tutorial from the** [bioBakery VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the cloud), HAllA is already installed!**
+**If you're using this tutorial from the** [bioBakery VM](https://github.com/biobakery/biobakery) **(locally or on the cloud), HAllA is already installed!**
 
 #### Option 1. (Recommended):
 ```
