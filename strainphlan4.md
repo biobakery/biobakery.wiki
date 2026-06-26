@@ -1,7 +1,7 @@
 **StrainPhlAn 4.0 tutorial** 
 ========================
 
-StrainPhlAn is a tool for strain-level resolution of species across large sample sets, based on single nucleotide polymorphisms (SNPs) within conserved and unique species marker genes, as established in MetaPhlAn. StrainPhlAn v4 improves over v3 by relying on the SGB definition of species as defined in this [manuscript by Pasolli et. al.](https://pubmed.ncbi.nlm.nih.gov/30661755/), allowing additional species and thus strain-level resolution. 
+StrainPhlAn is a method for strain-level resolution of species across large sample sets, based on single nucleotide polymorphisms (SNPs) within conserved and unique species marker genes, as established in MetaPhlAn. StrainPhlAn maps the SNPs across MetaPhlAn's marker genes, creates a multiple sequence alignment, and finally builds a species-level phylogenetic tress. StrainPhlAn v4 improves over v3 by relying on the SGB (species genome bin) definition of species as defined in this [manuscript by Pasolli et. al.](https://pubmed.ncbi.nlm.nih.gov/30661755/), allowing additional species and thus strain-level resolution. 
 
 The first step in the StrainPhlAn workflow is to run
 [MetaPhlAn 4.0](https://huttenhower.sph.harvard.edu/metaphlan4).
@@ -39,7 +39,7 @@ The following figure shows the workflow of StrainPhlAn.
 # **Installation** 
 --------------------
 
-**NOTE** if you are running StrainPhlAn in bioBakery (either locally in
+**NOTE** if you are running StrainPhlAn in a bioBakery (or associated) course (either locally in
 the VM or in Google Cloud) than you do not need to install StrainPhlAn
 because StrainPhlAn and its dependencies are already preinstalled. You
 can then proceed to the **How to run** section.
@@ -116,7 +116,7 @@ following Script:
     do
         echo "Running metaphlan 4.1 on ${f}"
         bn=$(basename ${f%fastq.bz2})
-        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv --nproc 4
+        metaphlan $f --input_type fastq -s sams/${bn}.sam.bz2 --bowtie2out bowtie2/${bn}.bowtie2.bz2 -o profiles/${bn}_profile.tsv --nproc 4 --offline
     done
 
 The sam output files generated from the commands above can be downloaded [here](http://cmprod1.cibio.unitn.it/biobakery4/biobakery_strainphlan4/sams/).
@@ -143,7 +143,7 @@ The marker output files generated from the commands above can be **downloaded if
 
 ## **Step 3:** Extract clade markers
 
-The clade markers for the alignment can be extracted as follows:
+Next, we will need to extract the sequences of the markers from the ChocoPhlAn database. The clade markers for an individual species can be extracted as follows:
 
      mkdir clade_markers
      extract_markers.py -c t__SGB4933 -o clade_markers
