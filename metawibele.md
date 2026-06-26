@@ -172,7 +172,7 @@ To check out the install of MetaWIBELE packages and all dependencies (tools and 
 #### 1.2.4 Prepare configuration files
 To run MetaWIBELE, you are **required** to customize the global configuration file `metawibele.cfg` and make sure that it's in your current working directory. 
 
-**NOTE:** De default, MetaWIBELE will use the global configurations from `metawibele.cfg` in the current working directory. Alternatively you can always provide the location of the global configuration file you would like to use with the "--global-config " option to metawibele (see more in the section [How to run](https://github.com/biobakery/metawibele#how-to-run)).
+**NOTE:** By default, MetaWIBELE will use the global configurations from `metawibele.cfg` in the current working directory. Alternatively you can always provide the location of the global configuration file you would like to use with the "--global-config " option to metawibele (see more in the section [How to run](https://github.com/biobakery/metawibele#how-to-run)).
 
 1. **Download global configuration template**
 
