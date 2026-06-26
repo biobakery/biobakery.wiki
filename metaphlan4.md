@@ -171,7 +171,7 @@ Copy the files from `Downloads/` to your `metaphlan_analysis/` folder:
 Here is a minimal command for profiling a single metagenome with MetaPhlAn (using the first downsampled HMP file described above as an input):
 
 ```
-metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta > SRS014476-Supragingival_plaque_profile.txt
+metaphlan SRS014476-Supragingival_plaque.fasta.gz --input_type fasta --offline > SRS014476-Supragingival_plaque_profile.txt
 ```
 
 (**NOTE:**  _If this is your first time running MetaPhlAn, the first step in this process involves MetaPhlAn downloading, decompressing, and indexing its marker gene database. This process may take ~30 minutes - depending in part on your download speed - but only needs to be performed once._)
@@ -397,7 +397,7 @@ mv SRS014476-Supragingival_plaque_profile.txt SRS014476-Supragingival_plaque_pro
 Note that we will need to change the `--input_type` argument from our original command since we are not starting from raw reads:
 
 ```
-metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out > SRS014476-Supragingival_plaque_profile_regenerated.txt
+metaphlan SRS014476-Supragingival_plaque.fasta.gz.bowtie2out.txt --input_type bowtie2out --offline > SRS014476-Supragingival_plaque_profile_regenerated.txt
 ```
 
 This command should finish notably faster than the original run (which was already fast). Verify that the regenerated profile matches the one produced directly from the sample's `fastq` file (e.g. by extracting and examining species-level abundances using the `grep` commands introduced in the previous section).
@@ -409,7 +409,7 @@ This command should finish notably faster than the original run (which was alrea
 MetaPhlAn can take advantage of multiple cores using the `nproc` flag. Let's profile one of the other HMP samples, again starting from raw reads, this time using 4 cores during the read-mapping stage:
 
 ```
-metaphlan SRS011061-Stool.fasta.gz --input_type fasta --nproc 4 > SRS011061-Stool_profile.txt
+metaphlan SRS011061-Stool.fasta.gz --input_type fasta --nproc 4 --offline > SRS011061-Stool_profile.txt
 ```
 
 (**Note:**  _`nproc` is used by bowtie2 which processes 10K reads per second per thread. Since we have a very small number of reads in this demo, the difference in speed up is negligible._)
@@ -421,16 +421,16 @@ metaphlan SRS011061-Stool.fasta.gz --input_type fasta --nproc 4 > SRS011061-Stoo
 Each MetaPhlAn execution processes exactly one sample, but the resulting single-sample analyses can easily be combined into an abundance table spanning multiple samples. Let's finish the last four samples from the input files tutorial section:
 
 ```
-metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 > SRS014464-Anterior_nares_profile.txt
-metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 > SRS014470-Tongue_dorsum_profile.txt
-metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 > SRS014472-Buccal_mucosa_profile.txt
-metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 > SRS014494-Posterior_fornix_profile.txt
+metaphlan SRS014464-Anterior_nares.fasta.gz --input_type fasta --nproc 4 --offline > SRS014464-Anterior_nares_profile.txt
+metaphlan SRS014470-Tongue_dorsum.fasta.gz --input_type fasta --nproc 4 --offline > SRS014470-Tongue_dorsum_profile.txt
+metaphlan SRS014472-Buccal_mucosa.fasta.gz --input_type fasta --nproc 4 --offline > SRS014472-Buccal_mucosa_profile.txt
+metaphlan SRS014494-Posterior_fornix.fasta.gz --input_type fasta --nproc 4 --offline > SRS014494-Posterior_fornix_profile.txt
 ```
 
 Alternatively, if you are familiar with shell syntax, you can loop over all input files (make sure you have deleted previously generated Bowtie 2 output files to prevent errors):
 
 ```
-for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 > ${i%.fasta.gz}_profile.txt; done
+for i in SRS*.fasta.gz; do metaphlan $i --input_type fasta --nproc 4 --offline > ${i%.fasta.gz}_profile.txt; done
 ```
 
 Either way, you will now have a complete set of six profile output files and six intermediate mapping files. If you'd like to skip this step to speed things up, the 12 demo file outputs can be downloaded from the following links (right-click on the link and pick "Save Link as..." or click on the link and then right-click on the preview page and select "Save Page as...", or copy the URL to download on a server).
