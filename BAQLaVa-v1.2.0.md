@@ -76,7 +76,7 @@ Let's look at what outputs we get:
 BAQLaVa produces four output files:*
 
      demo_BAQLaVa_profile.txt
-     demo_bacterial_depeled.fq
+     demo_bacterial_depleted.fq
      demo_tempfile_markers.txt
      demo_tempfile_proteins.txt
 
