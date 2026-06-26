@@ -1,23 +1,23 @@
 **HAllA tutorial**
 ==================
 
-HAllA (Hierarchical All-against-All association) is a method for finding blocks of associated features in  high-dimensional datasets measured from a common set of samples. HAllA operates by 1) optionally discretizing mixed continuous and categorical features to a uniform representation, 2) hierarchically clustering each dataset separately to generate a pair of data hierarchies, 3) performing all-against-all association testing between features across two datasets using robust measures of correlation, 4) determining the statistical significance of individual associations by permutation testing, and 5) iteratively subdividing the space of significant all-against-all correlations into blocks of densely associated occurring as  clusters in the original datasets.
+HAllA (Hierarchical All-against-All association) is a method for identifying blocks of associated features in high-dimensional measurements taken from a common set of samples. These can be genetic, transcriptomic, metabolomic, phenotypic (covariates / exposures / outcomes), or any other variable types. HAllA operates by 1) optionally discretizing mixed continuous and categorical features to a uniform representation; 2) hierarchically clustering each dataset separately to generate a paired data hierarchies; 3) performing all-against-all association testing between features across two datasets using robust measures of correlation; 4) determining the statistical significance of individual associations by permutation testing; and 5) iteratively subdividing the space of significant all-against-all correlations into blocks of densely associated occurring as clusters in the original datasets.
 
 **Citation:**
 
-Andrew Ghazi, Kathleen Sucipto, Gholamali Rahnavard, Eric Franzosa, Lauren J. McIver, Jason Lloyd-Price, Emma Schwager, George Weingart, Yo Sup Moon, Xochitl C. Morgan, Levi Waldron, Curtis Huttenhower. _High-sensitivity pattern discovery in large multi-omic datasets_. _ISMB Proceedings_. 2022. ([huttenhower.sph.harvard.edu/halla](http://huttenhower.sph.harvard.edu/halla.))
+Andrew Ghazi, Kathleen Sucipto, Gholamali Rahnavard, Eric Franzosa, Lauren J. McIver, Jason Lloyd-Price, Emma Schwager, George Weingart, Yo Sup Moon, Xochitl C. Morgan, Levi Waldron, Curtis Huttenhower. [_High-sensitivity pattern discovery in large multi-omic datasets_. _Bioinformatics_. 2022.](https://pubmed.ncbi.nlm.nih.gov/35758795/) ([https://huttenhower.sph.harvard.edu/halla](https://huttenhower.sph.harvard.edu/halla.))
 
 **HAllA inputs:**
 
-Data in scientific studies often come paired in the form of two high-dimensional datasets, where the dataset **X** (with *p* features/rows and *n* samples/columns) are assumed to be *p* predictor variables (or features) measured on *n* samples that give rise to *d* response variables contained in the dataset **Y** (with *d* features/rows and *n* samples/columns). Note that column *i* of **X** is sampled jointly with column *i* of **Y**, so that **X** and **Y** are aligned.
+Data in scientific studies often come paired in the form of two or more high-dimensional datasets. A first dataset **X** (with *p* features/rows and *n* samples/columns) consists of *p* features (genes, transcripts, compounds, microbes, phenotypes...) measured on *n* samples. A second dataset **Y** then in turn has *d* features (another measurement type) spanning the same *n* samples. Note that column *i* of **X** is sampled jointly with column *i* of **Y**, so that **X** and **Y** are aligned.
 
 **HAllA output:** 
 
-HAllA reports significant associations between clusters of related features ("block associations"). Each block association is characterized by a cluster from the first dataset, a cluster from the second dataset, and measures of statistical significance and effect size (*p*-value, *q*-value, and similarity score) for the cluster's component pairwise associations.
+HAllA reports significant associations between clusters of related features ("block associations"). Each block association is characterized by a cluster from the first dataset, a cluster from the second dataset, and measures of statistical significance and effect size (*p*-value, *q*-value, and similarity score) for the cluster's component pairwise associations. HAllA thus balances the precision of direct feature-wise association testing against the power of dimensionality reduction.
 
 **Support:**
 
-- Please direct questions to the [HAllA support forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/HAllA/30).
+- Please direct questions to the [HAllA support forum](https://forum.biobakery.org/c/Downstream-analysis-and-statistics/HAllA/).
 - For additional information, see the [HAllA User Manual](http://github.com/biobakery/halla).
 
 ----
@@ -57,6 +57,9 @@ HAllA reports significant associations between clusters of related features ("bl
 ----
 
 ## **Installation**
+
+**If you're using this tutorial from the** [bioBakery VM](https://bitbucket.org/biobakery/biobakery) **(locally or on the cloud), HAllA is already installed!**
+
 #### Option 1. (Recommended):
 ```
 pip install halla 
@@ -80,7 +83,6 @@ python setup.py develop
 ```
 
 Other than [Python](https://www.python.org/) (version >= 3.7) and [R](https://www.r-project.org/) (version >= 3.6.1), install all required libraries listed in `requirements.txt`, specifically:
-
 
 Requirements Python packages:
 - [jenkspy](https://github.com/mthh/jenkspy) (version >= 0.1.5)
@@ -111,17 +113,30 @@ R packages:
 
 ### **Synthetic data**
 
-HAllA requires as input two tab-delimited text files representing two paired datasets (sets of features) describing the same set of samples. Download the two demo datasets below and move them to your current working directory to get started with the tutorial:
+HAllA requires as input two tab-delimited text files representing two paired datasets (feature matrices) drawn from the same set of samples. If you're running the tutorial locally, download the two demo datasets below and move them to your current working directory to get started with the tutorial:
 
 - [X\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/X_16_100.txt)
 - [Y\_16\_100.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/Y_16_100.txt)
 
-These two files each contain 16 normally-distributed features measured from 100 samples (all synthetic data). Cluster structure was spiked into each dataset, and some clusters were forced to be associated to induce block association structure.
-
-Next, run HAllA on the two demo input files, placing the output files in your current working directory under `synthetic_output`:
+If you're using the bioBakery VM, these can be found in:
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt -m spearman -o synthetic_output 
+~/Tutorials/halla/input/X_16_100.txt
+~/Tutorials/halla/input/Y_16_100.txt
+```
+
+These two files each contain 16 normally-distributed features measured from 100 samples (all synthetic data). Cluster structure was spiked into each dataset, and some clusters were forced to be associated to induce block association structure.
+
+Next, run HAllA on the two demo input files, placing the output files in your current working directory under `synthetic_output`. If you're on the VM, first run:
+
+```
+cd ~/Tutorials/halla/input/
+```
+
+Or if you're running locally, make sure the input files are in your current directory, and then:
+
+```
+halla -x X_16_100.txt -y Y_16_100.txt -m spearman -o synthetic_output 
 ```
 
 HAllA uses [Spearman's rank correlation](https://en.wikipedia.org/wiki/Rank_correlation) as a default similarity measure for continuous data. If there is at least one categorical variable in either dataset, HAllA will shift to [Normalized Mutual Information (NMI)](https://en.wikipedia.org/wiki/Mutual_information#Normalized_variants) as an alternative similarity measure. In either case, HAllA will then apply [Benjamini-Hochberg FDR correction](https://en.wikipedia.org/wiki/False_discovery_rate#Benjamini.E2.80.93Hochberg_procedure) to the similarity measures' nominal _p_-values. Learn more about changing HAllA's default options [in the exercises below](#changing-hallas-default-behaviors).
@@ -134,7 +149,7 @@ The command above creates two primary output files:
 Let's examine these files individually, starting with `sig_clusters.txt`, which reports block associations between the two datasets' features:
 
 ```
-$ column -t -s $'\t' synthetic_output/sig_clusters.txt | less -S
+column -t -s $'\t' synthetic_output/sig_clusters.txt | less -S
 ```
 
 This yields: :
@@ -158,12 +173,14 @@ cluster_rank  cluster_X   cluster_Y   best_adjusted_pvalue
 15            X7          Y6          0.03922861489400263
 ```
 
+Cluster IDs are assigned sequentially from the most significant, and each cluster consists of one or more features from the first dataset (X) associated with one or more features from the second (Y), with features delimited by semicolons.
+
 ----
 
 Now let's examine `all_associations.txt`, which reports the pairwise similarity scores for all features across the two datasets:
 
 ```
-$ column -t -s $'\t' synthetic_output/all_associations.txt | less -S
+column -t -s $'\t' synthetic_output/all_associations.txt | less -S
 ```
 
 This yields:
@@ -200,29 +217,38 @@ X1          Y10         0.058439375750300115   0.6868585612891065      0.9402983
 : 
 ```
 
+This output lists the individual feature-wise association values, raw, and adjusted p-values.
+
 ----
-- **What is the pairwise similarity score between feature X9 and feature Y11 in association number 3? How does this score compare with the similarity score given for association number 3?**
+- **What is the pairwise similarity score between feature X9 and feature Y11 in association block 3? How does this score compare with the similarity score given overall for block 3?**
 - **What is the pairwise similarity score between X15 and Y6? How does this compare to the strength of association considered above? How is this difference reflected in the *p*-value and *q*-value of the test for these two features?**
 ----
 
 ### **The human gut microbiome and host transcriptome in ulcerative colitis**
 
-Here we will consider subsets of a published dataset ([Morgan et al., Genome Biol, 2015](https://www.ncbi.nlm.nih.gov/pubmed/25887922)) that combined 1) 16S rRNA amplicon sequencing of the human gut microbiome (64 taxa) and 2) Affymetrix microarray screens of colonic RNA expression (100 genes) across 204 patients with ulcerative colitis. We will refer to this as the "pouchitis dataset."
+Here we will consider subsets of a real published dataset ([Morgan et al., Genome Biol, 2015](https://www.ncbi.nlm.nih.gov/pubmed/25887922)) that combined 1) 16S rRNA amplicon sequencing of the human gut microbiome (64 taxa) and 2) Affymetrix microarray screens of colonic RNA expression (100 genes) across 204 patients with ulcerative colitis. We will refer to this as the "pouchitis dataset."
 
-The purpose of this study was to associate human genes and microbial taxa with the recurrence of inflammation following ileal resection surgery (a surgical procedure in ulcerative colitis that involves removing of the large intestine and rectum and attaching the lowest part of the small intestine to a hole made in the abdominal wall to allow waste to leave the body).
+The purpose of this study was to associate human genes and microbial taxa with the recurrence of inflammation following ileal resection surgery (a procedure in ulcerative colitis that removes the large intestine and rectum and attaches the lowest part of the small intestine to a stoma in the abdominal wall to allow waste to leave the body).
 
 Download the paired, subsampled OTU and gene expression datasets:
 
 - [otu\_299.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/otu_299.txt)
 - [gene\_200.txt](https://github.com/biobakery/biobakery/raw/master/test_suite/biobakery_tests/data/halla/input/gene_200.txt)
 
-Run HAllA on these datasets: :
+Again, if using the VM, these are available in:
 
 ```
-$ halla -x otu_299.txt -y gene_200.txt -o pouchitis_output -m spearman --fdr_alpha 0.05
+~/Tutorials/halla/input/otu_299.txt
+~/Tutorials/halla/input/gene_200.txt
 ```
 
-Note the addition of the `--fdr_alpha` flag: this defines the target FDR, here 0.05, i.e. the expected fraction of false positive reports among returned significant associations. 
+Run HAllA on these datasets (staying in the same directory if you're on the VM):
+
+```
+halla -x otu_299.txt -y gene_200.txt -o pouchitis_output -m spearman --fdr_alpha 0.05
+```
+
+Note the addition of the `--fdr_alpha` flag: this defines the target FDR, here 0.05, i.e. the largest expected fraction of false positive reports among returned significant associations. This command should take a few minutes to run, since the subset of data we're using now is realistically large.
 
 ----
 
@@ -231,20 +257,22 @@ Note the addition of the `--fdr_alpha` flag: this defines the target FDR, here 0
 `hallagram` is a utility included with HAllA for visualizing the method's discovered block associations as inspected in text form above. Run `hallagram` as follows (use `hallagram -h` for help with plot options):
 
 ```
-$ hallagram \
-    -i synthetic_output/ \
-    --cbar_label 'Pairwise Spearman' \
-    --x_dataset_label X \
-    --y_dataset_label Y \
-    --block_border_width 2
+hallagram \
+  -i synthetic_output/ \
+  --cbar_label 'Pairwise Spearman' \
+  --x_dataset_label X \
+  --y_dataset_label Y \
+  --block_border_width 2
 ```
 
 Open the file `hallagram.png` in the `synthetic_output` directory, which should look like this:
 
 ![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/1.png)
 
+From the VM, you can either browse here through the file explorer, or use a command like `xdg-open`.
+
 ----
-- **How many features are involved in the largest association in the figure? How many pairwise associations does this cluster association represent? Does it appear as though the pairwise associations are reasonably homogeneous in terms of their strength?**
+- **How many features are involved in the largest association in the figure? How many individual feature-wise associations does this block association represent? Does it appear as though the pairwise associations are reasonably homogeneous in terms of their strength?**
 - **Are there any pairs of clusters with a significant negative association?**
 - **Do you think that HAllA's approach improved statistical power in this scenario? How would power be different if all X and Y features were compared individually?**
 
@@ -253,13 +281,13 @@ Open the file `hallagram.png` in the `synthetic_output` directory, which should 
 Let's try some of the other `hallagram` options using the pouchitis dataset (gut OTUs and host gene expression):
 
 ```
-$ hallagram \
-    -i pouchitis_output/ \
-    --cbar_label 'Pairwise Spearman' \
-    --x_dataset_label 'Microbial OTUs' \
-    --y_dataset_label 'Gene expression' \
-    -n 30 \
-    --block_border_width 2
+hallagram \
+  -i pouchitis_output/ \
+  --cbar_label 'Pairwise Spearman' \
+  --x_dataset_label 'Microbial OTUs' \
+  --y_dataset_label 'Gene expression' \
+  -n 30 \
+  --block_border_width 2
 ```
 
 What are these new options doing?
@@ -272,20 +300,22 @@ And here is the resulting figure:
 
 ![hallagram.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/2.png)
 
+again also viewable in the VM via `xdg-open`.
+
 ----
 - **How would you interpret association number 10?**
-- **How would your answers regarding the previous hallagram change here?**
+- **How would your answers regarding the previous hallagram change for this one?**
 ----
 
-Additionally, we can investigate specific associations within clusters. The `hallagnostic` utility generates a lattice plot showing the pairwise associations between microbiome features and metadata for each significant cluster. We can use `-n 8` to specify that we only want diagnostic plots for the first 8 blocks.
+Additionally, we can investigate specific associations within clusters. The `hallagnostic` utility generates a lattice plot showing the pairwise associations between the two datasets' features for each significant cluster. We can use `-n 8` to specify that we only want diagnostic plots for the first 8 blocks.
 
 Let's explore diagnostic plots for the pouchitis data:
 
 ```
-$  hallagnostic -i pouchitis_output/ -n 8
+hallagnostic -i pouchitis_output/ -n 8
 ```
 
-A directory called `diagnostic` will be generated in the `pouchitis_output/` containing the diagnostic plots. The plot for the first cluster is called `association_1.png` (shown below). The diagonal entries show empirical cumulative density plots for each feature in the cluster. The off-diagonal plots show pairwise feature plots for each pair of features in the cluster. This can be helpful for distinguishing between real associations driven by consistent trends and spurious associations driven by outliers.
+A directory called `diagnostic` will be generated in the `pouchitis_output/` directory containing the diagnostic plots. The plot for the first cluster is called `association_1.png` (shown below). The diagonal entries show empirical cumulative density plots for each feature in the cluster. The off-diagonal plots show pairwise feature plots for each pair of features in the cluster. This can be helpful for distinguishing between real associations driven by consistent trends and spurious associations driven by outliers.
 
 ![association_1.png](https://raw.githubusercontent.com/biobakery/biobakery/master/images/association_1.png)
 
@@ -302,20 +332,20 @@ The fact that these negative associations are clustered among otherwise signific
 Let's try a HAllA run on the synthetic data after increasing the FNR threshold to 0.3:
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt \
-    -o synthetic_output_fnr_thresh_30_percent \
-    -m spearman --fnr_thresh 0.3
+halla -x X_16_100.txt -y Y_16_100.txt \
+  -o synthetic_output_fnr_thresh_30_percent \
+  -m spearman --fnr_thresh 0.3
 ```
 
 Then rebuild the HAllAgram for the modified run:
 
 ```
-$ hallagram \
-    -i synthetic_output_fnr_thresh_30_percent \
-    --cbar_label 'Pairwise Spearman' \
-    --x_dataset_label X \
-    --y_dataset_label Y \
-    --block_border_width 2
+hallagram \
+  -i synthetic_output_fnr_thresh_30_percent \
+  --cbar_label 'Pairwise Spearman' \
+  --x_dataset_label X \
+  --y_dataset_label Y \
+  --block_border_width 2
 ```
 
 Which looks like:
@@ -328,18 +358,18 @@ Which looks like:
 
 ### **Using non-default similarity measures**
 
-HAllA uses robust similarity measures to build hierarchical clusters within datasets and to find associations between datasets. By default, HAllA uses Spearman Correlation for purely continuous datasets and Normalized Mutual Information (NMI) for datasets containing categorical variables. You can use the `-m` flag to manually specify a similarity measure for a given HAllA run.
+HAllA uses robust similarity measures to build hierarchical clusters within datasets and to find associations between datasets. By default, HAllA uses Spearman correlation for purely continuous datasets and Normalized Mutual Information (NMI) for datasets containing categorical variables. You can use the `-m` flag to manually specify a similarity measure for a given HAllA run.
 
-Let's try a HAllA run on the synthetic data using [mutual information](https://en.wikipedia.org/wiki/Mutual_information) as an alternative to Spearman Correlation for quantifying association strength.
+Let's try a HAllA run on the synthetic data using [mutual information](https://en.wikipedia.org/wiki/Mutual_information) as an alternative to Spearman correlation for quantifying association strength.
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt \
-    -o synthetic_output_mi \
-    -m mi
+halla -x X_16_100.txt -y Y_16_100.txt \
+  -o synthetic_output_mi \
+  -m mi
 ```
 
 ----
-- **What has changed in the output files?**
+- **What has changed in the `all_associations` or `sig_clusters.txt` output files?**
 ----
 
 ### **Multiple hypothesis testing control**
@@ -349,51 +379,51 @@ HAllA performs many statistical tests when initially constructing the all-agains
 Let's try a HAllA run on the synthetic data using the Bonferroni method for family-wise error rate control:
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt \
-    -o synthetic_output_bonferroni \
-    -m spearman \
-    --fdr_method bonferroni
+halla -x X_16_100.txt -y Y_16_100.txt \
+  -o synthetic_output_bonferroni \
+  -m spearman \
+  --fdr_method bonferroni
 ```
 
 ----
-- **What has changed in the output files?**
+- **What has changed in the `all_associations` or `sig_clusters.txt` output files this time?**
 ----
 
 ### **Using HAllA for pairwise association testing**
 
-HAllA uses a hierarchical approach for block association discovery on top of an existing all-against-all (AllA) association matrix. To skip the block association step, you can run HAllA with the `--alla` flag. Let's try this approach on the synthetic data:
+HAllA uses a hierarchical approach for block association discovery on top of its baseline all-against-all (AllA) association matrix. To skip the block association step, you can run HAllA with the `--alla` flag. This is just a shorthand way for running all individual association (Spearman/NMI/etc.) tests. Let's try this approach on the synthetic data:
 
 ```
-$ halla -x X_16_100.txt -y Y_16_100.txt \
-    -o synthetic_output_alla \
-    -m spearman \
-    --alla
+halla -x X_16_100.txt -y Y_16_100.txt \
+  -o synthetic_output_alla \
+  -m spearman \
+  --alla
 ```
 
 ----
-- **What has changed in the output files?**
+- **One more time, wat changed in the `all_associations` or `sig_clusters.txt` files?**
 ----
 
 ## **Synthetic data experiments**
 
-In this section, we'll use another HAllA utility, `halladata`, to generate synthetic datasets with pre-defined feature and block association structure. We will then attempt to recover those associations using HAllA with different settings.
+In this section, we'll use another HAllA utility, `halladata`, to generate synthetic datasets with pre-defined feature- and block-association structure. We will then attempt to recover those associations using HAllA with different settings.
 
 ### **Forcing continuous association**
 
 The following command generates a pair of datasets with 32 mixed (categorical and continuous) features "measured" over 100 samples. Continuous features are sampled uniformly and categorical features are balanced.
 
 ```
-$ halladata -n 100 -xf 32 -yf 32 -a mixed -o halla_data_f32_n100_mixed
+halladata -n 100 -xf 32 -yf 32 -a mixed -o halla_data_f32_n100_mixed
 ```
 
 Try analyzing these data by forcing HAllA to use Spearman correlation:
 
 ```
-$ halla \
-    -x halla_data_f32_n100_mixed/X_mixed_32_100.txt \
-    -y halla_data_f32_n100_mixed/Y_mixed_32_100.txt \
-    -o halla_output_f32_n100_mixed \
-    -m spearman
+halla \
+  -x halla_data_f32_n100_mixed/X_mixed_32_100.txt \
+  -y halla_data_f32_n100_mixed/Y_mixed_32_100.txt \
+  -o halla_output_f32_n100_mixed \
+  -m spearman
 ```
 
 ----
@@ -403,56 +433,56 @@ $ halla \
 Now run HAllA with the NMI similarity measure:
 
 ```
-$ halla \
-    -x halla_data_f32_n100_mixed/X_mixed_32_100.txt \
-    -y halla_data_f32_n100_mixed/Y_mixed_32_100.txt \
-    -o halla_output_f32_n100_mixed \
-    -m nmi
+halla \
+  -x halla_data_f32_n100_mixed/X_mixed_32_100.txt \
+  -y halla_data_f32_n100_mixed/Y_mixed_32_100.txt \
+  -o halla_output_f32_n100_nmi \
+  -m nmi
 ```
 
 ### **Forcing categorical association**
 
-Let's now generate synthetic continuous data with a linear relationship between and within datasets to see how Spearman Correlation versus NMI compare in their ability to recover the associations.
+Let's now generate synthetic continuous data with linear relationships both between and within datasets to see how Spearman correlation versus NMI compare in their ability to recover the associations.
 
 ```
-$ halladata -n 50 -xf 32 -yf 32 -a line --o halla_data_f32_n50_line
+halladata -n 50 -xf 32 -yf 32 -a line --o halla_data_f32_n50_line
 ```
 
-Run HAllA with the default similarity metric (Spearman as all data are continuous):
+Run HAllA with the default similarity metric (Spearman, as all data are continuous):
 
 ```
-$ halla \
-    -x halla_data_f32_n50_line/X_line_32_50.txt \
-    -y halla_data_f32_n50_line/Y_line_32_50.txt \
-    -o halla_output_f32_n50_line_spearman \
-    -m spearman
+halla \
+  -x halla_data_f32_n50_line/X_line_32_50.txt \
+  -y halla_data_f32_n50_line/Y_line_32_50.txt \
+  -o halla_output_f32_n50_line_spearman \
+  -m spearman
 ```
 
 Then build a HAllAgram:
 
 ```
-$ hallagram \
-    -i halla_output_f32_n50_line_spearman \
-    --cbar_label 'Pairwise Spearman' \
-    --x_dataset_label X --y_dataset_label Y \
-    --block_border_width 2
+hallagram \
+  -i halla_output_f32_n50_line_spearman \
+  --cbar_label 'Pairwise Spearman' \
+  --x_dataset_label X --y_dataset_label Y \
+  --block_border_width 2
 ```
 
-Now repeat these two steps using NMI as a similarity measure (which will implicity discretize our simulated continuous features):
+Now repeat these two steps using NMI as a similarity measure (which will implicitly discretize our simulated continuous features):
 
 ```
-$ halla \
-    -x halla_data_f32_n50_line/X_line_32_50.txt \
-    -y halla_data_f32_n50_line/Y_line_32_50.txt \
-    -o halla_output_f32_n50_line_nmi \
-    -m nmi
+halla \
+  -x halla_data_f32_n50_line/X_line_32_50.txt \
+  -y halla_data_f32_n50_line/Y_line_32_50.txt \
+  -o halla_output_f32_n50_line_nmi \
+  -m nmi
     
-$ hallagram \
-    -i halla_output_f32_n50_line_nmi \
-    --cbar_label 'Pairwise NMI' \
-    --x_dataset_label X \
-    --y_dataset_label Y \
-    --block_border_width 2
+hallagram \
+  -i halla_output_f32_n50_line_nmi \
+  --cbar_label 'Pairwise NMI' \
+  --x_dataset_label X \
+  --y_dataset_label Y \
+  --block_border_width 2
 ```
 
 ----
