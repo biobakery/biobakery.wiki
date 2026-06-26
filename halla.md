@@ -60,52 +60,7 @@ HAllA reports significant associations between clusters of related features ("bl
 
 **If you're using this tutorial from the** [bioBakery VM](https://github.com/biobakery/biobakery) **(locally or on the cloud), HAllA is already installed!**
 
-#### Option 1. (Recommended):
-```
-pip install halla 
-```
-
-**Note**: Please install the following `R packages` manually:
-- [eva](https://cran.r-project.org/web/packages/eva/index.html) (>= 0.2.6)
-  ```
-  install.packages("eva")
-  ```
-- [XICOR](https://cran.r-project.org/web/packages/XICOR/index.html) (>= 0.3.3)
-  ```
-  install.packages("XICOR")
-  ```
-
-#### Option 2. Install with `setup.py`
-```
-git clone https://github.com/biobakery/halla.git
-cd halla
-python setup.py develop
-```
-
-Other than [Python](https://www.python.org/) (version >= 3.7) and [R](https://www.r-project.org/) (version >= 3.6.1), install all required libraries listed in `requirements.txt`, specifically:
-
-Requirements Python packages:
-- [jenkspy](https://github.com/mthh/jenkspy) (version >= 0.1.5)
-- [Matplotlib](https://matplotlib.org/) (version >= 3.5.3)
-- [NumPy](https://numpy.org/) (version >= 1.19.0)
-- [pandas](https://pandas.pydata.org/) (version >= 1.0.5)
-- [PyYAML](https://pypi.org/project/PyYAML/) (version >= 5.4)
-- [rpy2](https://pypi.org/project/rpy2/) (version >= 3.3.5) - [Notes on installing `rpy2` in macOS](https://stackoverflow.com/questions/52361732/installing-rpy2-on-macos)
-- [scikit-learn](https://scikit-learn.org/stable/) (version >= 0.23.1)
-- [SciPy](https://www.scipy.org/) (version >= 1.5.1)
-- [seaborn](https://seaborn.pydata.org/) (version >= 0.10.1)
-- [statsmodels](https://www.statsmodels.org/stable/index.html) (version >= 0.11.1)
-- [tqdm](https://github.com/tqdm/tqdm) (>=4.50.2)
-
-R packages:
-- [eva](https://cran.r-project.org/web/packages/eva/index.html) (>= 0.2.6)
-- [XICOR](https://cran.r-project.org/web/packages/XICOR/index.html) (>= 0.3.3)
-
-```
-# for MacOS - read the notes on installing rpy2:
-#   specifically run 'env CC=/usr/local/Cellar/gcc/X.x.x/bin/gcc-X pip install rpy2'
-#   where X.x.x is the gcc version on the machine **BEFORE** running the following command
-``` 
+If not, please see the [installation instructions in the user manual](https://github.com/biobakery/halla).
 
 ----
 ## **How to run**
@@ -261,8 +216,7 @@ hallagram \
   -i synthetic_output/ \
   --cbar_label 'Pairwise Spearman' \
   --x_dataset_label X \
-  --y_dataset_label Y \
-  --block_border_width 2
+  --y_dataset_label Y
 ```
 
 Open the file `hallagram.png` in the `synthetic_output` directory, which should look like this:
@@ -286,8 +240,7 @@ hallagram \
   --cbar_label 'Pairwise Spearman' \
   --x_dataset_label 'Microbial OTUs' \
   --y_dataset_label 'Gene expression' \
-  -n 30 \
-  --block_border_width 2
+  -n 30
 ```
 
 What are these new options doing?
@@ -344,8 +297,7 @@ hallagram \
   -i synthetic_output_fnr_thresh_30_percent \
   --cbar_label 'Pairwise Spearman' \
   --x_dataset_label X \
-  --y_dataset_label Y \
-  --block_border_width 2
+  --y_dataset_label Y
 ```
 
 Which looks like:
@@ -464,8 +416,7 @@ Then build a HAllAgram:
 hallagram \
   -i halla_output_f32_n50_line_spearman \
   --cbar_label 'Pairwise Spearman' \
-  --x_dataset_label X --y_dataset_label Y \
-  --block_border_width 2
+  --x_dataset_label X --y_dataset_label Y
 ```
 
 Now repeat these two steps using NMI as a similarity measure (which will implicitly discretize our simulated continuous features):
@@ -481,8 +432,7 @@ hallagram \
   -i halla_output_f32_n50_line_nmi \
   --cbar_label 'Pairwise NMI' \
   --x_dataset_label X \
-  --y_dataset_label Y \
-  --block_border_width 2
+  --y_dataset_label Y
 ```
 
 ----
