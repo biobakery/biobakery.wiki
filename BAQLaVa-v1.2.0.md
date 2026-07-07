@@ -181,7 +181,7 @@ It's quite long - even with this small sample, we get a lot of viruses. How many
 
      cut -f1 prebaked_outputs/MGX_output/HMP2_MGX_BAQLaVa_profile.txt | grep -v "|"
 
-It looks like there were 20 VGBs found in column 1, so we observed 20 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
+It looks like there were 17 VGBs found in column 1, so we observed 17 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species. The code below is selecting the total abundance line from column 1, and then excluding VGBs from column 3 that do not have an ICTV species name: 
      
@@ -202,7 +202,7 @@ Next, let's look at the viral species we observe by the different components of 
 grep "nucleotide" prebaked_outputs/MGX_output/HMP2_MGX_BAQLaVa_profile.txt | wc -l
 grep "translated" prebaked_outputs/MGX_output/HMP2_MGX_BAQLaVa_profile.txt | wc -l
 ```
-We observed 10 Viral Genome Bins via nucleotide search, and 14 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
+We observed 8 Viral Genome Bins via nucleotide search, and 12 by translated search. Protein space is less specific than nucleotide space, so we were able to identify more species that were present in the sample by utilizing translated search in addition to nucleotide search. 
 
 *Checkpoint questions:*
 
