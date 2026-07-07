@@ -57,16 +57,16 @@ Normally, we do not need to specify the nucleotide or translated databases, but 
 You should see the following output (only Completed step is shown below but you will see Ready, Started, and Completed):
 
 
-     [ 1/10 -  10.00%] **Completed** Task  0: Running HUMAnN to depete bacterial reads from file
-     [ 2/10 -  20.00%] **Completed** Task  2: Formatting bacterially depleted FASTA file
-     [ 3/10 -  30.00%] **Completed** Task  3: Running BAQLaVa Nucleotide Search
-     [ 4/10 -  40.00%] **Completed** Task  7: Running BAQLaVa Translated Search
-     [ 5/10 -  50.00%] **Completed** Task  4: mv
+     [ 1/10 -  10.00%] **Completed** Task  0: Running HUMAnN to deplete bacterial reads from file
+     [ 2/10 -  20.00%] **Completed** Task  2: Saving bacterially depleted FASTA file
+     [ 3/10 -  30.00%] **Completed** Task  7: Running BAQLaVa Translated Search
+     [ 4/10 -  40.00%] **Completed** Task  3: Running BAQLaVa Nucleotide Search
+     [ 5/10 -  50.00%] **Completed** Task  4: File Processing
      [ 6/10 -  60.00%] **Completed** Task  5: Calculating Marker Coverage & Abundance
-     [ 7/10 -  70.00%] **Completed** Task  6: mv
+     [ 7/10 -  70.00%] **Completed** Task  6: File Processing
      [ 8/10 -  80.00%] **Completed** Task  8: Making BAQLaVa Viral Profile
-     [ 9/10 -  90.00%] **Completed** Task  9: rm
-     [10/10 - 100.00%] **Completed** Task 10: rm
+     [ 9/10 -  90.00%] **Completed** Task 10: File Cleanup
+     [10/10 - 100.00%] **Completed** Task  9: File Cleanup
      Run Finished
 
 Let's look at what outputs we get:
@@ -76,11 +76,12 @@ Let's look at what outputs we get:
 BAQLaVa produces four output files:*
 
      demo_BAQLaVa_profile.txt
-     demo_bacterial_depleted.fq
+     demo_bacterial_depleted.fa
      demo_tempfile_markers.txt
      demo_tempfile_proteins.txt
+     demo_baqlava.log
 
-Let's look at BAQLaVa_demo_BAQLaVa_profile.tsv. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
+Let's look at demo_BAQLaVa_profile.txt. If you want to look at a tabular formatted view you can always pass these commands through `column -t -s $'\t'` first:
 ```
 less -S output/demo_BAQLaVa_profile.txt
 column -t -s $'\t' output/demo_BAQLaVa_profile.txt | less -S
@@ -88,35 +89,30 @@ column -t -s $'\t' output/demo_BAQLaVa_profile.txt | less -S
 Some of the lines are quite long:
 
 ```
-BAQLaVa VGB              demo                            Reference Species       Taxonomy        Other ICTV Genomes in VGB
-VGB_1593                 43.5046709396                   VGB_1593 
-    r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvi
-VGB_1593|nucleotide      13.184010221779396              VGB_1593        
-        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclass
-VGB_1593|translated      43.5046709396                   VGB_1593        
-        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g_
-VGB_49585                18.416016893941936              VGB_49585       
-        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricete
-VGB_49585|nucleotide     13.30486294831733               VGB_49585       
-        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
-VGB_49585|translated     18.416016893941936              VGB_49585       
-        r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudo
-VGB_6438                 39.447859546400004              VGB_6438        
-        r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassi
-VGB_6438|translated      39.447859546400004              VGB_6438        
-        r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_
+BAQLaVa VGB              demo                     Reference Species      Taxonomy                                                                                                                                                                   Other ICTV Genomes in VGB
+VGB_1593                 43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified    
+VGB_1593|nucleotide      13.19786179254217        VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
+VGB_1593|translated      43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
+VGB_49585                17.643602799916135       VGB_49585              r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified
+VGB_49585|nucleotide     12.005347913144714       VGB_49585              r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified
+VGB_49585|translated     17.643602799916135       VGB_49585              r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified
+VGB_6438                 39.447859546400004       VGB_6438               r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified
+VGB_6438|translated      39.447859546400004       VGB_6438               r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified
 ```
 
 Let's look at all columns but only the first couple short rows to get a better look at the file type: 
+
 ```
 head -n 4 output/demo_BAQLaVa_profile.txt | less -S
 column -t -s $'\t' output/demo_BAQLaVa_profile.txt | head -n 4| less -S
 ```
 
-     BAQLaVa VGB          demo                         Reference Species  Taxonomy                                                                                                                                     Other ICTV Genomes in VGB
-     VGB_1593             43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
-     VGB_1593|nucleotide  13.1840102217                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified  
-     VGB_1593|translated  43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
+```
+BAQLaVa VGB              demo                     Reference Species      Taxonomy                                                                                                                                             Other ICTV Genomes in VGB
+VGB_1593                 43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified    
+VGB_1593|nucleotide      13.19786179254217        VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
+VGB_1593|translated      43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
+```
 
 We see that the first VGB reported, VGB_1593, was observed in both nucleotide search and translated search, with different abundances detected at each point. The first line represents the total abundance detected, which is the maximum across the two individual searches. The following lines represent the breakdown of the abundance detected in individual search, when it is found. 
 
@@ -149,9 +145,9 @@ Now let's look at the taxonomy for the VGBs we found. We will just look at the t
 
 We see a full taxonomic lineage for each VGB:
 
-     BAQLaVa VGB  demo                         Reference Species  Taxonomy                                                                                                                                                                 Other ICTV Genomes in VGB
+     BAQLaVa VGB  demo                         Reference Species  Taxonomy                                                                                                                                                                    Other ICTV Genomes in VGB
      VGB_1593     43.5046709396                VGB_1593           r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified                            
-     VGB_49585    18.416016893941936           VGB_49585          r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified         
+     VGB_49585    17.643602799916135           VGB_49585          r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__caudoviricetes_unclassified;f__caudoviricetes_unclassified;g__caudoviricetes_unclassified         
      VGB_6438     39.447859546400004           VGB_6438           r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified
 
 
