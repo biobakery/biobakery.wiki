@@ -19,7 +19,8 @@
 - [MetaWIBELE](https://github.com/biobakery/biobakery/wiki/metawibele)
 - [MACARRoN](https://github.com/biobakery/biobakery/wiki/macarron)
 - [FUGAsseM](https://github.com/biobakery/biobakery/wiki/FUGAsseM)
-- [BAQLaVa](https://github.com/biobakery/biobakery/wiki/BAQLaVa)
+- [BAQLaVa v1.2.0](https://github.com/biobakery/biobakery/wiki/BAQLaVa-v1.2.0)
+- [BAQLaVa v1.0](https://github.com/biobakery/biobakery/wiki/BAQLaVa)
 - [Assembly workflow](https://github.com/biobakery/biobakery/wiki/Assembly-workflow)
 
 
