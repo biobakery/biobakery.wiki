@@ -463,6 +463,16 @@ summary(baby.names)
 #                     Max.   :15.000
 ```
 
+### 1.9. Commenting R scripts
+
+In longer R scripts, comments help you keep track of what code does and how it works. The character `#` tells the R interpreter to ignore everything after. In the example below, the comment gives a reminder for future you.
+
+```
+important_data <- runif(10) # generate random data: remember to set the seed!
+```
+
+Use comments liberally, especially as your analysis scripts get more elaborate. It takes time up front, but is always worth it.
+
 ## 2. Working with Data in R
 
 Here we will work further with the `baby.names` file that you loaded in above.
@@ -530,6 +540,8 @@ sum(baby.names$Name == "Jill")
 # Expected output:
 # [1] 25
 ```
+
+Q: Use head() to see what `baby.names$Name == "Jill"` is actually returning. What data type is this?
 
 Extract rows where Name == "Jill". This can also be done with the `subset` command in R. 
 
