@@ -165,6 +165,7 @@ The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM that examin
 ###column called "sample_id" with matching labels to the tips. We set this up in the metadata section. If you have strings you want to remove the tip labels (e.g. the _bowtie2 that is added by the bioBakery workflows) you can add that string to the parameter `trim_pattern =` (`trim_patter = "_bowtie2`).
 ###the `reg_noise` parameter has to be set to FALSE (F) if you are working with a binomial model. 
 ###For a binary outcome the outcome variable has to be a factor with two levels in your metadata. (e.g. use the `factor` function in R to set that column and the `levels` for the variables)
+meta$continent = factor(meta$continent)
 
 results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "continent",
             family = 'binomial',
