@@ -155,6 +155,8 @@ plot_outcome_tree(tree, meta, covariates=NULL, outcome="continent")
 
 Note that it retains the same structure as our input, but with a few tips removed (those that were originally derived from reference genomes) and with binary labels indicating the Asian or another continent.
 
+**Question:** Does it look like continent is associated with phylogenetic structure? How much this impact subsequent analysis?
+
 ## Fit the PGLMM
 
 The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM that examines these data for phylogenetic patterns while adjusting for (possible) covariates, here we do not have any covariates to provide but you could use the `covariates` parameter. It will take a couple of minutes to run. By default `anpan_pglmm` regularizes the noise ratio `sigma_phylo / sigma_resid` with a Gamma(1,2) prior and runs a leave-one-out model comparison against a "base" model that doesn't have the phylogenetic component. The default `family = "gaussian"` argument means the residual error is normally distributed. For this example, we switch to `family = "binomial"` since we have a binary outcome and thus run a phylogenetic logistic regression. 
@@ -165,6 +167,7 @@ The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM that examin
 ###column called "sample_id" with matching labels to the tips. We set this up in the metadata section. If you have strings you want to remove the tip labels (e.g. the _bowtie2 that is added by the bioBakery workflows) you can add that string to the parameter `trim_pattern =` (`trim_patter = "_bowtie2`).
 ###the `reg_noise` parameter has to be set to FALSE (F) if you are working with a binomial model. 
 ###For a binary outcome the outcome variable has to be a factor with two levels in your metadata. (e.g. use the `factor` function in R to set that column and the `levels` for the variables)
+
 meta$continent = factor(meta$continent)
 
 results_anpan = anpan_pglmm(meta, tree, out_dir = "./test_anpan", outcome = "continent",
