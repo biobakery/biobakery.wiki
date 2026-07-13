@@ -105,6 +105,7 @@ Type 'q()' to quit R.
 ```R
 q()
 ```
+You'll notice that the quit function, q, is followed by parentheses (). This is different from command line functions like `ls` or `pwd` but is common across many programing languages. Parameters to a function will be placed in the `()`, like `print("hello")`
 
 ### 1.2. Typing commands in the console
 
@@ -155,6 +156,8 @@ help(help)
 help(sqrt)
 ?sqrt
 ```
+
+Type `q` to exit the manual pages.
 
 ### 1.5. Variables
 
@@ -248,7 +251,7 @@ Lastly, R can use and handle other "classes" of values than just numbers. For
 example, character strings:
 
 ```R
-circle = "cake"
+circle <- "cake"
 circle
 # Expected output:
 # [1] "cake"
@@ -256,7 +259,7 @@ circle
 
 > ---
 > 
-> _**Question:** try the following command in R: `circle = cake`. Does it run successfully? What is the problem?_
+> _**Question:** try the following command in R: `circle <- cake`. Does it run successfully? What is the problem?_
 > 
 > ---
 
