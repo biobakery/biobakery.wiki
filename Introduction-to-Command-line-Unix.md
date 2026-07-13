@@ -69,7 +69,7 @@ Tutorials/$ pwd
 It is also possible to traverse multiple directories in one `cd` command:
 
 ```
-Tutorials/ $ cd home/hutlab_public/Tutorials/kneadadata/input/
+Tutorials/ $ cd /home/hutlab_public/Tutorials/kneadadata/input/
 input/ $ pwd
 /home/hutlab_public/Tutorials/kneadadata/input
 ```
