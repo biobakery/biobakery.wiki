@@ -376,7 +376,7 @@ total 20
 ### 2.3 Moving and Deleting Files/Directories
 Moving files is a common operation on the command-line and can be achieved by using the `mv` command.
 
-Let's move the `seqsA.fasta` file from the `sequences/` folder to the `example_1/` folder:
+Let's move the `sequences_B.fasta` file from the current folder to the `example_dirB/` folder:
 
 ```
 data/ $ mv sequences_B.fasta example_dirB/
@@ -392,13 +392,13 @@ total 32
 The `mv` command can also be used to rename files/directories by providing a new file/directory name during execution:
 
 ```
-data/ $ mv sequences_A.fasta new_sequencesA.fasta
+data/ $ mv sequences_A.fasta new_sequences_A.fasta
 data/ $ ls -l 
 total 0
 drwxr-xr-x  2 hutlab_public hutlab_public  4096 Mar 28  2018 example_dirB
 drwxr-xr-x  2 hutlab_public hutlab_public  4096 May 19 17:22 example_dirA
 -rw-r--r--  1 hutlab_public hutlab_public 10122 May 19 17:06 lab_2_examples.tgz
--rw-r--r--  1 hutlab_public hutlab_public  2062 May 28  2018 new_sequencesA.fasta
+-rw-r--r--  1 hutlab_public hutlab_public  2062 May 28  2018 new_sequences_A.fasta
 -rw-r--r--  1 hutlab_public hutlab_public  3701 Apr  8  2018 sequences_C.fasta
 -rw-r--r--  1 hutlab_public hutlab_public   835 Apr  8  2018 sequences_D.fasta
 -rw-r--r--  1 hutlab_public hutlab_public  4968 Apr  8  2018 sequences_E.fasta
@@ -409,21 +409,21 @@ Deleting files is done using the `rm` command.
 **Caution should be exercised when deleting files on the command-line as no
 prompts or warnings will be given to confirm that files are going to be deleted.** 
 
-Let's try deleting the `new_sequencesA.fasta` file we just renamed:
+Let's try deleting the `new_sequences_A.fasta` file we just renamed:
 
 
 ```
-data/ $ rm new_sequencesA.fasta
+data/ $ rm new_sequences_A.fasta
 ```
 
-When deleting directories we must supply `rm` with the additional `-rf` arguments to ensure that any files found under the specified directory are also deleted. Failure to provide the `-rf` argument will result in `rm` returning an error:
+When deleting directories we must supply `rm` with the additional `-r` arguments to ensure that any files found under the specified directory are also deleted. Failure to provide the `-r` argument will result in `rm` returning an error:
 
 ```
 data/ $ pwd
 /home/hutlab_public/Tutorials/labs/lab_2/data
 data/ $ rm example_dirA/
 rm: example_dirA: is a directory
-data/ $ rm -rf example_dirA/
+data/ $ rm -r example_dirA/
 ```
 
 -----
@@ -472,6 +472,12 @@ Or just the name of the file a match was found in:
 ```
 example_dirB/ $ grep -l ">" sequences_B.fasta
 sequences_B.fasta
+```
+Or count the number of times a match was found:
+
+```
+example_dirB/ $ grep -c ">" sequences_B.fasta
+8
 ```
 
 ------
@@ -625,6 +631,7 @@ for file in *.fasta
 do
   mkdir ${file%%.*}
   grep ">" $file > sequence_headers.txt
+done
 ```
 
 The important thing to note here is that when we want to make use of the item we are iterating over we need to prepend the `$` character to whatever name we provided to our variable. In our example above our variable is named `file` so when we intend to use it in any Unix command we can call up the file by supplying `$file` to the command. The key here being the `$` attached to our filename to indicate to Unix that we are calling up the value stored in a variable.
