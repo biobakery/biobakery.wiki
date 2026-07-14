@@ -353,7 +353,7 @@ halla -x X_16_100.txt -y Y_16_100.txt \
 ```
 
 ----
-- **One more time, wat changed in the `all_associations` or `sig_clusters.txt` files?**
+- **One more time, what changed in the `all_associations` or `sig_clusters.txt` files?**
 ----
 
 ## **Synthetic data experiments**
