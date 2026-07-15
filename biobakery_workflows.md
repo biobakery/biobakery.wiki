@@ -181,7 +181,8 @@ workflow with a single command. The workflow will run quality control,
 taxonomic profiling, functional profiling, strain profiling, and
 optionally assembly for the full set of samples.
 
-![image](https://github.com/biobakery/biobakery/blob/master/images/3637597813-wms_workflow.jpg)
+![image](https://github.com/biobakery/biobakery_workflows/blob/dc693985ec6dcc3305f7cc0aae8c4afc021bb476/images/wms_workflow.png)
+
 
 The raw files can be single or paired-end and can be formatted as FASTA
 or FASTQ. They can also be compressed with `gzip`. By default `fastq.gz`
