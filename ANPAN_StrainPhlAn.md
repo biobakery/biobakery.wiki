@@ -179,6 +179,8 @@ A positive ELPD difference (with magnitude greater than roughly 2-4 times its st
 
 By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree, showing which samples share phylogenetic signal. Setting `show_plot_tree = TRUE` and `show_post = TRUE` will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to see which strains are estimated to be associated with early vs. late stage CRC.
 
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/cor_mat_tutorial_RBic.png?raw=true" width="60%"/>
+
 You can also generate this visualization explicitly after the model run using `plot_tree_with_post()`:
 
 ```{R}
@@ -193,6 +195,7 @@ plot_tree_with_post(tree_file  = tree,
                     labels     = levels(results_anpan$model_input$sample_id),
                     trim_pattern = "_bowtie2")
 ```
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/posterior_tree_tutorial_RBic.png?raw=true" width="60%"/>
 
 Note: for `labels` and `meta_file` it is more correct to use the anpan result object rather than the original metadata file, to ensure correct mapping of the data to the tree tips.
 
@@ -264,6 +267,15 @@ head(anpan_res)
 ```
 
 ```
+              gene estimate std.error statistic      p.value   q_bug_wise                 bug_name
+            <char>    <num>     <num>     <num>        <num>        <num>                   <char>
+1: UniRef90_W0U7T2 1.255858 0.2457506  5.110297 3.216535e-07 0.0002730492 Ruminococcus_bicirculans
+2: UniRef90_R6TER4 1.234538 0.2458902  5.020689 5.148644e-07 0.0002730492 Ruminococcus_bicirculans
+3: UniRef90_W0U4X1 1.099218 0.2210272  4.973226 6.584788e-07 0.0002730492 Ruminococcus_bicirculans
+4: UniRef90_W0U479 1.085373 0.2216657  4.896441 9.758769e-07 0.0003034977 Ruminococcus_bicirculans
+5: UniRef90_W0U602 1.163977 0.2400567  4.848758 1.242371e-06 0.0003091020 Ruminococcus_bicirculans
+6: UniRef90_R6T9G8 1.127972 0.2384033  4.731359 2.230216e-06 0.0004494517 Ruminococcus_bicirculans
+```
 
 `anpan()` returns a data.table with regression statistics for the effect of each gene on CRC stage. The `estimate` column gives the estimate (effect size) for late vs. early stage, `q_bug_wise` is the FDR-corrected q-value within this species, and `bug_name` confirms we are looking at *R. bicirculans*. Genes with a low q-value and a large absolute estimate are your candidate hits.
 
@@ -273,7 +285,11 @@ Before interpreting the results it is important to check that the filtering step
 
 **K-means dot plot:** Each dot is a sample. The x-axis is the number of non-zero gene entries in that sample and the y-axis is the median log abundance of those non-zero entries. The k-means clustering colors dots by the inferred presence/absence of *R. bicirculans*. You want to see two reasonably well-separated clusters - one group of samples with many non-zero genes at high abundance (bug present) and one with few non-zero genes at low abundance (bug absent or very low coverage).
 
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/Ruminococcus_bicirculans_kmeans.png?raw=true" width="60%"/>
+
 **Gene profile lines plot:** Each line is a sample, showing the log-abundance of genes ranked from highest to lowest. Well-covered samples (blue) should show a clear plateau at moderate-to-high abundance before dropping off, while poorly covered samples (red) should drop off quickly. Good separation between the red and blue lines gives confidence that the filtering is working correctly.
+
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/Ruminococcus_bicirculans_labelled_lines.png?raw=true" width="60%"/>
 
 If the two groups are not clearly separated in either plot, consider whether manual curation of the sample set is appropriate before re-running with `filtering_method = "none"`.
 
@@ -282,8 +298,7 @@ If the two groups are not clearly separated in either plot, consider whether man
 We can visualize the gene model results with `plot_results()`. We first read in the filtered model input from the `filter_stats` directory, then pass it along with the model results:
 
 ```{R}
-input_path = file.path(out_dir, "filter_stats",
-                       "filtered_Ruminococcus_bicirculans.tsv.gz")
+input_path = file.path(out_dir, "filter_stats", "filtered_Ruminococcus_bicirculans.tsv.gz")
 
 model_input = fread(input_path)
 
@@ -296,6 +311,7 @@ plot_results(res         = anpan_res,
              q_threshold = 0.2,
              show_trees  = TRUE)
 ```
+<img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/anpan_gene_model_Rbic.png?raw=true" width="60%"/>
 
 Things to know about the results plot:
 
