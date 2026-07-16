@@ -31,7 +31,7 @@ It's difficult to find associations between microbial strains and host health ou
 
 ## Input data
 
-Here, we are testing whether strain-level variation in *Ruminococcus bicirculans* — as captured by its within-species phylogenetic and gene carriage patterns — is structured according to CRC disease stage broken into early stage (stages 0-II) and late stage (III-IV) tumors.
+Here, we are examining whether strain-level variation in *Ruminococcus bicirculans* — as captured by its within-species phylogenetic and gene carriage patterns — is associated with CRC disease stage broken into early stage (stages 0-II) and late stage (III-IV) tumors.
 
 **Placeholder for data location information**
 
@@ -134,7 +134,7 @@ This will show the StrainPhlAn tree with tips colored by CRC stage (early vs. la
 
 ## Fit the PGLMM
 
-The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM testing whether strain-level phylogenetic structure in *R. bicirculans* is associated with CRC stage. This will take a few seconds to run and print a few plots as it goes.
+The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM asessing whether strain-level phylogenetic structure in *R. bicirculans* is associated with CRC stage. This will take a few seconds to run and print a few plots as it goes.
 
 ```{R}
 results_anpan = anpan_pglmm(meta,
@@ -318,4 +318,4 @@ Things to know about the results plot:
 
 **Interpreting the results in context:** The PGLMM told us that strain-level phylogenetic structure in *R. bicirculans* carries some signal for CRC stage. The gene model now lets us ask whether that signal is attributable to specific functional differences between strains. If the top gene hits are enriched in particular pathways (e.g. carbohydrate metabolism - from the paper), that provides a functional hypothesis for why certain strains of *R. bicirculans* may be more prevalent in early vs. late stage disease. The full gene-level results (including all model terms) are written to `output/*all_terms.tsv.gz`, and the gene-specific results are in `output/*gene_terms.tsv.gz` for downstream pathway analysis. 
 
-In this particular case you can see clear blocking patterns of genes that strongly correlate in their presence/absence patterns across samples. FDR correction is in theory robust against non-independent tests like this, but we point this out to emphasize that you should not take a strong coefficient for any one particular gene as evidence that THAT gene is driving the difference between groups. Genes with visible blocking patterns like this are almost certainly inherited together, and the data at hand don't give us any clear indication of which may be the "drivers" versus "passengers".
+In this particular case you can see clear blocking patterns of genes that strongly correlate in their presence/absence patterns across samples. FDR correction is in theory robust against non-independent tests like this, but we point this out to emphasize that when you see blocks like this you should not take a strong coefficient for any one particular gene as evidence that THAT gene is driving the difference between groups. Genes with visible blocking patterns are almost certainly inherited together, and the data at hand don't give any clear indication of which may be the "drivers" versus "passengers".
