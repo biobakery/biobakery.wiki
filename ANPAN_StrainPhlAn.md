@@ -97,7 +97,11 @@ meta <- meta |>
   filter(`Tumor Staging AJCC` %in% c("0", "I", "II", "III", "IV")) |>
   mutate(stage_binary = `Tumor Staging AJCC` %in% c("III", "IV")) |> 
   rename(sample_id = Name)
+```
 
+Then check the number of late versus early and the number of samples in the metadata that are retained in the tree:
+
+```{r}
 table(meta$stage_binary)
                         
 table(meta$sample_id %in% tree$tip.label)
