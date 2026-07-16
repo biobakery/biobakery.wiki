@@ -177,7 +177,7 @@ pglmm_fit   0.0       0.0
 base_fit  -11.6       3.2 
 ```
 
-A positive ELPD difference (with magnitude greater than roughly 2-4 times its standard error) suggests that the phylogenetic structure in *R. bicirculans* is informative for predicting CRC stage. So here having a base fit of ~-14 improves substantially in the PGLMM model (0) - thus in this case we can conclude that the structuring of this tree is related to the outcome. However, a resulting difference near zero suggests that strain-level variation in this species does not meaningfully track with disease stage in this dataset, even if the tree shows some visual clustering.
+A positive ELPD difference (with magnitude greater than roughly 2-4 times its standard error) suggests that the phylogenetic structure in *R. bicirculans* is informative for predicting CRC stage. So here having a base fit of ~-11.6 improves substantially in the PGLMM model (0) - thus in this case we can conclude that the structuring of this tree is related to the outcome. However, a resulting difference near zero suggests that strain-level variation in this species does not meaningfully track with disease stage in this dataset, even if the tree shows some visual clustering.
 
 By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree, showing which samples share phylogenetic signal. Setting `show_plot_tree = TRUE` and `show_post = TRUE` will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to see which strains are estimated to be associated with early vs. late stage CRC.
 
@@ -289,7 +289,7 @@ Before interpreting the results it is important to check that the filtering step
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/Ruminococcus_bicirculans_kmeans.png?raw=true" width="60%"/>
 
-**Gene profile lines plot:** Each line is a sample, showing the log-abundance of genes ranked from highest to lowest. Well-covered samples (blue) should show a clear plateau at moderate-to-high abundance before dropping off, while poorly covered samples (red) should drop off quickly. Good separation between the red and blue lines gives confidence that the filtering is working correctly.
+**Gene profile lines plot:** Each line is a sample, showing the log-abundance of genes ranked from highest to lowest. Well-covered samples (red) should show a clear plateau at moderate-to-high abundance before dropping off, while poorly covered samples (blue) should drop off quickly. Good separation between the red and blue lines gives confidence that the filtering is working correctly.
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/Ruminococcus_bicirculans_labelled_lines.png?raw=true" width="60%"/>
 
