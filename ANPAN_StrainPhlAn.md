@@ -33,6 +33,8 @@ It's difficult to find associations between microbial strains and host health ou
 
 Here, we are testing whether strain-level variation in *Ruminococcus bicirculans* — as captured by its within-species phylogenetic and gene carriage patterns — is structured according to CRC disease stage broken into early stage (stages 0-II) and late stage (III-IV) tumors.
 
+**Placeholder for data location information**
+
 The first step will be launching R. You can also complete this tutorial locally in R/RStudio.
 
 ```bash
