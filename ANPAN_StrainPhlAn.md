@@ -35,18 +35,13 @@ Here, we are testing whether strain-level variation in *Ruminococcus bicirculans
 
 **Placeholder for data location information**
 
-The first step will be launching R. You can also complete this tutorial locally in R/RStudio.
-
-```bash
-# Launch R
-R
-```
+`anpan` is an R package, so open R in a terminal or RStudio.
 
 ### Phylogenetic (PGLMM) Models
 
 Phylogenetic generalized linear mixed models (PGLMMs) are probabilistic models that account for phylogenetic structure.
 
-For a PGLMM with a linear regression as the base model, the model structure is as follows:
+For a PGLMM with a Gaussian outcome `y`, the model structure is as follows:
 
 $$ y = X \beta + (1|\text{leaf}) + \epsilon $$
 
@@ -54,31 +49,33 @@ $$(1|\text{leaf}) \sim \text{MVNormal}(0, \sigma_p^2\Omega)$$
 
 $$\epsilon \sim \text{Normal}(0, \sigma_R^2)$$
 
-The outcome $y$ is modeled as a function of some familiar terms: covariates $X$, coefficients $\beta$, and residual noise $\epsilon$. The key addition is the phylogenetic term $(1|\text{leaf})$, which contains a "random effect" for each observation in $y$. Unlike typical random effects (which are usually independent between different levels of the random effect variable), the values in the phylogenetic term follow a pre-specified correlation structure $\Omega$, which is derived from a tree. The variability of the phylogenetic term is scaled by the "phylogenetic noise" parameter $\sigma_{phylo}$.
+The outcome $y$ is modeled as a function of some familiar terms: covariates $X$, coefficients $\beta$, and residual noise $\epsilon$. The key addition is the phylogenetic term $(1|\text{leaf})$, which contains a "random effect" for each observation in $y$. Unlike typical random effects, the values in the phylogenetic term follow a pre-specified correlation structure $\Omega$, which is derived from a tree. The variability of the phylogenetic term is scaled by the "phylogenetic noise" parameter $\sigma_{phylo}$.
 
 To understand how a tree implies a correlation structure, consider the plot below showing a phylogenetic tree and the lower triangle of the correlation matrix it implies. You can see that the clade on the left (with low inter-leaf distances between its members) forms a bright sub-block of high correlation in the matrix. The tiny clade on the far right has high inter-leaf distance between its members and the rest of the tree, so its members generally have low correlation with the rest of the leaves, exhibited by the dark band on the right of the triangle. Note that the matrix is derived solely from the structure of the tree (the black lines) -- it is not influenced by the colored outcome dots. The correlation matrix numerically quantifies the "higher inter-leaf distance → lower correlation" principle.
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/tree_hcm.png?raw=true" width="60%"/>
 
-In this tutorial we will use a real-world example: a StrainPhlAn tree built from *Ruminococcus bicirculans* (SGB4262), derived from a large pooled analysis of colorectal cancer (CRC) metagenomes spanning 18 cohorts ([Piccinno et al., 2025](https://pubmed.ncbi.nlm.nih.gov/40461820/)). We will use the PGLMM to test whether strain-level phylogenetic structure in *R. bicirculans* is associated with early vs. late stage CRC. After loading the data, we'll fit the PGLMM with `anpan_pglmm()` and examine the results. We will then follow up by running the gene model to identify which specific genes in *R. bicirculans* are most associated with CRC stage.
+In this tutorial we will use a real-world example: a StrainPhlAn tree built from *Ruminococcus bicirculans* (SGB4262), derived from a large pooled analysis of colorectal cancer (CRC) metagenomes spanning 18 cohorts ([Piccinno et al., 2025](https://pubmed.ncbi.nlm.nih.gov/40461820/)). We will use the PGLMM to assess whether strain-level phylogenetic structure in *R. bicirculans* is associated with early vs. late stage CRC. After loading the data, we'll fit the PGLMM with `anpan_pglmm()` and examine the results. We will then follow up by running the gene model to identify which specific genes in *R. bicirculans* are most associated with CRC stage.
 
 For this tutorial, we will be using a StrainPhlAn 4 tree built from SGB4262, which corresponds to the species *Ruminococcus bicirculans*. StrainPhlAn is a tool for reconstructing the dominant clade of a species within a sample. Briefly, StrainPhlAn takes all the sequences that mapped to the markers for a species in [MetaPhlAn](https://github.com/biobakery/biobakery/wiki/metaphlan4) and assesses the reads for well-covered, consistent single nucleotide level substitutions compared to the reference markers. It then builds a phylogenetic tree comparing the dominant species-level clade across all samples in the dataset, producing a within-species phylogenetic tree. See the [StrainPhlAn 4 tutorial](https://github.com/biobakery/biobakery/wiki/strainphlan4) for details on how to generate this tree from your own data.
 
 *R. bicirculans* is a member of the *Ruminococcaceae* family and has been identified as a species of interest in CRC research.
 
-Read the tree into R using the `ape` library:
+First, load some libraries:
 
-```{R}
-# Load the needed libraries
+```{r}
 library(data.table)
 library(ggplot2)
 library(tibble)
 library(dplyr)
 library(ape)
 library(anpan)
+```
 
-# Read in the StrainPhlAn tree for R. bicirculans (SGB4262)
-tree = read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre")
+Then read the tree into R using the `ape` library:
+
+```{R}
+(tree = read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre"))
 ```
 
 ### Metadata
@@ -88,32 +85,22 @@ The samples used to build this tree come from a pooled CRC metagenomics dataset 
 Read in the metadata and inspect it:
 
 ```{R}
-meta = fread("./input/metadata.tsv")
-
-head(meta)
+(meta = fread("./input/metadata.tsv"))
 ```
 
-For the PGLMM we need a binary outcome variable. Here, we will classify samples as either **early stage** (stages 0-II) or **late stage** (stages III-IV) CRC. This distinction is clinically meaningful: early-stage CRC is typically localized and has a better prognosis, while late-stage CRC has spread regionally or distantly. We are testing whether strain-level phylogenetic structure in *R. bicirculans* differs between these two groups.
+For the PGLMM we need a binary outcome variable. Here, we will classify samples as either **early stage** (stages 0-II) or **late stage** (stages III-IV) CRC. This distinction is clinically meaningful: early-stage CRC is typically localized and has a better prognosis, while late-stage CRC has spread regionally or distantly. We are assessing whether strain-level phylogenetic structure in *R. bicirculans* associates with this binary outcome.
+
+We filter to where the stage is known
 
 ```{R}
-# Create binary outcome: early (stages 0-II) vs. late (stages III-IV) stage CRC
-meta <- meta %>%
-  filter(`Tumor Staging AJCC` %in% c("0", "I", "II", "III", "IV")) %>%
-  mutate(stage_binary = factor(
-    ifelse(`Tumor Staging AJCC` %in% c("0", "I", "II"), "early", "late"),
-    levels = c("early", "late")
-  ))
+meta <- meta |> 
+  filter(`Tumor Staging AJCC` %in% c("0", "I", "II", "III", "IV")) |>
+  mutate(stage_binary = `Tumor Staging AJCC` %in% c("III", "IV")) |> 
+  rename(sample_id = Name)
 
 table(meta$stage_binary)
-
-# To fit this into a logical - let's make early == FALSE and late == TRUE
-meta <- meta %>% mutate(stage_binary = stage_binary == "late")
-
-# Rename sample ID column to match anpan's expected format
-names(meta)[names(meta) == "Name"] = "sample_id"
-
-# Check that your tree tip labels are present in the metadata
-intersect(meta$sample_id, tree$tip.label)
+                        
+table(meta$sample_id %in% tree$tip.label)
 ```
 
 A few things to verify at this point:
