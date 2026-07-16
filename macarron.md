@@ -382,7 +382,11 @@ The user can inspect this file to provide an MMS of their choice using the `--mi
 ### 4.1 Generating the taxonomy input file
 The chemical taxonomy table (see `demo_taxonomy.csv`) is one of the four required input files. The chemical taxonomy information is used by Macarron to evaluate covariance modules as discussed above. It is necessary to have PubChem CID OR HMDB ID annotations in Column 2 of the annotation table (see demo_annotations.csv) to generate this file. The annotation table can then be used to generate the chemical taxonomy table using the decorateID utility in Macarron.
 
+In R
+
 ```
+library(Macarron)
+
  # Import annotation table as a dataframe
 prism_annotations = system.file("extdata", "demo_annotations.csv", package="Macarron")
 annotations_df <- read.csv(file = prism_annotations, row.names = 1)
