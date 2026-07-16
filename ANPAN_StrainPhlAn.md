@@ -61,7 +61,7 @@ For this tutorial, we will be using a StrainPhlAn 4 tree built from SGB4262, whi
 
 *R. bicirculans* is a member of the *Ruminococcaceae* family and has been identified as a species of interest in CRC research.
 
-First, load some libraries:
+First, load some libraries and set some options:
 
 ```{r}
 library(data.table)
@@ -69,13 +69,18 @@ library(ggplot2)
 library(tibble)
 library(dplyr)
 library(ape)
+library(progressr)
 library(anpan)
+
+options(digits = 3, mc.cores = 4)
+
+handlers("cli", global = TRUE)
 ```
 
 Then read the tree into R using the `ape` library:
 
 ```{R}
-(tree = read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre"))
+(tree <- read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre"))
 ```
 
 ### Metadata
@@ -85,7 +90,7 @@ The samples used to build this tree come from a pooled CRC metagenomics dataset 
 Read in the metadata and inspect it:
 
 ```{R}
-(meta = fread("./input/metadata.tsv"))
+(meta <- fread("./input/metadata.tsv"))
 ```
 
 For the PGLMM we need a binary outcome variable. Here, we will classify samples as either **early stage** (stages 0-II) or **late stage** (stages III-IV) CRC. This distinction is clinically meaningful: early-stage CRC is typically localized and has a better prognosis, while late-stage CRC has spread regionally or distantly. We are assessing whether strain-level phylogenetic structure in *R. bicirculans* associates with this binary outcome.
@@ -129,48 +134,44 @@ This will show the StrainPhlAn tree with tips colored by CRC stage (early vs. la
 
 ## Fit the PGLMM
 
-The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM testing whether strain-level phylogenetic structure in *R. bicirculans* is associated with CRC stage. This will take a couple of minutes to run.
+The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM testing whether strain-level phylogenetic structure in *R. bicirculans* is associated with CRC stage. This will take a few seconds to run and print a few plots as it goes.
 
-A few things to note about the arguments:
+```{R}
+results_anpan = anpan_pglmm(meta,
+                            "./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre",
+                            out_dir         = "./output",
+                            outcome         = "stage_binary",
+                            family          = "binomial",
+                            bug_name        = "R.bicirculans",
+                            reg_noise       = FALSE,
+                            loo_comparison  = TRUE,
+                            run_diagnostics = FALSE,
+                            refresh         = 500,
+                            show_plot_tree  = FALSE,
+                            trim_pattern    = "_bowtie2")
+```
+
+A few things to note about some of the arguments:
 
 - We set `family = "binomial"` because our outcome is binary (early vs. late stage).
 - We set `reg_noise = FALSE` as required for binomial models.
 - `loo_comparison = TRUE` runs a leave-one-out model comparison against a base model without the phylogenetic component. A positive LOO difference indicates that the phylogenetic term improves model fit.
 - We set `run_diagnostics = FALSE` to skip Stan sampler diagnostics for the purposes of this tutorial, but it is good practice to inspect these in real analyses.
 
-```{R}
-meta_path = "./input/metadata.tsv"
-fwrite(meta, file = meta_path, sep = "\t")
-
-results_anpan = anpan_pglmm(meta_path,
-                             "./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre",
-                             out_dir         = "./output",
-                             outcome         = "stage_binary",
-                             family          = "binomial",
-                             bug_name        = "R.bicirculans",
-                             reg_noise       = FALSE,
-                             loo_comparison  = TRUE,
-                             run_diagnostics = FALSE,
-                             refresh         = 500,
-                             show_plot_tree  = TRUE,
-                             show_post       = TRUE,
-                             trim_pattern    = "_bowtie2")
-```
-
 Once the model finishes, examine the LOO comparison result to assess whether the phylogenetic term meaningfully improves the model:
 
 ```{R}
-results_anpan$loo
+results_anpan$loo$comparison
 ```
 ```
-          elpd_diff se_diff
-pglmm_fit   0.0       0.0  
-base_fit  -11.6       3.2 
+     model elpd_diff se_diff p_worse diag_diff diag_elpd
+ pglmm_fit       0.0     0.0      NA                    
+  base_fit     -14.5     3.4    1.00                    
 ```
 
-A positive ELPD difference (with magnitude greater than roughly 2-4 times its standard error) suggests that the phylogenetic structure in *R. bicirculans* is informative for predicting CRC stage. So here having a base fit of ~-11.6 improves substantially in the PGLMM model (0) - thus in this case we can conclude that the structuring of this tree is related to the outcome. However, a resulting difference near zero suggests that strain-level variation in this species does not meaningfully track with disease stage in this dataset, even if the tree shows some visual clustering.
+A positive ELPD difference (with magnitude greater than roughly 2-4 times its standard error) suggests that the phylogenetic structure in *R. bicirculans* is informative for predicting CRC stage. So here the base fit has an ELPD roughly 14.5 lower, which is a substantial difference. Thus in this case we can conclude that the structure of this tree is related to the outcome. A difference less than four (or a large difference with a larger standard error) would suggest that strain-level variation in this species does not meaningfully track with disease stage in this dataset, even if the tree shows some visual clustering.
 
-By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree, showing which samples share phylogenetic signal. Setting `show_plot_tree = TRUE` and `show_post = TRUE` will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to see which strains are estimated to be associated with early vs. late stage CRC.
+By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree. Leaving the default `show_post = TRUE` argument will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to see which strains are estimated to be associated with early vs. late stage CRC.
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/cor_mat_tutorial_RBic.png?raw=true" width="60%"/>
 
@@ -190,7 +191,7 @@ plot_tree_with_post(tree_file  = tree,
 ```
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/posterior_tree_tutorial_RBic.png?raw=true" width="60%"/>
 
-Note: for `labels` and `meta_file` it is more correct to use the anpan result object rather than the original metadata file, to ensure correct mapping of the data to the tree tips.
+Note: for `labels` and `meta_file` you need to use the anpan result object (rather than the original metadata file) to ensure correct mapping of the data to the tree tips.
 
 See the [tutorial with synthetic data](https://github.com/biobakery/biobakery/wiki/anpan_pglmm) for a more thorough explanation of the model diagnostics and output interpretation.
 
