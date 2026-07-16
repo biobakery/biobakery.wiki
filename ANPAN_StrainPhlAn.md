@@ -171,9 +171,11 @@ results_anpan$loo$comparison
 
 A positive ELPD difference (with magnitude greater than roughly 2-4 times its standard error) suggests that the phylogenetic structure in *R. bicirculans* is informative for predicting CRC stage. So here the base fit has an ELPD roughly 14.5 lower, which is a substantial difference. Thus in this case we can conclude that the structure of this tree is related to the outcome. A difference less than four (or a large difference with a larger standard error) would suggest that strain-level variation in this species does not meaningfully track with disease stage in this dataset, even if the tree shows some visual clustering.
 
-By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree. Leaving the default `show_post = TRUE` argument will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to see which strains are estimated to be associated with early vs. late stage CRC.
+By default, `anpan_pglmm()` will also produce a correlation matrix heatmap derived from the tree. 
 
 <img src="https://github.com/biobakery/anpan/blob/main/vignettes/vignette_figs/cor_mat_tutorial_RBic.png?raw=true" width="60%"/>
+
+Leaving the default `show_post = TRUE` argument will produce a tree visualization with the estimated posterior phylogenetic effects overlaid on the tips, allowing you to assess which strains (if any) are estimated to be associated with early vs. late stage CRC.
 
 You can also generate this visualization explicitly after the model run using `plot_tree_with_post()`:
 
