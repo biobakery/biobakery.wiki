@@ -220,20 +220,20 @@ For the tutorial this file can be found in the `./input` directory.
 Take a quick look at the gene file to confirm the format is correct - genes should be in the first column formatted as `gene_id|taxon_id`, with one column per sample:
 
 ```{R}
-genes = fread("./input/g__Ruminococcus.s__Ruminococcus_bicirculans.tsv") %>%
-  as.data.frame() %>%
-  column_to_rownames(var = names(.)[1])
+genes = fread("./input/g__Ruminococcus.s__Ruminococcus_bicirculans.tsv")
 
-head(genes)
 dim(genes)
+
+genes[,1:3]
 ```
-```
-                                                                ATZ_026_V1_Abundance-RPKs ATZ_031_V1_Abundance-RPKs
-UniRef90_A0A076YTG9|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                  39.58225
-UniRef90_A0A076YZQ3|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                  11.27663
-UniRef90_A0A076YZR3|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                  29.66023
-UniRef90_A0A076Z2C0|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                  11.87048
-UniRef90_A0A076Z3Z1|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                  77.88462
+```                                                 
+                                                     # Gene Family ATZ_026_V1_Abundance-RPKs ATZ_031_V1_Abundance-RPKs
+                                                            <char>                     <int>                     <num>
+1: UniRef90_A0A076YTG9|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                      39.6
+2: UniRef90_A0A076YZQ3|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                      11.3
+3: UniRef90_A0A076YZR3|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                      29.7
+4: UniRef90_A0A076Z2C0|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                      11.9
+5: UniRef90_A0A076Z3Z1|g__Ruminococcus.s__Ruminococcus_bicirculans                         0                      77.9
 ```
 
 The `sample_id` column in the metadata must exactly match the column names in the gene file. We are reusing the same metadata file we prepared for the PGLMM above, so the `sample_id` column and the `stage_binary` outcome column should already be in place.
@@ -248,7 +248,7 @@ gene_path = "./input/g__Ruminococcus.s__Ruminococcus_bicirculans.tsv"
 out_dir = "./output"
 
 anpan_res = anpan(bug_file          = gene_path,
-                  meta_file         = meta_path,
+                  meta_file         = meta,
                   out_dir           = out_dir,
                   covariates        = NULL,
                   outcome           = "stage_binary",
@@ -263,14 +263,14 @@ head(anpan_res)
 ```
 
 ```
-              gene estimate std.error statistic      p.value   q_bug_wise                 bug_name
-            <char>    <num>     <num>     <num>        <num>        <num>                   <char>
-1: UniRef90_W0U7T2 1.255858 0.2457506  5.110297 3.216535e-07 0.0002730492 Ruminococcus_bicirculans
-2: UniRef90_R6TER4 1.234538 0.2458902  5.020689 5.148644e-07 0.0002730492 Ruminococcus_bicirculans
-3: UniRef90_W0U4X1 1.099218 0.2210272  4.973226 6.584788e-07 0.0002730492 Ruminococcus_bicirculans
-4: UniRef90_W0U479 1.085373 0.2216657  4.896441 9.758769e-07 0.0003034977 Ruminococcus_bicirculans
-5: UniRef90_W0U602 1.163977 0.2400567  4.848758 1.242371e-06 0.0003091020 Ruminococcus_bicirculans
-6: UniRef90_R6T9G8 1.127972 0.2384033  4.731359 2.230216e-06 0.0004494517 Ruminococcus_bicirculans
+              gene estimate std.error statistic  p.value q_bug_wise                 bug_name
+            <char>    <num>     <num>     <num>    <num>      <num>                   <char>
+1: UniRef90_W0U7T2     1.26     0.246      5.11 3.22e-07   0.000273 Ruminococcus_bicirculans
+2: UniRef90_R6TER4     1.23     0.246      5.02 5.15e-07   0.000273 Ruminococcus_bicirculans
+3: UniRef90_W0U4X1     1.10     0.221      4.97 6.58e-07   0.000273 Ruminococcus_bicirculans
+4: UniRef90_W0U479     1.09     0.222      4.90 9.76e-07   0.000303 Ruminococcus_bicirculans
+5: UniRef90_W0U602     1.16     0.240      4.85 1.24e-06   0.000309 Ruminococcus_bicirculans
+6: UniRef90_R6T9G8     1.13     0.238      4.73 2.23e-06   0.000449 Ruminococcus_bicirculans
 ```
 
 `anpan()` returns a data.table with regression statistics for the effect of each gene on CRC stage. The `estimate` column gives the estimate (effect size) for late vs. early stage, `q_bug_wise` is the FDR-corrected q-value within this species, and `bug_name` confirms we are looking at *R. bicirculans*. Genes with a low q-value and a large absolute estimate are your candidate hits.
@@ -316,4 +316,6 @@ Things to know about the results plot:
 - The genes are sorted by significance by default. Setting `cluster = "both"` also clusters genes and samples hierarchically, which can reveal whether the top hits tend to co-occur in the same samples or belong to related pathways.
 - The `q_threshold` argument controls which genes are shown. Here we use `0.2` to show genes passing a 20% FDR threshold, but you can tighten this (e.g. `0.05`) or show all genes by setting `q_threshold = 0`.
 
-**Interpreting the results in context:** The PGLMM told us that strain-level phylogenetic structure in *R. bicirculans* carries some signal for CRC stage. The gene model now lets us ask whether that signal is attributable to specific functional differences between strains. If the top gene hits are enriched in particular pathways (e.g. carbohydrate metabolism - from the paper), that provides a functional hypothesis for why certain strains of *R. bicirculans* may be more prevalent in early vs. late stage disease. The full gene-level results (including all model terms) are written to `output/*all_terms.tsv.gz`, and the gene-specific results are in `output/*gene_terms.tsv.gz` for downstream pathway analysis.
+**Interpreting the results in context:** The PGLMM told us that strain-level phylogenetic structure in *R. bicirculans* carries some signal for CRC stage. The gene model now lets us ask whether that signal is attributable to specific functional differences between strains. If the top gene hits are enriched in particular pathways (e.g. carbohydrate metabolism - from the paper), that provides a functional hypothesis for why certain strains of *R. bicirculans* may be more prevalent in early vs. late stage disease. The full gene-level results (including all model terms) are written to `output/*all_terms.tsv.gz`, and the gene-specific results are in `output/*gene_terms.tsv.gz` for downstream pathway analysis. 
+
+In this particular case you can see clear blocking patterns of genes that strongly correlate in their presence/absence patterns across samples. FDR correction is in theory robust against non-independent tests like this, but we point this out to emphasize that you should not take a strong coefficient for any one particular gene as evidence that THAT gene is driving the difference between groups. Genes with visible blocking patterns like this are almost certainly inherited together, and the data at hand don't give us any clear indication of which may be the "drivers" versus "passengers".
