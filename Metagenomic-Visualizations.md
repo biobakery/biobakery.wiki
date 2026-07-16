@@ -35,6 +35,11 @@ setwd("~/meta_viz")
 
 library(tidyverse)
 library(vegan)
+
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(vegan)
+})
 ```
 
 ------------
@@ -45,8 +50,8 @@ library(vegan)
 We'll be using species abundance data (from MetaPhlAn) from subjects in the HMP cohort. The metadata lists has samples as rows, while the species abundance data has bugs and samples as rows and columns respectively. This code block reads them from a github repository into R as data frames:
 
 ```r
-bug_df   = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/bugs.tsv")
-metadata = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/metadata.tsv")
+bug_df = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/bugs.tsv", show_col_types = FALSE)
+metadata = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/metadata.tsv", show_col_types = FALSE)
 ```
 
 Take some time to examine these objects. 
@@ -61,8 +66,8 @@ Take some time to examine these objects.
 `vegan` needs the abundance data in the form of a matrix, so here we take the bug_df, move the "bug" column to rownames, change it to a matrix, then transpose:
 
 ```r
-bug_mat = bug_df |> 
-  column_to_rownames("bug") |> 
+bug_mat == bug_df |>
+  column_to_rownames("bug") |>
   as.matrix() |>
   t()
 ``` 
@@ -72,9 +77,7 @@ bug_mat = bug_df |>
 ```r
 dist_mat = vegdist(bug_mat)
 
-cmd_res = cmdscale(dist_mat, 
-                   k = (nrow(bug_mat) - 1),
-                   eig = TRUE)
+cmd_res = cmdscale(dist_mat, k   = (nrow(bug_mat) - 1), eig = TRUE)
 
 str(cmd_res)
 ```
@@ -84,8 +87,9 @@ str(cmd_res)
 Here we extract the coordinates of each 
 
 ```r
-pcoa_df = tibble(PC1 = cmd_res$points[,1], 
-                 PC2 = cmd_res$points[,2])
+pcoa_df = tibble(
+  PC1 = cmd_res$points[, 1],
+  PC2 = cmd_res$points[, 2])
 ```
 
 **Plotting the samples**
@@ -96,8 +100,7 @@ Now we run the first minimal plotting command. Note the structure of the command
 2. A graphical element (a "geom") is added to the ggplot with a plus sign
 
 ```r
-p = ggplot(pcoa_df, aes(x = PC1, y = PC2)) + 
-        geom_point()
+p = ggplot(pcoa_df, aes(x = PC1, y = PC2)) + geom_point()
 p
 ```
 
@@ -114,7 +117,6 @@ Through the rest of these tutorials, we'll have the expected plot hidden under t
 
 ```r
 pcoa_meta = bind_cols(pcoa_df, metadata)
-
 pcoa_meta
 ```
  
@@ -122,10 +124,7 @@ pcoa_meta
 
 Which metadata would be the most interesting to plot? Let's try mapping the color of each point to the diagnosis value.
 ```r
-p_diag = ggplot(pcoa_meta,
-                aes(x = PC1, y = PC2, color = diagnosis)) + 
-           geom_point() 
-
+p_diag = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = diagnosis)) + geom_point()
 p_diag
 ```
 
@@ -138,9 +137,7 @@ p_diag
 
 Here we try mapping age (a _continuous_ variable) onto the color of each point. 
 ```r
-p_age = ggplot(pcoa_meta, 
-               aes(x = PC1, y = PC2, color = age)) +
-          geom_point()
+p_age = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = age)) + geom_point()
 p_age
 ```
 
@@ -160,8 +157,7 @@ p = p_diag + theme_light()
 
 p = p + scale_color_brewer(palette = "Set1")
 
-p_final = p + labs(color = "Diagnosis", 
-                   title = "Principal coordinates by diagnosis")
+p_final = p + labs(color = "Diagnosis", title = "Principal coordinates by diagnosis")
 
 p_final
 ```
@@ -174,11 +170,11 @@ p_final
 Once you're happy with a plot, you can save it with `ggsave()`:
 
 ```r
-dir.create("~/meta_viz/outputs")
-ggsave(filename = "outputs/pcoa_plot.png", 
-       plot = p_final,
-       width = 5,
-       height = 4)
+dir.create("~/meta_viz/outputs", showWarnings = FALSE, recursive = TRUE)  # [3]
+ggsave(filename = "outputs/pcoa_plot.png",
+       plot     = p_final,
+       width    = 5,
+       height   = 4)
 ```
 
 ----
@@ -200,37 +196,42 @@ There are too many subjects to assign each one its own color. Therefore, we will
 enough_timepoints = occurrence >= 10
 
 pcoa_meta = pcoa_meta |>
-    mutate(gets_a_color = enough_timepoints[participant_id],
-           color_id     = case_when(gets_a_color ~ participant_id,
-                                    TRUE         ~ "short"))
+  mutate(gets_a_color = enough_timepoints[participant_id],
+    color_id     = case_when(
+      gets_a_color ~ participant_id,
+      .default     = "short"))
 ```
 
 Use the new color_id column to color points. 
 ```r
-p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) + 
-        geom_point(aes(shape = diagnosis), size = 3) 
+p = ggplot(pcoa_meta, aes(x = PC1, y = PC2, color = color_id)) +
+  geom_point(aes(shape = diagnosis), size = 3)
 
-my_col_individual= c("H4008" = "firebrick",
-                     "H4009" = "cadetblue",
-                     "C3013" = "darkslategray",
-                     "C3017" = "sandybrown",
-                     "C3011" = "coral3",
-                     "P6009" = "cornflowerblue",
-                     "short" = "grey80")
+my_col_individual = c(
+  "H4008" = "firebrick",
+  "H4009" = "cadetblue",
+  "C3013" = "darkslategray",
+  "C3017" = "sandybrown",
+  "C3011" = "coral3",
+  "P6009" = "cornflowerblue",
+  "short" = "grey80"
+)
 
-p = p + scale_color_manual(values = my_col_individual) 
-# ^ Look at p after this step
+p = p + scale_color_manual(values = my_col_individual)
 
-p = p + labs(color = "Subject", 
-             shape = "Diagnosis",
-             title = "PCoA with Bray-Curtis at species level") + 
-        theme_bw() + 
-        theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
+p = p +
+  labs(color = "Subject",
+       shape = "Diagnosis",
+       title = "PCoA with Bray-Curtis at species level") +
+  theme_bw() +
+  theme(plot.title = element_text(size = 15, hjust = 0.5, face = "bold"))
 
-ggsave(plot = p,
+p 
+
+ggsave(plot     = p,
        filename = "outputs/biplot_part1.pdf",
-       width = 7,
-       height = 5)
+       width    = 7,
+       height   = 5)
 ```
 <details>
 <summary> Click to view plot </summary>
@@ -245,23 +246,23 @@ Next we will connect all samples from a particular subject and add time point nu
 subject1 = "H4009"
 
 subj_df = pcoa_meta |>
-    filter(participant_id == "H4009") |>
-    arrange(time_point) |>
-    mutate(time_label = factor(time_point, levels = time_point))
+  filter(participant_id == subject1) |>
+  arrange(time_point) |>
+  mutate(time_label = factor(time_point, levels = time_point))
 
+p_time_course = p +
+  geom_path(data = subj_df) +
+  geom_text(data    = subj_df,
+            mapping = aes(x = PC1, y = PC2, label = time_point),
+            size    = 3,
+            color   = "black")
 
-p_time_course = p + 
-    geom_path(data = subj_df) + 
-    geom_text(data = subj_df, 
-              mapping = aes(x = PC1, y = PC2, 
-                            label = time_point),
-              size = 3, 
-              color = 'black')
+p_time_course
 
-ggsave(plot = p_time_course,
+ggsave(plot     = p_time_course,
        filename = "outputs/biplot_part2.pdf",
-       width = 10,
-       height = 7)
+       width    = 10,
+       height   = 7)
 ```
 <details>
 <summary> Click to view plot </summary>
@@ -274,8 +275,8 @@ Now we want to turn this into a biplot and indicate which species are driving th
 
 ```r
 ?wascores
-wa_data = wascores(cmd_res$points[,1:2], bug_mat) |>
-    as_tibble(rownames = 'species')
+wa_data = wascores(cmd_res$points[, 1:2], bug_mat) |>
+  as_tibble(rownames = "species")
 
 wa_data
 ```
@@ -287,43 +288,44 @@ There are too many to show on the plot all at once, so we'll select a subset of 
 We will use the plot we created previously but without the time-course information. Then we layer on the information from the subset of species we have selected. We'll pick out the species of particular interest by name:
 
 ```r
-species_list = c("s__Collinsella_intestinalis",                     
-                 "s__Eggerthella_lenta",                
-                 "s__Bacteroides_thetaiotaomicron",      
-                 "s__Paraprevotella_xylaniphila",       
-                 "s__Prevotella_copri",                  
-                 "s__Alistipes_senegalensis",                  
-                 "s__Enterococcus_faecalis",               
-                 "s__Clostridium_clostridioforme",       
-                 "s__Clostridium_hylemonae",             
-                 "s__Clostridium_scindens",             
-                 "s__Clostridiales_bacterium_1_7_47FAA", 
-                 "s__Butyrivibrio_crossotus",            
-                 "s__Coprococcus_catus",                              
-                 "s__Ruminococcus_callidus",             
-                 "s__Catenibacterium_mitsuokai",         
-                 "s__Eubacterium_dolichum",                       
-                 "s__Acidaminococcus_fermentans",        
-                 "s__Megamonas_rupellensis",                            
-                 "s__Fusobacterium_ulcerans")
-  
-wa_species_subset = wa_data |> 
-    filter(species %in% species_list) |>
-    mutate(species = gsub("_", " ", str_remove(species, "s__")))
+species_list = c(
+  "s__Collinsella_intestinalis",
+  "s__Eggerthella_lenta",
+  "s__Bacteroides_thetaiotaomicron",
+  "s__Paraprevotella_xylaniphila",
+  "s__Prevotella_copri",
+  "s__Alistipes_senegalensis",
+  "s__Enterococcus_faecalis",
+  "s__Clostridium_clostridioforme",
+  "s__Clostridium_hylemonae",
+  "s__Clostridium_scindens",
+  "s__Clostridiales_bacterium_1_7_47FAA",
+  "s__Butyrivibrio_crossotus",
+  "s__Coprococcus_catus",
+  "s__Ruminococcus_callidus",
+  "s__Catenibacterium_mitsuokai",
+  "s__Eubacterium_dolichum",
+  "s__Acidaminococcus_fermentans",
+  "s__Megamonas_rupellensis",
+  "s__Fusobacterium_ulcerans"
+)
 
-p_species = p +  
-    geom_text(data = wa_species_subset,
-              aes(x = V1, y = V2, 
-                  label = species), 
-                  color = "black", 
-                  size = 3)
+wa_species_subset = wa_data |>
+  filter(species %in% species_list) |>
+  mutate(species = gsub("_", " ", str_remove(species, "s__")))
+
+p_species = p +
+  geom_text(data    = wa_species_subset,
+            mapping = aes(x = V1, y = V2, label = species),
+            color   = "black",
+            size    = 3)
 
 p_species
 
-ggsave(plot = p_species, 
+ggsave(plot     = p_species,
        filename = "outputs/biplot_part3.pdf",
-       width = 7,
-       height = 5)
+       width    = 7,
+       height   = 5)
 ```
 
 <details>
@@ -341,9 +343,9 @@ We will use a subset of the MetaCyc metabolic pathways (based on HUMAnN2) from t
 Read in the raw data:
 
 ```r
-MGX_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mgx_pwys.tsv")
-MTX_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mtx_pwys.tsv")
-ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/ratio_pwys.tsv")
+MGX_pwys_raw   = read_tsv( "https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mgx_pwys.tsv", show_col_types = FALSE)
+MTX_pwys_raw   = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/mtx_pwys.tsv", show_col_types = FALSE)
+ratio_pwys_raw = read_tsv("https://raw.githubusercontent.com/biobakery/metaomic_viz_data/main/data/ratio_pwys.tsv", show_col_types = FALSE)
 
 MGX_pwys_raw$Pathway[1:3]
 ```
@@ -351,17 +353,21 @@ MGX_pwys_raw$Pathway[1:3]
 Note that the taxonomic information is This code block removes rows without defined taxa and/or with unmapped/unintegrated pathways:
 
 ```r
-MGX_pwys = MGX_pwys_raw |> 
-  separate(Pathway, 
-           into = c("pwy", "taxa"),
-           sep = "\\|") |> 
+MGX_pwys = MGX_pwys_raw |>
+  separate(Pathway,
+           into  = c("pwy", "taxa"),
+           sep   = "\\|",
+           extra = "merge",
+           fill  = "right") |>
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
   filter(!(is.na(taxa) | taxa == "unclassified"))
 
-MTX_pwys = MTX_pwys_raw |> 
-  separate(Pathway, 
-           into = c("pwy", "taxa"),
-           sep = "\\|") |> 
+MTX_pwys = MTX_pwys_raw |>
+  separate(Pathway,
+           into  = c("pwy", "taxa"),
+           sep   = "\\|",
+           extra = "merge",
+           fill  = "right") |>
   filter(!(pwy %in% c("UNMAPPED", "UNINTEGRATED"))) |>
   filter(!(is.na(taxa) | taxa == "unclassified"))
 ```
@@ -375,49 +381,47 @@ We will define a function that we can apply to the metagenomic and metatranscrip
 
 ```r
 alpha_div = function(pwy_data) {
-  
+
   relative_pwy = pwy_data |>
-    mutate(across(c(-pwy, -taxa), ~ .x / sum(.x))) |>
-    mutate(across(c(-pwy, -taxa), ~ replace_na(.x, 0))) |>
+    mutate(across(-c(pwy, taxa), ~ .x / sum(.x))) |>
+    mutate(across(-c(pwy, taxa), ~ replace_na(.x, 0))) |>
     select(-taxa) |>
     group_by(pwy)
-  
+
   if (nrow(relative_pwy) == 1) {
     res = relative_pwy |>
-      summarise(across(.fns = ~ if_else(sum(.x) > 0,
-                                        0,
-                                        -1)))
+      summarise(across(
+        everything(),
+        ~ if (sum(.x) > 0) 0 else -1
+      ))
   } else {
     res = relative_pwy |>
-      summarise(across(.fns = ~ if_else(sum(.x) > 0,
-                                        diversity(.x, index = 'simpson'),
-                                        -1)))
+      summarise(across(
+        everything(),
+        ~ if (sum(.x) > 0) diversity(.x, index = "simpson") else -1 
+      ))
   }
-  
+
   sample_values = res |> select(-pwy) |> unlist()
+  all_null      = all(sample_values == -1)
 
-  all_null = all(sample_values == -1)
-  
-  if (all_null) {
-    return(NULL)
-  } else {
-    return(res)
-  }
-
+  if (all_null) NULL else res
 }
 ```
 
 Now we apply the function to the data:
 
 ```r 
-MGX_a_div = MGX_pwys |> 
-  group_split(pwy) |> 
-  map(alpha_div) |> 
+MGX_a_div = MGX_pwys |>
+  group_by(pwy) |>
+  group_split() |>
+  map(alpha_div) |>
   bind_rows()
 
-MTX_a_div = MTX_pwys |> 
-  group_split(pwy) |> 
-  map(alpha_div) |> 
+MTX_a_div = MTX_pwys |>
+  group_by(pwy) |>
+  group_split() |>
+  map(alpha_div) |>
   bind_rows()
 ```
 
@@ -426,22 +430,18 @@ MTX_a_div = MTX_pwys |>
 ```r
 threshold = round(0.2 * (ncol(MGX_a_div) - 1))
 
-summary_MGX_a_div = MGX_a_div |> 
-  pivot_longer(-pwy, 
-               names_to = 'sample_id', 
-               values_to = 'alpha_div') |> 
-  group_by(pwy) |> 
-  mutate(n_detected = sum(alpha_div >= 0)) |> 
-  filter(n_detected > threshold) |> 
+summary_MGX_a_div = MGX_a_div |>
+  pivot_longer(-pwy, names_to = "sample_id", values_to = "alpha_div") |>
+  group_by(pwy) |>
+  mutate(n_detected = sum(alpha_div >= 0)) |>
+  filter(n_detected > threshold) |>
   summarise(mean_alpha_div = mean(alpha_div[alpha_div >= 0]))
 
-summary_MTX_a_div = MTX_a_div |> 
-  pivot_longer(-pwy, 
-               names_to = 'sample_id', 
-               values_to = 'alpha_div') |> 
-  group_by(pwy) |> 
-  mutate(n_detected = sum(alpha_div >= 0)) |> 
-  filter(n_detected > threshold) |> 
+summary_MTX_a_div = MTX_a_div |>
+  pivot_longer(-pwy, names_to = "sample_id", values_to = "alpha_div") |>
+  group_by(pwy) |>
+  mutate(n_detected = sum(alpha_div >= 0)) |>
+  filter(n_detected > threshold) |>
   summarise(mean_alpha_div = mean(alpha_div[alpha_div >= 0]))
 ```
 
@@ -453,37 +453,36 @@ But first, which pathways are detected on DNA AND RNA level?
 
 ```r
 mean_alpha_div_df = inner_join(summary_MGX_a_div,
-                               summary_MTX_a_div,
-                               by = "pwy",
-                               suffix = c("_mgx", "_mtx"))
+                                summary_MTX_a_div,
+                                by     = "pwy",
+                                suffix = c("_mgx", "_mtx"))
 ```
 
 Now, plot.
 
 ```r
 
-g = ggplot(mean_alpha_div_df, 
-           aes(x = mean_alpha_div_mgx, 
-               y = mean_alpha_div_mtx)) + 
-        geom_point() + 
-        theme_bw()
+g = ggplot(mean_alpha_div_df,
+            aes(x = mean_alpha_div_mgx, y = mean_alpha_div_mtx)) +
+  geom_point() +
+  theme_bw()
 
-g = g +  
-    geom_abline(intercept = 0, slope = 1, color = "grey") + 
-    labs(x = "DNA", 
-         y = "RNA", 
-         title = "Alpha-diversity of pathway stratification",
-         size = "Log mean\nRNA/DNA ratio") + 
-    theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-          axis.title.x = element_text(size = 15), 
-          axis.title.y = element_text(size = 15))
+g = g +
+  geom_abline(intercept = 0, slope = 1, color = "grey") +
+  labs(x     = "DNA",
+       y     = "RNA",
+       title = "Alpha-diversity of pathway stratification",
+       size  = "Log mean\nRNA/DNA ratio") +
+  theme(plot.title   = element_text(size = 16, face = "bold", hjust = 0.5),
+        axis.title.x = element_text(size = 15),
+        axis.title.y = element_text(size = 15))
 
 g
 
-ggsave(plot = g,
+ggsave(plot     = g,
        filename = "outputs/AlphaDiv_DNA_vs_RNA_simple.pdf",
-       width = 5,
-       height = 5)
+       width    = 5,
+       height   = 5)
 ```
 
 
@@ -495,45 +494,40 @@ ggsave(plot = g,
 - **Now we want to color the points by the log mean RNA/DNA ratio of each pathway**
 
 ```r
-mean_ratio_df = ratio_pwys_raw |> 
-  filter(pwy_species %in% mean_alpha_div_df$pwy) |> 
-  rename(pwy = pwy_species) |> 
-  pivot_longer(-pwy,
-               names_to = "sample_id", 
-               values_to = "ratio") |> 
-  group_by(pwy) |> 
+mean_ratio_df = ratio_pwys_raw |>
+  filter(pwy_species %in% mean_alpha_div_df$pwy) |>
+  rename(pwy = pwy_species) |>
+  pivot_longer(-pwy, names_to = "sample_id", values_to = "ratio") |>
+  group_by(pwy) |>
   summarise(log_mean_ratio = log(mean(ratio)))
 
-mean_alpha_by_ratio = mean_alpha_div_df |> 
+mean_alpha_by_ratio = mean_alpha_div_df |>
   left_join(mean_ratio_df, by = "pwy")
 
 g = ggplot(mean_alpha_by_ratio,
-           aes(x = mean_alpha_div_mgx, 
-               y = mean_alpha_div_mtx)) + 
-    geom_abline(intercept = 0, 
-                slope = 1,
-                color = "grey", 
-                lty = 2) + 
-    geom_point(aes(color = log_mean_ratio), 
-               size = 3) + 
-    scale_color_viridis_c(end = .9) + 
-    theme_bw() + 
-    labs(x = "DNA", y = "RNA", 
-         title = "Alpha-diversity of pathway stratification",
-         color = "Log mean\nRNA/DNA ratio") +
-    theme(plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-          axis.title.x = element_text(size = 15), 
-          axis.title.y = element_text(size = 15), 
-          legend.position = c(0.2,0.75), 
-          legend.background = element_rect(color = "grey"), 
-          legend.title = element_text(size = 12), 
-          legend.text = element_text(size = 12), 
-          legend.text.align = 1)
+            aes(x = mean_alpha_div_mgx, y = mean_alpha_div_mtx)) +
+  geom_abline(intercept = 0, slope = 1, color = "grey", lty = 2) +
+  geom_point(aes(color = log_mean_ratio), size = 3) +
+  scale_color_viridis_c(end = .9) +
+  theme_bw() +
+  labs(x     = "DNA",
+       y     = "RNA",
+       title = "Alpha-diversity of pathway stratification",
+       color = "Log mean\nRNA/DNA ratio") +
+  theme(
+    plot.title        = element_text(size = 16, face = "bold", hjust = 0.5),
+    axis.title.x      = element_text(size = 15),
+    axis.title.y      = element_text(size = 15),
+    legend.position   = c(0.2, 0.75),
+    legend.background = element_rect(color = "grey"),
+    legend.title      = element_text(size = 12),
+    legend.text       = element_text(size = 12, hjust = 1) 
+  )
 g
 
 ggsave(plot     = g,
-       filename = "outputs/AlphaDiv_DNA_vs_RNA.pdf", 
-       width    = 7, 
+       filename = "outputs/AlphaDiv_DNA_vs_RNA.pdf",
+       width    = 7,
        height   = 5)
 ```
 
