@@ -188,7 +188,7 @@ It's quite long - even with this small sample, we get a lot of viruses. How many
 
      cut -f1 prebaked_outputs/MGX_output/HMP2_MGX_BAQLaVa_profile.txt | grep -v "|"
 
-It looks like there were 17 VGBs found in column 1, so we observed 17 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
+It looks like there were 18 VGBs found in column 1, so we observed 18 Viral Genome Bins. **What type of viruses do we observe reported out by taxonomic lineage?** 
 
 Let's look at the Viral Genome Bins we observed that contain an ICTV species. The code below is selecting the total abundance line from column 1, and then excluding VGBs from column 3 that do not have an ICTV species name: 
      
