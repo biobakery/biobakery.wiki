@@ -90,8 +90,8 @@ Some of the lines are quite long:
 
 ```
 BAQLaVa VGB              demo                     Reference Species      Taxonomy                                                                                                                                                                   Other ICTV Genomes in VGB
-VGB_119089                 30.3234320724                 VGB_119089                 r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified	
-VGB_119089|translated                 30.3234320724                 VGB_119089                 r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified	
+VGB_119089               30.3234320724            VGB_119089             r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified	
+VGB_119089|translated    30.3234320724            VGB_119089             r__viruses_unclassified;k__viruses_unclassified;p__viruses_unclassified;c__viruses_unclassified;o__viruses_unclassified;f__viruses_unclassified;g__viruses_unclassified	
 VGB_1593                 43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified    
 VGB_1593|nucleotide      13.184010221779264       VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
 VGB_1593|translated      43.5046709396            VGB_1593               r__duplodnaviria;k__heunggongvirae;p__uroviricota;c__caudoviricetes;o__crassvirales;f__crassvirales_unclassified;g__crassvirales_unclassified
