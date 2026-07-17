@@ -1121,15 +1121,15 @@ which yields:
 	
 ```
 TID	familyID	evidence	value	rank	description	note
-1	Cluster_2	DNA_abundance	13143.781063725488	0.992	ranking based on single evidence	
-2	Cluster_2	DNA_prevalence	0.9803921568627451	0.997	ranking based on single evidence	
-3	Cluster_2	priority_score	0.994493715434892	0.994493715434892	meta ranking based on multiple evidences	
-4	Cluster_412	DNA_abundance	20994.94988235294	0.998	ranking based on single evidence	
-5	Cluster_412	DNA_prevalence	0.9607843137254902	0.988	ranking based on single evidence	
-6	Cluster_412	priority_score	0.9929748237663647	0.9929748237663647	meta ranking based on multiple evidences	
-7	Cluster_1	DNA_abundance	16718.588343137264	0.996	ranking based on single evidence	
-8	Cluster_1	DNA_prevalence	0.9509803921568627	0.982	ranking based on single evidence	
-9	Cluster_1	priority_score	0.9889504550050557	0.9889504550050557	meta ranking based on multiple evidences
+1       Cluster_2       DNA_abundance   3976.7752878431365      0.9974747474747475      ranking based on single evidence        
+2       Cluster_2       DNA_prevalence  0.9803921568627451      0.9987373737373737      ranking based on single evidence        
+3       Cluster_2       priority_score  0.998105661293517       0.998105661293517       meta ranking based on multiple evidences        
+4       Cluster_1385    DNA_abundance   7579.266326862749       0.9993686868686869      ranking based on single evidence        
+5       Cluster_1385    DNA_prevalence  0.9607843137254902      0.9943181818181818      ranking based on single evidence        
+6       Cluster_1385    priority_score  0.9968370372502734      0.9968370372502734      meta ranking based on multiple evidences        
+7       Cluster_4       DNA_abundance   3528.144675490197       0.9936868686868687      ranking based on single evidence        
+8       Cluster_4       DNA_prevalence  0.9803921568627451      0.9987373737373737      ranking based on single evidence        
+9       Cluster_4       priority_score  0.9962057200650358      0.9962057200650358      meta ranking based on multiple evidences        
 ...
 ```
 	
@@ -1149,16 +1149,15 @@ which yields:
 
 ```
 TID	familyID	evidence	value	rank	description	note
-1	Cluster_162	DNA_within_phenotype_abundance	3360.590970588234	0.82	ranking based on single evidence	CD_vs_nonIBD
-2	Cluster_162	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
-3	Cluster_162	MaAsLin2_DA__mean_log	-2.4957861926317024	0.744	ranking based on single evidence	CD_vs_nonIBD
-4	Cluster_162	MaAsLin2_DA__qvalue	5.77786226411476e-05	0.957	ranking based on single evidence	CD_vs_nonIBD
-5	Cluster_162	priority_score	0.8679556698228121	0.8679556698228121	meta ranking based on multiple evidences	CD_vs_nonIBD
-6	Cluster_349	DNA_within_phenotype_abundance	2890.855411764706	0.646	ranking based on single evidence	CD_vs_nonIBD
-7	Cluster_349	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
-8	Cluster_349	MaAsLin2_DA__mean_log	-2.7772748787138024	0.848	ranking based on single evidence	CD_vs_nonIBD
-9	Cluster_349	MaAsLin2_DA__qvalue	4.91142235527697e-05	0.969	ranking based on single evidence	CD_vs_nonIBD
-10	Cluster_349	priority_score	0.8404730391805891	0.8404730391805891	meta ranking based on multiple evidences	CD_vs_nonIBD
+1       Cluster_459     DNA_within_phenotype_abundance  2006.0490676470586      0.9428387925497752      ranking based on single evidence        CD_v>
+2       Cluster_459     DNA_within_phenotype_prevalence 1.0     1.0     ranking based on single evidence        CD_vs_nonIBD
+3       Cluster_459     MaAsLin2_DA__mean_log   -3.558855750108834      0.892742453436095       ranking based on single evidence        CD_vs_nonIBD
+4       Cluster_459     MaAsLin2_DA__qvalue     1.00258968598422e-05    0.9421221864951769      ranking based on single evidence        CD_vs_nonIBD
+5       Cluster_459     priority_score  0.9429060853766776      0.9429060853766776      meta ranking based on multiple evidences        CD_vs_nonIBD
+6       Cluster_1254    DNA_within_phenotype_abundance  1716.5679205882354      0.8464996788696211      ranking based on single evidence        CD_v>
+7       Cluster_1254    DNA_within_phenotype_prevalence 1.0     1.0     ranking based on single evidence        CD_vs_nonIBD
+8       Cluster_1254    MaAsLin2_DA__mean_log   -3.944110406138527      0.9743095696852923      ranking based on single evidence        CD_vs_nonIBD
+9       Cluster_1254    MaAsLin2_DA__qvalue     7.56033011277551e-06    0.9546623794212219      ranking based on single evidence        CD_vs_nonIBD
 ...
 ```
 	
@@ -1179,16 +1178,15 @@ which yields:
 
 ```
 TID	familyID	evidence	value	rank	description	note
-1	Cluster_197	DNA_within_phenotype_abundance	3540.796235294117	0.866	ranking based on single evidence	CD_vs_nonIBD
-2	Cluster_197	DNA_within_phenotype_prevalence	1.0	1.0	ranking based on single evidence	CD_vs_nonIBD
-3	Cluster_197	MaAsLin2_DA__mean_log	-2.317348408740017	0.672	ranking based on single evidence	CD_vs_nonIBD
-4	Cluster_197	MaAsLin2_DA__qvalue	0.000783512050628084	0.659	ranking based on single evidence	CD_vs_nonIBD
-5	Cluster_197	priority_score	0.7751516860758866	0.7751516860758866	meta ranking based on multiple evidences	CD_vs_nonIBD
-6	Cluster_42	DNA_within_phenotype_abundance	3127.4102941176475	0.722	ranking based on single evidence	CD_vs_nonIBD
-7	Cluster_42	DNA_within_phenotype_prevalence	0.9705882352941176	0.7047120418848167	ranking based on single evidence	CD_vs_nonIBD
-8	Cluster_42	MaAsLin2_DA__mean_log	-2.5611076578004637	0.77	ranking based on single evidence	CD_vs_nonIBD
-9	Cluster_42	MaAsLin2_DA__qvalue	0.000366143186526455	0.755	ranking based on single evidence	CD_vs_nonIBD
-10	Cluster_42	priority_score	0.737019409947045	0.737019409947045	meta ranking based on multiple evidences	CD_vs_nonIBD
+1       Cluster_665     DNA_within_phenotype_abundance  1762.2431970588239      0.8625561978163134      ranking based on single evidence        CD_v>
+2       Cluster_665     DNA_within_phenotype_prevalence 1.0     1.0     ranking based on single evidence        CD_vs_nonIBD
+3       Cluster_665     MaAsLin2_DA__mean_log   -3.5993778168067165     0.9081567116249197      ranking based on single evidence        CD_vs_nonIBD
+4       Cluster_665     MaAsLin2_DA__qvalue     1.87992698862794e-05    0.9096463022508039      ranking based on single evidence        CD_vs_nonIBD
+5       Cluster_665     priority_score  0.9174722943940754      0.9174722943940754      meta ranking based on multiple evidences        CD_vs_nonIBD
+6       Cluster_535     DNA_within_phenotype_abundance  2110.7760147058825      0.9653179190751445      ranking based on single evidence        CD_v>
+7       Cluster_535     DNA_within_phenotype_prevalence 1.0     1.0     ranking based on single evidence        CD_vs_nonIBD
+8       Cluster_535     MaAsLin2_DA__mean_log   -3.4708487305424587     0.8574181117533719      ranking based on single evidence        CD_vs_nonIBD
+9       Cluster_535     MaAsLin2_DA__qvalue     0.000130342972564223    0.7141479099678456      ranking based on single evidence        CD_vs_nonIBD
 ```
 
 * This file is the result of binary filtering of the protein families based on biochemical annotations (TSV format file).
