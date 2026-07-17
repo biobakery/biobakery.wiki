@@ -376,7 +376,7 @@ less -S output/preprocess/finalized/demo_genecatalogs.centroid.faa
 which yields:
 
 ```
->sample1_10-1
+>sample1_20-1
 MFQDKYVFAQLASFLNRSKFNRIVAKYDGDKYVKHFTCWNQLLALMFGQLSNRESLRDLIVALEAHHSKCYHLGMGKNVS
 KSSLARANQDRDYHIFEEYAYYLVSEAREKRVTHIFKLGGNVYAFDSTTIDLCLSVFWWAKFRKKKGGIKVHTLYDIETQ
 IPAFFHITEASVHDSKVMNEIPYEPGSYYIFDRGYNNFKMLYKIHQIEAYFVVRAKKNLQYKSIKWKRRLPKNVFSDASI
@@ -385,7 +385,7 @@ IYAAICTYCLVAIIQHDMQLDRSTYEVLQILSISLTDKTHLRDLFDKTKFQNDKERFGPNGPSLFN
 ```
 	
 * This file provides the amino acid sequences for each gene identified as the representative of its gene family (Fasta format file).
-* Each gene is given a MetaWIBELE-specific ID (i.e. sample1_10-1) based on the sample and order in which it was identified.
+* Each gene is given a MetaWIBELE-specific ID (i.e. sample1_20-1) based on the sample and order in which it was identified.
 
 ##### demo\_genecatalogs\_counts.all.tsv
 
@@ -396,7 +396,7 @@ less -S output/preprocess/finalized/demo_genecatalogs_counts.all.tsv
 which yields:
 ```
 ID      sample1 sample2
-sample1_10-1    67      5
+sample1_20-1    67      5
 ```
 
 * This file provides the counts of the number of reads mapped to each gene family (rows) in each sample (columns) (TSV format file).
