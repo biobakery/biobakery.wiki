@@ -43,7 +43,7 @@ The example files can be downloaded and unzipped using the following commands:
 
 **Example 1**
 -------------
-The following command runs the workflow on a set of paired-end fastq files that have already been cleaned with Kneaddata.  The ``by_sample`` flag specifies that abundance estimates of the sample's taxa should come from aligning that sample's reads only to its contigs.  Alternatively, the ``by_dataset`` flag can be used to align a sample's reads against all contigs generated from the input folder. Using the ``by_dataset`` flag can be useful when the samples likely share the same taxa but not every sample will assemble the shared genomes.
+The following command runs the workflow on a set of paired-end fastq files that have already been cleaned with Kneaddata.  The ``by_sample`` flag specifies that abundance estimates of the sample's taxa should come from aligning that sample's reads only to its contigs.  Alternatively, the ``by_dataset`` flag can be used to align a sample's reads against all contigs generated from the input folder. Using the ``by_dataset`` flag can be useful when the samples likely share the same taxa but not every sample will assemble the shared genomes. The SGB pipeline involves several time and resource intensive steps. Expect this step to take about 20 minutes, even on the toy dataset.
 
 ::
 
