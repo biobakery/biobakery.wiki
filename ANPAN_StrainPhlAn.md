@@ -76,6 +76,11 @@ options(digits = 3, mc.cores = 4)
 
 handlers("cli", global = TRUE)
 ```
+If running this code as part of the BioBakery workshop, you'll need to add the following to fix a recent package incompatibility issue:
+
+```{R}
+library(loo, lib.loc ="/usr/local/lib/R/site-library")
+```
 
 Then read the tree into R using the `ape` library:
 
