@@ -141,6 +141,8 @@ This will show the StrainPhlAn tree with tips colored by CRC stage (early vs. la
 The code chunk below shows how to use `anpan_pglmm()` to fit a PGLMM asessing whether strain-level phylogenetic structure in *R. bicirculans* is associated with CRC stage. This will take a few seconds to run and print a few plots as it goes.
 
 ```{R}
+meta$stage_binary = as.numeric(meta$stage_binary) # binomial model requires 0/1 variable
+
 results_anpan = anpan_pglmm(meta,
                             "./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre",
                             out_dir         = "./output",
