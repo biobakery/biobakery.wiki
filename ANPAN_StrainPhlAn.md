@@ -80,7 +80,7 @@ handlers("cli", global = TRUE)
 Then read the tree into R using the `ape` library:
 
 ```{R}
-(tree <- read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre"))
+tree <- read.tree("./input/RAxML_bestTree.t__SGB4262.StrainPhlAn4.tre")
 ```
 
 ### Metadata
@@ -90,7 +90,7 @@ The samples used to build this tree come from a pooled CRC metagenomics dataset 
 Read in the metadata and inspect it:
 
 ```{R}
-(meta <- fread("./input/metadata.tsv"))
+meta <- fread("./input/metadata.tsv")
 ```
 
 For the PGLMM we need a binary outcome variable. Here, we will classify samples as either **early stage** (stages 0-II) or **late stage** (stages III-IV) CRC. This distinction is clinically meaningful: early-stage CRC is typically localized and has a better prognosis, while late-stage CRC has spread regionally or distantly. We are assessing whether strain-level phylogenetic structure in *R. bicirculans* associates with this binary outcome.
