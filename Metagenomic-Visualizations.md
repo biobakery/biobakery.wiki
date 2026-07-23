@@ -66,7 +66,7 @@ Take some time to examine these objects.
 `vegan` needs the abundance data in the form of a matrix, so here we take the bug_df, move the "bug" column to rownames, change it to a matrix, then transpose:
 
 ```r
-bug_mat == bug_df |>
+bug_mat = bug_df |>
   column_to_rownames("bug") |>
   as.matrix() |>
   t()
@@ -170,7 +170,7 @@ p_final
 Once you're happy with a plot, you can save it with `ggsave()`:
 
 ```r
-dir.create("~/meta_viz/outputs", showWarnings = FALSE, recursive = TRUE)  # [3]
+dir.create("~/meta_viz/outputs", showWarnings = FALSE, recursive = TRUE)
 ggsave(filename = "outputs/pcoa_plot.png",
        plot     = p_final,
        width    = 5,
@@ -195,11 +195,14 @@ There are too many subjects to assign each one its own color. Therefore, we will
 ```r
 enough_timepoints = occurrence >= 10
 
-pcoa_meta = pcoa_meta |>
-  mutate(gets_a_color = enough_timepoints[participant_id],
+pcoa_meta <- pcoa_meta |>
+  mutate(
+    gets_a_color = as.logical(enough_timepoints[participant_id]),
     color_id     = case_when(
       gets_a_color ~ participant_id,
-      .default     = "short"))
+      .default     = "short"
+    )
+  )
 ```
 
 Use the new color_id column to color points. 
