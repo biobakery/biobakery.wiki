@@ -93,6 +93,10 @@ Read in the metadata and inspect it:
 meta <- fread("./input/metadata.tsv")
 ```
 
+```{R}
+head(meta)
+```
+
 For the PGLMM we need a binary outcome variable. Here, we will classify samples as either **early stage** (stages 0-II) or **late stage** (stages III-IV) CRC. This distinction is clinically meaningful: early-stage CRC is typically localized and has a better prognosis, while late-stage CRC has spread regionally or distantly. We are assessing whether strain-level phylogenetic structure in *R. bicirculans* associates with this binary outcome.
 
 We filter to where the stage is known, create the binary stage variable, and rename the `Name` column to `sample_id` (as required for the gene model):
